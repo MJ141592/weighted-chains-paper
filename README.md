@@ -16,6 +16,14 @@ The Lean kernel verifies the declarations linked by the Blueprint; where the
 Lean encoding of a statement differs in form from the paper, the Blueprint
 entry and `FORMALIZATION.md` say how.
 
+## Counterexample to the general conjecture
+
+In the equal-sided cube `{0,…,56}^5`, a 2-separated family exceeds the
+proposed central residue family by at least 145 points. The same construction
+disproves the bound for every fixed `k ≥ 2` at `n = 2k + 1` for all
+sufficiently large `d`. [Proof and construction](notes/extension-research/equal-sided-counterexample.md)
+· [Lean formalisation](WeightedChains/Counterexample.lean)
+
 ## Lean formalisation
 
 Install Lean through `elan`, then run:

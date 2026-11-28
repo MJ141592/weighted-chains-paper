@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{pdftitle={A counterexample to the central-residue conjecture},
+  pdfsubject={Separated families in equal-sided products of chains}}
+\newtheorem*{theorem}{Theorem}
+\newcommand{\rank}{\rho}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em plus 0.1em minus 0.1em}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries A counterexample to the\par
+   central-residue conjecture\par}
+  \vspace{0.5em}
+  {\large Separated families in equal-sided products of chains\par}
+\end{center}
+
+In the cube $P=\{0,\dots,d\}^n$, order points coordinatewise. A family is
+\emph{$k$-separated} if any two distinct comparable members differ in more
+than $k$ coordinates. Write $\rank(x)=\sum_{i=1}^n x_i$ for the rank and
+$L_r=\{x\in P:\rank(x)=r\}$ for its $r$th layer. With $M=dk+1$, the two
+proposed largest families are
+\[
+  A^- = \{x\in P : \rank(x)\equiv\floor{nd/2}\pmod M\},\qquad
+  A^+ = \{x\in P : \rank(x)\equiv\ceil{nd/2}\pmod M\}.
+\]
+Each is $k$-separated. Increasing at most $k$ coordinates changes the rank
+by at most $dk$, whereas distinct comparable points in the same residue
+class have ranks differing by at least $M$.
+
+\section*{A counterexample in five coordinates}
+
+Take $n=5$, $k=2$, and $d=56$. Here $M=113$, the middle rank is $140$, and
+the highest rank is $280$. Thus both proposed families equal
+\[
+  A=L_{27}\cup L_{140}\cup L_{253}.
+\]
+Replace the lowest layer by the points one rank higher having at most one
+zero coordinate. In symbols, the new family is
+\[
+  S=\{x\in L_{28}:\#\{i:x_i=0\}\le1\},\qquad
+  B=S\cup L_{140}\cup L_{253}.
+\]
+
+\textbf{Separation.} Each layer is an antichain, since a strict coordinatewise
+increase also strictly increases rank. Among the three occupied ranks,
+the only gap attainable by increasing at most two coordinates is
+$140-28=112$. To gain exactly $112=2\cdot56$, both coordinates must change
+from $0$ to $56$. Every point of $S$ has at most one zero, so such a pair
+cannot occur. Hence $B$ is 2-separated.
+
+\textbf{Cardinality.} At ranks 27 and 28 the coordinate cap is automatic.
+Stars and bars therefore gives
+\[
+  |L_{27}|=\binom{31}{4}=31{,}465,\qquad
+  |L_{28}|=\binom{32}{4}=35{,}960.
+\]
+For any specified pair of zero coordinates, the remaining three entries
+can sum to $28$ in $\binom{30}{2}=435$ ways. Every point discarded from
+$L_{28}$ has at least one such pair. Summing over the ten pairs gives
+\[
+  |B|-|A|=|S|-|L_{27}|
+  \;\ge\;35{,}960-10\cdot435-31{,}465
+  \;=\;145.
+\]
+This strict gain disproves the conjectured cardinality bound on an
+equal-sided cube.
+
+\newpage
+\section*{Counterexamples for every separation parameter}
+
+\begin{theorem}
+Let $k\ge2$, $n=2k+1$, and $t=\floor{d/2}$. If
+\[
+    t>(n-2)\left(\binom{n}{2}-1\right),
+\]
+then $\{0,\dots,d\}^n$ contains a $k$-separated family strictly larger
+than both central residue families.
+\end{theorem}
+
+\begin{proof}
+The lower middle rank is $dk+t$. Subtracting the modulus $dk+1$ gives
+$t-1$, the lowest rank in $A^-$. The hypothesis gives $t\ge1$, and
+$0\le t-1<dk+1$. Define
+\[
+  S_t=\{x\in L_t:\#\{i:x_i=0\}\le1\},\qquad
+  B=(A^-\setminus L_{t-1})\cup S_t .
+\]
+The retained part of $A^-$ is $k$-separated, and $S_t$ is an antichain.
+The next retained rank is $dk+t$, so any comparison from $S_t$ to a
+retained point would gain at least $dk$. In at most $k$ coordinates this
+requires exactly $k$ changes from $0$ to $d$. Since $k\ge2$ and points of
+$S_t$ have at most one zero, $B$ is $k$-separated.
+
+As $t\le d$, the full layers of ranks $t-1$ and $t$ are counted by stars
+and bars. By Pascal's identity their difference is
+\[
+  |L_t|-|L_{t-1}|
+  =\binom{t+n-1}{n-1}-\binom{t+n-2}{n-1}
+  =\binom{t+n-2}{n-2}.
+\]
+Fixing two specified coordinates to zero leaves $n-2$ coordinates
+summing to $t$. The union over the $\binom{n}{2}$ choices of pair gives
+\[
+  |L_t\setminus S_t|
+  \;\le\;\binom{n}{2}\binom{t+n-3}{n-3}.
+\]
+Subtracting this upper bound from the layer growth and factoring yields
+\[
+  |B|-|A^-|
+  \;\ge\;\binom{t+n-3}{n-3}
+          \left(\frac{t+n-2}{n-2}-\binom{n}{2}\right)>0.
+\]
+The last inequality is precisely the hypothesis on $t$. Reflection
+$x_i\mapsto d-x_i$ interchanges $A^-$ and $A^+$, so $B$ is also strictly
+larger than $A^+$.
+\end{proof}
+
+For each fixed $k\ge2$, the threshold holds for all sufficiently large
+$d$. Dimension $2k+1$ is the first possible dimension for a strict gain,
+since Appendix~B of the paper proves the bound for $n\le2k$. The case
+$d=3$ remains unresolved by this construction.
+
+\smallskip
+{\small\textbf{Lean formalisation.}
+The proof is in \texttt{WeightedChains/Counterexample.lean}.
+The declarations \texttt{counterexample\_5\_56\_2} and
+\texttt{shiftedFamily\_larger} certify the numerical example and the
+general strict bound, respectively.}
+
+\end{document}

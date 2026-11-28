@@ -61,6 +61,7 @@ import WeightedChains.Appendices.Cuboid
 import WeightedChains.Appendices.LargeK
 import WeightedChains.Appendices
 import WeightedChains.Asymptotics
+import WeightedChains.Counterexample
 
 /-!
 # Weighted chains
