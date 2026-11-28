@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm,top=23mm,bottom=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Eventual exactness of the four-letter central-residue conjecture}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\rk}{\rho}
+\newcommand{\sym}{\mathbin{\triangle}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Eventual exactness in the four-letter cube\par}
+\vspace{0.5em}
+{\large The central-residue conjecture at fixed separation\par}
+\end{center}
+
+Write $P_n=\{0,1,2,3\}^n$ with the coordinatewise order and
+$\rk(x)=\sum_j x_j$. A family $B\subseteq P_n$ is \emph{$k$-separated}
+if distinct comparable members differ in more than $k$ coordinates.
+For $M=3k+1$ and $r\in\mathbb Z/M\mathbb Z$, put
+$A_r=\{x:\rk(x)\equiv r\pmod M\}$.
+Every $A_r$ is separated, since increasing at most $k$ digits gains at
+most $3k$ ranks. The conjecture asks whether the largest families are
+precisely those with $r=\lfloor3n/2\rfloor$ or $\lceil3n/2\rceil$.
+
+\begin{theorem}\label{thm:main}
+For every fixed $k\ge2$ there is $N(k)$ such that for every $n\ge N(k)$
+the conjecture holds, including its equality classification. More explicitly,
+let $n\ge k+1$, $m=n-k$, $s=\lfloor(m-1)/k\rfloor$, and set
+\[
+ H=4^{k+1},\qquad q=1-4^{1-k}.
+\]
+It suffices that $4^k m H q^s<1$. In particular, every pair with
+$n\ge k+1+3k^2 4^k$ satisfies the conjecture. For $k=2$ it holds
+for every $n\ge83$.
+\end{theorem}
+
+This strengthens the fixed-$k$ limiting density $1/(3k+1)$ to an exact
+answer, for every labelled family, in the stated range. The condition
+also allows $k$ to grow. For every fixed $0<\varepsilon<1$, the closed-form
+bound applies throughout $2\le k\le(1-\varepsilon)\log_4 n$ once $n$ is
+sufficiently large, since $k^2 4^k=O((\log n)^2n^{1-\varepsilon})$.
+The range $n=2k+1$ for growing $k$ remains unresolved by this criterion.
+
+\section{Chains detect local defects}
+
+Call a saturated path from bottom to top in a fibre of $k$ free coordinates
+a \emph{test}. Its $M$ vertices form a chain and have pairwise Hamming
+distance at most $k$. Thus each test contains at most one member of $B$ and
+exactly one member of each $A_r$.
+
+\begin{lemma}\label{lem:local}
+In a box with $k+1$ free coordinates, a separated family that meets every
+test is a rank residue class in that box.
+\end{lemma}
+\begin{proof}
+Consider two words $x,y$ of the same rank related by transferring one unit
+from one coordinate to another. Fix any third coordinate at their common
+value. In the remaining $k$ coordinates, take a saturated path from the
+bottom to $x\wedge y$ and one from $x\vee y$ to the top. Between these
+paths insert $x$ or $y$. The two resulting tests agree except at that
+one vertex. Both meet the family exactly once, so $x$ and $y$ have the
+same membership. Any two words of the same rank are joined by such
+transfers: move one unit from an excess coordinate to a deficient one until
+the target is reached. Hence membership has a single value $b_j\in\{0,1\}$
+on each local rank $j$.
+
+Fixing a coordinate at $a$, for $a=0,1,2,3$, gives a test visiting local
+ranks $a,\ldots,a+M-1$. Each of the four windows contains exactly one
+selected rank. Subtraction for consecutive windows gives
+$b_{a+M}=b_a$ for $a=0,1,2$. The first window selects one residue and these
+three identities determine the remaining ranks.
+\end{proof}
+
+Associate to each test its indicator vector on a local $(k+1)$-box.
+Choose tests whose indicators form a basis of their span. This uses at
+most $H=4^{k+1}$ tests. If a family hits every basis test exactly once,
+subtract the indicator of a fixed residue class from its indicator.
+The difference is orthogonal to each basis vector, hence to every test.
+Consequently the family hits every test exactly once, and
+Lemma~\ref{lem:local} applies. The same basis is used in every parallel box.
+
+\clearpage
+\section{Finding one nearby residue}
+
+Reserve $k$ coordinates. Each outside word $z\in P_m$ indexes a fibre of
+these reserved coordinates. Along an outside coordinate $i$, call a line
+of four such words \emph{bad} if the trace of $B$ on the whole resulting
+$(k+1)$-box fails to be a rank residue. Use global ranks throughout:
+a fixed outside word shifts each local rank by a constant. Write $b_i$ for
+the number of bad lines in direction $i$.
+
+\begin{lemma}\label{lem:stability}
+There is an $r$ with $\abs{B\setminus A_r}\le4^k\sum_{i=1}^m b_i$.
+\end{lemma}
+\begin{proof}
+Label each reserved fibre by its global residue if it agrees with one,
+and by $0$ otherwise. A matching residue is unique since a reserved fibre
+realises every residue. On a good line all four fibres match their labels
+and have the same label.
+
+Choose independent uniform $z,w\in P_m$. Replace the coordinates of $z$
+by those of $w$ one at a time. At step $i$ the other coordinates are
+uniform, so the probability of using a bad line is $b_i/4^{m-1}$.
+By the union bound and averaging over $w$, some fixed $w$ gives bad
+lines on the paths from at most $4\sum_i b_i$ starting words $z$.
+Put $r$ equal to the label at $w$. On a path of good lines, the first
+line certifies that the fibre at $z$ matches its own label, and the labels
+stay equal all the way to $w$. Only the exceptional starting fibres can
+contain additions to $A_r$. Each fibre contains at most $4^{k-1}$ points
+of $B$, since fixing $k-1$ digits leaves a line of comparable words.
+\end{proof}
+
+\section{Paying for discrepancies on disjoint blocks}
+
+Choose $i$ maximising $b_i$, and take $r$ from Lemma~\ref{lem:stability}.
+If $b_i=0$, then all paths in the preceding proof have good lines and $B=A_r$. Suppose $b_i>0$, and write $A=A_r$.
+Every bad box misses one of the at most $H$ basis tests.
+Some single pattern $T$ is therefore missed for at least $b_i/H$
+assignments of the remaining $m-1$ coordinates. Remove
+from $P_n$ the entire cylinder specified by $T$ in these $k+1$ coordinates.
+Summed over that cylinder, the excess of $B$ over $A$ is at most $-b_i/H$.
+
+Take $s$ disjoint blocks of $k$ coordinates amongst the remaining $m-1$.
+Partition each block into $4^{k-1}$ lines parallel to its last coordinate.
+One such line accounts for at least a fraction $4^{1-k}$ of the surviving
+points of $B\setminus A$. Take a full saturated path that contains the
+whole line: increase the other digits from zero to their prescribed values,
+traverse the line, then increase the other digits to three. Remove the
+cylinder specified by this path in the block. At fixed values of all
+coordinates outside the block the current region contains either the whole
+block or none of it: the earlier removals used disjoint coordinates.
+The removed portion is consequently a disjoint union of tests and has
+nonpositive excess. Repeating leaves at most $q^s\abs{B\setminus A}$
+possible positive contributions. We have proved
+\[
+ \abs B-\abs A
+ \le -\frac{b_i}{H}+q^s\abs{B\setminus A}
+ \le \frac{b_i}{H}\bigl(4^k m Hq^s-1\bigr).
+\]
+Under the stated criterion this is strictly negative. The expression in
+parentheses tends to $-1$ as $n\to\infty$ at fixed $k$.
+Thus every maximum family is a residue class.
+
+\clearpage
+\noindent For the closed-form bound, put $D=4^{k-1}$ and
+$t=\lfloor(m-1)/(kD)\rfloor$. Bernoulli's inequality gives
+$(1+1/D)^D\ge2$, and $q(1+1/D)\le1$, so $q^D\le1/2$.
+Since $s\ge Dt$ and $m\le kD(t+1)$,
+\[
+ 4^k mH q^s \le k4^{3k}(t+1)2^{-t}.
+\]
+The hypothesis $n\ge k+1+3k^2 4^k$ gives $t\ge12k$. At $t=12k$,
+$k4^{3k}(12k+1)\le 2^{8k+4}<2^{12k}$, using
+$k\le2^k$ and $12k+1\le16\cdot2^k$. The inequality
+$k4^{3k}(t+1)<2^t$ then persists as $t$ increases, since $t+2\le2(t+1)$.
+
+\noindent When $k=2$, the criterion is
+$1024(n-2)(3/4)^{\lfloor(n-3)/2\rfloor}<1$.
+At $n=83,84$ the larger left-hand side is
+$1024\cdot82\cdot3^{40}/4^{40}<1$.
+Raising $n$ by two multiplies the left-hand side by $3n/(4(n-2))<1$
+for $n>8$.
+
+\section{Which residues are largest?}
+
+\begin{lemma}\label{lem:peak}
+For $k\ge2$ and $n\ge k$, the sizes of the residue classes decrease
+strictly as circular distance from $3n/2$ increases on the circle of
+circumference $M$. Thus the maximum residues are precisely the lower and
+upper middle ranks modulo $M$.
+\end{lemma}
+\begin{proof}
+In dimension $k$ the ranks $0,\ldots,3k$ represent all residues once
+as rank indices. Their ordinary rank sizes decrease strictly with
+distance from $3k/2$. For completeness, the coefficients $p_t(u)$ of
+$(1+x+x^2+x^3)^t$ have this strict decrease within their support for
+all $t\ge2$. For $t=2$ they are $1,2,3,4,3,2,1$. Extending by zero,
+\[
+ p_{t+1}(u-1)-p_{t+1}(u)=p_t(u-4)-p_t(u).
+\]
+On the upper half with $2u-3(t+1)\ge2$ and $u\le3(t+1)$, the index
+$u-4$ is in the old support and is strictly closer to $3t/2$ than $u$.
+This gives the induction by symmetry. At dimension $k$, ordinary and
+circular distances coincide for the chosen representatives.
+
+Write $w_t(u)=\abs{A_u}$ in dimension $t$, with the argument read modulo
+$M$. Digit reflection gives symmetry about $3t/2$ and summing over the
+last digit gives the same difference identity for $w_t$. Compare adjacent
+ranks in order outward from the new centre, using the upper half by
+reflection. Lift the outer one to an integer $u$ with
+$2\le j=2u-3(t+1)\le M$. The doubled circular distances of $u-4$ and
+$u$ to the old centre are respectively
+\[
+  \abs{j-5}\quad\text{and}\quad\min(j+3,2M-j-3).
+\]
+The former is strictly smaller: for $2\le j\le M$ and $M\ge7$,
+$\abs{j-5}<j+3$ and $\abs{j-5}<2M-j-3$. Thus
+$w_{t+1}(u-1)>w_{t+1}(u)$. Reflection deals with equal-distance pairs.
+This proves the lemma by induction and completes Theorem~\ref{thm:main}.
+\end{proof}
+\begin{corollary}
+For every $n>k\ge2$, a partition of $P_n$ into $3k+1$ separated families
+is the rank-residue partition, up to permuting its classes.
+\end{corollary}
+\begin{proof}
+Every test has $3k+1$ vertices and uses each class exactly once. For any
+one class, Lemma~\ref{lem:local} makes every outside line good.
+The paths in Lemma~\ref{lem:stability} then identify that entire class
+with one global residue. All residues occur and the classes are disjoint.
+\end{proof}
+
+\end{document}

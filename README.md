@@ -24,6 +24,25 @@ disproves the bound for every fixed `k ≥ 2` at `n = 2k + 1` for all
 sufficiently large `d`. [Proof and construction](notes/extension-research/equal-sided-counterexample.md)
 · [Lean formalisation](WeightedChains/Counterexample.lean)
 
+For `d = 3`, every fixed `k ≥ 2` satisfies the full cardinality and
+uniqueness conjecture in all sufficiently large dimensions. The proof applies
+to every labelled family and gives the uniform bound `n ≥ k + 1 + 3 k² 4ᵏ`.
+For `k = 2`, the sharper threshold `n ≥ 83` suffices.
+The unrestricted statement across all parameter pairs remains open here.
+[Proof (PDF)](output/pdf/d3-eventual-exactness.pdf) ·
+[Lean theorem and effective criterion](WeightedChains/DThree/Eventual/Main.lean)
+
+Moving any part of
+an outer layer one rank toward the centre costs more points than it gains,
+even when both neighbouring layers can be edited. In the range
+`2k < n` and `3n ≤ 8k+2`, keeping a whole middle layer uniquely
+determines the largest family containing it. At `n = 2k+1`, a separate
+binomial bound also excludes edits to both outer tails even if points are
+deleted from the middle.
+[Proofs (PDF)](output/pdf/d3-layer-exchanges.pdf) ·
+[Middle-layer rigidity](WeightedChains/DThree/MiddleRigidity.lean) ·
+[Two-tail bound](WeightedChains/DThree/OuterEdits.lean)
+
 ## Lean formalisation
 
 Install Lean through `elan`, then run:

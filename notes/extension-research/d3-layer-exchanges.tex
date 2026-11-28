@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Layer exchanges in the four-letter cube},pdfsubject={Partial results on the central-residue conjecture}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.42em plus 0.1em}
+\newcommand{\rk}{\rho}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newtheorem{thm}{Theorem}
+\newtheorem*{lem}{Lemma}
+\newcommand{\lean}[1]{\texttt{\small\detokenize{#1}}}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Layer exchanges in the four-letter cube\par}
+  \vspace{0.4em}
+  {\large Partial results on the central-residue conjecture for $d=3$\par}
+\end{center}
+
+Order $P_n=\{0,1,2,3\}^n$ coordinatewise. Write $\rk(x)=\sum_i x_i$ and
+$L_s=\{x\in P_n:\rk(x)=s\}$. A family is \emph{$k$-separated} if any two
+distinct comparable members differ in more than $k$ coordinates. Put
+$M=3k+1$. For a middle rank $c\in\{\lfloor3n/2\rfloor,\lceil3n/2\rceil\}$,
+the conjectured extremisers are the families
+\[
+    A_c=\bigcup_{s\equiv c\pmod M} L_s.
+\]
+They are separated because changing at most $k$ coordinates gains at most
+$3k$ ranks. Their unrestricted optimality for $d=3$ remains open here.
+
+\section*{One step towards the middle}
+
+Fix $2\le k\le n$ and ranks $r,R$ with $R=r+M\le\lceil3n/2\rceil$.
+Coordinate reflection $x_i\mapsto3-x_i$ gives the upper-half versions of
+the statements below.
+\begin{thm}\label{thm:one}
+Suppose $A$ contains $L_r\cup L_R$, and $B$ is $k$-separated.
+If $\varnothing\ne B\setminus A\subseteq L_{r+1}$, then $\card B<\card A$.
+\end{thm}
+In particular, the one-rank shift that beats $A_c$ for large $d$ always
+loses for $d=3$. The deletions may come from either bounding layer.
+
+\begin{proof}
+For a new word $x$, write $a$ for its number of zeros, $e$ for its number
+of threes, and $p,q$ for its counts of odd and even digits. Checking the
+four possible digits gives
+\[
+  3n-2\rk(x)=4(a-e)+p-q.                                      \tag{1}
+\]
+Since $R=\rk(x)+3k$, the left side is at least $6k-1$.
+Choose neighbours of $x$ by the following rule.
+\begin{itemize}
+\item If $a>e+k$, raise any $k$ zeros to threes. There are
+$\binom ak$ neighbours in $L_R$. At any one of them the reverse move has
+at most $\binom{e+k}{k}<\binom ak$ choices.
+\item If $a\le e+k$, (1) gives $p-q\ge2k-1>1$. Lower one odd digit by
+one. There are $p$ neighbours in $L_r$. Each has $q+1<p$ even digits
+available for the reverse move.
+\end{itemize}
+All chosen neighbours lie in $A\setminus B$ by separation. Send one unit
+from each new word, divided equally between its chosen neighbours. A
+recipient with $h$ senders gets less than $1/h$ from each, since every
+sender has more than $h$ choices. The two kinds of move land in different
+ranks. Thus more old words are deleted than new words inserted.
+\end{proof}
+
+\newpage
+\section*{Insertions throughout one gap}
+
+\begin{thm}\label{thm:gap}
+Let $R=r+3k+1\le\lceil3n/2\rceil$. If $B$ is $k$-separated, contains the
+whole layer $L_R$, and contains any word strictly between ranks $r$ and
+$R$, then
+\[
+    \card{\{x\in B:r\le\rk(x)<R\}} < \card{L_r}.
+\]
+\end{thm}
+The ranks of the insertions and the words chosen from each rank are arbitrary.
+
+\begin{lem}
+If $x\in B$ has rank $s$ with $r<s<R$ and has $a$ zeros, then
+\[
+                     s+a\le r+k.                              \tag{2}
+\]
+\end{lem}
+\begin{proof}
+Fill the $k$ smallest coordinates of $x$ to three. With at least $k$
+zeros, the resulting rank is $s+3k\ge R$. With fewer than $k$ zeros but
+at least $k$ digits at most one, the rank becomes $s+a+2k$. If fewer than
+$k$ digits are at most one, the final word has $k$ threes and all remaining
+digits at least two, so its rank is at least $2n+k\ge R$.
+All intermediate ranks are attained by unit increments on the same $k$
+coordinates. Reaching rank $R$ would contradict the inclusion $L_R\subseteq
+B$. Thus the second case must hold with $s+a+2k<R$, which gives (2).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+By (2), the part of $B$ in the half-open strip $[r,R)$ occupies ranks
+$[r,r+k]$. This part is an antichain: for comparable words the number of
+changed coordinates is at most their rank difference.
+
+Take the highest occupied rank $s=r+j>r$. For every word there, (2) gives
+$a\le k-j$. Also $3n-2s\ge6k+1-2j$. Substitution in (1) yields
+\[
+           p-q\ge (6k+1-2j)-4(k-j)=2k+1+2j.
+\]
+Lower one odd digit in all possible ways. Each source has $p$ choices,
+and each of its targets has at most $q+1<p$ reverse choices. The same
+unit-mass count as above shows that the set of targets is strictly larger
+than the set of sources.
+
+Replace that highest layer of the antichain by its targets. A retained word
+below a target would also lie below its parent. A retained word above a
+target would have to have the same rank as the target and hence equal it,
+which the parent also rules out. Thus the targets are disjoint from the
+retained words and the new family is an antichain. A lowering step reduces
+rank by one and increases the zero count by at most one, so (2) continues
+to hold above $r$. Repeating gives a strictly larger family wholly inside
+$L_r$.
+\end{proof}
+
+\newpage
+\section*{What a counterexample must do near $n=2k+1$}
+
+\begin{thm}\label{thm:middle}
+Suppose $2k<n$ and $3n\le8k+2$. For either middle rank $c$, the unique
+largest $k$-separated family containing $L_c$ is $A_c$.
+\end{thm}
+\begin{proof}
+Put $a=c-M$ and $b=3n-c-M$. The dimension bounds give
+$0\le a,b\le k$ and $2k<n$. For every word, its rank plus its number of
+zeros is at least $n$, by summing over the coordinates. Since $a+k<n$,
+(2) excludes every rank strictly between $a$ and $c$. Reflection excludes
+all ranks strictly between $c$ and $3n-b$. Thus a family containing $L_c$
+can only occupy that layer and the two tails
+\[
+               [0,a]\qquad\text{and}\qquad[3n-b,3n].
+\]
+
+In the lower tail any separated family is an antichain, since its ranks
+span at most $k$. If it contains a rank below $a$, take its lowest
+occupied rank $s<a$ and raise each even digit by one, one coordinate at a
+time. A word has at most $s$ odd digits, hence at least $n-s$ possible
+moves. Each target has at most $s+1$ odd digits and thus at most $s+1$
+possible sources. Since $2a<n$, we have $n-s>s+1$. The mass count and
+antichain replacement from Theorem~\ref{thm:gap}, with directions
+reversed, strictly increase size. Consequently $L_a$ is the unique
+largest antichain in the lower tail. Reflection gives the corresponding
+statement for $L_{3n-b}$ in the upper tail.
+
+The three optimal layers $L_a,L_c,L_{3n-b}$ are exactly $M$ apart.
+Their union is $A_c$ and is separated. Equality in the sum of the tail
+bounds requires both tails to be full.
+\end{proof}
+
+At the first dimension beyond the paper's large-$k$ range,
+$n=2k+1$ with $k\ge2$, the lower middle rank is $3k+1$ and
+\[
+   A^- = L_0\cup L_{3k+1}\cup L_{6k+2},\qquad
+   \card{A^-}=\card{L_{3k+1}}+2k+2.
+\]
+The upper family is its reflection. Any family larger than these, or any
+different family tying their size, must omit at least one word from
+\emph{each} middle layer. Theorem~\ref{thm:middle} leaves the case of
+such simultaneous omissions open.
+
+\newpage
+\section*{Editing both tails and deleting middle words}
+
+\begin{thm}\label{thm:tails}
+Let $n=2k+1$, $k\ge2$ and $1\le t\le k$. Assume
+\[
+                   2\binom{n+t}{t}<\binom{n-t}{k}.            \tag{3}
+\]
+Start with either candidate $A_c$. Delete arbitrary words, including middle
+words, and add arbitrary words in ranks $[0,t]\cup[3n-t,3n]$.
+Every different separated family obtained in this way is strictly smaller.
+\end{thm}
+\begin{proof}
+There are at most $\binom{n+t}{t}$ words in the lower tail: append a slack
+coordinate to the digits so that their sum is $t$, and use stars and bars.
+Reflection gives the same bound for the upper tail. Thus a proposed
+competitor of at least the original size would omit fewer than
+$\binom{n-t}{k}$ members of $L_c$.
+
+Suppose an added lower-tail word $x$, of rank $s$, conflicts with a
+middle word. Then $k\le c-s\le3k$. It has at least $n-s\ge n-t$ zeros.
+For each choice of $k$ of them, raise all the chosen entries to one,
+then further towards three until the rank reaches $c$. The $k$ changed
+coordinates recover the choice, so this forces at least
+$\binom{n-t}{k}$ distinct middle words to be absent. The same argument
+after reflection applies to an added upper-tail word. Hence all missing
+middle words can be restored while preserving separation. Theorem~\ref{thm:middle}
+bounds the enlarged family by $\card{A_c}$, with equality only for $A_c$.
+If the competitor started with at least $\card{A_c}$ words, the enlargement
+adds nothing and the competitor equals $A_c$.
+\end{proof}
+
+For an infinite example take $k=5t$ and $n=10t+1$. Choosing five elements
+from each of $t$ disjoint nine-element blocks gives
+$\binom{9t+1}{5t}\ge126^t$. The binomial theorem at $1/4$ gives
+\[
+   \binom{11t+1}{t}\le4^t(5/4)^{11t+1}
+      \le\bigl(4(5/4)^{12}\bigr)^t < 60^t .
+\]
+Thus (3) holds at every $t\ge1$. At $n=159$, $k=79$, it holds through
+$t=30$. A larger family there must introduce a word of rank between
+$31$ and $446$, inclusive, outside the candidate.
+
+\textbf{Finite check across residue classes.} For every $5\le n\le29$,
+$2\le k<n/2$, the union of the lower candidate and any one other residue
+class contains no strictly larger separated family. These 2,964 comparisons
+use integer maximum flow between digit-count types. Coordinate permutations
+make every type-to-type conflict graph biregular, so a type flow lifts to
+labelled words by splitting its mass uniformly over the edges. The script
+\lean{d3_phase_exchange.py} reproduces the calculation.
+
+\medskip
+\textbf{Lean formalisation.} The theorem names are in
+\lean{WeightedChains.DThree}.
+
+\begin{tabular}{@{}ll@{}}
+Theorem~\ref{thm:one} & \lean{adjacent_exchange_strict_loss}\\
+Bound (2) & \lean{rank_add_zeros_le_of_full_layer}\\
+Theorem~\ref{thm:gap} & \lean{gap_exchange_strict_loss}\\
+Theorem~\ref{thm:middle} & \lean{full_middle_rigidity}\\
+Theorem~\ref{thm:tails} & \lean{two_tail_exchange_strict_loss}\\
+Upper candidate & \lean{two_tail_upper_exchange_strict_loss}\\
+Example $k=5t$ & \lean{two_tail_fifth_count}
+\end{tabular}
+\end{document}

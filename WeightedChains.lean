@@ -62,6 +62,20 @@ import WeightedChains.Appendices.LargeK
 import WeightedChains.Appendices
 import WeightedChains.Asymptotics
 import WeightedChains.Counterexample
+import WeightedChains.DThree.GapCapacity
+import WeightedChains.DThree.LayerExchange
+import WeightedChains.DThree.MiddleRigidity
+import WeightedChains.DThree.OuterEdits
+import WeightedChains.DThree.Eventual.Tests
+import WeightedChains.DThree.Eventual.LocalRigidity
+import WeightedChains.DThree.Eventual.Blocks
+import WeightedChains.DThree.Eventual.Packing
+import WeightedChains.DThree.Eventual.Rows
+import WeightedChains.DThree.Eventual.Stability
+import WeightedChains.DThree.Eventual.TestBasis
+import WeightedChains.DThree.Eventual.Residues
+import WeightedChains.DThree.Eventual.Peaks
+import WeightedChains.DThree.Eventual.Main
 
 /-!
 # Weighted chains

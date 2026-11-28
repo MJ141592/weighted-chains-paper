@@ -26,6 +26,21 @@ even further out of reach.  Thus the current conclusion is strong positive
 evidence and rigorous new partial results, not a proof of the full `d = 3`
 case.
 
+The subsequent fixed-separation proof establishes the full conjecture when
+`n ≥ k + 1 + 3 k² 4ᵏ`, and for `k = 2` already when `n ≥ 83`.
+[Proof (PDF)](../../output/pdf/d3-eventual-exactness.pdf) ·
+[Lean declarations](../../WeightedChains/DThree/Eventual/Main.lean)
+
+At `n = 2k + 1` a separate exact flow check covers `2 ≤ k ≤ 15`.
+Take any two ranks outside the lower central residue whose difference is at
+least `3k + 1`. Every nonempty labelled subset of their union conflicts with
+strictly more members of the lower central family than it contains. Thus
+even simultaneous additions from both ranks, with unrestricted deletions
+from the central family, strictly decrease its size. The check covers 6,125
+rank pairs. Its capacities are integers and use the biregularity of each
+pair of adjacent digit-count types.
+[Reproduce the two-rank calculation](d3_two_rank_exchanges.py)
+
 ## A regular-fibre LYM reduction
 
 For \(0\le r\le 3k\), put
