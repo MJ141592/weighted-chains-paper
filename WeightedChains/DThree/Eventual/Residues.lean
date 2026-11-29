@@ -121,10 +121,10 @@ private theorem bad_le_debts {k m : ℕ} (hk : 2 ≤ k) {B : Finset (Word (k+(m+
     have hsingle := single_le_sum hn ht
     simpa only [debt, hz, Nat.cast_zero, sub_zero] using hsingle
 
-/-- The effective finite criterion. The count of local tests depends only on k. -/
-theorem eq_residue_of_criterion {k m s : ℕ} (hk : 2 ≤ k) {q : ℝ} (hC : Cover k q)
-    {S : Finset (Finset (Word (k+1)))} (hS : Recognises k S)
-    (hs : k*s ≤ m) (hsmall : (4:ℝ)^(k-1) * 4 * (m+1) * S.card * q^s < 1)
+/-- The stability argument only needs a contraction on the complementary coordinates. -/
+theorem eq_residue_of_contraction {k m : ℕ} (hk : 2 ≤ k) {e : ℝ} (he : 0 ≤ e)
+    (hc : Contracts k m e) {S : Finset (Finset (Word (k+1)))} (hS : Recognises k S)
+    (hsmall : (4:ℝ)^(k-1) * 4 * (m+1) * S.card * e < 1)
     (B : Finset (Word (k+(m+1)))) (hB : KSeparated (B : Set (Word (k+(m+1)))) k)
     (hmax : ∀ r, (family (k+(m+1)) k r).card ≤ B.card) : ∃ r, B = family (k+(m+1)) k r := by
   classical
@@ -135,21 +135,21 @@ theorem eq_residue_of_criterion {k m s : ℕ} (hk : 2 ≤ k) {q : ℝ} (hC : Cov
     rw [show g = excess B k r from rfl, excess_total]
     exact sub_nonneg.mpr (by exact_mod_cast hmax r)
   have hpay (i : Fin (m+1)) (T) (ht : T ∈ S) :
-      ∑ y, debt (special k m i) B T y ≤ q^s * P := by
+      ∑ y, debt (special k m i) B T y ≤ e * P := by
     let F := special k m i
-    have he := deficit_bound hC F s hs g (excess_admissible hB r) T
+    have hdef := deficit_bound_of_contracts he hc F g (excess_admissible hB r) T
     have hT : Test k T := hS.valid T ht
     have hneg (y) : ∑ u ∈ T, g (F.equiv (u,y)) = -debt F B T y := debt_eq F B hT y r
-    simp only [hneg, sum_neg_distrib] at he
+    simp only [hneg, sum_neg_distrib] at hdef
     linarith
-  have hbound (i : Fin (m+1)) : ∑ y, bad B i y ≤ S.card * (q^s * P) := by
+  have hbound (i : Fin (m+1)) : ∑ y, bad B i y ≤ S.card * (e * P) := by
     calc
       _ ≤ ∑ y, ∑ T ∈ S, debt (special k m i) B T y :=
         sum_le_sum fun y _ ↦ bad_le_debts hk hB hS i y
       _ = ∑ T ∈ S, ∑ y, debt (special k m i) B T y := sum_comm
-      _ ≤ ∑ _T ∈ S, q^s * P := sum_le_sum (hpay i)
+      _ ≤ ∑ _T ∈ S, e * P := sum_le_sum (hpay i)
       _ = _ := by simp
-  have hall : ∑ i : Fin (m+1), ∑ y, bad B i y ≤ ((m:ℝ)+1) * (S.card * (q^s * P)) := by
+  have hall : ∑ i : Fin (m+1), ∑ y, bad B i y ≤ ((m:ℝ)+1) * (S.card * (e * P)) := by
     simpa using (sum_le_sum (s := univ) (fun i _ ↦ hbound i))
   have hP : P ≤ 0 := by
     by_contra! hp
@@ -166,6 +166,14 @@ theorem eq_residue_of_criterion {k m s : ℕ} (hk : 2 ≤ k) {q : ℝ} (hC : Cov
     rw [hxg] at hsingle
     linarith [le_max_left (1:ℝ) 0]
   exact ⟨r,eq_of_subset_of_card_le hsub (hmax r)⟩
+
+/-- The effective criterion for disjoint tests on blocks of size k. -/
+theorem eq_residue_of_criterion {k m s : ℕ} (hk : 2 ≤ k) {q : ℝ} (hC : Cover k q)
+    {S : Finset (Finset (Word (k+1)))} (hS : Recognises k S)
+    (hs : k*s ≤ m) (hsmall : (4:ℝ)^(k-1) * 4 * (m+1) * S.card * q^s < 1)
+    (B : Finset (Word (k+(m+1)))) (hB : KSeparated (B : Set (Word (k+(m+1)))) k)
+    (hmax : ∀ r, (family (k+(m+1)) k r).card ≤ B.card) : ∃ r, B = family (k+(m+1)) k r :=
+  eq_residue_of_contraction hk (pow_nonneg hC.1 s) (pack hC s hs) hS hsmall B hB hmax
 
 end
 end WeightedChains.DThree.Eventual

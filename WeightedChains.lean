@@ -76,6 +76,33 @@ import WeightedChains.DThree.Eventual.TestBasis
 import WeightedChains.DThree.Eventual.Residues
 import WeightedChains.DThree.Eventual.Peaks
 import WeightedChains.DThree.Eventual.Main
+import WeightedChains.DThree.Diagonal.Ranks
+import WeightedChains.DThree.Diagonal.Normalized
+import WeightedChains.DThree.Diagonal.Band
+import WeightedChains.DThree.Diagonal.MiddleEdges
+import WeightedChains.DThree.Diagonal.MiddleFlow
+import WeightedChains.DThree.Diagonal.Rigidity
+import WeightedChains.DThree.Diagonal.OrbitAverage
+import WeightedChains.DThree.Diagonal.OrbitBalls
+import WeightedChains.DThree.Diagonal.OrbitGain
+import WeightedChains.DThree.Diagonal.FiniteCover
+import WeightedChains.DThree.Diagonal.FiveData
+import WeightedChains.DThree.Diagonal.Five
+import WeightedChains.DThree.Diagonal.FiveExact
+import WeightedChains.DThree.PathPolynomial.Fibres
+import WeightedChains.DThree.PathPolynomial.Squares
+import WeightedChains.DThree.PathPolynomial.Local
+import WeightedChains.DThree.PathPolynomial.Fractional
+import WeightedChains.DThree.PathPolynomial.Dual
+import WeightedChains.DThree.PathPolynomial.Data
+import WeightedChains.DThree.PathPolynomial.Check
+import WeightedChains.DThree.PathPolynomial.Verified
+import WeightedChains.DThree.PathPolynomial.Bound
+import WeightedChains.DThree.PathPolynomial.Main
+import WeightedChains.DThree.PathPolynomial.Estimates
+import WeightedChains.DThree.PathPolynomial.RankFamilies
+import WeightedChains.DThree.PhaseBlocks
+import WeightedChains.DThree.HighDigits
 
 /-!
 # Weighted chains

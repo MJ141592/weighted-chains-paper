@@ -24,12 +24,24 @@ disproves the bound for every fixed `k ≥ 2` at `n = 2k + 1` for all
 sufficiently large `d`. [Proof and construction](notes/extension-research/equal-sided-counterexample.md)
 · [Lean formalisation](WeightedChains/Counterexample.lean)
 
-For `d = 3`, every fixed `k ≥ 2` satisfies the full cardinality and
-uniqueness conjecture in all sufficiently large dimensions. The proof applies
-to every labelled family and gives the uniform bound `n ≥ k + 1 + 3 k² 4ᵏ`.
-For `k = 2`, the sharper threshold `n ≥ 83` suffices.
-The unrestricted statement across all parameter pairs remains open here.
-[Proof (PDF)](output/pdf/d3-eventual-exactness.pdf) ·
+For `d = 3` and `k = 2`, the lower and upper central residues are exactly
+the largest separated families in every dimension `n ≥ 2`. The Lean proof
+combines positive square-path certificates with a contraction on disjoint
+12-coordinate blocks. For general `k`, the companion manuscript proves
+uniqueness for `k ≤ n ≤ 2k`, an explicit sufficient bound
+`n ≥ k + 1 + 8192 k³`, and two asymptotic ranges on opposite sides of
+`k = √n`. The conjecture for all parameter pairs remains open here.
+[Path-polynomial proof](output/pdf/d3-path-polynomials.pdf) ·
+[All-dimensions Lean theorem for separation two](WeightedChains/DThree/PathPolynomial/Main.lean)
+
+For `d = 3` and `k = 3`, the same cardinality and equality conclusions hold for every `n ≥ 3`. A two-block argument and exact integer certificates prove the finite cases. A single block covers all larger dimensions. For arbitrary `k`, the conjecture holds for families determined by any `k` coordinates and the remaining rank, or by the two sums in any coordinate partition into two blocks. On `n = k²`, the unrestricted maximum is asymptotically at most 1.0361 times the central size.
+[Separation-three proof and bounds](output/pdf/d3-phase-blocks.pdf) ·
+[Exact verifier](notes/extension-research/d3_phase_blocks.py)
+
+The earlier Lean development proves the uniform bound
+`n ≥ k + 1 + 3 k² 4ᵏ` and identifies the equality cases for arbitrary
+labelled families.
+[Eventual exactness](output/pdf/d3-eventual-exactness.pdf) ·
 [Lean theorem and effective criterion](WeightedChains/DThree/Eventual/Main.lean)
 
 Moving any part of

@@ -1,0 +1,449 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm,top=22mm,bottom=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Near half the dimension in the four-letter cube}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rk}{\rho}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\orb}{\mathcal O}
+\newcommand{\gap}{G}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Near half the dimension in the four-letter cube\par}
+\vspace{5pt}
+{\large The first open diagonal and a range of growing separations\par}
+\end{center}
+Let $P_n=\{0,1,2,3\}^n$, ordered coordinatewise. Write
+$\rk(x)=\sum_i x_i$ and $L_r=\{x:\rk(x)=r\}$. A family is
+$k$-separated if its distinct comparable members differ in more than
+$k$ coordinates. Put $n=2k+1$ and $c=3k+1$. Digitwise reflection,
+$x_i\mapsto 3-x_i$, exchanges $L_c$ and $L_{c+1}$. Write $w=|L_c|$.
+
+\begin{theorem}\label{main}
+For $2\le k\le12$ and for every $k\ge 10\,000$, the maximum size of a $k$-separated family in
+$P_{2k+1}$ is $w+n+1$. The only maximizers are
+\[
+ L_0\cup L_c\cup L_{3n-1}
+ \qquad\text{and}\qquad
+ L_1\cup L_{c+1}\cup L_{3n}.
+\]
+\end{theorem}
+These are the two central residues modulo $3k+1$. Both are separated,
+since increasing at most $k$ digits gains at most $3k$ ranks. A result
+valid for sufficiently large $n$ with $k$ fixed does not cover this
+diagonal. The threshold here is chosen to make all numerical comparisons
+elementary.
+
+\section{How many middle edges can a central antichain miss?}
+For a separated $B$, restrict to
+\[
+ S= B\cap\bigcup_{c-\lfloor k/2\rfloor\le r\le c+\lceil k/2\rceil} L_r,
+ \qquad D=w-|S|.
+\]
+This is an antichain: the Hamming distance of comparable words is at
+most their rank difference. A \emph{missed edge} is a cover $v\prec z$
+from $L_c$ to $L_{c+1}$ with neither endpoint in $B$; write $E$ for
+their number. We prove a loss bound with an explicit polynomial.
+
+\begin{lemma}\label{loss}
+For $k\ge2$, $D\ge0$ and $E\le QD$, where
+\[
+ P=k^2(3k+1)^3,\qquad Q=nP(1+4P).
+\]
+\end{lemma}
+\begin{proof}
+Write $b_j=[q^j](1+q+q^2+q^3)^k$,
+$a_j=[q^j](1+q+q^2+q^3)^{2k}$ and extend these sequences by zero.
+Products of finite chains admit a random saturated maximal chain which
+is uniform on each rank. Their rank sizes are symmetric and log-concave.
+These are the normalized matching product theorem of Harper and its
+specialization to chains; see Hsieh and Kleitman~\cite{HK}. We give the
+quantitative estimates that we need from these facts.
+
+First put $h=\lfloor3k/2\rfloor$. By symmetry and unimodality the
+sequence $b$ is a sum of indicators of the nested integer intervals
+$[j,3k-j]$, with multiplicities $d_j=b_j-b_{j-1}\ge0$ for
+$0\le j\le h$. Convolving two such intervals gives a symmetric
+unimodal sequence centered at $3k$. Convolving one interval of
+length at least $3$ with itself gives a triangle whose values at
+$3k+1$ and $3k+2$ differ by one. Since $a=b*b$,
+\[
+ \gap:=a_{3k+1}-a_{3k+2}
+ \ \ge\sum_{j=0}^{h-1}d_j^2
+ \ \ge\frac{b_{h-1}^2}{3k+1}
+ \ \ge\frac{4^{2k}}{P}.
+\]
+Indeed $b_h\ge4^k/(3k+1)$, and $b_h\le k b_{h-1}$ by counting
+predecessor edges. In dimension $n$ the middle-to-next rank gap is
+$w-|L_{c-1}|=a_c-a_{c-4}=a_{3k+1}-a_{3k+3}\ge\gap$.
+
+Each maximal chain contains at most one member of $S$, so that
+$\sum_{x\in S}1/|L_{\rk(x)}|\le1$. Every $x$ off the two middle
+ranks contributes at least $\gap/w$ to $w/|L_{\rk(x)}|-1$.
+Consequently $|S\setminus(L_c\cup L_{c+1})|\le4PD$, since
+$w\le4^{2k+1}$. Thus $D'=w-|S\cap(L_c\cup L_{c+1})|\le(1+4P)D$.
+
+To see every individual middle edge with sufficient probability, fix
+a coordinate $i$ and start uniformly on $L_c$. In the part with digit
+$j$ at $i$, reserve mass $a_{c+1}/w$ to keep that digit fixed. This
+is feasible because $a_{c-j}\ge a_{c+1}$ for $0\le j\le3$;
+equality holds for $j=3$. In the reserved part use a uniform
+adjacent-rank coupling of the other $2k$ coordinates. In the remaining
+part increase digit $j$ and keep the other coordinates fixed. Split
+each part uniformly over its words. The arriving mass at digit $j$
+is $a_{c+1-j}/w$, uniformly distributed there, including $j=0$.
+This gives a coupling of the uniform middle layers.
+
+Average over the $n$ choices of $i$. An edge increasing digit $j<3$
+in its coordinate has probability at least
+$(a_{c-j}-a_{c+1})/(nw a_{c-j})\ge1/(nwP)$; the numerator is at
+least $\gap$ and $a_{c-j}\le4^{2k}$. No edge can have two selected
+endpoints. Hence the probability of a missed edge is exactly $D'/w$.
+Summing the individual lower bounds proves the lemma.
+\end{proof}
+
+\section{Far from the middle, a word forbids many middle edges}
+Call ranks $0,1,3n-1,3n$ the exceptional ranks. Let $F$ count the
+members of $B$ outside the central band and outside these four ranks.
+The \emph{type} of a word is its vector of digit counts $t=(t_0,t_1,t_2,t_3)$.
+Its orbit under coordinate permutations has size
+$|\orb(t)|=n!/\prod_jt_j!$.
+
+\begin{lemma}\label{outer}
+If $n\ge1000$, then
+\[
+ F\le (n+1)^3 n^8 e^{-n/80}\, E .
+\]
+\end{lemma}
+\begin{proof}
+Consider a word $x$ counted by $F$ below the band. Thus $\rk(x)\ge2$
+and $g=3n/2-\rk(x)\ge k/2$. Put $d_0=t_0-t_3$ and $d_1=t_1-t_2$.
+Since $2g=3d_0+d_1$, there exist real numbers
+\[
+ 0\le u_j\le\max(d_j,0)/2,\qquad 3u_0+u_1=g .
+\]
+Indeed the maximum possible left-hand side is at least $g$ and the
+possible values fill the interval from zero. Also $u_0+u_1\le n/2$.
+Write $m_j=\lfloor u_j\rfloor$. Change $m_0$ zeros to threes and $m_1$
+ones to twos, giving $y\ge x$ in at most $k$ coordinates. Let
+$N_j$ be the total number of digits in the $j$th source-target pair.
+At step $s+1$ of a transfer the orbit multiplier is
+$A/B=(t_{\rm source}-s)/(t_{\rm target}+s+1)\ge1$.
+Since $\log(A/B)\ge2(A-B)/(A+B)$, the log gain on this pair is at least
+$2m_j(d_j-m_j)/(N_j+1)\ge2m_j^2/(N_j+1)$.
+Cauchy--Schwarz and $N_0+N_1=n$ now give
+\[
+ \log\frac{|\orb(y)|}{|\orb(x)|}
+ \ge \frac{2(3m_0+m_1)^2}{9(N_0+1)+(N_1+1)}
+ \ge \frac{2(g-4)^2}{9n+10}\ge\frac n{80}.
+\]
+Here $3m_0+m_1>g-4$ and $g-4\ge6n/25$ for $n\ge1000$.
+
+The remaining rank gain to $c+1$ is an integer between $1$ and $4$,
+since the two rounding errors contribute less than $4$ and $c+1=3n/2+1/2$.
+The target is reachable above $x$ by changing at most $k$ coordinates:
+filling the $k$ smallest digits to $3$ gives rank at least $3k+2$,
+since the largest $k+1$ digits have sum at least $2$.
+We can correct $y$ one unit of rank at a time. If a changed digit can
+increase, increase it. If a new coordinate is available and can
+increase, use it. Otherwise all $k$ changes are saturated (unless
+already at the maximum reachable rank). Since the current rank is
+below the reachable target, some unused coordinate has larger
+capacity $3-x_i$ than a used coordinate. Restore the latter to its
+original value and increase the former by the restored gain plus one.
+Each correction alters at most two digits of the current word and
+retains at most $k$ changes from $x$. A single digit change costs an
+orbit factor of at most $n$. We obtain $z\ge x$ of rank $c+1$ with
+\[
+ d_H(x,z)\le k,\qquad |\orb(z)|/|\orb(x)|
+ \ \ge R:=n^{-8}e^{n/80}.
+\]
+Choose $v$ by decreasing one changed digit of $z$ a unit toward $x$.
+Both $v,z$ conflict with $x$, so $v\prec z$ is missed whenever $x$ is selected.
+
+For clarity, this argument counts arbitrary labelled families. Take all
+coordinate permutations of the incidence $(x,(v,z))$. This bipartite
+relation has constant degrees on each of its two orbits. Thus the
+neighbors of any selected subset $X$ of the first orbit have size at
+least $|X|\,|\orb(v,z)|/|\orb(x)|\ge R|X|$, by double counting.
+All these edges are missed. Reflection gives the same estimate above
+the band, since reflection preserves distance from $3n/2$. The first three digit counts determine a type, giving at most $(n+1)^3$ types. Summing the
+bound $|X|\le E/R$ proves the assertion.
+\end{proof}
+
+\section{The four exceptional ranks}
+A rank-one word is an atom $e_i$ and a word of corank one is a
+coatom $\mathbf3-e_j$. At most $n$ points from either pair of adjacent
+exceptional ranks can be selected, since the bottom conflicts with
+every atom and the top with every coatom.
+\begin{lemma}\label{ends}
+If $B$ contains both an atom and a coatom, then
+$E\ge\binom{2k-1}{k}$.
+\end{lemma}
+\begin{proof}
+First suppose $i=j$. For any $k$-subset of the other coordinates put
+threes there, zero elsewhere, and at $i$ use either $1$ or $2$.
+The two words form a middle edge. Its lower endpoint conflicts with
+$e_i$, its upper endpoint with $\mathbf3-e_i$.
+
+For $i\ne j$, choose any $k$-subset of the other $2k-1$ coordinates
+to carry threes. Put zeros on the rest outside $i,j$.
+With these fixed digits, follow the three middle edges on digits $i,j$:
+\[
+ (1,0)\ \longrightarrow\ (1,1)\ \longleftarrow\ (0,1) \ \longrightarrow\ (0,2).
+\]
+The first vertex conflicts with $e_i$ and the last with $\mathbf3-e_j$.
+Selected endpoints can never be adjacent. If every edge had a selected
+endpoint then membership would alternate, which is impossible when
+both ends of this odd path are missing. Distinct choices of the
+$k$-subset give disjoint paths. The same-coordinate case has
+$\binom{2k}{k}$ disjoint edges, proving the common bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose $k\ge10\,000$ and $|B|\ge w+n+1$. The two exceptional ends contain at most
+$2n$ selected words in total, so $D\le F+n-1$.
+For $n\ge20\,000$, Lemmas~\ref{loss} and~\ref{outer} give
+$F\le D/(4n)$. Indeed $P\le n^5$ since $k<n/2$ and $3k+1<3n/2$.
+Thus $Q\le5n^{11}$ and $4n(n+1)^3 n^8 Q\le40n^{23}$.
+We have $e^{n/80}>40n^{23}$ throughout this range: at $n=20\,000$
+use $\log 40<4$ and $\log(20\,000)<10$, and beyond that point
+$n/80-23\log n$ increases. We get $D\le2(n-1)$, and the
+integrality of $F$ forces $F=0$.
+
+If an atom and a coatom were both selected, Lemma~\ref{ends} would give
+$E\ge 2^{n-2}/(n-1)>2nQ$, contradicting Lemma~\ref{loss}.
+The binomial estimate uses the largest coefficient in row $n-2$;
+the strict comparison follows from
+$2^{n-2}\ge e^{n/80}>40n^{23}>2n(n-1)Q$.
+Thus one exceptional end contributes at most one point and the
+other at most $n$. Competitiveness now forces $D=0$.
+
+Lemma~\ref{loss} gives $E=0$, and its proof gives
+$S\subseteq L_c\cup L_{c+1}$. Every middle edge has exactly one
+selected endpoint. The middle bipartite graph is connected: a unit
+transfer between two lower-rank words uses their common upper
+neighbor, and successive transfers connect any two words of the same
+rank. Each upper word has a predecessor. Alternation thus selects an
+entire middle layer.
+
+If $L_c$ is selected, every atom conflicts with a member obtained by
+changing $k$ of its zeros to threes. The only way to reach $n+1$
+exceptional points is to take the bottom and all coatoms. Reflection
+gives the other case. Both proposed families attain equality. The finite range is proved below.
+\end{proof}
+
+
+\clearpage
+\section{Exact certificates for $2\le k\le12$}
+\small
+For $2\le k\le12$ we use a separate finite proof. The following table
+records the exact maximum for each $n=2k+1$.
+\[
+\begin{array}{rrr@{\qquad\qquad}rrr}
+ k&n&\multicolumn{1}{r}{\text{maximum}}&
+ k&n&\multicolumn{1}{r}{\text{maximum}}\\ \hline
+ 2&5&161 & 8&17&1\,463\,609\,374\\
+ 3&7&2\,136 & 9&19&22\,187\,304\,132\\
+ 4&9&30\,286 & 10&21&338\,118\,529\,561\\
+ 5&11&440\,496 & 11&23&5\,175\,023\,913\,032\\
+ 6&13&6\,506\,800 & 12&25&79\,492\,847\,013\,126\\
+ 7&15&97\,181\,776&&&
+\end{array}
+\]
+Write $M=3k+1$, $C=\binom nk$, $a_j=[q^j](1+q+q^2+q^3)^k$.
+Fixing the digits outside a $k$-subset gives a fibre isomorphic to $P_k$.
+Its intersection with $B$ is an antichain, so its local Lubell sum is at
+most one. Give each fibre of outside type $z$ the positive weight
+$\lambda_z=a_{-\rk(z)\bmod M}\mu_z/C$. A word of type $t$ is covered
+with total weight
+\[
+ H(t)=\sum_{\substack{u\le t\\\sum u_i=k}}
+ \frac{\prod_i\binom{t_i}{u_i}}{a_{\rk(u)}}\lambda_{t-u}.
+\]
+For each $k$, the supplied integer certificate defines rational $\mu_z$.
+The verifier checks $\mu_z>0$, $H(t)\ge1$ for every type, and $H(t)=1$
+on residues $0,1$. Every fibre meets the lower residue family in one full
+local rank, so its local Lubell sum for that family is one. Summation gives
+$|B|\le\sum_{\rm fibres}\lambda_z=|L_0\cup L_c\cup L_{3n-1}|$.
+
+\emph{Equality.} Positivity of all the weights forces the Lubell sum in
+every fibre to be one. To deduce that every full path in a fibre is hit,
+the verifier checks full support of a uniform maximal-chain distribution.
+Writing $b_s=[q^s](1+q+q^2+q^3)^{k-1}$, extended by zero, the mass on a
+step that increases a distinguished digit $j$ at local rank $r$, multiplied
+by $a_ra_{r+1}$, is
+\[
+ a_{r+1}\sum_{h=0}^{j}b_{r-h}-a_r\sum_{h=0}^{j}b_{r+1-h}.
+\]
+This is the difference of the two digit-prefix masses. The verifier checks
+it lies between zero and the available row mass $a_{r+1}b_{r-j}$, vanishes
+at $j=3$, and is strictly positive for $j<3$ when $b_{r-j}>0$. To realise
+the flow, keep the other digits uniform when the distinguished one
+increases, and use their uniform adjacent-rank coupling when it stays.
+Averaging over the distinguished digit gives positive mass to every
+cover. Composing these transitions gives positive probability to every
+full path. Each path therefore meets the maximizing family exactly once.
+
+A unit transfer within a rank lies in a diamond of a $k$-fibre (include
+both affected coordinates). Two full paths through its opposite sides
+differ at just the transferred word, so the two middle vertices have
+identical membership. Transfers connect each rank. Every interval of
+$M$ consecutive global ranks starting at $s=0,\ldots,3(n-k)$ occurs
+along a full fibre path and contains exactly one selected rank.
+Subtracting the equations of consecutive intervals gives periodicity
+modulo $M$. The verifier computes the size of every residue and checks
+that precisely $0$ and $1$ are largest. This proves uniqueness.
+
+The files \texttt{d3-first-diagonal-bases.json} and
+\texttt{d3\_first\_diagonal.py} specify and verify the certificates.
+Types are in increasing lexicographic order. A basis row either imposes
+$H(t)=1$ or sets one $\mu_z$ equal to an auxiliary variable. The verifier
+solves the square integer system over the rationals, then checks every
+inequality and the total weight independently of the choice of basis.
+
+For $(n,k)=(5,2)$ an independent Lean proof weights 41 representative
+paths and the 620 middle edges, and averages over coordinate permutations.
+The kernel verifies the integral covering inequalities and both equality
+cases. The other ten finite instances use the rational verifier above.
+The accompanying Lean development also proves the normalized matching
+inequality, middle-edge rigidity and the two orbit estimates used here.
+The complete large-dimension arguments are given in this manuscript.
+
+
+\clearpage
+\normalsize
+\section{Dimensions just above twice the separation}
+\begin{theorem}\label{strip}
+For all sufficiently large $n$ and every integer $k$ with
+$0<n-2k\le n/10^4$, the largest $k$-separated families in $P_n$ are
+precisely the two central rank residues modulo $3k+1$. They coincide
+when $n$ is even. In particular the conjecture holds eventually along
+every sequence with $0<n-2k=o(n)$, including all fixed positive offsets.
+\end{theorem}
+\begin{proof}
+Put $t=n-2k$, $c=\lfloor3n/2\rfloor$, $h=\lceil3n/2\rceil$,
+$M=3k+1$, $a=c-M$ and $b=h-M$. Then $0\le a\le b=O(t)$.
+For large $n$ both are smaller than $M$ and $k$.
+The lower candidate consists of $L_a,L_c,L_{3n-b}$,
+and its size is $|L_c|+|L_a|+|L_b|$ by reflection.
+Consider a family at least this large. Define $S,D$ by the same band
+of span $k$ about $c$, with $w=|L_c|$. Declare both tails of rank
+or corank at most $b$ exceptional. Write $F$ for the remaining number
+of selected words outside the band.
+
+\emph{Middle losses.} For odd $n$ the argument of Lemma~\ref{loss}
+gives $E\le n^{O(1)}D$. Its rank calculation uses $(n-1)/2$ in place
+of the index $k$ there; the only property needed of $S$ is that it is
+an antichain containing all selected middle vertices.
+For even $n=2m$ there is a single middle rank. Put
+$H=|L_c\setminus B|$. The same interval convolution proof, now using
+the profile of $m$ coordinates, gives
+\[
+ w-|L_{c-1}|\ \ge\ \sum_{j=0}^{\lfloor3m/2\rfloor}d_j^2
+ \ \ge\ \frac{4^{2m}}{(3m+1)^3}.
+\]
+Indeed every interval convolved with itself contributes one to the
+central difference, even an interval of length one. The sum of the
+$d_j$ is the peak of the $m$-dimensional profile and is at least
+$4^m/(3m+1)$. The Lubell inequality as in Lemma~\ref{loss} yields
+$H\le(1+(3m+1)^3)D$.
+
+\emph{Far words.} For sufficiently large $n$ every word outside the
+band has rank distance at least $k/2$ from $3n/2$.
+For a low nonexceptional word $x$, aim for rank $h$.
+The two transfers in Lemma~\ref{outer} still give the factor
+$e^{n/80}$, since $k/2-4\ge6n/25$. They use at most $\lfloor n/2\rfloor$
+coordinates. Undo at most $s=\lfloor t/2\rfloor$ transfers to meet the
+budget $k$. The remaining
+rank gain is at most $4+3s$. The target is reachable: the largest
+$n-k$ digits of $x$ have sum at least $b+1=h-3k$, since
+$\rk(x)\ge b+1$ and $n-k\ge b+1$. In fact, either at most $n-k$
+digits are nonzero and their whole sum is retained, or the retained
+digits contribute at least $n-k$. Filling the other $k$ digits gives
+the desired capacity. The one-unit corrections in Lemma~\ref{outer}
+change at most two coordinates apiece. The corrected middle word consequently
+differs from the word after the original transfers in at most $7s+8$
+coordinates.
+
+Write $V_n(r)=\sum_{i=0}^r\binom ni3^i$ for a Hamming ball size. If words
+$y,z$ differ in at most $r$ coordinates, every permutation of $y$ is
+within $r$ of some permutation of $z$. Thus
+$|\orb(y)|\le V_n(r)|\orb(z)|$. For $\delta=1/2000$ and $r\le\delta n$,
+\[
+ V_n(r)\le(n+1)(3e/\delta)^{\delta n}\le e^{n/180}
+\]
+for all sufficiently large $n$. The first bound follows from
+$\binom ni\le(en/i)^i$ and monotonicity of $u\log(3e/u)$ on $(0,1]$;
+the second uses $\log(3e/\delta)<10$. Both $7s+8$ and $b$ are at most
+$\delta n$ for all sufficiently large $n$.
+
+For odd $n$ the corrected word and its predecessor give a missed middle
+edge. For even $n$ the word itself is a hole. Reflection handles high
+words. Double counting on each type as before gives, with $Z=E$ for odd
+$n$ and $Z=H$ for even $n$,
+\[
+ F\le(n+1)^3 e^{n/180-n/80}Z
+ \le n^{O(1)}e^{(1/180-1/80)n}D ,
+\]
+where we used the middle loss bounds. Both exceptional tails together contain at
+most $2V_n(b)\le2e^{n/180}$ words, since rank at most $b$ implies at
+most $b$ nonzero digits. Competitiveness gives $D\le F+2e^{n/180}$,
+hence $D\le4e^{n/180}$ eventually. Since $2/180<1/80$, the integer
+$F$ is zero for all sufficiently large $n$. All bounds are uniform in $k$.
+
+\emph{The tails.} In a tail of ranks $0$ through $q\le b$, separation
+implies the antichain condition, since $q\le k$. Its unique largest
+antichain is $L_q$ for large $n$. To see this, replace a nonempty lowest
+rank $j<q$ by its upper shadow. Each word has at least $n-j$ successors
+by increasing a zero, and each image has at most $j+1$ predecessors.
+As $2b<n$, this strictly increases size. The new words cannot be
+below any retained word, since their preimages would also be below it.
+Iterate and reflect for the upper tail.
+
+For even $n$, $a=b$ and the two tails contribute at most $2|L_a|$.
+This forces $D=0$, then $H=0$, and the two full tail layers are forced.
+For odd $n$, $b=a+1$. We show the boundary ranks $b$ and $3n-b$ cannot
+both be occupied. Suppose $x$ and $\mathbf3-y$ are selected with
+$\rk(x)=\rk(y)=b$. Take $J=2b$ and fix a set of $2J+t$ coordinates
+containing the supports of $x,y$. This is possible for all large $n$,
+since $2J+t\le7t<n$. Among the other $2(k-J)$ coordinates choose
+$k-J$ to carry threes and the rest zeros. With those outside digits
+fixed, the resulting small cube contains both of the following:
+\begin{itemize}
+\item A forbidden lower middle word obtained from $x$ by turning the
+chosen $k-J$ outside zeros and $J$ inside zeros into threes.
+Its rank is $b+3k=c$.
+\item A forbidden upper middle word obtained from $\mathbf3-y$ by turning
+the complementary $k-J$ outside threes and $J$ inside threes into zeros.
+Its rank is $3n-b-3k=h$.
+\end{itemize}
+There are enough eligible inside coordinates in each case since at most
+$b$ are in the corresponding support. Within the small cube the two
+consecutive layers are connected by the unit-transfer argument.
+An odd path between the two forbidden endpoints contains a missed edge.
+Distinct outside assignments give disjoint paths. Hence
+\[
+ E\ \ge\ \binom{2(k-J)}{k-J}
+ \ \ge\ \frac{2^{2(k-J)}}{2(k-J)+1}.
+\]
+Since $2(k-J)\ge n-7t>n/2$, this exceeds $E\le 4n^{O(1)}e^{n/180}$ for large $n$.
+
+One tail therefore contributes at most $|L_a|$ and the other at most
+$|L_b|$. This forces $D=0$ and then $E=0$. The middle-edge alternation
+selects one whole middle layer. With $L_c$ selected, every low rank-$b$
+word conflicts with it by turning $k$ zeros into threes; there are at
+least $n-b\ge k$ zeros. Equality in the tail bounds gives exactly
+$L_a$ and $L_{3n-b}$. Reflection completes the other case.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{HK} W.-N. Hsieh and D. J. Kleitman,
+\emph{Normalized matching in direct products of partial orders},
+Studies in Applied Mathematics \textbf{52} (1973), 285--289.
+\href{https://doi.org/10.1002/sapm1973523285}{doi:10.1002/sapm1973523285}.
+\end{thebibliography}
+\end{document}

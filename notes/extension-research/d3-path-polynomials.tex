@@ -1,0 +1,649 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm,top=22mm,bottom=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Path polynomials in the four-letter cube}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rk}{\rho}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\type}{\mathcal T}
+\newcommand{\fall}[2]{(#1)_{#2}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Path polynomials in the four-letter cube\par}
+\vspace{5pt}
+{\large Separation two in every dimension and two asymptotic ranges\par}
+\end{center}
+Let $P_n=\{0,1,2,3\}^n$ with the coordinatewise order. A family is
+$k$-separated if two distinct comparable members differ in more than $k$ coordinates.
+Write $\rk(x)=\sum_i x_i$, $M=3k+1$, and
+$A_r=\{x:\rk(x)\equiv r\pmod M\}$. Put
+$c=\lfloor3n/2\rfloor$ and $h=\lceil3n/2\rceil$. Every $A_r$ is separated,
+since changing at most $k$ coordinates increases rank by at most $3k$.
+\begin{theorem}\label{main}
+The only largest $k$-separated families are $A_c$ and $A_h$ in each of the following ranges:
+\begin{enumerate}
+\item $k=2$ and every $n\ge2$.
+\item $2\le k\le n\le 2k$.
+\item $k\ge2$ and $n\ge k+1+8192k^3$.
+\end{enumerate}
+The two candidates coincide for even $n$.
+\end{theorem}
+The bound in part 2 was already known from Appendix B of Dillies, Johnson and
+Kowalska~\cite{DJK}. Here the strict two-part Sperner theorem supplies the
+equality case. Part 1 uses a finite integer certificate and a separate
+argument covering every larger dimension. Part 3 replaces the exponential
+dependence on $k$ of the previous stability bound by a polynomial.
+Theorems~\ref{sparse} and~\ref{dense} below also give cardinality and uniqueness
+for all sufficiently large $n$ when $k^2\ge10^7n\log(n+1)$ or
+$n\ge C k^2\log(n+1)$, with an absolute constant $C$. These ranges cover
+every fixed positive ratio $k/n$ and every $k$ of order $n^\alpha$ with
+$0<\alpha<1$ and $\alpha\ne1/2$. The case $n=k^2$ for varying $k$, and
+the remaining finite parameters, are unresolved by these arguments.
+
+\section*{What the ternary identity gives}
+Assign a variable $X_j$ to digit $j$. A path has the polynomial obtained by
+adding the monomials of the words it visits. A basic path on $j$ coordinates
+raises one coordinate at a time from $0$ to $3$. Its polynomial is
+\[
+ C_j=H_j(X_0,X_3)+(X_1+X_2)H_{j-1}(X_0,X_3),\qquad
+ H_j(u,v)=\sum_{i=0}^j u^{j-i}v^i,
+\]
+where $H_{-1}=0$. With $S=\sum_i X_i$, exactly the ternary calculation gives
+\[
+ S C_j=C_{j+1}+(X_1+X_2) C_j+X_0X_3 C_{j-1}\qquad(j\ge1).
+\]
+Indeed $(u+v)H_j=H_{j+1}+uvH_{j-1}$, also at $j=0$.
+The term $X_1+X_2$ records fixed digits of two different ranks.
+For example, expand from $C_0$ to $C_1$, stay at width one twice using
+$X_1^2$, then fall to $X_0X_3 C_0$. The resulting singleton has rank
+$5$ in $P_4$, where the middle rank is $6$. This term survives a cap at
+every $k\ge2$. Thus positivity of this expansion alone does not prove the
+four-letter bound. We retain the type-polynomial description and enlarge the
+collection of paths.
+
+\section*{A certificate for separation two}
+Fix two active coordinates, fix all other digits, and raise the active pair
+from $(0,0)$ to $(3,3)$ by six unit steps. There are $\binom63=20$ paths.
+Each visits every rank modulo seven exactly once, and a 2-separated family
+meets it at most once. The type of a word is its vector of four digit
+counts, $t=(t_0,t_1,t_2,t_3)$. Write $N(t)=n!/\prod_i t_i!$ and
+$\rk(t)=t_1+2t_2+3t_3$. In a square, the unordered pair of active digits
+determines the active type. Grouping paths with the same sequence of
+active types gives five traces. In rank order $0,\ldots,6$ they are
+\[
+\begin{array}{c|ccccccc|c}
+ &0&1&2&3&4&5&6&\text{number of paths}\\\hline
+ 1&00&01&02&03&13&23&33&2\\
+ 2&00&01&02&12&13&23&33&2\\
+ 3&00&01&02&12&22&23&33&4\\
+ 4&00&01&11&12&13&23&33&4\\
+ 5&00&01&11&12&22&23&33&8
+\end{array}
+\]
+For outside type $z$ and trace $P$, let $W(z,P)>0$ be a total mass.
+Distribute it uniformly over all labelled realizations of that pair, including
+all orders of the steps having the trace. Each word of type $t$ then receives
+the same mass, by invariance under coordinate permutations. Its value is
+\begin{equation}\label{inc}
+ H(t)=\frac{1}{N(t)}\sum_{z,P} W(z,P)\sum_{u\in P}{\bf1}_{t=z+u}.
+\end{equation}
+Put $L=\sum_{z,P}W(z,P)/|A_c|$. The integer certificates supplied with
+this note satisfy, for every $2\le n\le26$,
+\begin{equation}\label{check}
+ H(t)\ge L \quad\text{for every type},\qquad
+ H(t)=L \quad\text{if }\rk(t)\equiv c\pmod7 .
+\end{equation}
+At $n=12$ they also satisfy $249H(t)\le250L$ for every type.
+These are finite integer comparisons after multiplication by
+$N(t)|A_c|$. The file \texttt{d3-two-path-masses.txt} gives the five
+coefficients per outside type in lexicographic order.
+Running \texttt{python3 d3\_two\_paths.py} in the directory containing the
+file checks all the inequalities. It enumerates the twenty paths directly.
+
+For each separated $B$, summing the path inequalities gives
+$L|B|\le\sum_{x\in B}H(t(x))\le\sum W=L|A_c|$.
+Equality forces every labelled full square path to meet $B$, since every
+weight is positive. In particular, a unit transfer between two coordinates
+preserves membership. The two possible intermediate vertices of its
+diamond lie on full paths with identical prefixes and suffixes. Comparing
+their intersections proves the assertion. Any two words of the same rank
+are connected by such transfers: move one unit from a coordinate in
+surplus to one in deficit until the words agree.
+
+Write $b_s\in\{0,1\}$ for the common membership indicator at rank $s$.
+For every $0\le s\le3(n-2)$ there exists an outside word of rank $s$.
+Its square gives $b_s+\cdots+b_{s+6}=1$. Consecutive equations give
+$b_s=b_{s+7}$ wherever both sides occur. Hence $B=A_r$ for some $r$,
+including at $n=2$, when the single equation selects one of the seven
+ranks. The cyclic rank profile is maximal exactly at $c,h$ by the
+peak comparison of~\cite{eventual}. This proves part 1 through $n=26$.
+
+\section*{Multiplying the uncovered fractions}
+A full $k$-path raises $k$ active digits from $0$ to $3$ one unit at a
+time, keeping the others fixed. It has $M$ vertices. Call a real-valued
+function $g$ on a cube admissible when $\sum_{x\in T}g(x)\le0$ on each
+such path. This includes $g={\bf1}_B-{\bf1}_{A_r}$ for every separated
+$B$. Write $g_+=\max(g,0)$ pointwise.
+\begin{lemma}\label{blocks}
+Suppose a nonnegative weighting of full $k$-paths on $P_b$ gives coverage
+$1-q\le H(u)\le1$ at every vertex, where $0\le q\le1$.
+Then on any cube with at least $bs$ coordinates, every admissible $g$ satisfies
+\[
+ \sum_x g(x)\le q^s\sum_x g_+(x).
+\]
+\end{lemma}
+\begin{proof}
+Take $s$ disjoint blocks. For each fixed complement,
+$\sum_u H(u)g(u,\cdot)\le0$ by the path inequalities. Subtracting this term
+shows that replacing $g$ by $(1-H(u))g$ can only increase the total.
+The multiplier is nonnegative and is constant on fibres of each later
+block, so the same operation applies successively on all $s$ blocks.
+The residual multiplier lies in $[0,q^s]$. Summing proves the claim.
+\end{proof}
+We use the following explicit consequence of the stability argument
+in~\cite{eventual}. If every admissible function on $P_{n-k-1}$ satisfies
+$\sum g\le e\sum g_+$, then the central residues alone maximize provided
+\begin{equation}\label{crit}
+  4^{2k+1}(n-k)e<1 .
+\end{equation}
+For completeness, reserve a test in $k+1$ coordinates. Each missed copy
+over the complementary cube contributes $-1$ on that copy. On the other
+reserved vertices apply the assumed contraction to the complementary
+slices. If $|B|\ge|A_r|$, the total excess is nonnegative, so the number
+of missed copies of each reserved test is at most $eP$, with
+$P=\sum({\bf1}_B-{\bf1}_{A_r})_+$. There is a recognizing set of at most
+$4^{k+1}$ reserved tests. The stability theorem chooses a residue $r$ for
+which $P$ is at most $4^k$ times the sum of the bad-line indicators, over
+$n-k$ directions. Each bad line misses at least one recognizing test.
+Consequently $P\le4^{2k+1}(n-k)eP$. Under~\eqref{crit}, $P=0$,
+and cardinality forces $B=A_r$. The exact contraction form is also the
+Lean theorem \texttt{eq\_residue\_of\_contraction}.
+
+At $k=2$ use the twelve-coordinate certificate and scale its coverage by
+$249/(250L)$. Lemma~\ref{blocks} applies with $q=1/250$. For $n\ge27$
+put $s=\lfloor(n-3)/12\rfloor\ge2$. Since $n-2\le12(s+1)$, the
+left side of~\eqref{crit} is at most $1024\cdot12(s+1)/250^s$.
+Already at $s=2$ this equals $36864/62500<1$, and successive values
+decrease. This completes part 1 in all dimensions.
+
+\section*{A polynomial with three adjacent pairs of variables}
+For general $k$, use a path which raises all active zeros to ones,
+then all ones to twos, then all twos to threes. Within each stage choose
+the coordinate order uniformly at random. Its type polynomial is
+\[
+ P(X)=Q(X)-X_1^k-X_2^k,\qquad
+ Q(X)=H_k(X_0,X_1)+H_k(X_1,X_2)+H_k(X_2,X_3).
+\]
+Each type $u$ in $P$ occurs once. For nonnegative variables
+$Q/2\le P\le Q$. Put $m=64k^2$. On each $k$-coordinate fibre of
+outside type $z$ in $P_m$, assign the random path total weight $k!/Q(z)$.
+Here $Q(z)>0$ since $m>k$. Among the $N_k(u)=k!/\prod_i u_i!$ labelled
+active words of a visited type, every one is visited with probability
+$1/N_k(u)$. Choosing its active positions in a fixed word of type $t$ gives
+the following vertex coverage, with $(a)_j=a(a-1)\cdots(a-j+1)$:
+\[
+ H(t)=\sum_{u\in P,\,u\le t}
+                 \frac{\prod_i (t_i)_{u_i}}{Q(t-u)}.
+\]
+Let $s_i=\max(t_i-k,0)$. For every feasible summand,
+$s\le t-u\le t$ and $\prod_i s_i^{u_i}\le\prod_i(t_i)_{u_i}\le\prod_i t_i^{u_i}$.
+An infeasible summand has $s^u=0$. Positivity of coefficients gives
+\[
+ \frac{Q(s)}{2Q(t)}\le\frac{P(s)}{Q(t)}\le H(t)
+ \le\frac{P(t)}{Q(s)}\le\frac{Q(t)}{Q(s)} .
+\]
+
+To bound that last ratio, integrate the binomial expansion to obtain
+$H_k(x,y)=(k+1)\int_0^1((1-v)x+vy)^k\,dv$.
+Thus $Q^{1/k}$ is an $L^k$ norm of three linear functions on three
+copies of the unit interval with measure $(k+1)\,dv$. By Minkowski,
+monotonicity and $t\le s+k\mathbf1$,
+\[
+ Q(t)^{1/k}\le Q(s)^{1/k}+k[3(k+1)]^{1/k}.
+\]
+For $k\ge2$, $3(k+1)\le3^k$. Also
+$Q(s)^{1/k}\ge\max_i s_i\ge m/4-k\ge15k^2$.
+It follows that $Q(t)/Q(s)\le(1+1/(5k))^k\le e^{1/5}<2$.
+We have proved $1/4\le H(t)\le2$. Dividing all path weights by two gives
+a fractional block with $q=7/8$, uniformly in $k$.
+
+Set $j=\lfloor(n-k-1)/(512k^2)\rfloor$. There are $8j$ blocks, and
+$(7/8)^8<1/2$. The hypothesis in part 3 gives $j\ge16k$. Since
+$n-k\le512k^2(j+1)$, it is enough in~\eqref{crit} to check
+\[
+ 4^{2k+1}\,512k^2(j+1)<2^j.
+\]
+At $j=16k$ the left side is at most $2^{7k+16}<2^{16k}$, using
+$k\le2^k$ and $16k+1\le32\cdot2^k$. Thereafter the right side doubles
+at each step while the left side grows by a factor less than two. This proves part 3.
+
+\section*{Equality when both blocks have at most $k$ coordinates}
+Split the coordinates into $a=\lfloor n/2\rfloor$ and $b=\lceil n/2\rceil$.
+When $n\le2k$, a separated family restricts to an antichain on each
+fibre of either block. This is the two-part Sperner condition.
+The middle layer is maximum even under this weaker condition. Indeed,
+take symmetric chain decompositions in the two factors. In a rectangle of
+chains of lengths $p,q$, a two-part family is a partial matching and has
+at most $\min(p,q)$ cells. The middle rank meets the rectangle in exactly
+that many cells, since the rectangle is centred on the middle of the
+whole cube. Hence any largest separated family is also maximum for
+the two-part problem, for every such split.
+
+Both factors are strictly normal. A single chain has this property directly,
+and products of equal chains satisfy it by example (v) of~\cite{AE}.
+By their Theorem 3.3 every maximum two-part family is a union of complete
+products of ranks of the factors. For $n\ge3$ put any two chosen
+coordinates together in the larger block. A unit transfer between them
+preserves both block ranks, hence membership in the family. Connecting
+equal-rank words by transfers shows that the family is a union of whole
+ranks. At $n=2$ a maximum antichain in a square uses each row and
+column exactly once. The chosen column indices strictly decrease, giving
+the middle antidiagonal.
+
+Two occupied ranks $r<s$ must differ by at least $M$. Otherwise choose
+an outside rank between $\max(0,s-3k)$ and $\min(r,3(n-k))$. The
+interval is nonempty since $s-r\le3k$ and $s\le3n$. In the corresponding
+$k$-fibre one full path contains a comparable representative of both ranks.
+In fact, in \emph{every} dimension, any separated union of complete ranks
+is bounded by a central residue and equality picks out the central residues.
+To see this let $J$ be its selected rank indices, which are spaced at least
+$M$ apart by the preceding argument. Set
+\[
+ q=\max\bigl(\{c+1-M\}\cup\{p\in J:p\le c\}\bigr).
+\]
+Every selected rank above $c$ is at least $q+M$. For $p\le c$ round $p$
+up to the next integer congruent to $q$ modulo $M$, and for $p>c$
+round it down to that residue. The lower images are at most $q\le c$
+and the upper ones at least $q+M>c$. Each movement is shorter than $M$,
+so the images are distinct. All stay on their original side of the middle
+and move towards it. The rank weights strictly increase for any nonzero
+such movement, since for $n\ge2$ they strictly increase up to the lower
+middle and decrease past the upper middle. The latter property follows by
+induction from $w_n(r+1)-w_n(r)=w_{n-1}(r+1)-w_{n-1}(r-3)$, symmetry,
+and the triangular profile for $n=2$, extending profiles by zero.
+We have injected the occupied ranks into a single residue without decreasing
+their weights. Equality forces every selected rank to stay fixed and the
+entire residue to be occupied. The peak comparison gives $A_c$ or $A_h$.
+This completes part 2 and the asserted reduction for unions of ranks.
+
+\section*{Growing separations above the square-root scale}
+\begin{theorem}\label{sparse}
+For all sufficiently large $n$, the central residues alone maximize whenever
+$2\le k\le n$ and $k^2\ge 10^7 n\log(n+1)$. In particular this holds
+eventually along every sequence with $k/\sqrt{n\log(n+1)}\to\infty$.
+\end{theorem}
+This includes $n=3k$ and, more generally, every fixed positive ratio $k/n$.
+We may assume $2k<n$ by part 2 of Theorem~\ref{main}. Throughout this proof
+a polynomial loss means a factor bounded by an absolute constant times a fixed
+power of $n$. We give the powers needed at the end.
+
+\subsection*{Choosing a middle layer}
+Write $w_j=|L_j|$, $b=\lfloor k/16\rfloor$, and take the central part
+$S_0=B\cap\bigcup_{c-b\le j\le h+b}L_j$. This is an antichain since its
+rank span is at most $2b+1\le k$. Let $D_0=w_c-|S_0|$. The central loss
+estimates of~\cite{diag} apply to this band: their proofs only require an
+antichain containing every selected middle vertex. For even $n$, the
+number of holes in $L_c$ is $O(n^3)D_0$. For odd $n$, put
+$A=|B\cap L_c|$, $A'=|B\cap L_h|$, and count the edges between these
+layers having neither endpoint in $B$, say $E$. Then
+\[
+ 0\le w_c-A-A'\le O(n^5)D_0,\qquad E\le O(n^{11})D_0.
+\]
+In both parities $w_c-w_{c-1}\ge w_c/O(n^5)$ by the same rank-gap estimate.
+
+We claim that one of the two odd middle layers has at most
+$O(n^{12})D_0$ holes. To see this, on $L_c$ choose a uniformly random
+unordered pair of positions and resample its two digits uniformly with
+their sum fixed. The transition matrix $K$ is symmetric. Give $L_c$ the
+unit-transfer distance $d(x,y)=\tfrac12\sum_i|x_i-y_i|$.
+Adjacent words differ at two positions. Couple the two updates using the
+same pair. If it contains both discrepant positions, the two words
+coalesce. If it contains neither, their distance stays one. If it contains
+one, the local sums differ by one. The conditional first digit at sum $s$
+is uniform on $[\max(0,s-3),\min(3,s)]\cap\mathbb Z$. Coupling the
+quantiles for $s$ and $s+1$ increases the first digit by zero or one,
+and increases the second by the complementary amount. The global distance
+again stays one. Consequently the Lipschitz seminorm contracts under $K$
+by a factor at most $1-1/\binom n2$. Unit transfers realize the distance
+between arbitrary words, by moving surplus units to deficits.
+Applying contraction to each nonconstant eigenfunction and using symmetry
+gives the Poincar\'e inequality with constant $\binom n2$ for the uniform law.
+
+Apply it to $f={\bf1}_{B\cap L_c}$. Each update changing $f$ has a path
+of at most three unit transfers on its two positions. A transfer on which
+$f$ changes has a common upper neighbor in $L_h$. This neighbor conflicts
+with the selected endpoint, so the edge from the unselected endpoint is
+missed. Each missed edge accounts for at most $2n$ directed transfers.
+A given directed transfer determines its two positions and outside digits,
+and lies on at most sixteen ordered update paths, since each endpoint has
+at most four possibilities. A nonconstant transition has probability at
+most $1/\binom n2$. The Poincar\'e inequality gives
+$w_c\operatorname{Var}(f)\le16nE$, hence
+$\min(A,w_c-A)\le32nE$. If $A\ge w_c/2$ choose $r_0=c$; otherwise
+choose $r_0=h$ and use $w_c-A'=A+(w_c-A-A')$. This proves the claim.
+For even $n$ take $r_0=c$. In either case let $R$ be the occupied ranks of
+$A_{r_0}$. Its cardinality equals the proposed maximum by reflection.
+
+\subsection*{Antichains near each other target rank}
+Write a digit as $2v_i+u_i$ with $u_i,v_i\in\{0,1\}$ and put
+$u=\sum u_i$, $v=\sum v_i$. For each $r\in R$ below the central band,
+form $S_r$ from the selected words at ranks $r-b,\ldots,r$, together with
+the selected words of rank $r+t$, $1\le t\le b$, satisfying
+\[
+                         u-t\ge n/2+k/2 .
+\]
+Use digitwise reflection for upper ranks. These sets and $S_0$ are
+pairwise disjoint. Write $D_r=w_r-|S_r|$ and $H_r=|L_r\setminus B|$.
+We show $D_r\ge0$ and $H_r\le O(n^5)D_r$.
+
+The span of $S_r$ is at most $2b\le k$, so it is an antichain. Push its
+highest nonempty rank above $r$ down one step, keeping the high bits fixed
+and decreasing one low bit. A word of low-bit weight $u$ has $u$ such
+neighbors and an image has at most $n-u+1$ preimages in its high-bit
+fibre. The ratio is at least $1+1/n$ throughout these pushes since
+$u-t$ stays constant as $u,t$ both decrease. A shadow of the highest
+rank preserves the antichain: any retained word below an image would
+already have been below a preimage, and there is no retained word of
+higher rank. Repeat to reach $r$. Next push the lowest ranks below $r$
+up using their full upper shadows. Normalized matching gives the expansion
+factor $w_{j+1}/w_j$ at rank $j$. By log-concavity this is at least
+$w_c/w_{c-1}\ge1+1/O(n^5)$ for $j<r$. The same antichain argument
+applies. The final set lies in $L_r$ and each original word off $L_r$
+was processed at least once. Thus
+$D_r\ge |S_r\setminus L_r|/O(n^5)$, proving the asserted bounds.
+
+\subsection*{Charging all other words}
+Let $x$ be a selected word below the central band in none of these sets,
+with rank $p$. Let $r\in R$ be the nearest target above $p$, and put
+$s=r-p$, $t=M-s$. Then $b<s\le3k$ and $1\le t\le3k$. If $r=r_0$,
+the exclusion of the central band also gives $s>b$.
+Use the deficits $\alpha=n/2-u$, $\beta=n/2-v$, and
+$e=\alpha+\beta=t_0-t_3$, where $t_j$ counts digits equal to $j$.
+They satisfy
+\[
+ g=3n/2-p=\alpha+2\beta\ge s-1/2,\quad
+ \beta=g-e,\quad u-n/2=g-2e .
+\]
+For each fixed type, any selected subset $X$ of these words forces at
+least $|X|\exp(k^2/(10^5n))/n$ holes in a single target layer.
+The following three moves prove this statement. In all estimates we can
+assume $k\ge2048$, as follows eventually from the theorem's hypothesis.
+
+\begin{enumerate}
+\item If $e\ge s/3+k/512$, turn $\ell=\lceil s/3\rceil\le k$ zeros into
+threes. Each source has $\binom{t_0}{\ell}$ images and each image at most
+$\binom{t_3+\ell}{\ell}$ preimages. The logarithm of the ratio is at
+least $\ell(e-\ell)/n$, by summing
+$\log(A/B)\ge(A-B)/A$ over the factors in the binomial ratio.
+Here $\ell\ge k/48$ and $e-\ell\ge k/1024$.
+
+\item If $e<s/3+k/512$ and $s\le2k$, increase $\ell=\lceil s/2\rceil\le k$
+zero high bits while keeping the low bits fixed. The ratio of degrees is
+$\binom{n-v}{\ell}/\binom{v+\ell}{\ell}$, with logarithm at least
+$\ell(2\beta-\ell)/n$. From the displayed identities,
+$2\beta-\ell\ge5s/6-k/256-2\ge k/32$ and $\ell\ge k/32$.
+
+\item If $e<s/3+k/512$ and $s>2k$, decrease $t\le k$ low bits.
+Here $2u-n-t\ge 5s/3-3k-k/128-2\ge k/4$.
+If $t\le b$ then $u-t-n/2\ge s/3-k/256-1/2-t\ge k/2$.
+The target $r-M=2v+u-t$ would be nonnegative, and $x$ would
+have belonged to $S_{r-M}$. Therefore $t>b$. The degree ratio
+$\binom{u}{t}/\binom{n-u+t}{t}$ has logarithm at least
+$t(2u-n-t)/n$. The target rank is again nonnegative since $u\ge t$.
+\end{enumerate}
+
+The first two moves give rank $r$, $r+1$ or $r+2$. For each image above $r$,
+choose a preimage in $X$ and lower one of its changed digits by the
+overshoot. The result still lies above that preimage and differs in at
+most $k$ positions. At most $n$ images give any corrected word, since
+the overshoot is fixed on the type. The third move hits $r-M$ exactly.
+Every resulting word conflicts with a selected word, so is a hole.
+This proves the asserted lower bound for $X$. Reflection gives the same
+bound above the central band.
+
+Let $F$ count all unassigned members and $D$ be the sum of the band
+deficits, including $D_0$. There are at most $2(n+1)^3$ reflected or
+unreflected types. Combining the hole estimates gives
+\[
+ F\le O(n^{16})\exp[-k^2/(10^5 n)]\,D.
+\]
+The implicit constant is absolute. The hypothesis makes this less
+than $D$ for all sufficiently large $n$ if $D>0$. But
+$|B|=|A_{r_0}|-D+F$. For a competitive family we must therefore have
+$D=F=0$. Each target layer then has zero holes; cardinality gives
+$B=A_{r_0}$. This proves Theorem~\ref{sparse}.
+
+\section*{Growing separations below the square-root scale}
+\begin{theorem}\label{dense}
+There is an absolute constant $C$ such that, for all sufficiently large $n$,
+the central residues alone maximize if $2\le k\le n$ and
+$n\ge Ck^2\log(n+1)$.
+\end{theorem}
+We may assume $k\ge100\log(n+1)$, since otherwise the explicit cubic
+bound applies for sufficiently large $n$. Set $m=64k^2\le n$.
+Use a uniformly random set of $m$ reserve coordinates. On that block
+let $\mathcal W$ be any weighted multiset of full $k$-paths with
+vertex coverage $0\le H\le1$. Use the same weights on every complementary
+fibre. Write $L$ for the total mass of paths missed by $B$, averaged over
+the choice of the block. If $B$ is at least as large as a largest central
+residue, then, for \emph{every} phase $r$,
+\begin{equation}\label{weighted}
+      L\le e P_r,\qquad
+      P_r=|B\setminus A_r|,\qquad
+      e=(7/8)^{\lfloor(n-m)/m\rfloor}.
+\end{equation}
+Indeed write $g={\bf1}_B-{\bf1}_{A_r}$. On each fibre the contribution
+from $Hg$ is minus the missed mass. For each fixed reserve word $u$,
+Lemma~\ref{blocks} bounds the sum of $g$ on its complementary slice by
+$e$ times the sum of $g_+$. Multiply by $1-H(u)\in[0,1]$ and sum over $u$.
+Since $\sum g\ge0$, this proves~\eqref{weighted}, also after averaging.
+
+\subsection*{Tests witnessing unit transfers and windows}
+We construct $\mathcal W$ with two kinds of paths. All choices below
+are invariant under permutations of the reserve coordinates, by uniform
+randomization over choices with the specified digits. Put
+$\Delta=8\sqrt{m\log(n+1)}$.
+\begin{enumerate}
+\item For each reserve word $x$ and each ordered pair of positions
+supporting a transfer of one unit from the first to the second, let
+$x'$ be the resulting word. Choose $k-2$ further positions from the most
+frequent digit among the other $m-2$ positions, breaking ties by digit
+value. Use two full paths having identical vertices except for the
+choice of $x$ or $x'$ in the transfer diamond. Such paths exist by
+raising the additional digits from zero to their value at $x$, raising
+the distinguished digits to the coordinatewise minimum of the two pairs,
+using the two orders round the diamond, and completing the active digits
+to threes. Give unit total mass to each of the two paths averaged over
+the choices.
+\item For each $x$ and $j\in\{0,3\}$, suppose the count $a$ of $j$ in $x$
+is at least $m/8$ and lies within $\Delta$ of the largest digit count.
+Choose $k$ of these positions uniformly and run a full path, with all
+other positions fixed. Give this choice unit total mass. For $j=0$ the
+path starts at $x$, and for $j=3$ it ends at $x$.
+\end{enumerate}
+
+The unscaled coverage is bounded above by $R=(n+1)^{C_1}$ for an absolute
+$C_1$. To check this, consider a source orbit and an orbit visited by one
+of its paths. Up to changes in two distinguished digits, a visited word is
+obtained by moving at most $k$ copies of one digit to other values. Its
+source count $a$ is at least $m/8$ and is within $\Delta+2$ of the
+largest count. In the multinomial orbit-size formula, each relocation
+has ratio at least $(a-k)/(a+\Delta+k+3)$. The two distinguished changes
+cost a further factor of at most $m^2$. The inverse of the product of
+the relocation ratios is bounded by
+\[
+ \exp\bigl(O(k(\Delta+k)/m)\bigr)
+       =\exp\bigl(O(1+\sqrt{\log(n+1)})\bigr).
+\]
+All implied constants here and below are absolute. Each source word
+issues at most $2m^2+2$ path mass, each path visits $M$ vertices,
+and there are at most $(m+1)^3$ source orbits. Within a visited orbit
+the mass is uniform. This proves the assertion about $R$. Divide all
+weights by $R$, so that~\eqref{weighted} applies.
+
+On each rank $L_p$, let $h_p\in\{0,1\}$ be the majority value of
+$\mathbf1_B$, with ties decided arbitrarily. Let $E$ count the vertices
+disagreeing with their rank majority. A directed unit transfer changing
+membership is detected whenever the reserve contains its two positions,
+with probability at least $1/n^2$. At least one of its two paths is
+missed, because they agree everywhere except at the exchanged vertices
+and the path through the selected vertex is already hit. This accounts for
+a distinct contribution of at least $1/R$ per such test, since mass is
+counted with multiplicity. Thus there are at most $n^2RL$ directed
+disagreements. The two-position Poincar\'e argument above works identically
+on every $L_p$. Each ordered update that changes membership uses a
+disagreeing unit transfer, and each transfer accounts for at most sixteen
+ordered updates. Multiplying variance by $w_p$, and using
+$\min(z,1-z)\le2z(1-z)$, gives
+\begin{equation}\label{maj}
+                       E\le32n^2RL .
+\end{equation}
+
+For $0\le s\le3n-M+1$, the total averaged mass of paths starting at
+absolute rank $s$ is at least
+\begin{equation}\label{windowweight}
+                  \frac{\min(w_s,w_{s+M-1})}{2R}.
+\end{equation}
+First take $s\le c$. Under independent digits with probabilities
+$p_j=\lambda^j/\sum_{i=0}^3\lambda^i$, choose $0<\lambda\le1$ making
+$s$ a mode of the total rank. This is possible for $s\ge1$ by
+log-concavity, taking $\lambda=w_{s-1}/w_s$. At $s=0$ use the
+all-zero law. The probability of rank $s$ is at least $1/(3n+1)$,
+and the conditional distribution there is uniform. In a fixed block
+of size $m$, zero has the largest expected count and $p_0\ge1/4$.
+The binomial tail bound
+$\Pr(|Y-\mathbb EY|>d)\le2\exp(-2d^2/m)$ shows that all four counts
+are within $\Delta/2$ of their expectations except with probability
+at most $8(n+1)^{-32}$. Here $\Delta/2\le m/8$ by our assumption on $k$.
+Conditioning on rank $s$ multiplies the failure probability by at most
+$3n+1$. Thus at least half the sources on $L_s$ qualify for the
+second test with $j=0$. For $s>c$, reflect the endpoint rank $s+M-1$,
+and use the second test with $j=3$. This proves~\eqref{windowweight}.
+
+\subsection*{Recovering a residue from the rank majorities}
+Call a window $[s,s+M-1]$ bad if it does not contain exactly one rank
+labelled one. A path starting at $s$ then either visits an erroneous
+vertex or is missed. Indeed, a path with no errors has precisely as many
+selected vertices as there are ones in its window, and it can contain at
+most one. Since total vertex coverage is at most one, summing
+\eqref{windowweight} gives
+\[
+ T:=\sum_{s\ {\rm bad}}\min(w_s,w_{s+M-1})\le2R(E+L).
+\]
+Let $s_0=\lfloor(3n-M+1)/2\rfloor$. If its window is good, choose as
+$r$ the residue of the unique one. Consecutive good windows force
+$h_s=h_{s+M}$. Moving outward from the middle, a rank with incorrect
+label must therefore lie beyond a bad window. On the left of $s_0$
+the smaller endpoint weight is $w_s$ and dominates the weights of
+all ranks further left. On the right it is $w_{s+M-1}$ and dominates
+those further right. The total weight of incorrect labels is at most
+$(3n+1)T$.
+
+If the central window is bad, choose any $r$. Both its endpoint weights
+are at least $4^n/(n+1)^{C_2}$ for an absolute $C_2$. In detail,
+$w_s=[q^s](1+q)^n(1+q^2)^n$ is at least
+$\binom{n}{a}\binom{n}{s-2a}$ for $a=\lfloor n/2\rfloor$.
+At either endpoint $|s-2a-a|\le2k+3$. The middle binomial coefficient
+is at least $2^n/(n+1)$, and moving $j\le2k+3$ terms from it costs
+a factor at most $\exp(O((j+1)^2/n))$, by multiplying the successive
+ratios $(n-i)/(i+1)$ or their inverses. Since $n\ge64k^2$, that
+factor is bounded. Consequently the total weight of wrong labels is
+at most $(n+1)^{C_2}T$ in this case as well.
+For either choice of $r$, every member outside $A_r$ is a majority error
+or is on a wrongly labelled rank. Combining both estimates with
+\eqref{weighted} and~\eqref{maj} gives, for an absolute $C_3$,
+\[
+ P_r\le E+(n+1)^{\max(C_2,2)}T
+             \le (n+1)^{C_3}eP_r .
+\]
+The last multiplier is less than one if
+$n\ge Ck^2\log(n+1)$ with $C$ sufficiently large. Hence $P_r=0$.
+Competitiveness gives $B=A_r$ and the peak comparison gives the two
+stated central possibilities. This proves Theorem~\ref{dense}.
+
+\section*{Exact cases on the square scale}
+For $3\le k\le7$ and $n=k^2$, positive rational fibre certificates give the
+full bound and equality classification for arbitrary labelled families:
+\[
+\begin{array}{c|r|r|c}
+ k&n&\max |B|&\text{maximizing residues modulo }3k+1\\\hline
+ 3&9&30\,927&3,4\\
+ 4&16&389\,251\,772&11\\
+ 5&25&82\,113\,136\,820\,480&5,6\\
+ 6&36&289\,371\,377\,505\,251\,128\,004&16\\
+ 7&49&16\,683\,276\,959\,128\,251\,468\,357\,569\,754&7,8
+\end{array}
+\]
+To verify these claims let $w_j^{(k)}$ be the rank sizes in $P_k$.
+The data define positive rational numbers $\mu_z$ indexed by
+outside types. Give a $k$-fibre of outside type $z$ total weight
+$\mu_z w^{(k)}_{(c-\rk(z))\bmod M}/\binom{n}{k}$. Use inside it a
+random full chain uniform at every local rank. A given word of type $t$
+then has coverage
+\[
+ \frac1{\binom nk}\sum_{\substack{u\le t\\\sum_i u_i=k}}
+ \left(\prod_i\binom{t_i}{u_i}\right)
+ \frac{\mu_{t-u}\,w^{(k)}_{(c-\rk(t-u))\bmod M}}{w^{(k)}_{\rk(u)}}.
+\]
+The independent verifier solves the specified integer systems over the
+rationals, checks that this quantity is at least one for every type and
+is exactly one on the candidate, and checks the total cost. It also
+checks positive support on every local upward edge of a normalized
+adjacent-rank coupling, as constructed in~\cite{diag}. Composing those
+couplings gives positive probability to every full path. Consequently
+equality forces all paths to be hit. The diamond and consecutive-window
+arguments used for squares now apply to $k$ active coordinates by
+including $k-2$ additional coordinates in each diamond test. They force
+a single residue, and the cyclic rank profile selects the listed phases.
+
+\section*{Why contraction alone stalls at the square scale}
+Write $p_j=|A_j|/4^n$ for the phase probabilities. Suppose an estimate
+$\sum g\le e\sum g_+$ holds for every admissible $g$ in dimension $n$.
+Taking $g={\bf1}_{A_s}-{\bf1}_{A_r}$ gives
+$p_r\ge(1-e)p_s$ for every $r,s$, since every full path hits both phases.
+In particular, for $0\le e\le1$ the minimum phase probability is at least
+$(1-e)/M$. Let $\zeta=\exp(2\pi i/M)$. Subtracting that minimum from
+each coefficient of the first Fourier sum leaves its value unchanged, so
+\[
+ e\ \ge\ 1-M\min_j p_j
+ \ \ge\ \left|\sum_{j=0}^{M-1}p_j\zeta^j\right|
+ \ =\ \left|\frac{(1+\zeta)(1+\zeta^2)}4\right|^n
+ \ =\ [\cos(\pi/M)\cos(2\pi/M)]^n .
+\]
+At $n=k^2$, the right side tends to $\exp(-5\pi^2/18)>0.064$ by
+$\log\cos x=-x^2/2+O(x^4)$. The limit is the same on the complementary
+$n-k-1$ coordinates used in~\eqref{crit}. Thus no improvement of the
+contraction constant alone can make that criterion apply on this sequence.
+The argument leaves the extremal question itself open.
+
+\section*{Verification}
+Part 1 of Theorem~\ref{main}, including the integer inequalities, is
+formalized in the Lean namespace \texttt{WeightedChains.DThree.PathPolynomial}
+as \texttt{two\_cardinality\_and\_uniqueness}. The development
+also checks the four-letter polynomial recurrence, Lemma~\ref{blocks},
+the weighted reserve inequality, the cubic threshold from the local block
+hypothesis, the compression of whole ranks, and the arithmetic alternatives
+in the three bit moves. The other ranges are proved in this manuscript. The
+command \texttt{python3 d3\_first\_diagonal.py --squares} checks these
+square cases using \texttt{python-flint}.
+On the unresolved square sequence $n=k^2$, the repository's exact
+two-residue matching program rules out any strict improvement using
+the lower central residue together with either of its two neighboring
+residues for $3\le k\le11$. This last check places no restrictions on
+the labelled subsets inside the two residues, and permits ties.
+
+\begin{thebibliography}{4}
+\bibitem{DJK} Y. Dillies, M. Johnson and A. Kowalska,
+\emph{A Generalisation of Sperner's Theorem Using Weighted Chains},
+\href{https://arxiv.org/abs/2509.26493}{arXiv:2509.26493}.
+\bibitem{eventual} \emph{Eventual exactness of the four-letter central-residue conjecture},
+companion manuscript in this repository, \texttt{d3-eventual-exactness.tex}.
+\bibitem{diag} \emph{Near half the dimension in the four-letter cube}, companion manuscript in this repository, \texttt{d3-first-diagonal.tex}, central loss lemma and its even-dimensional variant.
+\bibitem{AE} H. Aydinian and P. L. Erd\H{o}s,
+\emph{AZ-identities and strict 2-part Sperner properties of product posets},
+Theorem 3.3 and example (v), \href{https://arxiv.org/abs/1204.5146}{arXiv:1204.5146}.
+\end{thebibliography}
+\end{document}

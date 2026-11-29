@@ -7,7 +7,8 @@ namespace WeightedChains.DThree.Eventual
 
 open WeightedChains.Cube
 
-private theorem classify {k n : ℕ} (hk : 2 ≤ k) (hn2 : 2 ≤ n) (B : Finset (Cube n 3))
+/-- Once an extremizer is a residue, the peak comparison identifies it. -/
+theorem cardinality_and_uniqueness_of_residues {k n : ℕ} (hk : 2 ≤ k) (hn2 : 2 ≤ n) (B : Finset (Cube n 3))
     (residue : (∀ r, (family n k r).card ≤ B.card) → ∃ r, B = family n k r) :
     B.card ≤ (lowerResidueFinset n 3 k).card ∧
       (B.card = (lowerResidueFinset n 3 k).card ↔
@@ -37,7 +38,7 @@ theorem cardinality_and_uniqueness_of_criterion {k m s : ℕ} (hk : 2 ≤ k) (hs
     exact cover_rows l
   have hsize' : (S.card : ℝ) ≤ (4:ℝ)^(k+1) := by exact_mod_cast hsize
   have hpow := pow_nonneg hc.1 s
-  apply classify hk (by omega) B
+  apply cardinality_and_uniqueness_of_residues hk (by omega) B
   apply eq_residue_of_criterion hk hc hS hs _ B hB
   exact lt_of_le_of_lt (by gcongr) hsmall
 

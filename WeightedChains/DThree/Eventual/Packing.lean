@@ -69,7 +69,7 @@ private theorem split_estimate {a b n : ℕ} (F : Blocks a b n) (T : Finset (Wor
   rw [← mul_sum] at hle
   linarith
 
-private theorem Admissible.slice {a b n k : ℕ} {g : Word n → ℝ} (hg : Admissible k g)
+theorem Admissible.slice {a b n k : ℕ} {g : Word n → ℝ} (hg : Admissible k g)
     (F : Blocks a b n) (u : Word a) : Admissible k (fun v ↦ g (F.equiv (u,v))) := by
   intro T hT
   simpa only [sum_map, Blocks.right_apply] using hg _ (F.right_test u hT)
@@ -95,16 +95,27 @@ theorem pack {k n : ℕ} {q : ℝ} (hC : Cover k q) (s : ℕ) (hs : k*s ≤ n)
     rw [pow_succ, mul_assoc, F.sum_eq (fun x ↦ max (g x) 0)]
     exact hest.trans ((add_le_of_nonpos_left hneg).trans hmul)
 
+/-- The contraction needed on the coordinates outside a reserved test. -/
+def Contracts (k n : ℕ) (e : ℝ) : Prop :=
+  ∀ g : Word n → ℝ, Admissible k g → ∑ x, g x ≤ e * ∑ x, max (g x) 0
+
+/-- Reserve one test and contract the excess on its complementary block. -/
+theorem deficit_bound_of_contracts {a b n k : ℕ} {e : ℝ} (he : 0 ≤ e)
+    (hc : Contracts k b e) (F : Blocks a b n) (g : Word n → ℝ) (hg : Admissible k g)
+    (T : Finset (Word a)) :
+    ∑ x, g x ≤ (∑ v, ∑ u ∈ T, g (F.equiv (u,v))) + e * ∑ x, max (g x) 0 := by
+  have hest := split_estimate F T g e (fun u ↦ hc _ (hg.slice F u))
+  rw [F.sum_eq (fun x ↦ max (g x) 0)]
+  refine hest.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left ?_ he))
+  exact sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun u _ _ ↦ sum_nonneg fun v _ ↦ le_max_right _ _)
+
 /-- Reserve a test in the first block. Every missed copy can be charged
 against the positive mass surviving the blocks in the complementary coordinates. -/
 theorem deficit_bound {a b n k : ℕ} {q : ℝ} (hC : Cover k q) (F : Blocks a b n)
     (s : ℕ) (hs : k*s ≤ b) (g : Word n → ℝ) (hg : Admissible k g)
     (T : Finset (Word a)) :
     ∑ x, g x ≤ (∑ v, ∑ u ∈ T, g (F.equiv (u,v))) + q^s * ∑ x, max (g x) 0 := by
-  have hest := split_estimate F T g (q^s) (fun u ↦ pack hC s hs _ (hg.slice F u))
-  rw [F.sum_eq (fun x ↦ max (g x) 0)]
-  refine hest.trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left ?_ (pow_nonneg hC.1 s)))
-  exact sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun u _ _ ↦ sum_nonneg fun v _ ↦ le_max_right _ _)
+  exact deficit_bound_of_contracts (pow_nonneg hC.1 s) (pack hC s hs) F g hg T
 
 end
 end WeightedChains.DThree.Eventual

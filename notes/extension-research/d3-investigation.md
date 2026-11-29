@@ -17,18 +17,45 @@ A^- = \{x: |x|\equiv \lfloor 3n/2\rfloor\pmod m\},\qquad
 A^+ = \{x: |x|\equiv \lceil 3n/2\rceil\pmod m\}.
 \]
 
-No counterexample to this conjecture was found.  The search produced a short
-general reduction of the cardinality assertion to a coordinate-symmetric
-linear inequality, exact rational proofs in several cases beyond Appendix B,
-and a fairly rigid description of the first open case \(n=2k+1\).  It did
-not produce a proof for all \((n,k)\), and the uniqueness assertion remains
-even further out of reach.  Thus the current conclusion is strong positive
-evidence and rigorous new partial results, not a proof of the full `d = 3`
-case.
+For `k = 3` and every `n ≥ 3`, the two central residues are exactly the largest families. Eleven exact integer path distributions suffice for the two-block proof through dimension 69, with a separate certificate at dimension seven. The dimension-33 distribution yields every dimension from 70 onward. For arbitrary `k` the bound and equality cases also hold whenever membership depends on at most `k` specified coordinates and the sum of the others, or on the two sums in any partition into two coordinate blocks.
 
-The subsequent fixed-separation proof establishes the full conjecture when
-`n ≥ k + 1 + 3 k² 4ᵏ`, and for `k = 2` already when `n ≥ 83`.
-[Proof (PDF)](../../output/pdf/d3-eventual-exactness.pdf) ·
+Along `n = k²`, the unrestricted maximum is asymptotically at most 1.0361 times the conjectured value. Over all sequences of parameters with growing dimension the corresponding upper limit is at most √(10/9). The ratio tends to one on both sides of the square-root scale when `k/√n` tends to zero or infinity. An explicit separated family at `(n,k) = (13,6)` violates normalization by individual residue sizes.
+[Proofs and exact bounds](../../output/pdf/d3-phase-blocks.pdf) ·
+[Integer verifier](d3_phase_blocks.py) ·
+[Lean block results](../../WeightedChains/DThree/PhaseBlocks.lean) ·
+[Lean counterexample to the normalized inequality](../../WeightedChains/DThree/HighDigits.lean)
+
+The cardinality and equality assertions hold for `k = 2` in every dimension.
+Positive integer weights on the five square-path traces cover dimensions 2
+through 26. A fractional cover in dimension 12 and a product inequality
+cover every dimension from 27 onward. The Lean theorem applies to arbitrary
+labelled families.
+
+For general `k ≥ 2`, the path-polynomial manuscript gives a cubic sufficient
+bound `n ≥ k + 1 + 8192 k³` and proves uniqueness throughout the cardinality
+range `k ≤ n ≤ 2k` of Appendix B. It also proves both assertions for all
+sufficiently large `n` if `n ≥ C k² log(n+1)` for an absolute constant `C`,
+or if `k² ≥ 10⁷ n log(n+1)`. These include every fixed positive ratio
+`k/n`. On the square sequence, positive rational fibre covers prove both assertions for
+separations 3 through 8. At dimension 36 and separation 6 the unique maximum
+is the family of rank 16 modulo 19, with 289,371,377,505,251,128,004 members.
+At dimension 49 and separation 7 the only maximizers are ranks 7 and 8 modulo 22, each taken as a separate residue family. At dimension 64 and separation 8, residue 21 modulo 25 is the unique maximizer, with 15,738,486,662,571,585,395,815,752,009,496,033,500 members.
+The square sequence for arbitrary separation remains open here. The general
+asymptotic arguments are given in the manuscript. Lean checks the
+separation-two theorem, the polynomial identity, the block contraction,
+the weighted reserve inequality and the arithmetic alternatives for the
+three bit moves.
+
+[Path-polynomial proof](../../output/pdf/d3-path-polynomials.pdf) ·
+[Lean theorem](../../WeightedChains/DThree/PathPolynomial/Main.lean) ·
+[Independent integer verifier](d3_two_paths.py)
+
+Simultaneous one-rank shifts above and below a cut also admit an exact bipartite matching test. The shifted ranks on each side are mutually separated. The test allows arbitrary labelled subsets of them and arbitrary deletions from the central family, including deletions shared by both tails. Across 548 parameter pairs with `n ≤ 200`, 3,868 choices of cut and direction gave zero gain. A second search allowed shifts of every size up to half the modulus and found zero gain in 11,352 comparisons across 86 parameter pairs. For a single pair, `python3 d3_phase_exchange.py 64 --k 8 --tail-shifts` checks every central cut and both directions.
+[Two-sided exchange verifier](d3_phase_exchange.py)
+
+The earlier fixed-separation proof gives the fully formalized uniform bound
+`n ≥ k + 1 + 3 k² 4ᵏ`.
+[Earlier proof](../../output/pdf/d3-eventual-exactness.pdf) ·
 [Lean declarations](../../WeightedChains/DThree/Eventual/Main.lean)
 
 At `n = 2k + 1` a separate exact flow check covers `2 ≤ k ≤ 15`.
@@ -40,6 +67,34 @@ from the central family, strictly decrease its size. The check covers 6,125
 rank pairs. Its capacities are integers and use the biregularity of each
 pair of adjacent digit-count types.
 [Reproduce the two-rank calculation](d3_two_rank_exchanges.py)
+
+## The first open diagonal
+
+On `n = 2k + 1`, the maximum is the middle-layer size plus `n + 1` for
+`2 ≤ k ≤ 12` and for every `k ≥ 10,000`. The two central residues are the
+only maximizers in those ranges. The intermediate values on this diagonal
+remain open in this investigation.
+For growing dimensions the same argument proves cardinality and uniqueness
+uniformly for all sufficiently large `n` with `0 < n − 2k ≤ n / 10,000`.
+This includes every sequence with a positive sublinear offset above twice
+the separation.
+
+The finite cases have strictly positive rational fibre covers. The verifier
+checks every digit-count type and positive support on every local cover edge.
+For growing `k`, the proof bounds missing middle edges by the deficit of a
+central antichain, then shows that words far outside it force many missing
+edges. An atom and a coatom together force at least `binom(2k − 1, k)`.
+
+Lean proves the full bound of 161 and its two equality cases at `(n,k) = (5,2)`.
+It also proves the normalized matching inequality, the central-band loss
+estimate, the atom–coatom obstruction, the logarithmic gain from balancing
+digit counts, the Hamming-ball estimate for orbit sizes, and equality rigidity when all middle edges are hit. The other ten
+finite cases use the rational verifier. The proof for growing dimensions
+is given in the manuscript.
+
+[Read the argument](../../output/pdf/d3-first-diagonal.pdf) ·
+[Verify the finite certificates](d3_first_diagonal.py) ·
+[Lean development](../../WeightedChains/DThree/Diagonal/)
 
 ## A regular-fibre LYM reduction
 
@@ -309,7 +364,7 @@ but not yet the whole certificate.
 
 ## Remaining lemma
 
-The cleanest sufficient statement now is:
+A stronger sufficient statement suggested by the original fibre search is:
 
 > For every \(n\ge2k\), there are nonnegative type weights
 > \(\lambda(z_0,z_1,z_2,z_3)\), with \(z_0+z_1+z_2+z_3=n-k\), satisfying

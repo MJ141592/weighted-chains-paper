@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs}
+\usepackage[margin=25mm,top=21mm,bottom=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Separation three and the square scale in the four-letter cube}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{\rho}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Separation three and the square scale\\[2pt] in the four-letter cube\par}
+\end{center}
+\noindent
+Let $P_n=\{0,1,2,3\}^n$ with the coordinatewise order. A family is
+$k$-separated if its distinct comparable members differ in more than $k$
+coordinates. Write $M=3k+1$, $\rk(x)=\sum x_i$, and put
+\[
+ A_i^n=\{x\in P_n:\rk(x)\equiv i\pmod M\},\qquad p_i^n=\abs{A_i^n},
+ \qquad c_n=\lfloor3n/2\rfloor,\quad h_n=\lceil3n/2\rceil.
+\]
+Each $A_i^n$ is separated. The conjecture of Dillies, Johnson and
+Kowalska~\cite{DJK} for this cube says that the largest separated families
+are precisely $A_{c_n}^n$ and $A_{h_n}^n$. They coincide for even $n$.
+Write $\alpha(n,k)$ for the unrestricted maximum.
+
+\begin{theorem}\label{three}
+For $k=3$ and every $n\ge3$, the conjecture holds, including its equality cases.
+\end{theorem}
+
+\begin{theorem}\label{named}
+Fix $2\le k\le n$. Suppose membership in a separated family $B$ is
+determined by the digits on a specified set of at most $k$ coordinates
+and by the sum of the remaining digits. Then $\abs B\le p_{c_n}^n$,
+with equality precisely for the central residue families. The same conclusion holds if membership depends only on the two sums in any partition of the coordinates into two blocks.
+\end{theorem}
+
+\begin{theorem}\label{square}
+Let $k\to\infty$ and $n/k^2\to a\in(0,\infty)$. With
+$\Theta(t)=\sum_{j\in\mathbb Z}\exp(-t j^2)$,
+\[
+ 1\ \le\ \liminf\frac{\alpha(n,k)}{p_{c_n}^n}\ \le\
+ \limsup\frac{\alpha(n,k)}{p_{c_n}^n}
+ \ \le\ \frac{\Theta(\pi^2a/4)}{\Theta(5\pi^2a/18)}.
+\]
+At $n=k^2$ the upper endpoint is less than $1.0361$.
+\end{theorem}
+
+\begin{corollary}\label{uniform}
+Along every sequence with $n\to\infty$, $2\le k\le n$, the upper
+limit of $\alpha(n,k)/p_{c_n}^n$ is at most $\sqrt{10/9}<1.0541$.
+The ratio tends to one if $k/\sqrt n\to0$ or $k/\sqrt n\to\infty$.
+\end{corollary}
+
+Theorem~\ref{three} concerns all labelled families. Its finite part
+has positive integer certificates. Theorem~\ref{named} allows arbitrary
+dependence on each specified digit, jointly with the outside sum.
+Theorem~\ref{square} leaves room for a strict gain in the unrestricted
+problem. Section~\ref{obstruct} gives an actual separated family which
+violates the proposed normalized inequality across noncentral residues.
+
+\section{Two blocks of coordinates}\label{product}
+A full $k$-path raises $k$ coordinates from $0$ to $3$ in unit steps, with
+the remaining digits fixed. It visits every residue exactly once. In a
+block $P_b$ with $b<k$ use a saturated maximal chain from bottom to top.
+Call a path distribution \emph{uniform in each residue} if each supported
+residue occurs once and its vertex is uniform on that residue. For $b\le k$
+the normalized matching theorem gives such a distribution. It can give
+positive mass to every maximal chain. Indeed equal products of chains
+are strictly normal~\cite{AE}, so the normalized Hall inequalities between
+consecutive ranks are strict for every proper nonempty set. On the
+finite bipartite graph reserve the same sufficiently small positive flow
+on every edge, and use the residual Hall inequalities to complete a
+coupling of the uniform ranks. Composing these couplings proves the
+assertion. A single chain or a zero-dimensional block is immediate.
+
+For any split $n=a+b$, the cyclic rank profiles are symmetric and
+decrease weakly with circular distance from $3a/2$ and $3b/2$,
+respectively~\cite{eventual}. Consequently
+\begin{equation}\label{align}
+ \max_{\pi}\sum_{i\bmod M}p_i^a p_{\pi(i)}^b
+   =\sum_{i\bmod M}p_i^a p_{c_n-i}^b=p^n_{c_n}.
+\end{equation}
+To see the first equality, sort the two profiles in the same order.
+After reflection in $i\mapsto c_n-i$, their centers agree or differ by
+half a step. On moving a center by half a step the distance order can only
+make or break ties. Indeed the bisectors of any two integer positions on
+the circle are half-integers. Thus the two weak orders have a common
+refinement and rearrangement gives the claim. The last equality counts
+words on the split by their first residue.
+
+\begin{lemma}\label{matching}
+Suppose $P_a$ and $P_b$ carry distributions uniform in each residue
+on the paths described above. Suppose $b\ge k$ and every labelled path
+in both blocks has positive probability. The conjecture holds at $n=a+b$.
+\end{lemma}
+\begin{proof}
+Take independent paths in both blocks. Grid points belonging to $B$ form
+a partial matching, since each row and each column has at most one
+selected point. Weight cell $(i,j)$ by $p_i^a p_j^b$. Its expected
+selected weight is the number of selected labelled pairs at those residues.
+The sum of the matched weights is at most \eqref{align}, by completing the
+matching to a permutation and padding any absent first-block residues
+with zeros. Taking expectations yields the bound.
+
+For equality every supported row in every such grid must be matched.
+If a row were missed, there would be an unused column of positive weight,
+since the full second path has $M$ columns. Rearrangement would then give a
+strict inequality. In particular, every full second-block path, with any
+fixed first-block word, hits $B$. Apply the same argument after each
+permutation of the coordinate split. Every full $k$-path in $P_n$ hits
+$B$ exactly once. Any diamond interchanging the order of increments in
+two coordinates extends to two full $k$-paths with identical vertices
+outside the diamond. Its middle vertices have the same membership.
+Unit transfers between coordinates connect each rank, so $B$ is a union
+of ranks. For every $0\le s\le3(n-k)$ the complement of a $k$-block can
+have rank $s$. The membership indicators on $s,\ldots,s+M-1$ therefore
+sum to one. Subtracting consecutive equations forces one residue class.
+The central peak theorem~\cite{eventual} selects $c_n,h_n$.
+\end{proof}
+
+\section{All dimensions at separation three}
+Here $M=10$. Besides $0,1,2,3$, exact normalized block distributions
+exist at the eleven dimensions
+\begin{equation}\label{blocks}
+ 8,\ 11,\ 12,\ 16,\ 20,\ 24,\ 28,\ 32,\ 33,\ 34,\ 35 .
+\end{equation}
+We describe the integer certificate and give its complete verifier with
+the manuscript. The digit type $t=(t_0,t_1,t_2,t_3)$ has multiplicity
+$N(t)=b!/\prod_j t_j!$ in $P_b$. There are 42 possible active type traces
+$C$ for three coordinates. Generate them from $(3,0,0,0)$ by moving one
+unit from an occupied digit count to the next until reaching $(0,0,0,3)$.
+For each outside type $z$ and trace $C$ the certificate specifies a
+positive integer $W(z,C)$. With $D=\sum W$ the verified identities are
+\begin{equation}\label{inc}
+  p_{\rk(t)}^b\sum_{z,C:\,t\in z+C} W(z,C)=N(t)D
+   \qquad\text{for every type }t.
+\end{equation}
+Choose $(z,C)$ with probability $W/D$, then choose uniformly among its
+labelled realizations. Coordinate permutations act transitively on each
+word type, so \eqref{inc} gives probability $1/p_{\rk(t)}^b$ to each
+vertex of type $t$. Every labelled full path has positive mass.
+
+The accompanying JSON stores integer seeds compactly. To recover the
+weights, the verifier first corrects the total within each of the $3b+1$
+absolute ranks in increasing order, using one path per possible starting
+rank. It then transfers integer mass between pairs of traces differing at
+one vertex, along a spanning tree within each rank. Finally it recomputes
+every sum in \eqref{inc}, checks the total $D$ and verifies positivity
+of every final weight. Arithmetic is exact throughout.
+
+Every $3\le n\le69$ except $7$ is $a+b$, with both entries in
+$\{0,1,2,3\}\cup\{\text{entries of \eqref{blocks}}\}$ and
+$b\ge\max(a,3)$. The verifier checks each split and its rearrangement
+identity. Lemma~\ref{matching} applies. At $n=7$ the included positive
+fibre certificate of~\cite{diag} covers every vertex with mass at least
+one at total cost $2136=p^7_0=p^7_1$. Positivity on all full paths gives
+the same equality argument.
+
+At $b=33$ the integers $p_i^{33}$ satisfy
+$1500\min_i p_i^{33}\ge1499\max_i p_i^{33}$. Scaling the normalized
+path cover by $\min_i p_i^{33}$ gives vertex coverage between $1499/1500$
+and $1$. For $n\ge70$ put $s=\lfloor(n-4)/33\rfloor\ge2$.
+The disjoint-block contraction and stability criterion of~\cite{poly}
+apply with error $e=1500^{-s}$. The required inequality follows from
+\[
+ 4^7(n-3)e\le 16384\cdot33(s+1)1500^{-s}<1 .
+\]
+At $s=2$ the numerator is $1\,622\,016<1500^2$, and each successive
+term decreases. This proves Theorem~\ref{three}.
+
+\section{Uniform rank windows}\label{windows}
+Let $(w_0,\ldots,w_N)$ be positive log-concave weights, extended by
+zero. Fix an integer $L\le N+1$. Write $P_j=\sum_{i\in\mathbb Z} w_{j+iL}$,
+which depends only on $j\bmod L$. There is a random interval of $L$
+consecutive ranks with
+\begin{equation}\label{winprob}
+ \Prob(r\text{ belongs to the interval})=w_r/P_r .
+\end{equation}
+If the weights are strictly log-concave, every possible interval has
+positive probability. Indeed put $F_s=\sum_{i\le0} w_{s+iL}/P_s$ and
+$d_s=F_s-F_{s-1}$. Clearing the positive denominators of $d_s$ gives
+\[
+ \sum_{i\le0<j}
+ (w_{s+iL}w_{s-1+jL}-w_{s-1+iL}w_{s+jL})\ge0
+\]
+by log-concavity. Under strict log-concavity the term $i=0,j=1$ is
+positive for $0\le s\le N-L+1$, including the boundaries by zero
+extension. The values of $F_s$ begin at zero and end at one, so $d_s$
+are probabilities supported on these starts. Sampling a start $s$ with
+mass $d_s$ gives \eqref{winprob} because
+$\sum_{r-L+1\le s\le r}d_s=F_r-F_{r-L}$.
+
+For $m\ge2$, the coefficients of $(1+q+q^2+q^3)^m$ are strictly
+log-concave. For completeness, the assertion starts with
+$1,2,3,4,3,2,1$. In Toeplitz form, log-concavity is nonnegativity of all
+order-two minors. Multiplication of the Toeplitz matrices corresponds to
+convolution. In the adjacent minor at index $j$ for the product, the
+Cauchy--Binet formula includes the product of the old adjacent minor at
+$j$ and the box's adjacent minor at $0$, if $0\le j\le3m$. For
+$3m<j\le3m+3$ use the old minor at $j-3$ and the box minor at $3$.
+These terms are positive, including the endpoint minors with zero
+extension. All remaining terms are nonnegative.
+
+We also use the following reachability fact. Two absolute ranks
+$r\le r+d$ in $P_m$ have comparable representatives differing in at most
+$q$ coordinates whenever $q\le m$ and $d\le3q$. A fixed complement can
+have any rank between $\max(0,r+d-3q)$ and $\min(r,3(m-q))$.
+The indicated interval is nonempty. Fill the $q$ remaining coordinates
+along a maximal chain through the two required local ranks.
+
+\begin{proof}[Proof of Theorem~\ref{named}]
+The case $n\le2k$, including equality, is the two-part Sperner
+result of~\cite{poly}. For $n>2k$, enlarge the specified set to
+exactly $k$ coordinates. This preserves the membership hypothesis,
+since the originally specified outside sum is recovered from the new
+one and the additional fixed digits. Write $m=n-k\ge k+1$. Select a
+uniform-on-ranks maximal chain in the prefix $P_k$ and independently a
+length-$M$ rank window in $P_m$ as in \eqref{winprob}. Index the grid by
+prefix vertices and absolute suffix ranks. There is at most one selected
+cell per column because the prefix has $k$ coordinates. There is at most
+one per row by reachability in the suffix and membership on whole suffix
+ranks. Weight the cell with prefix rank $i$ and suffix rank $j$ by
+$p_i^k p_j^m$. Its expected contribution, summed over the grid, counts
+$\abs B$ exactly: a prefix word is seen with probability $1/p_i^k$,
+and the window sees $j$ with probability $w_j/p_j^m$, where $w_j$ is
+the suffix rank size. Rearrangement \eqref{align} proves the bound.
+
+Equality makes each grid matching perfect, since all $M$ weights in both
+blocks are positive. Fix a suffix rank $j$. Every prefix path at this
+column has one selected vertex, since some positive window contains $j$.
+Diamond swaps show that the selected prefix words comprise one entire
+rank, say $i_j$. Every allowed length-$M$ interval of the $i_j$ lists
+$0,\ldots,M-1$ exactly once. Thus $i_{j+M}=i_j$ whenever both sides
+exist. Regard the sequence as a cyclic permutation of these integers.
+
+For $h=1,2,3$, any rise $i_j<i_{j+h}$ has size at least $M-3$.
+Indeed each cyclic pair is represented with $0\le j<M$ and
+$j+h\le M+2\le3m$. The suffix ranks have comparable representatives
+at distance one. If the prefix rise were at most $3(k-1)=M-4$, its
+ranks would have comparable representatives at distance at most $k-1$.
+Together these give a forbidden pair.
+
+Consider the position with value $3$. Its next three values are all
+smaller, since a rise of size $M-3$ from $3$ would reach at least $M$.
+They must therefore be $0,1,2$ in some order. As $M\ge7$, a rise
+within this triple is too small. Its order is $2,1,0$. Any adjacent
+rise must start at $0,1$ or $2$, and the entries following $1$ and $2$
+are now known to be smaller. Reading the cyclic permutation from the
+entry after $0$ therefore lists all its entries in strictly decreasing
+order. Thus $i_j+j$ is constant modulo
+$M$. This makes $B$ one residue family. The peak comparison selects its
+central possibilities.
+
+For the assertion about two block sums, a block of at most $k$ coordinates
+is already covered. Otherwise let their sizes be $a,b>k$. Sample an
+independent rank window in each block. For each occupied pair of ranks
+$i,j$ in the product of the windows, assign weight $p_i^a p_j^b$.
+Reachability gives at most one occupied cell per row or column.
+Formula~\eqref{winprob} in each block makes the expected selected
+weight exactly the family size. Equation~\eqref{align} applies unchanged.
+At equality every grid is perfect. Fixing $j$ shows every prefix
+window has one selected rank, so the selected prefix ranks form one
+residue $i_j$. Conversely, every suffix window sees all these prefix
+residues once. For the short-rise argument choose the representatives
+$0,\ldots,M-1$ in the prefix and $j,j+h$ in the suffix with $0\le j<M$.
+Both blocks have sufficient rank span. Reachability and the cyclic-order
+argument just proved again force $i_j+j$ to be constant modulo $M$.
+\end{proof}
+
+\section{An unrestricted upper bound at the square scale}
+Let $f(b,c,e)$ be the fraction selected in the type with $b$ ones, $c$
+twos, $e$ threes and $t_0=n-b-c-e$ zeros. Put $E=n-b-c$. Fix
+$b,c$ with $E\ge k$. Starting with $b,c$ fixed and $e=l\le E-k$,
+convert $k$ zeros into threes, one coordinate at a time, via $1,2,3$.
+Averaging this path over coordinate permutations, and dropping its last
+vertex, gives
+\[
+ \sum_{e=l}^{l+k-1} F(e)\le1,\qquad
+ F(e)=f(b,c,e)+f(b+1,c,e)+f(b,c+1,e)\quad(0\le e<E).
+\]
+Set $F(E)=0$. The final length-$k$ window ending at $E$ also has sum at
+most one, by comparison with the preceding window. Apply
+\eqref{winprob} to the binomial weights $w_e=\binom Ee$ and $L=k$.
+Taking expectations and multiplying by the largest residue weight gives
+\[
+ \sum_{e=0}^E\binom Ee F(e)
+ \le \max_{i\bmod k}\sum_{e\equiv i\ (k)}\binom Ee .
+\]
+Multiply by $n!/(b!c!E!)$ and sum over $b,c$. On the right, summing also
+the nonnegative terms with $E<k$ gives
+\begin{equation}\label{rand}
+ 4^n\E\!\left[\max_{i\bmod k}
+   \Prob(X\equiv i\ (k)\mid E)\right],\qquad
+ E\sim\operatorname{Bin}(n,1/2),\quad X\mid E\sim\operatorname{Bin}(E,1/2).
+\end{equation}
+On the left consider a type in the bulk
+$\abs{t_i-n/4}\le\sqrt{4n\log(n+1)}$ for all $i$. As $n/k^2\to a>0$,
+all four counts grow, $E>k$ and $t_0\ge1$. Its contribution is $f(b,c,e)$
+times
+\[
+ N(t)\left(1+\frac b{t_0+1}+\frac c{t_0+1}\right)=(3+o(1))N(t)
+\]
+uniformly over the bulk. The last two terms come from the rows
+$(b-1,c)$ and $(b,c-1)$. Outside the bulk the total number of words
+is at most $8\,4^n(n+1)^{-8}$ by the binomial Hoeffding inequality.
+
+For clarity, the roots-of-unity calculation in \eqref{rand} gives the
+upper bound
+\[
+ k\max_i\Prob(X\equiv i\ (k)\mid E)
+ \le\sum_{-k/2<j\le k/2}\abs{\cos(\pi j/k)}^E .
+\]
+We have $E/n\to1/2$ in probability. On $E\ge n/4$ the summands
+are bounded by a summable Gaussian in $j$, since
+$\cos u\le\exp(-u^2/2)$ for $\abs u\le\pi/2$. The complement has
+exponentially small probability even after multiplication by $k$.
+The limiting upper bound for the expectation on the left is therefore
+$\Theta(\pi^2 a/4)$.
+
+For a uniform word, one digit is the sum of independent bits of weights
+$1$ and $2$. Its centered characteristic function at $t$ is
+$\cos(t/2)\cos t$. With $t_j=2\pi j/M$, the same roots-of-unity filter
+gives
+\[
+ \frac{M p_{c_n}^n}{4^n}
+ =\sum_{-M/2<j\le M/2}e^{\mathrm i(3n/2-c_n)t_j}
+  \big[\cos(t_j/2)\cos(t_j)\big]^n
+ \longrightarrow\Theta(5\pi^2a/18).
+\]
+Gaussian domination follows from the first cosine alone. For each fixed
+$j$, use $\log\cos u=-u^2/2+O(u^4)$. Combining these limits with the
+bulk estimate and $M/(3k)\to1$ proves Theorem~\ref{square}. At $a=1$
+the upper bound is $1.036084995\ldots$. For example, retaining $\abs j\le2$
+and bounding each two-sided remainder by
+$2e^{-9t}/(1-e^{-7t})$ gives the stated upper bound.
+
+\begin{proof}[Proof of Corollary~\ref{uniform}]
+For $a\in(0,\infty)$, the Gaussian summation identity
+$\Theta(t)=\sqrt{\pi/t}\,\Theta(\pi^2/t)$ and strict decrease of
+$\Theta$ show that the ratio in Theorem~\ref{square} is less than
+$\sqrt{10/9}$. Suppose next $n/k^2\to\infty$ and $k\to\infty$.
+On $E\ge n/4$, the nonzero frequencies in the binomial bound have
+total at most $2\sum_{j\ge1}\exp[-\pi^2nj^2/(8k^2)]=o(1)$.
+The bulk and tail estimates used above still apply, while
+$p_{c_n}^n\ge4^n/M$ by the peak comparison. Thus
+$\alpha(n,k)/p_{c_n}^n\le(1+o(1))M/(3k)\to1$.
+Bounded $k$ are covered by fixed-separation eventual exactness~\cite{eventual}.
+
+For $k/\sqrt n\to\infty$ let $w$ be the middle rank size.
+Use one band of $k+1$ consecutive ranks centered to within half a step
+of $3n/2$, then consecutive disjoint bands of $k+1$ ranks on each side,
+truncating at the endpoints. The selected words in each band form an
+antichain, since their rank differences are at most $k$. A
+uniform-on-ranks maximal chain bounds their number by the largest rank size
+in that band. The middle band costs $w$. For every other band, take the
+$\lfloor k/2\rfloor$ ranks from its nearest-to-center rank back toward
+the center, including that starting rank. All have size at least the
+band maximum by unimodality, and these intervals are disjoint. Thus the
+sum of the outer band maxima is at most $4^n/\lfloor k/2\rfloor$.
+The rank of a uniform word has variance $5n/4$, so Chebyshev's inequality
+and unimodality give $w\ge c\,4^n/\sqrt n$ for some absolute $c>0$.
+Now $p_{c_n}^n\ge w$ gives a ratio at most $1+O(\sqrt n/k)$.
+Every sequence of parameters has a subsequence on which $n/k^2$ tends
+to an extended real limit, so the three cases give the claimed uniform
+upper limit.
+\end{proof}
+
+\section{A counterexample to the normalized residue inequality}\label{obstruct}
+A path distribution uniform in each residue would imply
+\begin{equation}\label{lubell}
+ \sum_{x\in B}\frac1{p^n_{\rk(x)}}\le1
+ \qquad\text{for every separated }B .
+\end{equation}
+At $n=13$, $k=6$, set $H(x)=\#\{i:x_i\ge2\}$. Take
+\[
+ B=\{x\in A_{11}^{13}: H(x)\le3\}\ \cup\
+   \{x\in A_{9}^{13}: H(x)\ge10\},\qquad M=19.
+\]
+Each part is separated, and words from different parts differ in at least
+seven coordinates, since $H$ is $1$-Lipschitz in Hamming distance. To
+count, write $x_i=u_i+2v_i$ with two bits. The number of words with
+$H=v$ and phase $r$ is
+\[
+ \binom{13}{v}\sum_{u\equiv r-2v\ (19)}\binom{13}{u}.
+\]
+The two parts each have $511\,303$ words. Their whole residues each have
+$947\,024$. Thus the left-hand side of \eqref{lubell} is
+$1\,022\,606/947\,024>1$. The central family has $6\,506\,800$ members.
+This gives an explicit obstruction to using the normalized cover at
+arbitrary block dimensions.
+
+The same obstruction occurs with $n$ of order $k^2$. Here are details
+that exhibit its persistence without a finite calculation. Let $k$ tend
+to infinity through multiples of five, let $n$ be the nearest even integer
+to $k^2/100$ (either choice at a tie), and put $a=1/100$, $\beta=7/5$.
+Take the phases at offsets $\pm\beta k$ from the middle. They have equal
+sizes by reflection. For independent $U,V\sim\operatorname{Bin}(n,1/2)$
+write $R=U+2V-3n/2$. Under uniform words $H=V$. With
+$\sigma^2=5a/4$, the conditional mean at the positive phase satisfies
+\begin{equation}\label{folded}
+ \frac1k\E[V-n/2\mid R\equiv\beta k\ (M)]\ \longrightarrow\
+ \frac25
+ \frac{\sum_{j\in\mathbb Z}(\beta+3j)e^{-(\beta+3j)^2/(2\sigma^2)}}
+      {\sum_{j\in\mathbb Z}e^{-(\beta+3j)^2/(2\sigma^2)}} .
+\end{equation}
+Indeed, in the roots-of-unity filter the denominator uses the centered
+characteristic function above. In the numerator, inserting $(V-n/2)/k$
+replaces $[\cos(t/2)\cos t]^n$ by
+$\frac{\mathrm i n}{2k}\sin t\cos(t)^{n-1}\cos(t/2)^n$.
+With $t=2\pi j/M$ the latter has an absolutely summable bound
+$C|j|e^{-c j^2}$ for constants $C,c>0$. In the limit its extra multiplier
+is $\mathrm i(a/2)(2\pi j/3)$. The ratio of the limiting Fourier series
+is $-(a/2)D'(\beta)/D(\beta)$, where
+$D(\beta)=\sum_j e^{-(\beta+3j)^2/(2\sigma^2)}$ by the Fourier series
+of the periodized Gaussian. Differentiating gives \eqref{folded}.
+
+The weighted mean on the right before the factor $2/5$ is at least
+$\beta-3\sum_{j\ge1}j e^{-24j}>1.39$. This follows by comparing each
+negative-shift term with the $j=0$ term, since
+$((\beta-3j)^2-\beta^2)/(2\sigma^2)\ge24j$ for $j\ge1$.
+Reflection changes the sign of the centered conditional mean. Hence the
+two conditional means of $V$ differ by more than $k$ for all sufficiently
+large such $k$. There must be an integer $t$ for which the positive
+phase's probability of $V\ge t+k$ exceeds the negative phase's probability
+of $V\ge t$. Otherwise the first conditional variable is stochastically
+dominated by the second plus $k$, contradicting the means. Take the first
+phase above $t+k-1$ and the second below $t$. The parts are separated by
+their $H$-gap and together beat their two equal individual residue sizes.
+Thus \eqref{lubell} fails along an infinite sequence in the square regime.
+
+\section{An exact square case at separation eight}
+At $(n,k)=(64,8)$ the unique largest family is the residue $21$ modulo
+$25$, with
+\[
+ 15\,738\,486\,662\,571\,585\,395\,815\,752\,009\,496\,033\,500
+\]
+members. Together with the earlier square certificates~\cite{poly} and
+the separation-two result, this gives every square $n=k^2$ for
+$2\le k\le8$.
+
+Here is how the independent calculation proves the assertion. Put
+$w_i=[q^i](1+q+q^2+q^3)^8$, $C=\binom{64}8$, and write
+$[r]$ for the representative of $r$ modulo $25$ in $\{0,\ldots,24\}$.
+The certificate provides positive rational numbers $\mu_z$ for the
+$32\,509$ types of the $56$ outside coordinates. On a fixed eight-coordinate
+fibre with outside type $z$, give a random uniform-on-ranks full path total
+mass $\mu_z w_{[21-\rk(z)]}/C$. A word of type $t$ receives total mass
+\[
+ H(t)=\frac1C\sum_{\substack{u\le t\\\sum_i u_i=8}}
+  \left(\prod_{i=0}^3\binom{t_i}{u_i}\right)
+  \frac{\mu_{t-u}w_{[21-\rk(t-u)]}}{w_{\rk(u)}} .
+\]
+The certificate stores a dyadic value for each of the $16\,269$ outside
+types up to reflection, with $977$ corrections determined by a square
+integer matrix. Solving over the rationals and substituting back checks
+$H(t)\ge1$ for every one of the $\binom{67}3$ word types and $H(t)=1$
+on residue $21$. All path weights are positive. Each path contains one
+word of that residue, so its size equals the total path mass. Double
+counting proves the upper bound. Equality forces every path to be hit.
+The diamond and sliding-window argument of Lemma~\ref{matching} forces
+one residue, and the rank recurrence gives a strict peak at $21$.
+
+\clearpage
+\section*{Verification and scope}
+From the repository root, run
+\begin{quote}\small\ttfamily
+python3 -B notes/extension-research/d3\_phase\_blocks.py
+\end{quote}
+to verify the integer certificates, the finite list of splits, the
+exceptional dimension seven, and the numerical input at dimension 33.
+The verifier uses Python's standard library. For the dimension-64 certificate, run
+\begin{quote}\small\ttfamily
+\verb|python3 -B notes/extension-research/d3_first_diagonal.py --squares 8|
+\end{quote}
+with \texttt{python-flint} installed. The Lean module
+\texttt{WeightedChains.DThree.PhaseBlocks} proves the weighted packing
+and two-block rearrangement bounds, and the implication from the dimension-33
+fractional block to all $n\ge70$. Its theorem \texttt{reversed\_cycle} verifies the cyclic-permutation step in Theorem~\ref{named}. The module
+\texttt{WeightedChains.DThree.HighDigits} proves separation, the
+exact counts and the strict violation of \eqref{lubell} at $(13,6)$. The full all-dimensional
+$k=3$ result uses the written argument and the separate integer verifier.
+For unrestricted families, determining whether $\alpha(k^2,k)=p_{c_n}^n$
+for every $k$ remains open in this investigation.
+
+\begin{thebibliography}{5}
+\bibitem{DJK} Y. Dillies, M. Johnson and A. Kowalska,
+\emph{A generalisation of Sperner's theorem using weighted chains},
+\href{https://arxiv.org/abs/2509.26493}{arXiv:2509.26493}.
+\bibitem{AE} H. Aydinian and P. L. Erd\H{o}s,
+\emph{AZ-identities and strict 2-part Sperner properties of product posets},
+example (v), \href{https://arxiv.org/abs/1204.5146}{arXiv:1204.5146}.
+\bibitem{eventual} \emph{Eventual exactness of the four-letter central-residue
+conjecture}, companion manuscript, cyclic peak theorem.
+\bibitem{poly} \emph{Path polynomials in the four-letter cube}, companion
+manuscript, sections on contraction and on separation near the dimension.
+\bibitem{diag} \emph{Near half the dimension in the four-letter cube},
+companion manuscript, positive fibre certificates.
+\end{thebibliography}
+\end{document}
