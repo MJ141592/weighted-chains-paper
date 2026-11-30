@@ -17,6 +17,12 @@ A^- = \{x: |x|\equiv \lfloor 3n/2\rfloor\pmod m\},\qquad
 A^+ = \{x: |x|\equiv \lceil 3n/2\rceil\pmod m\}.
 \]
 
+For all `k ≥ 2`, the central residue attains the unrestricted maximum for `2 ≤ n ≤ 2k+3`. Through `n = 2k+2`, the only maximizers are the two central residues. The proof uses two positive path expansions. Equality on slices fixing complementary digits forces a common choice of middle rank. On the third diagonal a paired slice pays for the surplus in a smaller binary family. A computable bound holds for every `n,k` and gives a limiting upper ratio below `1.0008` over all growing dimensions and below `1.00027` when `n/k² → 1`. The exact maximum for general parameters, including arbitrary squares, remains open.
+[Proof and square-scale estimate](../../output/pdf/d3-capped-paths.pdf) ·
+[Lean equality theorem](../../WeightedChains/DThree/TwoDiagonals/Equality.lean) ·
+[Lean third diagonal](../../WeightedChains/DThree/ThirdDiagonal/End.lean) ·
+[Integer bound calculator](d3_capped_paths.py)
+
 For `k = 3` and every `n ≥ 3`, the two central residues are exactly the largest families. Eleven exact integer path distributions suffice for the two-block proof through dimension 69, with a separate certificate at dimension seven. The dimension-33 distribution yields every dimension from 70 onward. For arbitrary `k` the bound and equality cases also hold whenever membership depends on at most `k` specified coordinates and the sum of the others, or on the two sums in any partition into two coordinate blocks.
 
 Along `n = k²`, the unrestricted maximum is asymptotically at most 1.0361 times the conjectured value. Over all sequences of parameters with growing dimension the corresponding upper limit is at most √(10/9). The ratio tends to one on both sides of the square-root scale when `k/√n` tends to zero or infinity. An explicit separated family at `(n,k) = (13,6)` violates normalization by individual residue sizes.
@@ -67,6 +73,8 @@ from the central family, strictly decrease its size. The check covers 6,125
 rank pairs. Its capacities are integers and use the biregularity of each
 pair of adjacent digit-count types.
 [Reproduce the two-rank calculation](d3_two_rank_exchanges.py)
+
+The sections below record the earlier investigations chronologically. References to the first open diagonal refer to its status before the capped-path proof above.
 
 ## The first open diagonal
 

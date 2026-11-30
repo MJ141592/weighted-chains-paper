@@ -24,6 +24,12 @@ disproves the bound for every fixed `k ≥ 2` at `n = 2k + 1` for all
 sufficiently large `d`. [Proof and construction](notes/extension-research/equal-sided-counterexample.md)
 · [Lean formalisation](WeightedChains/Counterexample.lean)
 
+For `d = 3` and every `k ≥ 2`, the central residue has maximum cardinality throughout `2 ≤ n ≤ 2k+3`. Through `n = 2k+2` the lower and upper central residues are the only maximizers. A finite bound for arbitrary labelled families gives an asymptotic upper ratio below `1.0008` over all sequences of parameters and below `1.00027` at `n/k² → 1`. The equality cases on the third diagonal and the conjecture for all parameter pairs remain open in general.
+[Capped-path proof](output/pdf/d3-capped-paths.pdf) ·
+[Lean equality theorem](WeightedChains/DThree/TwoDiagonals/Equality.lean) ·
+[Lean third diagonal](WeightedChains/DThree/ThirdDiagonal/End.lean) ·
+[Exact bound calculator](notes/extension-research/d3_capped_paths.py)
+
 For `d = 3` and `k = 2`, the lower and upper central residues are exactly
 the largest separated families in every dimension `n ≥ 2`. The Lean proof
 combines positive square-path certificates with a contraction on disjoint

@@ -103,6 +103,24 @@ import WeightedChains.DThree.PathPolynomial.Estimates
 import WeightedChains.DThree.PathPolynomial.RankFamilies
 import WeightedChains.DThree.PhaseBlocks
 import WeightedChains.DThree.HighDigits
+import WeightedChains.DThree.TailMatching
+import WeightedChains.DThree.MiddleTails
+import WeightedChains.DThree.SupportBands
+import WeightedChains.DThree.CappedTails
+import WeightedChains.DThree.Truncated.Profile
+import WeightedChains.DThree.Truncated.Cells
+import WeightedChains.DThree.Truncated.Main
+import WeightedChains.DThree.TwoDiagonals.Rectangles
+import WeightedChains.DThree.TwoDiagonals.Main
+import WeightedChains.DThree.TwoDiagonals.Slices
+import WeightedChains.DThree.TwoDiagonals.Faces
+import WeightedChains.DThree.TwoDiagonals.Holes
+import WeightedChains.DThree.TwoDiagonals.Equality
+import WeightedChains.DThree.TwoDiagonals.UniformBound
+import WeightedChains.DThree.ThirdDiagonal.Spine
+import WeightedChains.DThree.ThirdDiagonal.Shapes
+import WeightedChains.DThree.ThirdDiagonal.Charge
+import WeightedChains.DThree.ThirdDiagonal.End
 
 /-!
 # Weighted chains

@@ -1,0 +1,492 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[margin=25mm,top=22mm,bottom=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Capped paths in the four-letter cube}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rk}{\rho}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\T}{\mathcal T}
+\newcommand{\id}{\mathbf1}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Capped paths in the four-letter cube\par}
+\vspace{5pt}
+{\large Three exact diagonals and a uniform asymptotic bound\par}
+\end{center}
+Let $P_n=\{0,1,2,3\}^n$ with coordinatewise order and rank
+$\rk(x)=\sum_i x_i$. A family $B$ is $k$-separated if distinct comparable
+members differ in more than $k$ coordinates. Write $L_r=\{x:\rk(x)=r\}$,
+$c=\lfloor 3n/2\rfloor$, $h=\lceil3n/2\rceil$, $M=3k+1$, and
+\[
+ A_r=\{x:\rk(x)\equiv r\pmod M\},\qquad
+ \alpha(n,k)=\max\{\card B:B\subseteq P_n\text{ is }k\text{-separated}\}.
+\]
+Increasing at most $k$ digits gains at most $3k$ ranks, so every $A_r$ is
+separated. Reflection exchanges $A_c$ and $A_h$. The four-letter question
+of Dillies, Johnson and Kowalska~\cite{paper} asks whether these are the only
+largest families for $2\le k\le n$.
+\begin{theorem}\label{main}
+For $k\ge2$ and $2\le n\le 2k+2$, the maximum is $\card{A_c}$ and equality
+occurs exactly for $A_c$ and $A_h$. For $n=2k+3$ the maximum is also $\card{A_c}$.
+\end{theorem}
+In particular, all the following sizes are exact. Here $w=\card{L_c}$ and
+$[z^a]$ denotes coefficient extraction.
+\[
+\begin{array}{ccl}
+ n&\text{ranks in }A_c&\alpha(n,k)\\ \hline
+ 2k+1&0,\ c,\ 3n-1&w+n+1\\
+ 2k+2&2,\ c,\ 3n-2&w+n(n+1)\\
+ 2k+3&3,\ c,\ 3n-4&w+[z^3](1+z+z^2+z^3)^n+
+                            [z^4](1+z+z^2+z^3)^n
+\end{array}
+\]
+The first two diagonals follow from a positive polynomial decomposition and
+an explicit tiling. At the third diagonal the tiling has a two-word excess.
+Two comparisons on complementary pairs of digits eliminate it.
+\begin{theorem}\label{square}
+For every $n,k$ with $k\ge1$, formula~\eqref{finite} gives an explicit integer
+upper bound on $\alpha(n,k)$. Along every sequence with $n\to\infty$ and
+$2\le k\le n$,
+\[
+  1\ \le\ \liminf\frac{\alpha(n,k)}{\card{A_c}}\ \le\
+  \limsup\frac{\alpha(n,k)}{\card{A_c}}\ <\ 1.0008 .
+\]
+If $n/k^2\to1$, the upper limit is less than $1.00027$.
+\end{theorem}
+For example, at $(n,k)=(81,9)$ the integer bound is less than
+$1.000170\,\card{A_c}$. A strict gain is still possible under these bounds.
+The unrestricted conjecture at all dimensions and separations remains open
+in this work.
+
+\section{A positive expansion into paths}
+Give a word $x$ the commutative monomial $\prod_i X_{x_i}$. Write
+\[
+ S=X_0+X_1+X_2+X_3,\quad B=X_1+X_2,\quad D=X_0X_3,\quad E=X_1X_2,
+ \qquad H_j(u,v)=\sum_{a=0}^j u^{j-a}v^a.
+\]
+The polynomial of the path that fills $j$ coordinates from 0 to 3 in
+sequence, completing one before starting the next, is
+$C_j=H_j(X_0,X_3)+ B H_{j-1}(X_0,X_3)$ for $j\ge1$ and $C_0=1$.
+It has a vertex at each rank from 0 to $3j$. Direct multiplication gives
+\begin{align}
+ S C_0&=C_1, &
+ S C_j&=C_{j+1}+B C_j+D C_{j-1}\quad(j\ge1),\label{four}\\
+ (u+v)H_0&=H_1, &
+ (u+v)H_e&=H_{e+1}+uvH_{e-1}\quad(e\ge1).\label{binary}
+\end{align}
+Starting from $S^n$, use~\eqref{four} until $j=k$, then freeze the remaining
+letters. A full term is $S^l B^s D^t C_k$. With all exterior digits fixed
+its path is a clique of $M$ vertices, exactly one in $A_c$. Every other
+term is $D^t B^s C_j$ with
+\[
+ j<k,\quad j+s+2t=n,\qquad j+t\ge1\quad(n>0).
+\]
+Indeed the first step increases $j$ and subsequent steps never decrease
+$j+t$. In a short term the $s$ middle digits give a Boolean cube with
+ranks shifted by $s$. Expand $B^s$ by~\eqref{binary}, this time capping
+the binary path length at $L=k+2j$. Each term is
+$B^l E^u H_e(X_1,X_2)$, $l+2u+e=s$, where $l=0$ or $e=L$.
+The $e$ changes along $H_e$ increase distinct digits from 1 to 2.
+
+For any family $F$, sum its indicator on a labelled shape after averaging
+over all coordinate permutations. This score is linear in the type
+polynomial because two words with the same monomial are coordinate
+permutations. The score of $S^n$ is $\card F$. The score of a rank family
+on a shape is just its number of members there. Thus local comparisons
+summed with the coefficients in these identities apply to every labelled
+family. Equivalently one may sum over permutations and divide by $n!$ at
+the end.
+
+\section{A tiling with controlled Hamming distance}
+Freeze all exterior digits in $D^t B^l E^u C_jH_e$. Coordinates on the
+remaining rectangle are $(i,y)\in[0,p]\times[0,e]$, with $p=3j$. Each step
+increases rank by one. If $e<p$, use the $e+1$ rows at fixed $y$. If $e\ge p$,
+put $q=e-p$ and, for $b=0,\ldots,p$, take the path
+\begin{equation}
+ (0,b)\longrightarrow(p-b,b)\longrightarrow(p-b,b+q)
+       \longrightarrow(p,b+q).\label{tile}
+\end{equation}
+Use all integer points on each segment. At first coordinate $i$, the paths
+with $b<p-i$ occupy columns $b$, the path $b=p-i$ fills
+$[p-i,p-i+q]$, and the remaining paths occupy columns $b+q$. This proves
+that the paths partition the rectangle. A tile uses at most $j$ full
+coordinates and $(e-p)_+$ binary coordinates, hence at most $k$ in all.
+Every tile is a clique. Tile $b$ covers all local ranks from $b$ through
+$b+\max(p,e)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=.62]
+\foreach \x in {0,...,3}{\foreach \y in {0,...,5}{\fill[black!20] (\x,\y) circle (2pt);}}
+\foreach \b/\col in {0/blue!75!black,1/teal!80!black,2/orange!90!black,3/violet}{
+ \pgfmathtruncatemacro{\u}{3-\b}\pgfmathtruncatemacro{\v}{\b+2}
+ \draw[\col,very thick] (0,\b)--(\u,\b)--(\u,\v)--(3,\v);
+ \node[left,\col] at (0,\b) {$\scriptstyle b=\b$};}
+\end{tikzpicture}
+\qquad
+\begin{minipage}{.53\linewidth}\small
+For $p=3$ and $e=5$, each of the four paths takes two binary steps in
+one column. All four cross local ranks 3, 4 and 5. In general the common
+interval is $[\min(p,e),\max(p,e)]$.
+\end{minipage}
+\end{center}
+
+Before expanding the Boolean factor, the short term has absolute rank
+interval $[F,F+T]$, where $F=3t+s$, $T=s+3j$ and $2F+T=3n$.
+A short binary path with $l=0$ gives a rectangle centered at $3n/2$.
+All its tiles therefore contain a vertex of rank $c$ and one of rank $h$.
+When $e=L$, each tile instead contains exactly one representative of
+each rank modulo $K_j=L+1$. If $T\le2L$, the only rank in $[F,F+T]$
+congruent to $c$ modulo $K_j$ is $c$ itself. For $n\le2k+2$ this holds,
+since $T=n+2j-2t\le2k+4j$ by $j+t\ge1$. The zero-dimensional case is
+immediate. Every component now costs at most the number of its vertices
+in $A_c$. This proves the cardinality assertion through $2k+2$.
+
+\section{Equality on two-coordinate slices}
+We prove the equality assertion by induction in steps of two. For $2\le n\le4$
+the separation-two theorem of~\cite{paths} gives the assertion for all $k\ge2$.
+Indeed the central residues in these dimensions are single middle layers,
+and every $k$-separated family is 2-separated.
+
+Suppose $5\le n\le 2k+2$ and equality holds. A fixed pair of digits of
+sum 3 shifts the center in dimension $n-2$ to the center in dimension $n$.
+Every such labelled slice therefore has size at most the number of central
+residue words on it. We show that equality holds on each slice. Expand
+the first two steps, then the middle branch once more:
+\begin{align}
+ S^n={}&C_2S^{n-2}+DS^{n-2}+BC_2S^{n-3}
+              +DBS^{n-3}+B^2S^{n-2},\label{seed}\\
+ B^2={}&H_2(X_1,X_2)+E.\nonumber
+\end{align}
+The five summands in the first line obey the preceding comparison since
+they are intermediate terms of~\eqref{four}. The same is true after
+splitting the last summand by the second line. For $H_2S^{n-2}$ expand
+the free four-letter factors as before. In a full term freeze $H_2$. In
+a short term start the binary recurrence at width 2 with total binary
+degree $s+2$; its cap $k+2j$ is at least 2. The centered-rectangle
+calculation is unchanged, and the $n-2>0$ free letters ensure $j+t\ge1$.
+The $ES^{n-2}$ comparison also follows directly on each labelled slice.
+
+Equality in the sum now gives equality separately on $DS^{n-2}$ and
+$ES^{n-2}$, and hence on every labelled slice contributing to either
+average. By induction, membership on each such slice is one central
+residue of the whole cube. These choices agree globally. Two assignments
+on disjoint pairs extend to a common word of rank $c$, since the four
+fixed digits have sum 6 and $0\le c-6\le3(n-4)$. When $c<h$ this word
+distinguishes the choices. Assignments on overlapping pairs have a third
+pair disjoint from both because $n\ge5$. Thus there is one $r\in\{c,h\}$
+such that all words containing a pair of digits summing to 3 agree with $A_r$.
+
+\subsection*{Filling the remaining middle words}
+If $r-M<\rk(x)<r$, we can increase at most $k$ digits of $x$ to reach
+rank $r$. For $k\le n$, write $z$ for the number of zeros. Filling the $k$
+smallest digits to 3 reaches at least the minimum of
+$\rk(x)+3k$, $\rk(x)+z+2k$, and $2n+k$. These bounds follow respectively
+when the selected digits end among zeros, ones, or digits at least two.
+Each is at least $r$, using $\rk(x)+z\ge n$ and $n\le2k+2$.
+Stop at the desired intermediate rank. For $k>n$ all coordinates are
+available.
+
+We can choose the resulting middle word $y$ to contain a pair summing
+to 3. To see this, a word of rank $r$ without such a pair uses either
+$\{0,2\}$ or $\{1,3\}$, since $n<r<2n$. In the first case let the
+distinguished digit be 2 and in the second let it be 1. There are at
+least three occurrences of the distinguished digit. In the second case
+the number of threes is $(r-n)/2<k$. Write $I$ for the nonempty set of
+coordinates increased from $x$. We can choose distinct $i,j$ with
+$i\in I$, $y_j$ distinguished, and either $j\in I$ or $|I|<k$.
+Indeed if $|I|=k$, some member ends at the distinguished digit
+(all do in the first case); choose it for $j$ and another for $i$.
+With spare capacity choose $i$ first. Decrease $y_i$ by one and increase
+$y_j$ by one. The word still dominates $x$ within the budget. For
+$\{0,2\}$ the new digit at $i$ is 1. For $\{1,3\}$ the new digit at
+$j$ is 2. An untouched distinguished digit gives the required pair.
+This excludes $x$ from the family. Reflection excludes the gap above $r$.
+
+Adding the whole $L_r$ now preserves separation, so maximality forces
+$L_r$ to be present. For $n\le2k$ the gaps contain all other ranks.
+For $n=2k+1,2k+2$ the two remaining tails, after reflecting the upper
+one, end at ranks at most two. Each is maximized uniquely by its last
+layer, as follows also from the tail injection below. This proves the
+equality statement of Theorem~\ref{main}.
+
+\section{Paying for the third diagonal}
+Take $n=2k+3$. The case $k=2$ already follows from~\cite{paths}. Use
+$k\ge3$ below. Expanding~\eqref{seed}, set aside the two summands
+$DS^{n-2}$ and $ES^{n-2}$. Each is bounded on every labelled slice by
+Theorem~\ref{main} in dimension $n-2$ as already proved. In
+$H_2S^{n-2}$ keep the two middle coordinates of $H_2$ distinguished.
+During the expansion of the free letters, $j+t$ never decreases. Every
+short term with $j+t\ge2$ still has $T\le2L$, including the two
+reserved binary coordinates in the total $s$. This also pays for the
+terms starting with $C_2$, $BC_2$ and $DB$ in~\eqref{seed}. For the last
+one take one free step from width zero, giving $DBC_1$.
+
+There are exactly two exceptional leaves, each with coefficient one.
+Writing $H=H_2(X_1,X_2)$, they are
+\[
+    U=D H B^{n-4},\qquad V=C_1 H B^{n-3}.
+\]
+Indeed $j+t=1$ requires growing once, staying at width 1, and either
+stopping there or stepping down on the last letter. For either leaf,
+$T=2L+1$. Its central local residue modulo $L+1$ consists of its lower
+middle rank and its top vertex. Its rank profile is symmetric. Every
+labelled realization of either leaf therefore contains at most one more
+selected word than its lower middle rank has vertices. This applies
+also to the reserved $H$, since its binary recurrence starts at width 2.
+
+Charge the excess in $U$ to the corresponding labelled $DS^{n-2}$
+slice, using the same fixed zero and three. A slice below its bound
+saves at least one word. A slice attaining its bound is an entire
+central residue in dimension $n-2$ by the equality theorem. In that
+case its restriction to $U$ contains exactly a middle rank of $U$:
+the other global residue ranks lie outside $U$, and reflection gives the
+same size for either middle. Hence the total excess of these two terms
+is at most zero, also after averaging. Only $V$ can now contribute a
+gain, at most one. In particular a counterexample must gain exactly
+one and must attain equality on every labelled $ES^{n-2}$ slice.
+
+Those slices fix a 1 and a 2. Their choices of middle rank agree by the
+same disjoint-pair argument. Thus every word containing both digits
+agrees with one common $A_r$, $r\in\{c,h\}$. We claim that $V$ cannot gain.
+All but one of its coordinates are 1 or 2, and all its ranks are
+strictly between $r-M$ and $r+M$. A possible extra word therefore has
+all its binary coordinates equal. Suppose they are 2 and let $a$ be
+the remaining digit. Its excess rank over $r$ is $g=k+a$ or $k+a-1$.
+For $1\le g\le2k-1$, lower twos by $g$ units using at most $k$ coordinates,
+creating a 1 and leaving a 2. For odd $g$ use one decrease of one and
+$(g-1)/2$ decreases of two. For even $g$ use two decreases of one and
+$(g-2)/2$ decreases of two. The only larger value for $k\ge3$ is $g=6$,
+$k=a=3$. Lower the three to zero, one two to zero and another two to one.
+In all cases we reach an occupied middle word, excluding the extra word.
+Reflection handles all ones. Hence $V$ contributes at most its middle
+rank size. This contradicts a gain of one and proves the third diagonal.
+The argument leaves the equality classification there open in general.
+
+\section{A finite bound in every dimension}
+Let $N_n(j,t)$ be the multiplicity of a short term in~\eqref{four}; write
+$s=n-j-2t$. For $p,s\ge0$ and $m\ge1$, define
+\[
+ W_{p,s}(m)=\sum_{a\equiv\lfloor(p+s)/2\rfloor\bmod m}
+          [z^a](1+z+\cdots+z^p)(1+z)^s .
+\]
+Each short rectangle costs at most its central residue of period $K_j$.
+For short binary chains this follows by crossing the center. For full
+ones each tile has $K_j$ vertices. The full four-letter terms cost
+exactly their contribution to $A_c$. Therefore
+\begin{equation}
+ \alpha(n,k)\le\card{A_c}+\sum_{j<k,t}N_n(j,t)
+     \left[W_{3j,s}(k+2j+1)-W_{3j,s}(3k+1)\right].\label{finite}
+\end{equation}
+In the mixed model $C_j\times\{1,2\}^s$, this local bound is sharp:
+a comparable pair at distance at most $k$ gains at most $k+2j$ ranks,
+so the local residue is itself separated. At $n=2k+3$ the unmodified
+formula has excess exactly two, explaining the need for the slice comparison.
+
+\subsection*{The square scale}
+Take $n/k^2\to1$. We give details of a bound on the sum in~\eqref{finite}.
+Use the four-letter recurrence without its upper cap and let $m_{n,j}$
+count its walks ending at $j$, with weight 2 per stay. A downward step
+freezes a pair; a stay freezes one binary digit. When the number of
+stays $s$ differs from $n/2$ by more than $n^{2/3}$, the total weight,
+divided by $4^n$, is at most $2e^{-2n^{1/3}}$. Indeed a free sequence has
+two stay letters and two moving letters, and discarding forbidden walks
+can only reduce the count. Even after multiplying by the path size
+$3k+1$ and by $\sqrt n$, this contribution tends to zero.
+
+For fixed $x>0$ and $j/\sqrt n\to x$, the boundary at width zero gives
+\begin{equation}
+  n\,4^{-n}m_{n,j}\longrightarrow
+      \frac{4x}{3\sqrt\pi}e^{-x^2}.\label{walk}
+\end{equation}
+Here is a derivation of the factor $1/3$. For the walk that permits
+stays at zero and forbids negative heights, the reflection principle
+gives endpoint count
+$K_d(h)=\binom{2d}{d+h}-\binom{2d}{d+h+2}$. Reflect at the first
+visit to $-1$; the unconstrained endpoint counts are the coefficients
+of $(z^{-1}+2+z)^d$. Split the original walk at its last departure from
+zero. For $j>0$ this gives
+\[
+  4^{-n}m_{n,j}=\sum_{v=0}^{n-1}\frac{m_{v,0}}{4^{v+1}}\,
+                         4^{-(n-v-1)}K_{n-v-1}(j-1).
+\]
+Writing $G_j(z)=\sum_n m_{n,j}z^n$, the recurrence gives
+$G_j=R^j/(1-zR)$ with $R=z(1+R)^2$, $R(0)=0$. This follows by substitution,
+including $G_0=1+zG_1$. At $z=1/4$, $R=1$ and
+$\sum_v m_{v,0}/4^{v+1}=1/3$. Stirling's formula and the binomial ratio
+give $d4^{-d}K_d(h)\to4xe^{-x^2}/\sqrt\pi$ when $h/\sqrt d\to x$.
+For domination, the same ratio gives
+\[
+  4^{-d}K_d(h)\le C\frac{h+1}{(d+1)^{3/2}}
+                     \exp\!\left(-c_0\frac{h^2}{d+1}\right)
+\]
+for absolute positive constants. Indeed the binomial difference is the
+first binomial times $2(h+1)(2d+1)/((d+h+1)(d+h+2))$, and multiplying
+the successive binomial ratios from the center gives the Gaussian bound.
+For $j/\sqrt n\to x>0$, this bounds $n4^{-d}K_d(j-1)$ uniformly over
+$d<n$. Dominated convergence proves~\eqref{walk}; also $m_{n,j}\le K_n(j)$
+gives a uniform bound on $n4^{-n}m_{n,j}$ for $0\le j\le k$.
+
+In~\eqref{finite} discard the subtracted noncentral ranks, and replace
+capped walk counts by the larger uncapped counts. The contribution at
+the $a$th positive local translate ($a\ge1$), divided by $2^s$, is the
+probability that a fair binomial variable with $s$ trials is in an interval
+of $3j+1$ consecutive values. Its lower endpoint is at least $s/2+
+a K_j-3j/2-1$. The negative translate obeys the same tail estimate by
+reflection. With $s/n\to1/2$ and $j/\sqrt n\to x$, the binomial central
+limit theorem bounds each limiting probability by
+$\overline\Phi(\sqrt8\,[a+(2a-3/2)x])$, where $\overline\Phi$ is the
+standard normal upper tail. The elementary binomial Hoeffding bound
+dominates these tails by $C e^{-c_1a^2}$ uniformly for large $n$.
+Using~\eqref{walk}, the Riemann sum over $j$ is consequently dominated.
+For $t>0$ use $\overline\Phi(\sqrt8\,t)\le e^{-4t^2}/(4\sqrt\pi\,t)$.
+Since $a+(2a-3/2)x\ge a+x/2$, this yields
+\begin{align*}
+ \limsup\frac{\sqrt n}{4^n}(\alpha(n,k)-\card{A_c})
+ &\le \frac{2}{3\pi}\sum_{a\ge1}\frac{e^{-4a^2}}a
+              \int_0^\infty xe^{-4ax}\,dx
+ =\frac1{24\pi}\sum_{a\ge1}\frac{e^{-4a^2}}{a^3}.
+\end{align*}
+The central layer alone has limiting mass
+$\sqrt n\,\card{L_c}/4^n\to\sqrt{2/(5\pi)}$ by the lattice local central
+limit theorem (span one, variance $5/4$). Dividing by this lower bound on
+the central-residue mass gives an excess below $0.0007$; for example the
+series is at most $e^{-4}+e^{-16}/(1-e^{-20})$. This estimate also holds when $k/\sqrt n\to\lambda\ge1$ is finite, since the limiting tail threshold increases from $a+(2a-3/2)x$ to $a\lambda+(2a-3/2)x$.
+
+\subsection*{A uniform bound over all growth rates}
+The upper cap improves the walk estimate when $k/\sqrt n\to\lambda>0$.
+Write $m^{(k)}_{n,j}=\sum_t N_n(j,t)2^s$ for the actual surviving walk
+count. For $j/\sqrt n\to x\in(0,\lambda)$,
+\begin{equation}
+ n4^{-n}m^{(k)}_{n,j}\ \longrightarrow \frac{2\pi}{3\lambda^2}\sum_{h\ge1}h\sin(h\pi x/\lambda)
+                       e^{-\pi^2h^2/(4\lambda^2)} .\label{killed}
+\end{equation}
+Indeed after the last departure from zero the walk stays in $1,\ldots,k-1$.
+Its normalized transition matrix has diagonal $1/2$ and neighboring entries
+$1/4$. The orthogonal sine basis gives its $d$-step transition weight from
+1 to $j$ as
+\[
+ \frac2k\sum_{h=1}^{k-1}\sin(h\pi/k)\sin(h\pi j/k)
+                   \cos^{2d}(h\pi/(2k)).
+\]
+For a fixed last-departure time $v$, put $d=n-v-1$. Passing to the
+limit in the modes is justified by $\sin t\le t$ and $\cos t\le e^{-t^2/2}$
+for $0\le t\le\pi/2$. For fixed $v$ the prefix eventually agrees with
+the uncapped prefix. The reflection bound used in~\eqref{walk} dominates
+the suffix even when $v$ varies, so the prefix weights still sum to $1/3$.
+The inequality $m^{(k)}_{n,j}\le K_n(j)$ dominates the outer Riemann sums.
+
+Write $u=x/\lambda$ and $b_a=\lambda(a+(2a-3/2)u)$. The limiting
+binomial probability at either noncentral translate is the normal mass
+of an interval of length $3x$ starting at $b_a$, with density
+$2e^{-4v^2}/\sqrt\pi$. It is at most
+$e^{-4b_a^2}\min(6\lambda u,1/(4b_a))/\sqrt\pi$, by interval length
+and the normal tail bound. Combining with~\eqref{killed}, bounding
+$\card{A_c}$ below by the central layer as above, and using both signs,
+the limiting relative excess is at most
+\begin{equation}
+ \frac{4\pi\sqrt{5/2}}{3\lambda}\int_0^1
+ \left[\sum_{h\ge1}h e^{-\pi^2h^2/(4\lambda^2)}
+       \min(1,\pi h u,\pi h(1-u))\right]
+ \left[\sum_{a\ge1} e^{-4b_a^2}\min(6\lambda u,1/(4b_a))\right]du .
+ \label{integral}
+\end{equation}
+On $1/2\le\lambda\le1$ a rational upper Riemann sum of~\eqref{integral}
+is less than $0.0008$. At $\lambda=1$ it is less than $0.00027$.
+Here are the full bounds for reproducing these inequalities. The terms
+with $h\ge3$ and those with $a\ge4$ sum to less than $10^{-7}$ in
+their respective brackets: their first terms and the successive ratios
+bound the two tails by $6e^{-22}$ and $e^{-16}/4$.
+Use $\pi^2/4>2467/1000$, $\pi<22/7$ and $4\pi\sqrt{5/2}/3<53/8$.
+Divide both the $\lambda$ and $u$ axes at multiples of $1/256$.
+On a box $[l,h']\times[u,v]$, use $1/l$ in the prefactor,
+$h'$ in the spectral exponential, and $v,1-u$ in the sine bound.
+In the second bracket evaluate $b_a$ at $(l,u)$ and use $6h'v$ in
+the interval-length bound. This bounds every point of the box from above.
+
+For the exponential bounds use the integers
+\[
+ T_0=10^{15},\qquad T_{i+1}=\lceil1024T_i/1025\rceil,\qquad
+ e^{-z}\le10^{-15}T_{\min(40960,\lfloor1024z\rfloor)}\quad(z\ge0).
+\]
+Round each resulting integrand bound upward to a multiple of $10^{-15}$.
+The largest row sum and the row at $l=h'=1$, respectively, are
+\[
+ \frac{197616527428763}{256\cdot10^{15}},\qquad
+ \frac{67813057752999}{256\cdot10^{15}} .
+\]
+The script \texttt{d3\_capped\_limits.py} checks both with rational and
+integer arithmetic. For $0<\lambda\le1/2$ the earlier phase-block
+bound~\cite{blocks} is at most
+$\sum_{a\in\mathbb Z}e^{-\pi^2a^2}<1.00011$. For finite $\lambda\ge1$
+the uncapped estimate above is less than $1.0007$. At $\lambda=0$ or
+$\infty$ the earlier bound gives a ratio tending to one~\cite{blocks}.
+Every sequence admits a subsequence on which $k/\sqrt n$ converges in
+$[0,\infty]$; applying the argument to a subsequence realizing the
+upper limit finishes Theorem~\ref{square}.
+
+\section{Further exact bounds for rank truncations}
+In $\{0,\ldots,d\}^n$, if $n\ge2k$ and $r\le dk$, every separated family
+below or at $r$ injects upward into $L_r$ by changing at most $k$ digits.
+Fix the exterior of two disjoint $k$-blocks and take symmetric chain
+decompositions in the blocks. In each rectangle freeze the shorter chain
+coordinate, raising along the longer chain to the required rank. Its
+lower starting rank is no greater than that of the shorter chain.
+Even starting at the shorter chain's bottom, the longer chain's top
+therefore reaches local rank $dk$, hence the required rank after subtracting
+the fixed exterior. The selected points on a line in this direction form
+a clique, proving injectivity. If $n>2k$ any specified coordinate can be
+held fixed. Summing the inequalities for its weight $d-x_i$ over all $i$
+gives
+\[
+ \sum_{x\in B}(r-\rk(x))\le(nd-r)(\card{L_r}-\card B).
+\]
+This gives uniqueness. In the four-letter cube it also proves uniqueness
+conditional on containing a whole middle layer throughout $2k<n\le4k$:
+all points in the immediately adjacent gaps reach that layer by the
+smallest-digit calculation, and both outer boundary ranks are at most $3k$.
+
+For any $d\ge1$ and $2R\le n$, the unique maximum below rank $R$ is the
+truncated residue of $R$ modulo $dk+1$. In the last $dk+1$ ranks, extend
+the support of $x$ by $\min(k,R-\rk(x))$ new positions along its Boolean
+symmetric chain and fill them to total rank $R$. There are enough positions:
+the starting rank of this chain is at most $|\operatorname{supp}x|$, and
+$|\operatorname{supp}x|+\min(k,R-\rk(x))\le R$. Two sources of one image
+have nested supports and inherit all their digits from the image; hence
+they are comparable within $k$ positions. Holding any coordinate fixed
+still works because for nonboundary sources the chain start is at most
+$R-1$. The same first-moment argument gives uniqueness in the band.
+Partitioning into bands proves the assertion.
+
+For $d=3$ the truncated residue also maximizes cardinality whenever
+$2R\le3n$ and $R\le n+k+1$. In each short four-letter term take a Boolean
+symmetric chain of length $\ell$, starting at Boolean rank $b$, so
+$2b+\ell=s$. The resulting rectangle starts at $F+b$. For each
+$i\le\min(3j,\ell)$ use the symmetric hook
+$(0,i)\to(3j-i,i)\to(3j-i,\ell)$. Every hook meeting the truncation
+crosses $R$ by symmetry. Its portion through $R$ changes at most
+$j+(R-F-b-3j)_+\le k$ coordinates, since $F=3t+s$ and $t+j\ge1$.
+Full four-letter paths meet the truncated residue whenever they meet
+the truncation. The orbit comparison proves the bound.
+
+\paragraph{Verification.}
+The Lean module \texttt{TwoDiagonals.Equality} proves the size and equality
+statements through $2k+2$. The module \texttt{TwoDiagonals.UniformBound}
+proves the unrestricted recursive bound underlying~\eqref{finite}.
+The module \texttt{ThirdDiagonal.End} proves the third-diagonal cardinality
+theorem. The limiting estimate is proved in this manuscript. The accompanying \texttt{d3\_capped\_paths.py}
+evaluates~\eqref{finite} by integer arithmetic.
+\begin{thebibliography}{3}
+\bibitem{paper} Y. Dillies, M. Johnson and A. Kowalska,
+\emph{A Generalisation of Sperner's Theorem Using Weighted Chains},
+\href{https://arxiv.org/abs/2509.26493}{arXiv:2509.26493}.
+\bibitem{paths} \emph{Path polynomials in the four-letter cube}, companion
+manuscript and Lean development, \texttt{WeightedChains.DThree.PathPolynomial.Main}.
+\bibitem{blocks} \emph{Separation three and the square scale in the four-letter cube}, companion manuscript,
+\texttt{d3-phase-blocks.tex}, Theorem 3 and Corollary 4.
+\end{thebibliography}
+\end{document}
