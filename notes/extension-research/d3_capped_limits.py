@@ -42,6 +42,48 @@ def integral_bound(low, high, exponentials):
     return upper_sum
 
 
+def square_lower_sum(upper_exponentials):
+    """Lower bound on the excess of the finite path bound at square scale."""
+    grid = 2048
+    normal_grid = 4096
+    exp_steps = 8192
+    lower = [SCALE]
+    for _ in range(16 * exp_steps):
+        lower.append(lower[-1] * (exp_steps - 1) // exp_steps)
+
+    def exp_upper(x):
+        return Fraction(upper_exponentials[int(x * EXP_GRID)], SCALE)
+
+    pi_upper = Fraction(355, 113)
+    assert lower[ceil(exp_steps * pi_upper**2 / 4)] * 10000 >= 847 * SCALE
+    decay = Fraction(2467, 1000)
+    mode_ratio = Fraction(3, 2) * exp_upper(5 * decay)
+    assert 2 * exp_upper(4 * decay) / (1 - mode_ratio) < Fraction(1, 9000)
+    assert exp_upper(Fraction(225, 16)) < Fraction(1, 10**6)
+    theta_decay = Fraction(274, 100)
+    central = (1 + 2 * exp_upper(theta_decay) / (1 - exp_upper(3 * theta_decay))) / 3
+    assert central < Fraction(377, 1000)
+
+    # Right endpoints give lower masses on the positive, decreasing Gaussian tail.
+    prefix = [0]
+    for j in range(1, 2 * normal_grid + 1):
+        index = ceil(Fraction(4 * exp_steps * j * j, normal_grid**2))
+        prefix.append(prefix[-1] + lower[index])
+    total = 0
+    for j in range(3 * grid // 4):
+        left, right = Fraction(j, grid), Fraction(j + 1, grid)
+        z = Fraction(31415, 10000) * min(left, 1 - right)
+        sine = z - z**3 / 6 + z**5 / 120 - z**7 / 5040
+        density = Fraction(209, 100) * max(0, Fraction(847, 10000) * sine - Fraction(1, 9000))
+        first = ceil(normal_grid * (1 + right / 2))
+        last = min(2 * normal_grid, int(normal_grid * (1 + 7 * left / 2)))
+        rectangle = max(0, prefix[last] - prefix[first])
+        mass = Fraction(9 * rectangle, 4 * normal_grid * SCALE)
+        excess = max(0, mass - Fraction(1, 10**6))
+        total += int(SCALE * density * excess)
+    return Fraction(total * 1000, grid * SCALE * 377)
+
+
 def main():
     exponentials = exp_table()
     assert 6 * exponentials[22 * EXP_GRID] * 10**7 < SCALE
@@ -56,6 +98,9 @@ def main():
     assert Fraction(square, denominator) < Fraction(27, 100000)
     print(f"Maximum upper sum on [1/2,1]  {largest}/{denominator}")
     print(f"Upper sum at lambda=1         {square}/{denominator}")
+    lower = square_lower_sum(exponentials)
+    assert lower > Fraction(1, 5000)
+    print(f"Lower bound on square excess  {lower}")
 
 
 if __name__ == "__main__":

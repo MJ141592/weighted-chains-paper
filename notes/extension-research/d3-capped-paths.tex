@@ -6,6 +6,7 @@
 \hypersetup{pdftitle={Capped paths in the four-letter cube}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newcommand{\rk}{\rho}
 \newcommand{\card}[1]{\lvert #1\rvert}
 \newcommand{\bb}{\mathcal B}
@@ -58,6 +59,8 @@ $2\le k\le n$,
 \]
 If $n/k^2\to1$, the upper limit is less than $1.00027$.
 \end{theorem}
+On the square scale the ratio of the explicit path bound to $\card{A_c}$
+has a limit greater than $1.0002$ (Proposition~\ref{obstruction}).
 For example, at $(n,k)=(81,9)$ the integer bound is less than
 $1.000170\,\card{A_c}$. A strict gain is still possible under these bounds.
 The unrestricted conjecture at all dimensions and separations remains open
@@ -428,6 +431,65 @@ $\infty$ the earlier bound gives a ratio tending to one~\cite{blocks}.
 Every sequence admits a subsequence on which $k/\sqrt n$ converges in
 $[0,\infty]$; applying the argument to a subsequence realizing the
 upper limit finishes Theorem~\ref{square}.
+
+\subsection*{An obstruction on the square scale}
+Write $U(n,k)$ for the right-hand side of~\eqref{finite}.
+\begin{proposition}\label{obstruction}
+Along $n/k^2\to1$ with $n\to\infty$, the limit of $U(n,k)/\card{A_c}$
+exists and lies strictly between $1.0002$ and $1.00027$.
+\end{proposition}
+\begin{proof}
+Let $g(x)$ be the right-hand side of~\eqref{killed} for $\lambda=1$, and set
+\[
+ \phi(v)=2e^{-4v^2}/\sqrt\pi,\qquad
+ J_x(z)=\int_{z-3x/2}^{z+3x/2}\phi(v)\,dv .
+\]
+The zero translates in the two terms of~\eqref{finite} cancel. The binomial
+central limit theorem applied to each remaining translate and the same
+domination as in~\eqref{walk} give
+\[
+ \lim\frac{\sqrt n}{4^n}(U(n,k)-\card{A_c})=
+ 2\int_0^1g(x)\sum_{a\ge1}\big[J_x(a(1+2x))-J_x(3a)\big]\,dx .
+\]
+The denominator $\sqrt n\,\card{A_c}/4^n$ tends to
+$D=\frac13\sum_{h\in\mathbb Z}e^{-5\pi^2h^2/18}$ by the
+roots-of-unity calculation of~\cite{blocks}.
+The upper bound follows from~\eqref{integral}, whose derivation bounded
+the full excess in~\eqref{finite}. For the lower bound, $J_x(z)$ decreases
+for $z\ge0$, so every summand is nonnegative. Keep just $a=1$ and
+$0\le x\le3/4$. Here $2J_x(3)<10^{-6}$ by the normal tail bound at
+$3-3x/2\ge15/8$. The first sine mode and the absolute tail give
+\[
+ g(x)\ge\frac{209}{100}
+  \left(\frac{847}{10000}\sin(\pi x)-\frac1{9000}\right)_+ .
+\]
+Indeed $e^{-\pi^2/4}>847/10000$, and the terms $h\ge2$ in the sine
+series before its prefactor have absolute sum less than $1/9000$.
+Their successive ratios in the absolute majorant are at most
+$(3/2)e^{-5\pi^2/4}$. A geometric tail also gives $D<377/1000$.
+
+For reproducibility, partition $[0,3/4]$ into intervals $[l,r]$ of
+length $1/2048$. Bound its sine below by
+$z-z^3/6+z^5/120-z^7/5040$ with $z=3.1415\min(l,1-r)$.
+For $2J_x(1+2x)$ use each entire interval of length $1/4096$ contained
+in $[1+r/2,\min(2,1+7l/2)]$. At its right endpoint $v$, use
+$(9/4)e^{-4v^2}$ as a lower bound for the two-sided density.
+The integer recurrence $S_0=10^{15}$,
+$S_{i+1}=\lfloor8191 S_i/8192\rfloor$ gives
+$e^{-y}\ge10^{-15}S_{\lceil8192y\rceil}$, since
+$e^{-1/8192}\ge8191/8192$. Subtract $10^{-6}$ from the inner lower sum
+and use its positive part. Multiplying by the lower bound for $g$,
+rounding down to multiples of $10^{-15}$, integrating and dividing by
+$377/1000$ gives the rational lower bound
+\[
+ \frac{11949741242991}{59392000000000000}>\frac1{5000}.
+\]
+The function \texttt{square\_lower\_sum} in \texttt{d3\_capped\_limits.py}
+checks this value and the constant estimates above.
+\end{proof}
+Thus tightening the evaluation of the individual path terms leaves
+a strictly positive relative excess even in the limit. The slice
+comparisons at $n=2k+3$ use information shared between different terms.
 
 \section{Further exact bounds for rank truncations}
 In $\{0,\ldots,d\}^n$, if $n\ge2k$ and $r\le dk$, every separated family

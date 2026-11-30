@@ -23,6 +23,8 @@ For all `k ≥ 2`, the central residue attains the unrestricted maximum for `2 �
 [Lean third diagonal](../../WeightedChains/DThree/ThirdDiagonal/End.lean) ·
 [Integer bound calculator](d3_capped_paths.py)
 
+On the square scale the ratio of the finite path bound itself to the central size converges to a number strictly between 1.00020 and 1.00027. A rational lower sum proves the positive limiting excess. This identifies a loss that persists when each path term is optimized independently. [Integral verifier](d3_capped_limits.py)
+
 For `k = 3` and every `n ≥ 3`, the two central residues are exactly the largest families. Eleven exact integer path distributions suffice for the two-block proof through dimension 69, with a separate certificate at dimension seven. The dimension-33 distribution yields every dimension from 70 onward. For arbitrary `k` the bound and equality cases also hold whenever membership depends on at most `k` specified coordinates and the sum of the others, or on the two sums in any partition into two coordinate blocks.
 
 Along `n = k²`, the unrestricted maximum is asymptotically at most 1.0361 times the conjectured value. Over all sequences of parameters with growing dimension the corresponding upper limit is at most √(10/9). The ratio tends to one on both sides of the square-root scale when `k/√n` tends to zero or infinity. An explicit separated family at `(n,k) = (13,6)` violates normalization by individual residue sizes.
