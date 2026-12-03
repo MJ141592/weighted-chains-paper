@@ -24,7 +24,23 @@ disproves the bound for every fixed `k ≥ 2` at `n = 2k + 1` for all
 sufficiently large `d`. [Proof and construction](notes/extension-research/equal-sided-counterexample.md)
 · [Lean formalisation](WeightedChains/Counterexample.lean)
 
-For `d = 3` and every `k ≥ 2`, the central residue has maximum cardinality throughout `2 ≤ n ≤ 2k+3`. Through `n = 2k+2` the lower and upper central residues are the only maximizers. A finite bound for arbitrary labelled families gives an asymptotic upper ratio below `1.0008` over all sequences of parameters and below `1.00027` at `n/k² → 1`. The equality cases on the third diagonal and the conjecture for all parameter pairs remain open in general.
+For `d = 3`, the conjecture holds for **every dimension at separation four** and
+for **every separation `k ≥ 2` through `n = 2k+4`** (with `k ≤ n`).
+In both ranges the individual lower and upper central residues are the only
+maximizers. Positive path weights prove the first result. A deficit bound on
+overlapping faces proves the second. At the square `(n,k) = (81,9)`, a
+weighted cover by paths and pairs proves that ranks 9 and 10 modulo 28 are
+the only maximizers, taken separately. The proofs combine exact integer and
+rational certificates with Lean-checked lemmas. The unrestricted conjecture
+remains open.
+[Proofs (PDF)](output/pdf/d3-four-and-overlaps.pdf) ·
+[Separation-four verifier](notes/extension-research/d3_separation_four.py) ·
+[Face verifier](notes/extension-research/d3_deep_faces.py) ·
+[Square verifier](notes/extension-research/d3_critical_square.py)
+
+The earlier capped-path proof gives a finite upper bound for arbitrary labelled
+families. Its asymptotic ratio to the central residue size is below `1.0008` over
+sequences with growing dimension and below `1.00027` when `n/k² → 1`.
 [Capped-path proof](output/pdf/d3-capped-paths.pdf) ·
 [Lean equality theorem](WeightedChains/DThree/TwoDiagonals/Equality.lean) ·
 [Lean third diagonal](WeightedChains/DThree/ThirdDiagonal/End.lean) ·

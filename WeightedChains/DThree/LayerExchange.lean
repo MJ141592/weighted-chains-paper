@@ -567,3 +567,87 @@ theorem lower_tail_bound {n k t : ℕ} (S : Finset (Cube n 3)) (hk : t ≤ k)
   exact ⟨hh.1, fun h ↦ by simpa using congrArg reflectFinset (hh.2 h)⟩
 
 end WeightedChains.DThree
+
+namespace WeightedChains.DThree
+
+open WeightedChains.Cube Finset
+
+private theorem drop_many_rank {n j : ℕ} {x y : Cube n 3} (h : y ∈ dropBit.neighbours j x) :
+    y ≤ x ∧ rank y + j = rank x := by
+  obtain ⟨I, hI, rfl⟩ := mem_image.mp h
+  obtain ⟨hs, hc⟩ := mem_powersetCard.mp hI
+  have digit (i) (hi : i ∈ I) : x i = 1 ∨ x i = 3 := by
+    simpa [dropBit] using (mem_filter.mp (hs hi)).2
+  constructor
+  · intro i
+    by_cases hi : i ∈ I
+    · rcases digit i hi with hd | hd <;> rw [Flip.change, if_pos hi, hd]
+      · change (0 : ℕ) ≤ 1; omega
+      · change (2 : ℕ) ≤ 3; omega
+    · simp [Flip.change, hi]
+  · have eqn (i : Fin n) : (x i).val = (dropBit.change x I i).val + if i ∈ I then 1 else 0 := by
+      by_cases hi : i ∈ I
+      · rcases digit i hi with hd | hd <;> rw [Flip.change, if_pos hi, if_pos hi, hd] <;> rfl
+      · simp [Flip.change, hi]
+    unfold rank
+    conv_rhs => enter [2, i]; rw [eqn i]
+    simp [sum_add_distrib, hc]
+
+
+private theorem Flip.expand_many {n q : ℕ} (m : Flip) (hq : 0 < q)
+    (T : Finset (Cube n 3)) (ht : T.Nonempty)
+    (room : ∀ x ∈ T, (letters m.target x).card + q < (letters m.source x).card) :
+    T.card < (T.biUnion (m.neighbours q)).card := by
+  apply strict_expansion T _ ht
+  · intro x hx
+    rw [← card_pos, Flip.card_neighbours]
+    have := room x hx
+    exact Nat.choose_pos (by omega)
+  · intro x hx y hy
+    apply lt_of_le_of_lt (m.reverse_bound q T y)
+    rw [Flip.card_neighbours, m.target_count hy]
+    exact choose_strict hq (by omega) (room x hx)
+
+/-- A homogeneous set has more neighbours in two intermediate ranks than
+it has words. The upper move raises full digits and the lower move drops
+odd digits. The two incidence relations have different Hamming budgets. -/
+theorem multi_flip_expansion {n p t j : ℕ} (S : Finset (Cube n 3))
+    (hs : S.Nonempty) (ranks : ∀ x ∈ S, rank x = p) (ht : 0 < t) (hj : 0 < j)
+    (balance : 2*p + 4*t + j < 3*n) :
+    ∃ U D : Finset (Cube n 3), S.card < U.card + D.card ∧
+      (∀ y ∈ U, ∃ x ∈ S, x ≤ y ∧ rank y = p+3*t ∧ hammingDistance x y ≤ t) ∧
+      (∀ y ∈ D, ∃ x ∈ S, y ≤ x ∧ rank y+j = p ∧ hammingDistance y x ≤ j) := by
+  classical
+  let G := S.filter (goesUp t)
+  let H := S \ G
+  let U := G.biUnion (jump.neighbours t)
+  let D := H.biUnion (dropBit.neighbours j)
+  have gsub : G ⊆ S := filter_subset _ _
+  have hsub : H ⊆ S := sdiff_subset
+  have growG (nn : G.Nonempty) : G.card < U.card :=
+    jump.expand_many ht G nn fun x hx ↦ (mem_filter.mp hx).2
+  have growH (nn : H.Nonempty) : H.card < D.card := by
+    apply dropBit.expand_many hj H nn
+    intro x hx
+    have h : ¬ goesUp t x := fun hu ↦ (mem_sdiff.mp hx).2 (mem_filter.mpr ⟨hsub hx,hu⟩)
+    have heq := digit_balance x
+    have hr := ranks x (hsub hx)
+    unfold goesUp at h
+    omega
+  refine ⟨U,D,?_,?_,?_⟩
+  · have eqn : H.card + G.card = S.card := card_sdiff_add_card_eq_card gsub
+    have ns := card_pos.mpr hs
+    by_cases hg : 0 < G.card <;> by_cases hh : 0 < H.card
+    all_goals first | have g := growG (card_pos.mp hg) | skip
+    all_goals first | have h := growH (card_pos.mp hh) | skip
+    all_goals omega
+  · intro y hy
+    obtain ⟨x,hx,h⟩ := mem_biUnion.mp hy
+    have hh := jump_rank h
+    exact ⟨x,gsub hx,hh.1,(ranks x (gsub hx)) ▸ hh.2,jump.distance_le h⟩
+  · intro y hy
+    obtain ⟨x,hx,h⟩ := mem_biUnion.mp hy
+    have hh := drop_many_rank h
+    exact ⟨x,hsub hx,hh.1,hh.2.trans (ranks x (hsub hx)),hammingDistance_comm x y ▸ dropBit.distance_le h⟩
+
+end WeightedChains.DThree

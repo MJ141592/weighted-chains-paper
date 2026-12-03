@@ -1,0 +1,52 @@
+\Needspace{10\baselineskip}
+\section{The unrestricted square at separation nine}\label{sec:nine}
+\begin{theorem}
+For $n=81$ and $k=9$ the maximum is
+\[
+ 240629961398366614520317821471060110065685248254.
+\]
+The only largest families are the individual residues $A_9$ and $A_{10}$
+modulo 28. The competing family can be any set of labelled words.
+\end{theorem}
+
+Let $w_s=[z^s](1+z+z^2+z^3)^9$. For a digit type $t$ write $r(t)$ for
+its rank, $N(t)$ for its multinomial coefficient, and $\bar t$ for digit
+reflection. The integer certificate supplies positive rational numbers
+$\mu(z)=\mu(\bar z)$ for all types of exteriors of size 72. Give every
+choice of nine active coordinates with a particular exterior of type $z$
+total mass
+\[
+ \frac{\mu(z)}{2\binom{81}{9}}
+ \big(w_{(9-r(z))\bmod28}+w_{(10-r(z))\bmod28}\big).
+\]
+Within the fibre use a full path that is uniform on each local rank and
+has positive probability on every labelled path. The normalized matching
+construction and its exact edge checks are the same as in Section~1.
+A word of type $t$ therefore receives coverage
+\[
+ C(t)=\frac1{2\binom{81}{9}}
+ \sum_{\substack{u\le t\\\sum_i u_i=9}}
+ \frac{\prod_i\binom{t_i}{u_i}}{w_{r(u)}}\,\mu(t-u)
+ \big(w_{(9-r(t-u))\bmod28}+w_{(10-r(t-u))\bmod28}\big).
+\]
+Indeed the product counts the choices of active positions of type $u$.
+
+The verifier clears the common denominators. It checks $C(t)>1$ for
+every type outside the two central residues, and $C(t)\le1$ on those
+residues. It then sends exactly $N(t)(1-C(t))$ units, after integer
+scaling, from each type in residue 9 to the corresponding demands in
+residue 10. An allowed edge either increases one digit by one or resets
+nine threes to zeros. Its endpoints are comparable at distance at most
+nine. Each type edge lifts to labelled two-vertex cliques by uniformly
+permuting its coordinates, distributing the mass uniformly on both
+types. The max-flow check accounts for every residual unit.
+
+The resulting cover has weight one on each word in $A_9$. Every full
+path and every added edge meets $A_9$ exactly once, so the total cost is
+$|A_9|$. A separated family meets each clique at most once. At equality
+every full path is hit because all have positive weight. The full-path
+rigidity theorem gives one rank residue, and the exact cyclic profile
+selects the two stated residues. Convolving the 28 phase sizes gives
+the integer in the theorem.
+The computation uses only the Python standard library. From the research
+notes directory run \texttt{python3 -B d3\_critical\_square.py}.

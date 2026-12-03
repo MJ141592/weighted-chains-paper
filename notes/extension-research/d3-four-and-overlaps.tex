@@ -1,0 +1,146 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,needspace}
+\usepackage[margin=25mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Central rank residues in the four-letter cube}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rank}{\rho}
+\newcommand{\E}{\mathbb E}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Central rank residues in the four-letter cube\par}
+\vspace{4pt}
+{\large Separation four, overlapping faces, and the square $(81,9)$\par}
+\end{center}
+In $P_n=\{0,1,2,3\}^n$ with the coordinatewise order, let $\rank(x)=\sum_i x_i$.
+A family is $k$-separated if its distinct comparable words differ on more
+than $k$ coordinates. Put $A_r=\{x:\rank(x)\equiv r\pmod{3k+1}\}$,
+$c=\lfloor3n/2\rfloor$ and $h=\lceil3n/2\rceil$.
+Dillies, Johnson and Kowalska~\cite{paper} ask whether $A_c,A_h$ are exactly
+the largest families. We prove this in two ranges and at the square $(81,9)$, with no symmetry
+assumption on the competing family.
+\begin{theorem}\label{four}
+When $k=4$ the largest families are precisely $A_c$ and $A_h$ in every
+dimension $n\ge4$.
+\end{theorem}
+Section~\ref{sec:faces} proves the same assertion for every $2\le k\le n\le2k+4$.
+Section~\ref{sec:nine} proves the unrestricted result at $(n,k)=(81,9)$. A proof or a counterexample for unrestricted parameters remains open.
+
+\section{All dimensions at separation four}
+A full path increases four active coordinates from zero to three by unit
+steps, fixing the others. It has 13 vertices, one in each residue. Every
+separated family meets it at most once. A block of $b$ coordinates is
+called normalized here if a probability distribution on full paths
+assigns strictly positive mass to every labelled full path and each word
+of residue $i$ is visited with probability $1/p^b_i$, where $p^b_i$ is
+the number of words in that residue. For $b<4$ use saturated maximal
+chains from bottom to top, uniform within every rank they meet.
+Dimension zero is a singleton. Ordinary rank-uniform chains with full
+support for $1\le b\le4$ follow from normalized matching; the verifier also
+checks the strict one-coordinate coupling inequalities~\cite{blocks}.
+
+\paragraph{Exact finite certificates.}
+We certify normalized blocks at the following dimensions:
+\[
+ 14,17,18,21,25,30,35,40,45,50,55,60,65,68,69,70,71,72 .
+\]
+The type $t$ records the four digit multiplicities; put
+$N(t)=b!/\prod_i t_i!$ for a type of $b$ letters.
+There are 462 paths of active types on four coordinates. Write $z$ for
+the outside type and $P$ for one such path. The integer verifier
+constructs positive path weights $W(z,P)$ with total $D$ satisfying
+\[
+ p^b_{\rank(t)}\sum_{z,P:\ t\in z+P}W(z,P)=D N(t)
+ \qquad\hbox{for every type }t,
+\]
+where a rank subscript is read modulo 13. Choose $(z,P)$ with probability
+$W(z,P)/D$, then a uniformly random labelled realization. Permutations
+act transitively within a word type, and the displayed identity gives its
+required marginal. Every labelled full path has positive probability.
+
+The file \texttt{d3-four-blocks.json.gz} stores integer seeds. A common
+positive reserve on all 462 traces is supplemented on 19 traces by products
+of type factors. First adjust one path at each possible starting rank in
+increasing order to match the rank incidence totals. Two traces differing at
+just one vertex can then transfer mass between two types of the same rank
+without changing any other rank. Such transfers along a spanning tree match
+the remaining type totals. The verifier checks positive final weights,
+recounts every type incidence and sums the final weights independently.
+Only the integers in these final identities are needed for the proof.
+
+\paragraph{Dimensions through 140.}
+The capped-path theorem~\cite{capped} covers $4\le n\le10$.
+For $n=11,12,13$ the positive fibre covers checked by
+\texttt{d3\_first\_diagonal.py} give maxima $441760$, $1712084$ and
+$6568640$, respectively. On any equality family all positively weighted
+full paths must be hit. Swapping adjacent increments shows membership is
+constant on each rank. Sliding the rank window by one forces a single
+residue, with the cyclic peak comparison giving $c$ or $h$~\cite{blocks}.
+Every remaining $n\le140$ is $a+b$ with both blocks normalized and
+$b\ge\max(a,4)$. Take independent normalized paths. Selected cells
+on their grid form a partial matching, with at most one cell per row
+and per column. Give cell $(i,j)$ weight $p_i^a p_j^b$. Expected
+selected weight counts the family exactly. Rearrangement bounds it by
+the scalar product of the sorted profiles, which is $p^n_c$; the verifier
+checks this identity for the chosen split in every dimension.
+
+At equality no row can be unused, since the second path has 13 columns
+of positive weight. An unused row and an unused column would allow a
+strict increase before applying rearrangement. Consequently every full
+path on the second block, with any particular first-block word, hits the
+family. Positivity and a permutation of the split give this for every
+full path in the cube. The same swap and sliding argument classifies equality.
+
+\paragraph{The infinite range.}
+The smallest and largest phase sizes in dimension 68 are respectively
+\[
+\begin{split}
+ m&=6700497509763480981616786411896459386285,\\
+ L&=6701406028141442785578538403987083938734 .
+\end{split}
+\]
+Multiply the normalized path weights by $m$. Every word then has coverage
+between $m/L\ge7349/7350$ and one. Let $s=\lfloor(n-5)/68\rfloor$.
+The disjoint-block contraction and stability theorem~\cite{blocks} gives
+both the maximum and uniqueness if $4^9(n-4)(1/7350)^s<1$.
+For $n\ge141$ one has $s\ge2$ and $n-4\le68(s+1)$.
+At $s=2$ the comparison is $4^9\cdot204<7350^2$, and the ratio decreases
+at every later step. This proves Theorem~\ref{four}.
+
+\paragraph{Verification.}
+From the research notes directory, run \texttt{python3 -B d3\_separation\_four.py}
+with the package \texttt{python-flint} installed. Lean proves the implication from
+a dimension-68 fractional block to the theorem for all $n\ge141$.
+The path masses and the finite splits are checked by the separate integer
+verifier. Numerical optimization was used to find the seeds.
+
+\input{d3-deep-faces.tex}
+\input{d3-additive-section.tex}
+\input{d3-critical-square.tex}
+\input{d3-square-fibre-obstruction.tex}
+\input{d3-window-section.tex}
+\input{d3-multirank-section.tex}
+\section*{Scope of the verification}
+The Lean development verifies the disjoint-block contraction, saturation of positively priced rows, the propagation
+of equality from full paths, the repeated face deficit, and explicit
+deficits in the terminal antichains of dimensions 10 and 11. It also verifies
+the sharp four-letter additive-fibre threshold $n\ge3k+1$, the single-rank exchange for
+$j\ne2$, and the truncated uniqueness theorem with $t=2s+1$.
+The theorems for the two parameter ranges and for $(81,9)$ combine written deductions with the exact
+integer and rational checks specified above. Their complete statements
+have not been derived end to end in Lean.
+\begin{thebibliography}{4}
+\bibitem{paper} Y. Dillies, M. Johnson and A. Kowalska,
+\emph{A Generalisation of Sperner's Theorem Using Weighted Chains},
+\href{https://arxiv.org/abs/2509.26493}{arXiv:2509.26493}.
+\bibitem{capped} \emph{Capped paths in the four-letter cube}, companion
+manuscript, \texttt{d3-capped-paths.tex}.
+\bibitem{blocks} \emph{Separation three and the square scale in the four-letter cube},
+companion manuscript, \texttt{d3-phase-blocks.tex}, and the block contraction
+in \emph{Path polynomials in the four-letter cube}, \texttt{d3-path-polynomials.tex}.
+\end{thebibliography}
+\end{document}

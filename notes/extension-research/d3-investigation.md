@@ -17,7 +17,13 @@ A^- = \{x: |x|\equiv \lfloor 3n/2\rfloor\pmod m\},\qquad
 A^+ = \{x: |x|\equiv \lceil 3n/2\rceil\pmod m\}.
 \]
 
-For all `k ≥ 2`, the central residue attains the unrestricted maximum for `2 ≤ n ≤ 2k+3`. Through `n = 2k+2`, the only maximizers are the two central residues. The proof uses two positive path expansions. Equality on slices fixing complementary digits forces a common choice of middle rank. On the third diagonal a paired slice pays for the surplus in a smaller binary family. A computable bound holds for every `n,k` and gives a limiting upper ratio below `1.0008` over all growing dimensions and below `1.00027` when `n/k² → 1`. The exact maximum for general parameters, including arbitrary squares, remains open.
+For every `2 ≤ k ≤ n ≤ 2k+4` the sharp maximum is the lower central residue size, and equality gives exactly the lower or upper central residue. At `k=4` this holds in every dimension. At `(n,k)=(81,9)` the maximum over all labelled families is `240629961398366614520317821471060110065685248254`. Its only equality cases are the separate residues 9 and 10 modulo 28. The unrestricted square sequence and the general conjecture remain open.
+[Proofs](../../output/pdf/d3-four-and-overlaps.pdf) · [Separation-four certificates](d3_separation_four.py) · [Overlapping face certificates](d3_deep_faces.py) · [Unrestricted square certificate](d3_critical_square.py)
+
+At every square `n = k²` with `k ≥ 3`, a normalized full-path cover with a weight depending only on the exterior rank cannot have optimal cost. At `(81,9)`, even arbitrary dependence on both the exterior rank and the number of odd exterior digits fails. A signed integer certificate gives a contradiction using the two central absolute layers and two further word types.
+[Exact separating functional](d3_parity_obstruction.py)
+
+The earlier Lean theorems prove both conclusions through `n=2k+2` and sharp cardinality on the third diagonal. Their finite upper bound for all `n,k` gives a limiting upper ratio below `1.0008` over all growing dimensions and below `1.00027` when `n/k² → 1`.
 [Proof and square-scale estimate](../../output/pdf/d3-capped-paths.pdf) ·
 [Lean equality theorem](../../WeightedChains/DThree/TwoDiagonals/Equality.lean) ·
 [Lean third diagonal](../../WeightedChains/DThree/ThirdDiagonal/End.lean) ·

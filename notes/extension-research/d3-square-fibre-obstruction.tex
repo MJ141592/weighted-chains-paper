@@ -1,0 +1,122 @@
+\section{An obstruction to rank-dependent fibre weights on every square}
+Let $n=k^2$, $k\ge3$, and $w_s=[z^s](1+z+z^2+z^3)^k$.
+Choose $k$ active coordinates and fix the exterior. Within each such fibre
+use a distribution on full paths uniform on each local rank. Suppose its
+total weight depends only on the absolute rank of the exterior.
+
+\textbf{Theorem.} No overcover of this form has cost equal to the largest
+rank residue. For odd $k$ even signed weights cannot give coverage one
+to both central absolute layers. In particular, this obstruction applies
+at $(n,k)=(81,9)$.
+
+Absorb the number of coordinate sets into the weights $L_h$. For a word
+$x$ of absolute rank $r$, choose a uniform $k$-subset $I$ and write
+$S=\sum_{i\in I}x_i$. Its coverage is
+$\mathbb E[L_{r-S}/w_S]$. Every full path hits each rank residue exactly
+once, so optimal cost and coverage at least one require coverage precisely
+one at every member of every largest residue.
+
+\paragraph{Rigidity of the one-layer equations.}
+For arbitrary $n>2k$ and $4k\le r\le3n-4k$, if $\mathbb E f(S)$ is
+constant over all words of rank $r$, then $f(s)=a+bs$ for $0\le s\le3k$.
+Indeed set
+\[
+ P_x(z)=[u^k]\prod_i(1+u z^{x_i}).
+\]
+Differences of the $P_x$ have a double zero at $1$: their values there
+are $\binom nk$ and their derivatives there are
+$\binom{n-1}{k-1}r$. We show that the differences span the space of
+all polynomials of degree at most $3k$ with this double zero.
+Take $\ell$ disjoint switches, $1\le\ell\le k$.
+For $a$ of them choose either $(1,3)$ or $(2,2)$; for the others choose
+either $(0,2)$ or $(1,1)$. The $n-2\ell$ remaining digits form a
+word $y$ of rank $r-2\ell-2a$. Such a word exists for every
+$0\le a\le\ell$ by the bounds on $r$. Taking an alternating sum
+of these $2^\ell$ choices yields
+\[
+ (1-z)^{2\ell} z^a Q_y(z),\qquad
+ Q_y(z)=[u^{k-\ell}]\prod_i(1+u z^{y_i}).
+\]
+At $\ell=k$ this gives $(1-z)^{2k}z^a$ for $0\le a\le k$, spanning
+all multiples of $(1-z)^{2k}$ of degree at most $3k$.
+For $\ell<k$ use $a=0,1$. Both factors $z^aQ_y$ have the same positive
+value $\binom{n-2\ell}{k-\ell}$ at one. Their logarithmic derivatives at one are
+\[
+ a+\frac{k-\ell}{n-2\ell}(r-2\ell-2a).
+\]
+These differ by $(n-2k)/(n-2\ell)>0$. Thus the two polynomials give
+independent coefficients at orders $2\ell,2\ell+1$ modulo
+$(1-z)^{2\ell+2}$. Descending induction proves the span claim.
+The two linear functionals given by value and derivative at one have
+coefficient vectors $(1)_s$ and $(s)_s$. Their span is therefore exactly
+the space of functions $f$ with constant expectation.
+
+\paragraph{Odd squares.}
+Put $r=\lfloor3n/2\rfloor$. The layers $r,r+1$ both satisfy the
+rigidity hypothesis, and belong to the tied largest residues. Thus
+$L_{r-s}=w_s(A+Bs)$ and
+$L_{r+1-s}=w_s(C+Ds)$. The overlap gives
+\[
+ w_s(A+Bs)=w_{s+1}(C+D(s+1)),\qquad 0\le s<3k.
+\]
+For $s=0,1,2$ the ratio $w_{s+1}/w_s=(k+s)/(s+1)$. Hence
+$(s+1)(A+Bs)=(k+s)(C+D(s+1))$ is a quadratic identity, giving
+$D=B$, $C=0$, $A=kB$. At $s=3$ the ratio deviates:
+$w_4=\binom{k+3}{4}-k$. The overlap then forces $4kB=0$, making
+the central coverage zero.
+
+\paragraph{Even squares.}
+Here $k\ge4$. Put $r=3n/2$ and average the proposed cover with its digit
+reflection, which preserves the normalized fibre class and the central
+residue. Rigidity gives $L_{r-s}=w_s(A+Bs)$.
+Reflection sends $s$ to $3k-s$, so $B=0$ and unit coverage gives $A=1$.
+Consider a word of rank $r+1$ with $a=n/2+1$ twos and $a-2$ ones.
+Its local rank is $s=k+j$, with
+$H_j=\binom{a}{j}\binom{a-2}{k-j}/\binom nk$ the probability of $j$ twos.
+Its coverage is $\sum_{j=0}^k H_j w_{k+j-1}/w_{k+j}$, using only
+the already determined weights. Extend $H$ by $H_{k+1}=0$. Pair $j$
+with $k+1-j$ for $0\le j\le k/2$. By rank symmetry the paired contribution to coverage
+minus one equals
+\[
+ (w_s-w_{s-1})\left(\frac{H_{k+1-j}}{w_{s-1}}-\frac{H_j}{w_s}\right).
+\]
+The rank sizes are unimodal. In addition, writing $v_i=[z^i](1+z+z^2+z^3)^{k-1}$,
+differentiation gives
+\[
+ (3k+1-s)w_{s-1}-sw_s=2k(v_{s-1}-v_{s-3})\ge0
+ \quad(s\le(3k+1)/2),
+\]
+where the sign follows from symmetry and unimodality of $v$. For
+$1\le j\le k/2$,
+\[
+ \frac{H_{k+1-j}}{H_j}
+ =\frac{j(a-j)}{(k+1-j)(a-k+j-1)}
+ <\frac{k+j}{2k+1-j}\le\frac{w_{s-1}}{w_s}.
+\]
+The numerator of the cross-multiplied strict difference factors as
+$(k+1-2j)[k(n/2-k)-j(k+1-j)]>0$ since $n=k^2$, $k\ge4$.
+The ratio at $j=0$ is zero. Every paired contribution is nonpositive,
+and the one at $j=0$ is strictly negative because $w_k>w_{k-1}$.
+For the latter strict inequality, in the recurrence
+$w_k-w_{k-1}=v_k-v_{k-4}$ strict unimodality below the middle of
+the four-letter cube suffices; it also follows by iterating the same
+coefficient recurrence. The word has coverage less than one.
+
+\paragraph{Adding the exterior odd-digit count.}
+At $(n,k)=(81,9)$ the obstruction persists even when the nonnegative
+fibre weight $L_{h,a}$ depends arbitrarily on both exterior rank $h$
+and exterior odd-digit count $a$. Write $o(t)=t_1+t_3$ and
+$w_s=[z^s](1+z+z^2+z^3)^9$. The normalized-chain coverage of a word
+of type $t$ is $C_t=\sum_{h,a}D_{t,h,a} L_{h,a}/\binom{81}{9}$,
+where $D_{t,h,a}$ sums $\prod_i\binom{t_i}{u_i}/w_{\rank(u)}$ over
+active types $u$ of size nine with
+$(\rank(t-u),o(t-u))=(h,a)$. The file
+\texttt{d3-parity-obstruction-81.json.gz} gives 371 integer multipliers
+$y_t$ with $\sum_t y_t=-1{,}099{,}511{,}624{,}385$ and
+$\sum_t y_t D_{t,h,a}\ge0$ for every column. All supported types have
+rank 121 or 122 except $(0,42,39,0)$ and $(0,39,42,0)$, which have
+negative multipliers. A sharp cover has $C_t=1$ on both central layers
+and $C_t\ge1$ on both exceptions. Hence
+$0\le\sum_t y_t C_t\le\sum_t y_t<0$, a contradiction.
+The standard-library verifier \texttt{d3\_parity\_obstruction.py}
+checks the signs and every column after clearing the local rank denominators.

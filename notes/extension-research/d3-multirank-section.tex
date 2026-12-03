@@ -1,0 +1,141 @@
+\section{Exchanges of several ranks}
+Write $M=3k+1$ and $h=\lceil3n/2\rceil$. Fix $r\ge0$ with $R=r+M\le h$.
+A family $A$ contains $L_r$ and $L_R$. A competitor $B$ is $k$-separated.
+All deletions from $A$ are allowed. We write $a,b,c,d$ for the digit counts
+of a word, $e=a-d$ and $u=b+d$. At rank $p$ one has
+\[
+       2u-n=3n-2p-4e.
+\]
+A nonempty set $X$ of insertions at a single rank $p=r+j$ with
+$1\le j\le k$ forces strictly more than $|X|$ deletions from
+$L_r\cup L_R$.
+
+Here is a stronger statement for several ranks in the same gap.
+Let $J\subseteq[1,k]$ consist of integers in one congruence class modulo
+three. Put $s_j=M-j=3t_j+b_0$, with $0\le b_0\le2$ independent of $j$.
+Suppose $t_j+b_0\le k$ for every $j\in J$ (this excludes just $j=2$).
+For any integer threshold $T$ such that
+\[
+  T\ge\max_{j\in J}t_j,\qquad 2(r+j)+4T+j<3n\quad(j\in J),
+\]
+every nonempty set $X\subseteq B\cap\bigcup_{j\in J} L_{r+j}$ forces
+strictly more than $|X|$ deletions from the bounding layers. In the
+single-rank case take $T=t_j$: since $2R\le3n+1$, it suffices that
+$j<2t_j+2b_0-1$, which follows from $1\le j\le k$ and $k\ge2$
+(for $k=2$ only $j=1$ needs this argument).
+
+Split $X$ at $e>T$. Its words form an antichain, since their ranks
+span less than $k$. For the part above the threshold, fix the positions and
+values of every interior digit ($1$ or $2$). The other digits form a Boolean
+cube of dimension $a+d$, whose ones represent threes. In this fibre a word
+at rank $r+j$ can go up $t_j$ Boolean steps to ambient rank $R-b_0$.
+The target Boolean rank $d+t_j$ is constant throughout the fibre.
+Its size is strictly greater than the input rank size, because
+$a-d>T\ge t_j>0$.
+A uniformly random maximal Boolean chain contains each word of a given rank
+with probability equal to the reciprocal of that rank size. It encounters
+at most one insertion. If it encounters one, it passes through its
+upper shadow in the common target rank. Thus the upper shadow in any
+nonempty fibre is strictly larger than the contributing set from that
+fibre. Sum over all fibres. Lift the resulting set another $b_0$ unit
+ranks to $R$ on symmetric chains of the four-letter cube. This is an
+injection: all sources have the same rank, and each chain through a
+source reaches $R\le h$ (if $b_0=0$ take the identity). Each image
+dominates its original source at Hamming distance at most $t_j+b_0\le k$.
+
+For the other part fix all high bits of the digits written as $2v_i+u_i$.
+The low bits form a Boolean cube, in which the move to ambient rank $r$
+drops exactly $j$ bits. From $e\le T$ the displayed identity gives
+$2u-n>j$, so the target rank has strictly larger size than each source
+rank. The same random-chain comparison, now downwards, gives strict
+expansion into $L_r$. The two shadows are disjoint and each consists of
+forbidden neighbours of insertions.
+
+\paragraph{The two-unit displacement.}
+For $j=2$ the upward rank gain is $3k-1$. Put $H=a+b-c-d$, $Z=a+b$.
+Then $2e+H=3n-2p\ge6k-3$. When $e\le k-1$, lower two odd digits as above.
+First suppose $k\ge3$. For $e\ge k$ change $k-1$ zeros to threes and
+increase one other digit by two. Each source has
+$\binom a{k-1}(Z-k+1)$ distinct targets. If a target has counts
+$(a',b',c',d')$, it has exactly
+$\binom{d'}{k-1}(c'+d'-k+1)$ possible reverse moves. This is at most
+$\binom{d+k}{k-1}(Z-H+1)$ for each of its actual sources.
+When $H>k$ the forward degree is strictly larger immediately. Otherwise
+$e\ge2k$ by $2e+H\ge6k-3$, integrality and $k\ge3$.
+The ratio of the binomial factors is at least
+$1+(k-1)(e-k)/(d+k)$, by bounding all $k-1$ factors below by
+$1+(e-k)/(d+k)$. Also $Z-k+1>d+k$ and
+\[
+ (k-1)(e-k)-(k-H)
+ \ge(k-3)e-k^2+6k-3\ge k^2-3>0.
+\]
+These give the strict degree comparison here too. Distribute one unit of mass
+uniformly among a source's neighbours. At each target the received mass is
+strictly less than one, proving strict expansion. Its rank is $R$.
+
+For $k=2$ split off the words with $H\le-2$ and $e\ge k$. Lower one high
+bit on these words, with strictly more possible forward than reverse moves.
+Their images in $L_r$ have $e'=e+1\ge3k+1$, whereas the earlier images from
+two odd-bit lowerings have $e'\le k+1$. For the remaining words with $e\ge k$
+use the preceding upward move. If $-1\le H\le k$, the same rank inequality
+gives $e\ge2k$ and $e+H\ge3k-2\ge2k$. Hence $e-k\ge k-H$ and
+$(e-k)(Z-k+1)>(k-H)(d+k)$. The binomial ratio is at least $a/(d+k)$.
+This proves strict expansion for all cases of the single-rank claim.
+
+\paragraph{Simultaneous changes on adjacent gaps.}
+Let $r_1,\ldots,r_m$ be consecutive lower endpoints in one residue, with
+$r_{i+1}=r_i+M$, $r_m+M\le h$ and $4r_m+7k<3n$. Allow in each gap any
+subset of offsets $1\le j\le k$, all in a single class modulo three for
+that gap, with $j=2$ omitted. Some gaps may have no insertions. Assume
+$A$ contains each bounding layer and all new words of $B$ belong to the
+specified ranks. If $B\setminus A$ is nonempty then $|B|<|A|$.
+Take $T_i=k+3k(m-i)$. The threshold hypothesis holds because
+\[
+ 2(r_i+j)+4T_i+j\le2r_m+7k+(6k-2)(m-i)
+ \le4r_m+7k<3n .
+\]
+An upward image changes $e$ by at worst $-2t_j-b_0\ge-2k$ and hence has
+$e'>T_i-2k$. A downward image from the next gap has
+$e'\le T_{i+1}+k=T_i-2k$. Thus no two gaps charge the same deletion.
+Sum their strict expansion, and apply reflection for the upper half.
+Disjoint lower and upper blocks can be used together as long as their
+bounding ranks are disjoint. For $k\ge3$, a gap may alternatively have
+the single offset $j=2$: the compound upward moves lower $e$ by
+$2k-1$, and their proof works for all $e>T_i$.
+
+\section{Uniqueness from moments on truncated cubes}
+Let $R\ge0$, $k\ge1$, $M=3k+1$, and put
+\[
+ A=\{x:\rho(x)\le R,\ \rho(x)\equiv R\pmod M\},\qquad
+ s=\lfloor R/M\rfloor,\qquad t=2s+1 .
+\]
+Suppose $t\le n$, $2R\le3(n-t)$ and $R\le n-t+k+1$.
+Then $A$ is the unique largest separated family in the truncation
+$\rho\le R$. The earlier truncation theorem gives its cardinality
+under the weaker hypotheses $2R\le3n$, $R\le n+k+1$.
+
+Indeed let $B$ attain equality. Fix any $t$ named coordinates.
+For every assignment to them of sum $q\le R$ the remaining slice is
+bounded by the cardinality of the truncated residue with top rank
+$R-q$ in dimension $n-t$. This follows from
+$2(R-q)\le3(n-t)$ and $R-q\le n-t+k+1$. That cardinality equals
+the number of words of $A$ on the slice. If $q>R$, both slices are empty.
+The inequalities over all assignments add to equality, so each is an
+equality. This is true for every choice of the named coordinates.
+Summing over extra digits gives the same equality on any cylinder
+specifying at most $t$ coordinates. Hence the sum over $A$ of any
+function depending on at most $t$ coordinates equals its sum over $B$.
+
+For the real polynomial
+\[
+  P(z)=(R-z)\prod_{i=1}^{s}\big(z-(R-iM)\big)^2
+\]
+the sum of $P(\rho(x))$ agrees on $A$ and $B$. To see this expand the
+powers of $\rho(x)=\sum_jx_j$: every monomial in the coordinate digits
+depends on at most $\deg P=t$ coordinates. The polynomial is nonnegative
+on $[0,R]$, vanishes on every rank of $A$, and is strictly positive
+at each remaining integer in that interval. Equality of the sums forces
+$B\subseteq A$, and their equal cardinalities give $B=A$.
+When $R$ is a multiple of $M$ and $s\ge1$, one may replace the squared
+factor at zero by $z$, lowering the required number of named
+coordinates to $t=2s$.

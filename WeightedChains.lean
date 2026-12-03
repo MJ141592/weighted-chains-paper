@@ -121,6 +121,21 @@ import WeightedChains.DThree.ThirdDiagonal.Spine
 import WeightedChains.DThree.ThirdDiagonal.Shapes
 import WeightedChains.DThree.ThirdDiagonal.Charge
 import WeightedChains.DThree.ThirdDiagonal.End
+import WeightedChains.DThree.BlockThreshold
+import WeightedChains.DThree.AdditivePeriods
+import WeightedChains.DThree.AdditiveFibres
+import WeightedChains.DThree.BitPatternFibres
+import WeightedChains.DThree.MultiExchange
+import WeightedChains.DThree.Truncated.Moments
+import WeightedChains.DThree.DeepFaces.Deficit
+import WeightedChains.DThree.DeepFaces.Terminal
+import WeightedChains.DThree.DeepFaces.Witnesses
+import WeightedChains.DThree.DeepFaces.Planting
+import WeightedChains.DThree.DeepFaces.Marked
+import WeightedChains.DThree.DeepFaces.Endpoint
+import WeightedChains.DThree.DeepFaces.Average
+import WeightedChains.DThree.DeepFaces.EndpointCost
+import WeightedChains.DThree.DeepFaces.ThirdEndpoints
 
 /-!
 # Weighted chains

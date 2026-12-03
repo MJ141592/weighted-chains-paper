@@ -10,14 +10,11 @@ namespace WeightedChains.DThree.PhaseBlocks
 open WeightedChains.Cube WeightedChains.DThree.Eventual Finset
 noncomputable section
 
-/-- The average of the path inequalities. The equality statement keeps track
-of every path with positive probability, including different labelled paths. -/
-theorem cover_inequality {n k : ℕ} (p : Finset (Word n) → ℝ)
-    (pos : ∀ T, 0 ≤ p T) (unit : ∑ T, p T = 1)
-    (good : ∀ T, 0 < p T → Test k T)
-    (B : Finset (Word n)) (sep : KSeparated (B : Set (Word n)) k) :
-    (∑ x ∈ B, ∑ T : Finset (Word n), if x ∈ T then p T else 0) ≤ 1 ∧
-    ((∑ x ∈ B, ∑ T : Finset (Word n), if x ∈ T then p T else 0) = 1 →
+/-- Weighted double counting for a cover by cliques of any sizes. -/
+theorem incidence_bound {n : ℕ} (p : Finset (Word n) → ℝ) (pos : ∀ T, 0 ≤ p T)
+    (B : Finset (Word n)) (hits : ∀ T, 0 < p T → (T.filter (· ∈ B)).card ≤ 1) :
+    (∑ x ∈ B, ∑ T : Finset (Word n), if x ∈ T then p T else 0) ≤ ∑ T, p T ∧
+    ((∑ x ∈ B, ∑ T : Finset (Word n), if x ∈ T then p T else 0) = ∑ T, p T →
       ∀ T, 0 < p T → (T.filter (· ∈ B)).card = 1) := by
   classical
   have exchange : (∑ x ∈ B, ∑ T : Finset (Word n), if x ∈ T then p T else 0) =
@@ -33,25 +30,37 @@ theorem cover_inequality {n k : ℕ} (p : Finset (Word n) → ℝ)
       p T * ((T.filter (· ∈ B)).card : ℝ) ≤ p T := by
     rcases (pos T).eq_or_lt with h | h
     · simp [← h]
-    have hn := (good T h).card_separated sep
+    have hn := hits T h
     have hr : ((T.filter (· ∈ B)).card : ℝ) ≤ 1 := by exact_mod_cast hn
     exact (mul_le_mul_of_nonneg_left hr h.le).trans_eq (mul_one _)
-  rw [exchange, ← unit]
+  rw [exchange]
   refine ⟨sum_le_sum le, fun eq T hp ↦ ?_⟩
   have h := (sum_eq_sum_iff_of_le le).mp eq T (mem_univ _)
   have hv : ((T.filter (· ∈ B)).card : ℝ) = 1 := by nlinarith
   exact_mod_cast hv
 
-/-- If both coordinate sections satisfy a weighted packing bound, any feasible
-pair of assignment prices gives a bound on the original labelled family. -/
-theorem two_block_bound {a b n k : ℕ} (split : Blocks a b n)
+/-- The average of the path inequalities. The equality statement keeps track
+of every path with positive probability, including different labelled paths. -/
+theorem cover_inequality {n k : ℕ} (p : Finset (Word n) → ℝ)
+    (pos : ∀ T, 0 ≤ p T) (unit : ∑ T, p T = 1)
+    (good : ∀ T, 0 < p T → Test k T)
+    (B : Finset (Word n)) (sep : KSeparated (B : Set (Word n)) k) :
+    (∑ x ∈ B, ∑ T : Finset (Word n), if x ∈ T then p T else 0) ≤ 1 ∧
+    ((∑ x ∈ B, ∑ T : Finset (Word n), if x ∈ T then p T else 0) = 1 →
+      ∀ T, 0 < p T → (T.filter (· ∈ B)).card = 1) := by
+  simpa only [unit] using incidence_bound p pos B (fun T h ↦ (good T h).card_separated sep)
+
+/-- Equality in the assignment bound saturates every row of positive price. -/
+theorem two_block_with_rows {a b n k : ℕ} (split : Blocks a b n)
     (B : Finset (Word n)) (sep : KSeparated (B : Set (Word n)) k)
     (f : Word a → ℝ) (g : Word b → ℝ)
     (left : ∀ S : Finset (Word a), KSeparated (S : Set (Word a)) k → ∑ x ∈ S, f x ≤ 1)
     (right : ∀ S : Finset (Word b), KSeparated (S : Set (Word b)) k → ∑ y ∈ S, g y ≤ 1)
     (u : Word a → ℝ) (v : Word b → ℝ) (hu : ∀ x, 0 ≤ u x) (hv : ∀ y, 0 ≤ v y)
     (price : ∀ x y, 1 ≤ u x * g y + v y * f x) :
-    (B.card : ℝ) ≤ ∑ x, u x + ∑ y, v y := by
+    (B.card : ℝ) ≤ ∑ x, u x + ∑ y, v y ∧
+      ((B.card : ℝ) = ∑ x, u x + ∑ y, v y → ∀ x, 0 < u x →
+        ∑ y ∈ univ.filter (fun y ↦ split.equiv (x,y) ∈ B), g y = 1) := by
   classical
   let S (x : Word a) := univ.filter (fun y : Word b ↦ split.equiv (x,y) ∈ B)
   let T (y : Word b) := univ.filter (fun x : Word a ↦ split.equiv (x,y) ∈ B)
@@ -70,18 +79,39 @@ theorem two_block_bound {a b n k : ℕ} (split : Blocks a b n)
       simpa using (sum_mark univ (p := (· ∈ B))).symm
     rw [h, split.sum_eq]
     simp [S,mark]
-  rw [count]
-  calc
-    _ ≤ ∑ x, ∑ y ∈ S x, (u x * g y + v y * f x) :=
-      sum_le_sum fun x _ ↦ sum_le_sum fun y _ ↦ price x y
-    _ = (∑ x, u x * ∑ y ∈ S x, g y) + ∑ y, v y * ∑ x ∈ T y, f x := by
-      simp only [sum_add_distrib,mul_sum]
-      congr 1
-      simp only [S,T,sum_filter]
-      rw [sum_comm]
-    _ ≤ _ := add_le_add (sum_le_sum fun x _ ↦
-      (mul_le_mul_of_nonneg_left (row x) (hu x)).trans_eq (mul_one _))
-      (sum_le_sum fun y _ ↦ (mul_le_mul_of_nonneg_left (col y) (hv y)).trans_eq (mul_one _))
+  have cost : (B.card : ℝ) ≤
+      (∑ x, u x * ∑ y ∈ S x, g y) + ∑ y, v y * ∑ x ∈ T y, f x := by
+    rw [count]
+    calc
+      _ ≤ ∑ x, ∑ y ∈ S x, (u x * g y + v y * f x) :=
+        sum_le_sum fun x _ ↦ sum_le_sum fun y _ ↦ price x y
+      _ = (∑ x, u x * ∑ y ∈ S x, g y) + ∑ y, v y * ∑ x ∈ T y, f x := by
+        simp only [sum_add_distrib,mul_sum]
+        congr 1
+        simp only [S,T,sum_filter]
+        rw [sum_comm]
+  have hr (x) (_ : x ∈ univ) : u x * ∑ y ∈ S x, g y ≤ u x :=
+    (mul_le_mul_of_nonneg_left (row x) (hu x)).trans_eq (mul_one _)
+  have hc : (∑ y, v y * ∑ x ∈ T y, f x) ≤ ∑ y, v y :=
+    sum_le_sum fun y _ ↦ (mul_le_mul_of_nonneg_left (col y) (hv y)).trans_eq (mul_one _)
+  refine ⟨cost.trans (add_le_add (sum_le_sum hr) hc),fun eq x hx ↦ ?_⟩
+  have same : (∑ x, u x * ∑ y ∈ S x, g y) = ∑ x, u x := by
+    linarith [sum_le_sum hr]
+  have hit := (sum_eq_sum_iff_of_le hr).mp same x (mem_univ _)
+  change ∑ y ∈ S x, g y = 1
+  exact (mul_left_cancel₀ hx.ne' (hit.trans (mul_one _).symm))
+
+/-- If both coordinate sections satisfy a weighted packing bound, any feasible
+pair of assignment prices gives a bound on the original labelled family. -/
+theorem two_block_bound {a b n k : ℕ} (split : Blocks a b n)
+    (B : Finset (Word n)) (sep : KSeparated (B : Set (Word n)) k)
+    (f : Word a → ℝ) (g : Word b → ℝ)
+    (left : ∀ S : Finset (Word a), KSeparated (S : Set (Word a)) k → ∑ x ∈ S, f x ≤ 1)
+    (right : ∀ S : Finset (Word b), KSeparated (S : Set (Word b)) k → ∑ y ∈ S, g y ≤ 1)
+    (u : Word a → ℝ) (v : Word b → ℝ) (hu : ∀ x, 0 ≤ u x) (hv : ∀ y, 0 ≤ v y)
+    (price : ∀ x y, 1 ≤ u x * g y + v y * f x) :
+    (B.card : ℝ) ≤ ∑ x, u x + ∑ y, v y := by
+  exact (two_block_with_rows split B sep f g left right u v hu hv price).1
 
 /-- Assignment prices for two rank profiles listed in increasing order. -/
 private def rowPrice (p q : ℕ → ℝ) : ℕ → ℝ
@@ -145,6 +175,58 @@ private theorem sum_prices {α : Type*} [Fintype α] {m : ℕ}
 /-- The two-block rearrangement bound on actual labelled families. The class
  sizes may vanish. The maps to indices list the two profiles in a common
  increasing order. Uniform path marginals supply the two section hypotheses. -/
+theorem ordered_block_with_rows {a b n k m : ℕ} (split : Blocks a b n)
+    (B : Finset (Word n)) (sep : KSeparated (B : Set (Word n)) k)
+    (iA : Word a → Fin m) (iB : Word b → Fin m) (p q : ℕ → ℝ)
+    (hp : Monotone p) (hq : Monotone q) (p₀ : ∀ i, 0 ≤ p i) (q₀ : ∀ i, 0 ≤ q i)
+    (countA : ∀ i : Fin m, ((univ.filter (iA · = i)).card : ℝ) = p i)
+    (countB : ∀ i : Fin m, ((univ.filter (iB · = i)).card : ℝ) = q i)
+    (left : ∀ S : Finset (Word a), KSeparated (S : Set (Word a)) k →
+      ∑ x ∈ S, 1 / p (iA x) ≤ 1)
+    (right : ∀ S : Finset (Word b), KSeparated (S : Set (Word b)) k →
+      ∑ y ∈ S, 1 / q (iB y) ≤ 1) :
+    (B.card : ℝ) ≤ ∑ i : Fin m, p i * q i ∧
+      (0 < q 0 → (B.card : ℝ) = ∑ i : Fin m, p i * q i → ∀ x,
+        ∑ y ∈ univ.filter (fun y ↦ split.equiv (x,y) ∈ B), 1 / q (iB y) = 1) := by
+  classical
+  obtain ⟨nonneg,diag,prices⟩ := price_properties hp hq p₀ q₀
+  have positive {α : Type} [Fintype α] (idx : α → Fin m) (r : ℕ → ℝ)
+      (counts : ∀ i : Fin m, ((univ.filter (idx · = i)).card : ℝ) = r i)
+      (x : α) : 0 < r (idx x) := by
+    rw [← counts]
+    exact_mod_cast card_pos.mpr ⟨x,by simp⟩
+  have price : ∀ x y, 1 ≤ rowPrice p q (iA x) / p (iA x) * (1 / q (iB y)) +
+      columnPrice p q (iB y) / q (iB y) * (1 / p (iA x)) := by
+    intro x y
+    have hx := positive iA p countA x
+    have hy := positive iB q countB y
+    calc
+      (1:ℝ) ≤ (rowPrice p q (iA x) + columnPrice p q (iB y)) / (p (iA x) * q (iB y)) :=
+        (one_le_div₀ (mul_pos hx hy)).mpr (prices _ _)
+      _ = _ := by field_simp
+  obtain ⟨bound,rows⟩ := two_block_with_rows split B sep _ _ left right _ _
+    (fun x ↦ div_nonneg (nonneg _).1 (p₀ _)) (fun y ↦ div_nonneg (nonneg _).2 (q₀ _)) price
+  have dual : ((∑ x, rowPrice p q (iA x) / p (iA x)) + ∑ y, columnPrice p q (iB y) / q (iB y)) ≤
+      ∑ i : Fin m, p i * q i := by
+    calc
+      _ ≤ (∑ i : Fin m, rowPrice p q i) + ∑ i : Fin m, columnPrice p q i :=
+        add_le_add (sum_prices iA p _ (fun i ↦ (nonneg i).1) countA)
+          (sum_prices iB q _ (fun i ↦ (nonneg i).2) countB)
+      _ = _ := by simp only [← sum_add_distrib, diag]
+  refine ⟨bound.trans dual,fun hqpos exact_card x ↦ ?_⟩
+  have lower (i : ℕ) : p i*q 0 ≤ rowPrice p q i := by
+    induction i with
+    | zero => rfl
+    | succ i ih =>
+      simp only [rowPrice]
+      nlinarith [mul_nonneg (sub_nonneg.mpr (hp (Nat.le_succ i))) (sub_nonneg.mpr (hq (Nat.zero_le i)))]
+  have hp' := positive iA p countA x
+  exact rows (le_antisymm bound (dual.trans_eq exact_card.symm)) x
+    (div_pos ((mul_pos hp' hqpos).trans_le (lower _)) hp')
+
+/-- The two-block rearrangement bound on actual labelled families. The class
+ sizes may vanish. The maps to indices list the two profiles in a common
+ increasing order. Uniform path marginals supply the two section hypotheses. -/
 theorem ordered_block_bound {a b n k m : ℕ} (split : Blocks a b n)
     (B : Finset (Word n)) (sep : KSeparated (B : Set (Word n)) k)
     (iA : Word a → Fin m) (iB : Word b → Fin m) (p q : ℕ → ℝ)
@@ -156,28 +238,7 @@ theorem ordered_block_bound {a b n k m : ℕ} (split : Blocks a b n)
     (right : ∀ S : Finset (Word b), KSeparated (S : Set (Word b)) k →
       ∑ y ∈ S, 1 / q (iB y) ≤ 1) :
     (B.card : ℝ) ≤ ∑ i : Fin m, p i * q i := by
-  classical
-  obtain ⟨nonneg,diag,prices⟩ := price_properties hp hq p₀ q₀
-  have positive {α : Type} [Fintype α] (idx : α → Fin m) (r : ℕ → ℝ)
-      (counts : ∀ i : Fin m, ((univ.filter (idx · = i)).card : ℝ) = r i)
-      (x : α) : 0 < r (idx x) := by
-    rw [← counts]
-    exact_mod_cast card_pos.mpr ⟨x,by simp⟩
-  calc
-    _ ≤ (∑ x, rowPrice p q (iA x) / p (iA x)) + ∑ y, columnPrice p q (iB y) / q (iB y) := by
-      apply two_block_bound split B sep _ _ left right _ _
-        (fun x ↦ div_nonneg (nonneg _).1 (p₀ _)) (fun y ↦ div_nonneg (nonneg _).2 (q₀ _))
-      intro x y
-      have hx := positive iA p countA x
-      have hy := positive iB q countB y
-      calc
-        (1:ℝ) ≤ (rowPrice p q (iA x) + columnPrice p q (iB y)) / (p (iA x) * q (iB y)) :=
-          (one_le_div₀ (mul_pos hx hy)).mpr (prices _ _)
-        _ = _ := by field_simp
-    _ ≤ (∑ i : Fin m, rowPrice p q i) + ∑ i : Fin m, columnPrice p q i :=
-      add_le_add (sum_prices iA p _ (fun i ↦ (nonneg i).1) countA)
-        (sum_prices iB q _ (fun i ↦ (nonneg i).2) countB)
-    _ = _ := by simp only [← sum_add_distrib, diag]
+  exact (ordered_block_with_rows split B sep iA iB p q hp hq p₀ q₀ countA countB left right).1
 
 /-- When consecutive suffix columns choose distinct prefix ranks, the short
 cross-column comparisons force the reverse cyclic order. -/

@@ -1,0 +1,107 @@
+\section{Additive scores of individual digits}
+Let $G=\mathbb Z/(dk+1)$, and choose arbitrary functions
+$f_i:\{0,\ldots,d\}\to G$. For each $r\in G$ put
+$B_r=\{x:\sum_i f_i(x_i)=r\}$.
+If $k\ge2$, $n\ge(d+2)k$ and $B_r$ is nonempty and $k$-separated,
+then $B_r$ is exactly one ordinary rank residue.
+In particular this excludes coordinate-dependent additive counterexamples
+on every square $n=k^2$ of the four-letter cube for $k\ge5$.
+The assertion is formalized in \texttt{AdditiveFibres.eq\_rank\_fibre}.
+
+Choose $b\in B_r$ and subtract $f_i(b_i)$ from each score so that the target
+is zero. Fix a set $I$ of at most $k$ coordinates. For $T$ disjoint from
+$I$ let $S_T$ be the set of sums achievable on $T$.
+Choose $T$ of maximum cardinality subject to $|T|<|S_T|$; the empty set
+is admissible. Then $|T|\le dk$, and for every $j\notin I\cup T$ every
+translation by $f_j(a)$ preserves $S_T$. Indeed $S_T\subseteq S_{T+j}$
+as score zero is available, and strict growth would contradict maximality.
+There are at least $k$ coordinates outside $I\cup T$. Take a full path on
+$k$ of them, fixing the rest at $b$. Each of its scores $s$ preserves
+$S_T$ under translation by $s$, so both $s$ and $-s$ lie in $S_T$.
+Two path vertices of equal score could therefore be completed by the same
+assignment on $T$ to give a forbidden pair in $B_r$. The $dk+1$ distinct
+path scores fill $G$, proving $S_T=G$.
+
+Consequently every full path on any prescribed $k$ coordinates visits all
+colours: the complement can shift any repeated score to zero. Exchange two
+consecutive unit increments in different coordinates on such a path. The
+only vertex replaced must have the same colour after the exchange. By
+placing arbitrary increments in the two exchanged positions we see that
+all one-digit increments have the same value $g$. Thus the score is a
+constant plus $g$ times the ordinal rank. Since a full path visits all
+$dk+1$ colours, $g$ has order $dk+1$, which proves the assertion.
+
+\paragraph{Sharp threshold on four letters.}
+With $d=3$, the conclusion about every nonempty separated fibre already
+holds for $n\ge m=3k+1$. Lean proves this bound and the example below in
+\texttt{AdditiveFibres.eq\_rank\_fibre\_four} and
+\texttt{AdditiveFibres.exists\_nonrank\_fibre\_four}. For $1\le n<m$, take score zero at digit zero
+and one at the other three digits, with target zero. This gives a singleton;
+in the conjectural range $n>2k$ it is not a full rank residue.
+
+Again normalize the scores at a word in the fibre and write
+$A_i=f_i(\{0,1,2,3\})\ni0$. No coordinate can have a constant score.
+For a collection $J$ let $S=\sum_{i\in J}A_i$, and suppose $S\ne G$.
+Write $H$ for its stabilizer and $h=|H|$. In $G/H$ the stabilizer of
+$S/H$ is trivial. Each addend not contained in $H$ therefore grows
+the sumset in the quotient by at least one: if addition failed to
+grow a partial sum, a nonzero period would persist to the final sum.
+Consequently at most $m/h-2$ of the $A_i$, $i\in J$, extend outside $H$.
+
+At most $k+h-2$ coordinates can have their images in any proper
+subgroup $H$. Indeed greedily grow a reserve among those coordinates,
+stopping after at most $h-1$ strict increases. If $k$ coordinates remain,
+a full path on them has distinct scores by the same translation argument
+as above. Its $m$ scores lie in $H$, which is impossible.
+Apply these observations first with $J$ the complement of a single
+coordinate. If $h=1$, then $|J|\le m-2$ since no score is constant.
+If $h\ge2$, then $2\le h\le m/2$ and
+$|J|\le k+h+m/h-4\le k+m/2-2<m-1$.
+Both contradict $|J|\ge m-1$. Thus every single-coordinate complement
+supplies all colours; a repeated digit score would violate separation.
+All $A_i$ now have size four.
+
+For four-element images, a proper subgroup of order $h$ can contain
+at most $k+\lfloor(h-1)/2\rfloor-1$ coordinate images. In the greedy
+reserve proof, the first strict increase adds three elements. Any strict
+increase of just one element, from $U$ to $U+A_i$, forces the new
+stabilizer to have at least four elements. To see this, let $g$ be the
+one new point. For $0\ne a\in A_i$ we have $U+a\ne U$: otherwise both
+$U$ and $U+A_i$ have period $a$, whereas their cardinalities differ by
+one. Thus $g-a\in U$. Pick another nonzero $b\in A_i$, $b\ne a$.
+The point $g-b+a$ lies in $U+A_i$ and differs from $g$, so it is in
+$U$. Adding $b$ shows $g+a\in U+A_i$. Hence every $a\in A_i$ is a
+period of $U+A_i$, as asserted. Subsequent sumsets retain these periods,
+so each later strict increase adds at least four. There can be at most
+one increase of size one; after $s$ strict increases the sumset has
+size at least $1+2s$. This proves the claimed reserve bound.
+
+Now let $J$ be the complement of any $k$ coordinates. If $S\ne G$
+and $h=1$, every partial sum has trivial stabilizer. Thus each addition grows the sum by at least two, by the preceding one-point argument, giving $|S|\ge1+2|J|>m$. If $h=2$, no $A_i$ lies in
+$H$ and $|J|\le m/2-2$. Order three is impossible since $3\nmid m$.
+For $4\le h\le m/2$ the two bounds give
+\[
+ |J|\le k+\lfloor(h-1)/2\rfloor-1 +m/h-2
+       < k+h/2+m/h-3\le k+m/4-1.
+\]
+The last inequality follows from $(h-4)(2h-m)\le0$.
+Every case contradicts $|J|\ge m-k=2k+1$.
+Thus every $k$-coordinate complement realizes all colours, and the
+same full-path exchange proves rank rigidity.
+
+\paragraph{Phase shifts depending on the entire high-bit pattern.}
+Write each digit as $x_i=2v_i+u_i$ with $u_i,v_i\in\{0,1\}$ and
+let $F:\{0,1\}^n\to\mathbb Z/(3k+1)$ be arbitrary. Suppose $k\ge2$,
+$n\ge4k$, and that one fibre of $c(x)=\sum_i u_i+F(v)$ is separated.
+Then every fibre of $c$ is an ordinary rank residue. Thus this conclusion
+also covers global, nonlinear choices of the low-bit residue on each
+high-bit pattern, including every square $n=k^2$ with $k\ge4$.
+
+Indeed, suppose two distinct comparable words at distance at most $k$
+have the same colour. Keep all their high bits and all differing
+coordinates fixed. At least $3k$ common low bits remain, and assigning
+the same new values to those bits realizes every colour for this pair.
+Choosing the given separated fibre gives a contradiction. Hence the
+whole colouring has separated classes. Rigidity of proper $(3k+1)$-colourings
+now gives the assertion. The Lean theorem is
+\texttt{BitPatternFibres.eq\_rank\_fibre}.

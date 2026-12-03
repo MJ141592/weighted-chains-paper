@@ -1,0 +1,74 @@
+\section{Arbitrary labelled perturbations on seven central residues}
+At $(n,k)=(81,9)$, write $A_i$ for the words of rank $i$ modulo 28.
+Every separated family contained in $A_6\cup\cdots\cup A_{12}$ has
+at most $|A_9|=240629961398366614520317821471060110065685248254$
+members, with equality exactly for $A_9$ and $A_{10}$. Reflection gives
+the same result on $A_7\cup\cdots\cup A_{13}$.
+This gives a smaller certificate in those windows. Its extension properties
+can be compared with the unrestricted construction in Section~\ref{sec:nine}.
+
+Here is the certificate argument. A type $t=(t_0,t_1,t_2,t_3)$ has
+$N(t)=81!/\prod_i t_i!$ labelled realizations. The witness stores
+seven successive types, starting at residue 6. An ordinary step raises
+one digit by one. A batch step resets nine threes to zeros, decreasing
+rank by 27 and advancing the residue by one. Records without a reset
+give a chain on at most six moving coordinates. For a record with a
+reset, subtract the fixed exterior type at that reset. The verifier
+checks that all seven remaining types are nonnegative. The steps before
+the reset can be realized by working backwards from the all-three word,
+and the steps after it by working forwards from the all-zero word.
+Choose disjoint active positions for the two partial paths; their
+combined number of ordinary steps is five. Every word following the
+reset now lies below every word preceding it, all within the same nine
+coordinates. Hence every record gives a clique. Distributing its mass
+over coordinate permutations assigns equal coverage to the $N(t)$ words
+of each listed type.
+
+The verifier sums the integer masses. After division by the common
+scale, every word outside residues 9 and 10 has coverage strictly
+above one. Each central word has coverage at most one. An integer
+bipartite flow fills the remaining deficits using two-word cliques
+between the central residues, first reserving positive mass on every
+possible type edge. Its marginals give exact coverage one on every
+central word, and the resulting total mass equals $|A_9|$ since every
+clique has one vertex in $A_9$. Summing the clique inequalities proves
+the cardinality assertion.
+
+Equality forces the family into $A_9\cup A_{10}$ by strict
+overcoverage. Every allowed edge between these two sets occurs
+with positive mass, so exactly one of its endpoints belongs to the
+family. Their bipartite graph is connected. Indeed each pair of
+consecutive absolute layers with lower rank congruent to 9 is connected
+by unit transfers between coordinates through common upper neighbors.
+Successive such pairs are joined by a batch reset: at lower rank
+$s\ge 27$ one can fix nine threes and choose an exterior of rank $s-27$.
+All these paired layers are present from ranks $9,10$ through $233,234$.
+Connectivity forces one whole side. The standard-library command
+\texttt{python3 -B notes/extension-research/d3\_residue\_windows.py}
+checks the certificate.
+
+\paragraph{An obstruction to extending this certificate.}
+There is no way to take a convex mixture of the stored seven-residue
+witness and its reflection, subdivide its masses, and extend its cliques
+to cover even the eight residues $6,\ldots,13$ at the same total mass.
+Indeed reflection preserves these eight residues as a set. Averaging any
+such putative extension with its own reflection permits us to take equal
+weights of the two stored witnesses. Each extended clique can meet any
+one residue in at most one word since its total rank span is at most 27.
+
+Double the masses and use the integer scale in the certificate. Let $Y$
+be the thirteen digit types of absolute rank 97 specified by
+\texttt{d3\_window\_gluing.py}. A reflected record can serve $Y$ only
+when its existing residue-13 word belongs to $Y$. For an unreflected
+record the new residue-13 word differs from the residue-12 word by either
+one ordinary step or a reset of nine threes to zeros. If the extended
+trace contains a reset, its entire exterior of 72 coordinates is fixed
+by the two endpoints of the reset: every word in their clique must
+contain that exterior. The verifier credits the entire weight of a
+record whenever any candidate in $Y$ passes these necessary tests. It
+also credits all residual two-word clique mass from both witnesses.
+Even this upper bound falls short of the demand on $Y$. The command
+\texttt{python3 -B notes/extension-research/d3\_window\_gluing.py}
+checks the strict inequality in integers. The obstruction applies to
+these fixed distributions; other distributions on the same windows
+could have different extension properties.

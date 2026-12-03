@@ -1,0 +1,221 @@
+\section{The first four diagonals}\label{sec:faces}
+Let $P_n=\{0,1,2,3\}^n$ in coordinatewise order, $\rank(x)=\sum_i x_i$,
+$M=3k+1$, $c=\lfloor3n/2\rfloor$, $h=\lceil3n/2\rceil$, and
+$A_r=\{x:\rank(x)\equiv r\pmod M\}$. Distinct comparable members
+of a $k$-separated family differ in more than $k$ coordinates.
+\begin{theorem}
+For $2\le k\le n\le2k+4$, every $k$-separated family has size at most
+$\abs{A_c}$. Equality occurs precisely for $A_c$ and $A_h$.
+\end{theorem}
+The capped-path theorem~\cite{capped} supplies this assertion through $2k+2$,
+as well as cardinality on $2k+3$. We treat $n=2k+b$, $b=3,4$.
+Except in the final finite check, assume $k\ge11$ for $b=3$ and
+$k\ge10$ for $b=4$.
+
+\subsection{An additive deficit on random faces}
+For a family $F$ in any dimension write $\delta(F)=\abs{A_c}-\abs F$,
+using the center of that dimension and the original separation $k$.
+A $D$-face fixes a zero and a three, and an $E$-face fixes a one and a two.
+Choose each ordered pair of coordinate positions uniformly. Both face types
+shift the central residues by exactly three. The seeded expansion in
+Section~3 of~\cite{capped} gives, in dimensions $5\le m\le2k+2$,
+\begin{equation}
+ \delta(F)\ge \E\delta(F|_D)+\E\delta(F|_E)\ge\E\delta(F|_E).
+ \label{iter}
+\end{equation}
+Indeed each face has coefficient one. All remaining terms of the seed
+are bounded by their central scores, and the two face deficits are
+nonnegative by the cardinality theorem. We can iterate~\eqref{iter}
+using fresh pairs disjoint from the positions already fixed.
+
+At $n=2k+b$ the same seed gives two possible unpaid terms
+\[
+ \begin{gathered}
+ U=X_0X_3 H_2 B^{n-4},\qquad V=C_1 H_2 B^{n-3},\\
+ B=X_1+X_2,\quad H_2=X_1^2+X_1X_2+X_2^2,\quad
+ C_1=X_0+X_1+X_2+X_3 .
+ \end{gathered}
+\]
+For clarity, the seed is
+$S^n=C_2S^{n-2}+X_0X_3S^{n-2}+BC_2S^{n-3}
+ +X_0X_3 B S^{n-3}+(H_2+X_1X_2)S^{n-2}$ with $S=C_1$.
+In the first capped recurrence, each leaf with $j$ active full
+coordinates and $t$ fixed outer pairs has centered span
+$T=n+2j-2t$. Whenever $j+t\ge2$, this gives $T\le2(k+2j)$ for both
+$b=3,4$, so the centered-rectangle comparison of~\cite{capped} pays
+for the leaf. The width-zero outer-pair branch takes one first free
+step to width one. Only the branch starting at $H_2$ can now have
+$j+t=1$: it grows once, stays at width one, and may descend on the last
+step. These are $V$ and $U$, each with coefficient one. Write $u,v$ for
+their average excess over their central scores on random coordinate
+permutations. With $F$ competitive ($\delta(F)\le0$) this yields
+\begin{equation}
+ 0\le-\delta(F)\le
+ -\E\delta(F|_D)-\E\delta(F|_E)+u+v.                  \label{budget}
+\end{equation}
+For $U$ average over binary-coordinate permutations inside its fixed $D$-face; for $V$ average over coordinate permutations. The effective modulus is $k+2j+1$
+($j=0$ for $U$, $j=1$ for $V$). Its span is $2(k+2j)+b-2$.
+The local central residue adds at most $b-2$ vertices to the middle
+rank: for $b=3$ it adds the top vertex, and for $b=4$ it adds both
+endpoints. This uses the local rectangle bound also with the distinguished
+binary path $H_2$ as in~\cite{capped}. On a largest $D$-face, the equality
+classification in dimension $n-2$ makes the excess on its $U$ zero.
+The two middle ranks on $U$ have equal sizes by symmetry, and its span
+places all other global-residue ranks outside it. Any deficient $D$-face
+saves at least one. Averaging this comparison using the same outer pair
+in $U$ and $D$ gives $u-\E\delta(F|_D)\le b-3$, so
+\begin{equation}
+ \E\delta(F|_E)\le 2b-5.
+ \label{budget2}
+\end{equation}
+
+\subsection{Excluding words near the ends of the binary factors}
+Suppose $F$ contains a word $x$ with every digit two except for one
+specified position whose digit is $a\ge1$. Take $t$ disjoint random
+$E$-pairs leaving $m$ free positions. The probability that the specified
+position is fixed to one is $t/n$. In that event all fixed digits can be
+reached by decreasing $x$ in at most $t$ positions; the free word is
+$2^m$. Any word obtained by then lowering it in at most $k-t$ positions
+conflicts with $x$ if the result is distinct. Iterating~\eqref{iter}
+after the first pair bounds the mean final deficit by~\eqref{budget2}.
+The final face is an antichain since $m\le k$.
+
+For $b=4$ take $m=10$, $t=k-3$, so $t/n\ge7/24$. On the indicated event,
+all $360=\binom{10}2\cdot8$ words having two zeros, one one and seven twos
+are missing from the middle rank 15. A random maximal chain uniform
+on each rank gives each rank-$r$ vertex probability $1/w_r$, where
+$w_r=[z^r](1+z+z^2+z^3)^{10}$. Weight an observed member of the
+antichain by $w_r$; its expected score is the antichain size. A chain
+whose middle vertex is missing costs at most $w_{14}$. Thus the
+conditional deficit is at least $360(116304-112035)/116304$.
+Multiplying by $7/24$ exceeds three, contradicting~\eqref{budget2}.
+
+For $b=3$ take $m=11$, $t=k-4$, and $t/n\ge7/25$. Both middle ranks
+16 and 17 have width $W=440484$; the next width is $W'=411334$.
+Choose a rank-uniform chain whose probability at rank 16 of increasing
+the last coordinate, conditional on a particular word with last digit
+$j$, depends only on $j$. Such a chain is obtained by taking the
+last-digit Markov transitions from a rank-uniform chain and using an
+independent rank-uniform chain on the other ten coordinates for all
+steps that keep the last digit fixed. This preserves every rank
+marginal. Since the two middle widths agree, conservation of the mass
+in last digits $0,\ldots,j$ gives that conditional probability as
+$q_j=(w_{16-j}-w_{17})/w_{16-j}$ with $w$ the ten-coordinate profile.
+At rank 16 a word dominated by $2^{11}$ at distance at most four can
+have three zeros and no ones, or two zeros and two ones. There are
+405 such words ending in zero and 360 ending in one.
+Incrementing the last digit keeps the point dominated and within the
+budget. Thus both middle vertices of the chain are missing with
+probability at least $(405q_0+360q_1)/W$. Its conditional deficit is
+at least $(1-W'/W)(405q_0+360q_1)>6$. Here
+$(w_{15},w_{16},w_{17})=(116304,112035,100110)$.
+Multiplication by $7/25$ exceeds one, again contradicting~\eqref{budget2}.
+
+Reflection excludes all words consisting of ones except at one specified
+position of digit at most two. The same proof applies inside any fixed
+$D$-face of deficit at most $b-2$, starting at dimension $n-2$.
+For a selected $2^{n-2}$ in that face, every final face has the $2^m$
+free word, the probability multiplier is one, and the number of available
+changes is larger by one. Equation~\eqref{iter} bounds the mean final
+deficit by $b-2$, whereas the preceding conditional deficits exceed
+$b-2$. This excludes both $2^{n-2}$ and $1^{n-2}$ inside the face.
+
+\subsection{The strip calculation}
+On $V$, the binary factor is $Q=\{0,1,2\}\times\{0,1\}^{m-2}$,
+where $m=n-1$ is its rank span. The first coordinate follows $11,12,22$.
+Thus along a maximal chain in $Q$ the Hamming distance is the rank
+difference. The same description applies to $U$ with $m=n-2$.
+Write $d=3$ for $V$ and $d=0$ for $U$. Taking a rank-uniform maximal chain
+in $Q$ gives a strip $(a,y)$, $0\le a\le d$, $0\le y\le m$, with column
+weight $w_y=[z^y](1+z+z^2)(1+z)^{m-2}$. The expected sum of selected
+weights is the selected cardinality. Each column has at most one selected
+row. For two selected columns $y<z$ the rows must strictly decrease if
+$z-y<k$, and cannot be equal if $z-y=k$. The middles have weight equal
+to the sum $W_d$ of the largest $d+1$ column weights, attained by the
+consecutive columns nearest the center with rows descending from $d$ to
+zero. The exclusions just proved leave only row $d$ possible at $y=0$
+and row zero at $y=m$ on $V$. Both end columns are empty on a $U$ whose
+$D$-face deficit is at most $b-2$.
+
+We claim that every such strip costs at most $W_d$.
+Take the central window of $k$ columns starting at
+$\lfloor(m+1-k)/2\rfloor$. At most $d+1$ of these are selected. Unless
+they attain $W_d$, their loss is at least the minimum positive adjacent
+gap in the descending list of distinct weights down to and including the
+step below the $(d+1)$st largest weight. This gap is also at most the loss
+for a selection of fewer columns. If $15\le k<200$, the accompanying
+integer verifier checks that the total weight of all columns outside the
+window is smaller than the gap.
+
+For $k\ge200$, put $N=m-2$. The gaps in question are differences
+$w_y-w_{y-1}=\binom N y-\binom N{y-3}$, for integer
+$m/2-3\le y\le m/2$. With $i=\min(y,N-y)$, we have $y-3<i$ and
+$i\ge\lfloor N/2\rfloor-3$.
+Therefore the difference is at least $\binom N i/(N+1)$.
+The three successive binomial ratios down from the center are each
+greater than $9/10$, giving $\binom N i\ge2^N/(2(N+1))$.
+For columns outside the window the binary binomial weight, even after its
+shift by $0,1$ or $2$, is at distance at least $(k-3)/2$ from $N/2$.
+Hoeffding bounds their total by
+$6\cdot2^N e^{-(k-3)^2/(2N)}<2^N/(2(N+1)^2)$.
+Indeed $N\le2k+1$, $(k-3)^2/(2N)\ge k/5$ and
+$e^{k/5}>12(2k+2)^2$ at 200 and thereafter by logarithmic
+differentiation.
+
+If $W_d$ is attained inside the window, the chosen columns form a
+central consecutive interval by strict unimodality up to the center.
+For $V$ these are $k,\ldots,k+3$ when $b=4$; when $b=3$ they
+are $k-1,\ldots,k+2$ or $k,\ldots,k+3$. For $U$ the column is $k+1$
+when $b=4$, and $k$ or $k+1$ when $b=3$. Their rows are $d,d-1,\ldots,0$. A further column to the left must have
+gap at least $k$ from the first column, and one to the right gap at least
+$k$ from the last. For $d=3$ these gaps allow only an endpoint at distance
+exactly $k$; its only permitted row equals the neighboring row, which
+is forbidden. For $d=0$ the required gap is at least $k+1$, which allows
+at most the deleted endpoints. For $10\le k<15$ the verifier checks the
+claim directly by scanning columns. It records the age of the last
+selection in each row, capped at $k+1$. A new row $a$ requires age
+greater than $k$ in row $a$ and at least $k$ in every smaller row.
+Maximizing over these updates enumerates exactly the permitted traces.
+This proves the claim throughout the stated parameter range.
+
+\subsection{Equality}
+The strip bound gives $v\le0$. On each $D$-face with deficit at most
+$b-2$, it gives $U$ excess at most zero. A $D$-face of greater deficit
+strictly pays for its $U$ even at the raw bound $b-2$.
+Thus $u-\E\delta(F|_D)\le0$, with equality only if every $D$-face is
+optimal. Equation~\eqref{budget} now forces equality throughout, including
+optimality of every $E$-face. On each of these faces and each $D$-face,
+the classification in dimension $n-2$ gives an entire central residue.
+The choices agree by the disjoint-pair overlap argument of~\cite{capped}:
+disjoint assignments share a word of rank $c$; overlapping assignments
+can both be compared to a third on disjoint positions. All words with a
+pair summing to three therefore agree with the same $A_r$, $r=c$ or $h$.
+
+For completeness, let $r-M<\rank(x)<r$. Filling the $k$ smallest digits
+to three reaches at least $\min(\rank(x)+3k,\rank(x)+\#\{x_i=0\}+2k,2n+k)$,
+as in~\cite{capped}. All three terms are at least $r$ since $n\le4k$
+and $\rank(x)+\#\{x_i=0\}\ge n$. Stop the increases at a word $y$ of
+rank $r$. If $y$ has no pair summing to three, its digits are in
+$\{0,2\}$ or $\{1,3\}$ because $n<r<2n$.
+Call 2 or 1, respectively, the distinguished digit. It occurs at least
+three times, and in the second case the number $(r-n)/2$ of threes is
+strictly less than $k$. If all $k$ changes were used, choose a changed
+coordinate $j$ ending at the distinguished digit and any other changed
+coordinate $i$. With spare capacity choose a changed $i$ and a distinct
+distinguished $j$. Lower $y_i$ and raise $y_j$ by one. The new word
+still dominates $x$ within budget, has rank $r$, and contains a pair
+summing to three. This excludes $x$. Reflection excludes the gap above
+$r$. Adding the full middle rank is now possible and maximality forces
+its inclusion. The full-middle rigidity theorem of~\cite{capped}, valid
+for $2k<n\le4k$, gives $F=A_r$.
+
+The file \texttt{d3-deep-face-bases.json} gives 17 exact positive fibre covers.
+They cover $2\le k\le10$ on $b=3$ and $2\le k\le9$ on $b=4$.
+The verifier calls the existing \texttt{d3\_first\_diagonal.verify} with
+each dimension, checking coverage on every type, exact cost and positivity
+on every fibre. A separated family meets a weighted full path at most
+once. Equality forces each supported full path to be hit, so the
+diamond transfers and consecutive-window subtraction of~\cite{capped}
+force one central residue, as in the original fibre-certificate proof.
+The finite covers and the strip and face calculations are reproducible
+with \texttt{python3 d3\_deep\_faces.py} in the research notes directory.
