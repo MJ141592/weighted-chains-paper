@@ -1,0 +1,72 @@
+\section{The two bit counts at dimension 121}
+Let $n=121$, $k=11$ and $m=3k+1=34$. Write each word as
+$x_i=2v_i+e_i$ with $v_i,e_i\in\{0,1\}$, and put
+$h=\sum_i v_i$, $u=\sum_i e_i$. Among all separated families whose
+membership depends only on $(h,u)$, the maximum cardinality is
+\[
+\begin{gathered}
+  \sum_{\substack{0\le h,u\le121\\2h+u\equiv11\pmod {34}}}
+       \binom{121}{h}\binom{121}{u} \\
+  =238767056665345394266504982179075668876840298130153790797380072906500855.
+\end{gathered}
+\]
+The only maximizers are the full ordinary rank residues $11$ and $12$.
+
+A count cell $(h,u)$ has weight $W(h,u)=\binom nh\binom nu$.
+Two distinct cells conflict precisely when they can be ordered with
+difference $(a,b)$ satisfying $0\le a\le k$ and $-a\le b\le k$.
+Indeed a low-bit decrease in a comparable pair requires a high-bit
+increase in that coordinate. Conversely, if $b\ge0$, choose $a$
+high-bit increases and $b$ low-bit increases on nested supports. If
+$b<0$, put all $-b$ low-bit decreases among the $a$ high-bit increases.
+In either case distribute the initial ones of each bit in the available
+coordinates to meet its prescribed count. The resulting comparable
+words differ in at most $\max(a,b)$ coordinates. Distinct words in a
+single cell have the same rank. Thus independent sets in this grid
+are exactly the separated unions of count cells.
+
+In each box $(a,b)+\{0,\ldots,k\}^2$ take paths from $(a,b)$ to
+$(a+k,b+k)$ with steps $(0,1),(1,-1)$. Each path is a clique, by the
+difference criterion, and visits each rank residue once. Write
+$B(i,j)=\binom ki\binom kj$ and
+$w_r=\sum_{2i+j=r}B(i,j)$, with $B$ zero outside the box.
+Use a path law assigning marginal $B(i,j)/w_{2i+j}$ to local cell
+$(i,j)$. Its existence has a short integer check. In the move from rank
+$r$ to $r+1$ index the cells by $i$ and put
+$P_i=B(i,r-2i)/w_r$, $Q_i=B(i,r+1-2i)/w_{r+1}$.
+The mass sent from $i$ to $i+1$ is
+$f_i=\sum_{t\le i}(P_t-Q_t)$ and the mass sent from $i$ to $i$ is
+$P_i-f_i$. The checker verifies $0\le f_i\le P_i$ and that positive
+mass uses allowable steps at all $33$ transitions. These couplings
+compose into the stated path law.
+
+Let $D=10^9$, $r=2a+b$ and $[s]$ be the representative of $s\bmod m$
+in $\{0,\ldots,m-1\}$. Give the path law in box $(a,b)$ total price
+\[
+ \lambda_{a,b}=\frac{p_{a,b}}{2D}
+    \binom{n-k}a\binom{n-k}b\bigl(w_{[11-r]}+w_{[12-r]}\bigr).
+\]
+The certificate stores $6{,}161$ nonnegative integer numerators
+$p_{a,b}$, using $p_{a,b}=p_{n-k-a,n-k-b}$ and the earlier cell in
+lexicographic order. The checker sums the path-law prices at each of the
+$14{,}884$ grid cells, after multiplying both prices and weights by
+$2D\operatorname{lcm}(w_0,\ldots,w_{33})$. The price exceeds the
+weight at every noncentral cell and leaves a positive deficit at
+each of the $878$ cells in the two central residues.
+
+From residue $11$ to residue $12$ take all in-grid displacements
+$(0,1),(1,-1),(-k,-k)$. Each is a conflict edge. The checker reserves
+one integer price unit on each of the $1{,}235$ edges, then saturates
+the two residual demand vectors by an integer bipartite flow. The
+resulting clique prices cover every central cell exactly. Their total
+is the weight of residue $11$, since every priced clique contains one
+of its cells. Every independent set takes at most one cell from each
+clique. Equality therefore excludes every strictly overcovered cell
+and chooses exactly one endpoint of every central edge. The central
+edge graph is connected, as the checker verifies, so the two colour
+classes are the only choices. Both are independent since every
+nonzero conflict changes the ordinary rank by an integer in $[1,3k]$.
+
+The certificate is \texttt{d3-bit-grid-121.json.gz}. From its directory run
+\texttt{python3 -B d3\_bit\_grid\_121.py}. The replay uses only integer arithmetic and
+the Python standard library.
