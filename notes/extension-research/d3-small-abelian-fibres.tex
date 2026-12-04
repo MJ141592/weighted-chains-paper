@@ -1,0 +1,209 @@
+\section{A sharp length threshold for additive fibres}
+
+Let $P_n=\{0,1,2,3\}^n$, ordered coordinatewise. A family is
+$k$-separated if distinct comparable members differ in more than $k$
+coordinates. Let $G$ be a finite abelian group of order $q$, let
+$f_i:\{0,1,2,3\}\to G$, and fix a nonempty $k$-separated fibre
+\[
+ F=\bigl\{x\in P_n:\textstyle\sum_i f_i(x_i)=z\bigr\}.
+\]
+
+\paragraph{Theorem.}
+Suppose $5\le k\le n$, $q\le4k$, and $n\ge q$. Then
+$q\ge 3k+1$, and $G$ has a generator $g$ for which each coordinate has
+the form
+\[
+ f_i(j)=f_i(0)+a_{i,j}g,\qquad
+ 0=a_{i,0}<a_{i,1}<a_{i,2}<a_{i,3},
+ \qquad \sum_i(a_{i,3}-3)\le q-3k-1.
+\]
+The $a_{i,j}$ are ordinary integers. In particular, at most
+$q-3k-1\le k-1$ coordinates fail to have $a_{i,j}=j$ for every $j$.
+Thus the theorem applies uniformly when $n\ge4k$.
+Conversely, any maps of the displayed form have every fibre
+$k$-separated. The integer score increases by at least one and at most
+$3k+\sum_i(a_{i,3}-3)\le q-1$ on any comparable pair differing in
+one to $k$ coordinates.
+
+\paragraph{Complements of faces.}
+Fix $x^*\in F$. Subtract $f_i(x_i^*)$ from each local map so that the
+target becomes zero and every local image $S_i$ contains zero. Write
+$S_J=\sum_{i\in J}S_i$. A full path on $t$ coordinates increases the
+digits from all zeros to all threes in single steps. If the complementary
+coordinates realize all group scores and $t\le k$, the $3t+1$ scores
+along such a path are distinct. Indeed, a repeated local score can be
+cancelled by a single choice of complementary digits, giving two
+distinct comparable members of $F$.
+
+Put $L=\min(k,\lfloor n/2\rfloor)$. We prove successively that on
+every $t$-set the digit sumset has at least $3t+1$ elements, starting
+with $t=0$ and passing to $u=\min(L,2t+1)$ whenever $t<L$.
+Take any $u$-set and denote its complement by $J$. As $n-u\ge t$,
+retain any $t$ coordinates of $J$ first. Their sumset has size at least
+$3t+1$. Process the rest of $J$ in order, retaining a coordinate only
+when adding its image strictly enlarges the current sumset. The retained
+coordinates realize $S_J$ exactly. Every element of a discarded image
+stabilizes the sumset at its step, and hence also $S_J$.
+
+If $S_J\ne G$, let $H$ be its stabilizer and $h=|H|$. The set $S_J$
+contains $H$ and is a proper union of $H$-cosets, so $|S_J|\le q-h$.
+At most $t+|S_J|-(3t+1)\le q-h-2t-1$ coordinates were retained.
+At least $h$ were discarded because $n\ge q$ and $u\le2t+1$. On
+$v=\min(k,h)$ discarded coordinates, all local scores lie in $H$.
+Their path has $3v+1>h$ vertices because $1\le h\le q/2\le2k$.
+Two vertices have the same local score. Retained coordinates realize its
+negative in $H$, and all other coordinates can be set to $x_i^*$.
+This contradicts separation. Thus $S_J=G$ for every such complement.
+Every full path on the chosen $u$ coordinates has $3u+1$ distinct
+scores, completing the induction.
+
+In particular $q\ge3L+1$. If $L<k$, this gives
+$q\ge3\lfloor n/2\rfloor+1>n$ since $n\ge5$, contrary to $n\ge q$.
+Hence $L=k$, $q\ge3k+1$, and every complement of a $k$-set realizes
+all scores. The same holds for the complement of any smaller set by
+padding it to a $k$-set. Therefore a nonempty selection of forward
+differences $f_i(b)-f_i(a)$, $a<b$, on at most $k$ distinct
+coordinates never sums to zero. Otherwise the two comparable local
+words would have a common score that could be cancelled outside.
+
+\paragraph{A sumset bound.}
+Let $B_i$ consist of zero and the six forward differences on coordinate
+$i$, with repetitions removed. We use the unique-representation form of
+the Kemperman--Scherk inequality (P.~Scherk, \emph{Distinct elements in
+a set of sums}, Amer. Math. Monthly \textbf{62} (1955), 46--47).
+If $0\in A\cap B$ and $0=0+0$ is
+the sole representation of zero in $A+B$, then
+$|A+B|\ge |A|+|B|-1$. Here is a proof by induction on $|B|$. The case
+$|B|=1$ is immediate. Otherwise some $e\in A$ has $e+B\not\subseteq A$.
+Indeed, $A+B=A$ would give $A+b=A$ and hence $-b\in A$ for every
+$b\in B$. Set
+\[
+ A'=A\cup(e+B),\qquad B'=B\cap(A-e).
+\]
+Then $0\in B'$, $|B'|<|B|$, $|A'|+|B'|=|A|+|B|$, and
+$A'+B'\subseteq A+B$. Zero retains its unique representation.
+For the only new possibility $0=(e+b)+b'$ with $b\in B$, $b'\in B'$,
+we have $e+b'\in A$. Uniqueness first gives $e+b'=b=0$, then
+$e=b'=0$. Induction on the transformed pair proves the inequality.
+
+For each $k$-set $I$ zero has a unique representation in
+$\sum_{i\in I}B_i$. The same holds at each intermediate addition, by
+padding unused coordinates with zeros. Thus
+\[
+ q\ \ge\ \Bigl|\sum_{i\in I} B_i\Bigr|
+    \ \ge\ 1+\sum_{i\in I}(|B_i|-1).
+\]
+All four local scores are distinct, so $|B_i|\ge4$. In particular
+fewer than $k$ positions have $|B_i|\ge5$.
+
+\paragraph{Finding a generator.}
+Suppose $|B_i|=4$ and translate its four ordered scores to $0,x,y,z$.
+Every forward difference is in $\{x,y,z\}$. If $y-x=x$, then $y=2x$.
+The difference $z-x$ can be neither $x$ nor $z$, so $z=3x$.
+Otherwise $y-x=z$. If $z-x=x$, then $z=2x$, $y=3x$, and $z-y=-x$.
+It cannot be $z$, since $y\ne0$, or $x$, since $z\ne0$. Hence $-x=y$
+and $z$ has order two. In the remaining case $z-x=y$, whence $2x=0$.
+Consequently every nonarithmetic coordinate with $|B_i|=4$ offers a
+forward difference of order two. Were there $k$ such coordinates, their
+chosen involutions would have $2^k$ distinct subset sums. Equal sums give
+a nonempty zero sum on the symmetric difference. Since $2^k>4k$ for
+$k\ge5$, there are fewer than $k$ such coordinates.
+
+At least $n-2(k-1)$ coordinates therefore have ordered scores
+$f_i(0)+j g_i$. Write $r=q-3k-1$, so $0\le r\le k-1$. A pair
+of arithmetic coordinates with different steps can be raised in three
+successive rounds, taking one step on each coordinate in either order
+in each round. For $p$ disjoint such pairs with $2p\le k$, extend
+their union to a $k$-set and process these rounds pair by pair on one
+full path. Its $3k+1$ vertex scores are distinct. Reversing one
+round gives one new intermediate score. It differs from the original
+intermediate score because the steps differ, and it differs from all
+other original scores by injectivity of the altered path. The $3p$
+alternatives are mutually distinct, since any two swaps can be made
+simultaneously. Hence $3p\le r$. Taking
+$p=\lfloor r/3\rfloor+1$ is allowed by $2p\le k$ for $k\ge5$.
+Thus a maximum matching of pairs with different steps uses at most
+$2\lfloor r/3\rfloor$ positions.
+
+All unmatched arithmetic coordinates have a common step $g$, and their
+number is at least
+\[
+ n-2(k-1)-2\lfloor r/3\rfloor
+ \ \ge\ k+3+r-2\lfloor r/3\rfloor\ \ge\ k .
+\]
+A full path on $k$ of them has scores differing from its initial
+score by $0,g,\ldots,3kg$. Thus $g$ has order at least $3k+1$.
+Its subgroup has index one since $q\le4k<2(3k+1)$.
+
+\paragraph{Integer scores and total excess.}
+Write every forward difference as $t g$ with $1\le t\le q-1$.
+For any coordinate choose $k-1$ other common-step coordinates. Their
+forward differences, allowing zero at any position, realize
+$j g$ for $0\le j\le3(k-1)$. The zero-sum condition gives
+$t\le q-3(k-1)-1=r+3$. Since $2(r+3)<q$, any two consecutive forward
+differences whose sum is also a forward difference have integer
+representatives adding without reduction modulo $q$. Consequently all
+four digits admit increasing integer representatives relative to
+$f_i(0)$, as in the statement. Put $e_i=a_{i,3}-3$. Then
+$0\le e_i\le r$, and each of the three adjacent gaps is at most
+$1+e_i\le k$. A coordinate is common-step precisely when $e_i=0$.
+
+For at most $k$ coordinates, if their integer digit sets have a sumset
+containing $[0,D]\cap\mathbb Z$, then $D<q$. Indeed, a representation
+of $q$ would select a nonempty collection of forward differences from
+the first digits with zero group sum. Adding a four-point digit set to
+an integer interval $[0,D]$ produces an interval whenever all its gaps
+are at most $D+1$.
+
+Set $s=\lceil(k-1)/3\rceil$ and $d=k-s$, so $3s+1\ge k$ and
+$2d>k-1$. For any $d$ chosen coordinates, use $s$ other common-step
+coordinates, possible since at least $k$ have step $g$. Beginning with
+$[0,3s]$ and adding the $d$ digit sets gives the entire interval with
+right endpoint $3k+\sum e_i$. Thus the excess on any $d$ coordinates
+is at most $r$.
+
+We claim that every $k$-set containing at least one common-step
+coordinate also has total excess at most $r$. If at most $d$ members
+have positive excess, the preceding bound suffices. Otherwise take the
+$d$ largest excesses, all positive. If $b$ of the $k$ excesses are
+at least two, their $d$ largest sum to at least $d+\min(b,d)$.
+Since $2d>r$, this forces $b\le r-d$. At least $k-r+d\ge d+1$
+coordinates therefore have excess zero or one. Start with the interval
+$[0,3]$ of a common-step coordinate, then add all the others with excess
+at most one, whose gaps are at most two. The resulting interval has right
+endpoint at least $3(d+1)\ge k-1$. Every remaining coordinate can be
+added without gaps. The final right endpoint is $3k+\sum e_i<q$,
+proving the claim.
+
+If there were $k$ positive excesses, replace any one of them by a
+common-step coordinate and apply the claim. The other $k-1$ positive
+integers have sum at most $r\le k-1$, so each equals one. Varying the
+omitted coordinate gives excess one at all $k$ original positions.
+Their three gaps are permutations of $(1,1,2)$, and each offers all
+four differences $g,2g,3g,4g$. Thus $|B_i|\ge5$ on $k$ positions,
+contrary to the sumset bound. There are at most $k-1$ positive
+excesses. Pad them all to a $k$-set with common-step coordinates and
+apply the claim once more. This proves $\sum_i e_i\le r$.
+
+\paragraph{Cardinality and sharpness.}
+The fibre is determined by the digits on its positive-excess coordinates
+and the sum of the remaining digits. By Theorem~2 of \emph{Separation
+three and the square scale in the four-letter cube}, its size is
+% Source: notes/extension-research/d3-phase-blocks.tex, theorem named.
+at most the size of the rank residue $\lfloor3n/2\rfloor$ modulo
+$3k+1$, with equality only for the two central rank residue families
+(coinciding for even $n$).
+
+For $3k+1\le q\le4k$ the excess bound is attained. In
+$\mathbb Z/q\mathbb Z$ assign scores $(0,1,2,4)$ to exactly $r$
+positions and $(0,1,2,3)$ to the rest. A comparable change on at most
+$k$ positions increases the integer score by at least one and at most
+$3k+r=q-1$, so each fibre is separated. With $q=4k+1$ the same
+choice $(0,1,2,4)$ on every position gives separated fibres and no
+arithmetic position, for arbitrary $n$.
+
+The length hypothesis is also sharp for rigidity. With $G=\mathbb
+Z/q\mathbb Z$ and $n=q-1$, give digit zero score zero and each of the
+other three digits score one at every position. The zero fibre consists
+only of the all-zero word, and no position is arithmetic. Choosing
+$q=4k$ gives the uniform obstruction at $n=4k-1$.

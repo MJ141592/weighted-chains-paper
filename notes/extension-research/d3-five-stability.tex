@@ -1,0 +1,113 @@
+\section{Detecting a change of residue on an outside line}
+
+Put \(Q=\{0,1,2,3\}\), \(M=3k+1\), and let \(w_j\) be the size of rank
+\(j\) in \(Q^k\). Write \(w=\max_j w_j\). A full path raises \(k\)
+coordinates from zero to three, fixing the other coordinates. For a
+function \(g\), write \(g_+=\max(g,0)\). Suppose every \(g\) on
+\(Q^{n-k-1}\) satisfying \(\sum_T g\le0\) on every full path \(T\)
+obeys \(\sum g\le e\sum g_+\).
+
+Let \(\gamma>0\) be a lower bound for
+\(1-\sum_j |F\cap L_j|/w_j\) whenever an antichain \(F\) in \(Q^k\)
+is different from every full rank \(L_j\). We claim that the central
+residues alone maximize if \(m=n-k\ge1\), \(k\ge2\), and
+\[
+           w(3m+4)\frac{k+1}{k\gamma}\,e<1 .
+\]
+
+On a box \(Q^{k+1}\) use all \(4(k+1)\) fibres obtained by fixing
+one digit. In each fibre take a rank-uniform random maximal chain
+with total weight \(1/(k+1)\). Every vertex has total coverage
+\(H\le1\), since it belongs to \(k+1\) fibres. Call a box bad if
+its trace of the separated family \(B\) is different from every
+rank residue. If all four fibres in one direction are full ranks,
+the trace is invariant under all coordinate permutations fixing this
+direction. The stabilizers of two distinct coordinates generate
+the full symmetric group on \(k+1\) coordinates. If two directions
+have this property, all directions have it. Then all full paths
+are hit, so the box is a residue. Indeed swapping adjacent steps
+in a path identifies the membership of the two middle vertices of
+a diamond. Unit transfers connect every rank, and the four possible
+start ranks \(0,1,2,3\) give consecutive length-\(M\) windows each
+having exactly one occupied rank. A bad box therefore has at least
+\(k\) fibres whose antichains are different from every full rank.
+Its missed path weight is at least \(\delta=k\gamma/(k+1)\).
+
+Fix \(k\) core coordinates, and let \(b_i\) count the bad lines of
+outside words in direction \(i\), where a line represents its entire
+box of \(k+1\) free coordinates. Give each core fibre its global
+residue as label if its trace is a full rank, and any label otherwise.
+The number of incomplete fibres is at most \(4b_i\) for every \(i\),
+hence at most \(4\sum_i b_i/m\). Replace the digits of a uniform
+outside word by those of an independent uniform outside word one
+at a time. At step \(i\) the labels can differ only on a bad line
+and when the two digits differ. These events are independent, so
+the probability is at most \(3b_i/4^m\). Averaging over the endpoint
+gives a label \(r\) that disagrees with at most \(3\sum_i b_i\)
+starting labels. Each core fibre contains at most \(w\) points
+of \(B\) by the ordinary LYM inequality. Thus
+\[
+          P:=|B\setminus A_r|
+             \le w(3+4/m)\sum_i b_i .
+\]
+
+Suppose \(|B|\) is at least the central residue size, so
+\(\sum g\ge0\) for \(g=\mathbf 1_B-\mathbf 1_{A_r}\).
+In each direction \(i\) apply the path weights above on all parallel
+boxes. Their aggregate missed mass is \(-\sum Hg\ge\delta b_i\).
+On each fixed assignment of their \(k+1\) coordinates the complementary
+slice of \(g\) satisfies the full-path inequalities. Multiplying the
+assumed contraction there by \(1-H\ge0\) gives
+\(\sum (1-H)g\le eP\). Consequently \(\delta b_i\le eP\).
+The claimed criterion forces \(P=0\). The size assumption now gives
+\(B=A_r\) and the cyclic peak comparison gives the central residues.
+
+\paragraph{The five-coordinate gap.}
+For two consecutive ranks \(U,V\) write \(a=|U|\), \(b=|V|\).
+Call \(S\subset U\cup V\) closed upwards across the pair if it
+contains every upper neighbour of each member of \(S\cap U\).
+The minimum of \(|S\cap V|/b-|S\cap U|/a\) among nonempty proper
+such \(S\), for lower ranks \(0,\dots,7\) of \(Q^5\), is respectively
+\[
+    1/5,\quad 1/15,\quad 1/35,\quad 1/65,\quad
+    1/101,\quad 1/135,\quad 1/155,\quad 1/155 .
+\]
+Digit reflection and complementation of \(S\) give the other pairs.
+For an antichain different from every full rank, replace its lowest
+nonempty part \(X\subsetneq U\) by its upper neighbours in \(V\).
+This preserves the antichain property and increases its LYM sum by
+the displayed surplus for \(X\cup\Gamma(X)\). The new sum is at
+most one, proving \(\gamma=1/155\). The empty antichain has slack
+one, and deleting one point of a middle rank attains \(1/155\).
+
+Here is the integer cut calculation for the table. Use
+\(D=\operatorname{lcm}(a,b)\), arcs from the source to each lower
+word of capacity \(D/a\), arcs from each upper word to the sink
+of capacity \(D/b\), and upward cover arcs of capacity \(2D+1\).
+A cut corresponding to a closed set \(S\) on the source side costs
+\(D+D(|S\cap V|/b-|S\cap U|/a)\). Fix one word of the pair and
+for each other word force the two onto opposite sides, trying both
+orders by adding source and sink arcs of capacity \(2D+1\). Minimize
+over these integer minimum cuts. Every nontrivial closed set separates
+one of these pairs, and a cut paying for a forced or upward arc
+costs more than every closed candidate. The script
+\texttt{d3\_five\_stability.py} checks the table by this procedure.
+
+\paragraph{The tail from a normalized block of size 99.}
+For \(k=5\), \(w=155\) and \(\delta=1/186\). A normalized block
+of size \(b\) supplies a path packing of coverage between \(1-q_b\)
+and one, with \(q_b=1-\min_j p_j^b/\max_j p_j^b\). The rank
+recurrence gives \(q_{99}\le1/4400\), \(q_{30}\le19/100\), and
+\(q_5=154/155\). If the blocks of sizes \(99\) and \(30\) are
+normalized, write \(n-6=99s+t\), \(0\le t<99\). Successively
+subtracting each disjoint packing multiplies the uncovered fractions,
+so one can take
+\[
+ e=4400^{-s}(19/100)^{\lfloor t/30\rfloor}
+                  (154/155)^{\lfloor(t\bmod 30)/5\rfloor}.
+\]
+For \(s=2\) the largest of the 99 rational values of
+\(155\cdot186(3(n-5)+4)e\) occurs at \(t=29\) and equals
+\(11542980372/11637109375<1\). Increasing \(s\) by one multiplies
+this expression by less than \(2/4400\). This gives the entire
+tail \(n\ge204\).

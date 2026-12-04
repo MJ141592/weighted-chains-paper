@@ -1,0 +1,87 @@
+\section{Block statistics and labelled threshold sets}
+
+Partition the coordinates into a fixed number $b$ of blocks. In each block
+choose a digit threshold $d_j\in\{1,2,3\}$. Allow membership to depend
+on the four digit counts in each block and on the entire set of positions
+in that block whose digits are at least $d_j$. The sets from distinct
+blocks can interact arbitrarily. When $n/k^2\to1$, the maximum in this
+class is $(1+o(1))H(n,k)$. One may also retain the individual digits on
+any additional $o(n)$ positions.
+
+\paragraph{The product of type spaces.}
+First suppose membership depends only on the block types. It suffices to
+prove the asymptotic along any subsequence on which all block proportions
+$\lambda_j=n_j/n$ converge. Condition on the individual digits of the
+additional $o(n)$ positions and of all blocks with limiting proportion
+zero. The remaining dimension still satisfies $n'/k^2\to1$, and the
+one-dimensional Fourier formula in the previous section gives the same
+limit for $kH(n',k)/4^{n'}$. The bound on each conditional family is
+uniform in the fixed digits because it is the maximum for the remaining
+block sizes. Hence we may assume every $\lambda_j$ is bounded away from zero.
+
+Use $K=k-20b^2$ and the Gaussian coupling of the previous section for the
+aggregate type $T$. For independent centered Gaussian block types $T_j$
+with their multinomial covariances scaled by $K^{-2}$, put
+\[
+ T=\sum_jT_j,\qquad Z_j=T_j-\lambda_j T .
+\]
+Each $Z_j$ has zero covariance with $T$ and therefore the entire residual
+vector $Z$ is independent of $T$. Sample $Z$ just once and, at every phase,
+use $T_j=Z_j+\lambda_jT$. This gives the correct joint Gaussian law
+conditioned on the total rank modulo three. Each block's three upper
+digit counts are increasing along the unwrapped segment, and the sum
+over blocks of the total variations between any two selected types is
+at most $K$ in unscaled counts, since $\sum_j\lambda_j=1$.
+
+Round all $3b$ cumulative counts together by taking their integer
+crossings in time order. Their sum equals absolute rank, and their
+speeds in absolute rank time lie in $[0,1]$. The event for an integer
+rank $r$ occurs between times $r$ and $r+3b$, with the same endpoint
+convention as for one block. Thus every rounded cumulative count is
+within $3b$ of its target. The total variation between any two rounded
+type vectors, summed across blocks, is at most $K+18b^2\le k$, because
+changing one cumulative count by a unit changes type total variation
+by at most one. In every block the types are cumulatively ordered, so
+matching their residual masses after retaining the common counts
+realizes a forbidden labelled pair whenever the total ranks differ.
+
+For clarity, independent lattice coordinates on the product are the
+counts $(t_{j,1},t_{j,2},t_{j,3})$ in all blocks. Replace $t_{1,1}$ by
+total rank $r$ to obtain another integral coordinate system of determinant
+one. At fixed $r$ add a common independent integer translation in the
+remaining $3b-1$ coordinates, with each component uniform on
+$[-\lfloor\sqrt K\rfloor,\lfloor\sqrt K\rfloor]$. Make this translation
+at every selected rank, discarding infeasible points afterwards. Each
+untranslated free count has rounding error at most $6b$. The coverage
+calculation from the previous section now uses a cube of radius
+$\lfloor\sqrt K\rfloor-6b$ in these coordinates. Its volume divided by
+$(2\lfloor\sqrt K\rfloor+1)^{3b-1}$ tends to one. In scaled coordinates
+the Gaussian covariance in this integral chart and its inverse have
+bounded norms because $b$ is fixed and the block proportions are
+bounded below. The log-density oscillation on that cube is $o(1)$
+throughout $\max_{j,i}|t_{j,i}-n_j/4|\le2K\sqrt{\log k}$. The
+binomial tail bound on the complement is $o(1/k)$. Uniform Stirling
+expansion for the product of the $b$ multinomials has relative error
+$1+o(1)$ there. Writing $f$ for the joint density in this chart, the
+point mass of a uniform word is therefore $(1+o(1))f/K^{3b}$, and
+the clique coverage at the same point is at least
+$(1-o(1))f/(K^{3b-1}G_a(\theta))$. Summing over the independent
+block types proves the bound.
+
+\paragraph{Recovering the labels.}
+In each block independently fix a maximal Boolean chain of masks.
+For a prescribed block type, evaluate the membership rule at the
+unique mask of its threshold count on the chosen chain. This defines
+a family of whole block types. If two such types have a forbidden
+pair, take witnesses. Their threshold masks are nested in each block
+by coordinatewise order. A permutation in that block sends both
+masks to the specified nested masks, since corresponding intersections,
+differences and complements have equal sizes. Applying all block
+permutations produces two members of the original family which are
+still a forbidden pair. Consequently the induced block-type family
+is separated. On independent uniform Boolean chains the chosen masks
+are uniform at their sizes; conditional on the block types these are
+exactly the threshold-mask distributions of a uniform word. The
+expected cardinality is the original cardinality, proving the bound.
+The central rank residue belongs to the class and attains the stated
+asymptotic size.

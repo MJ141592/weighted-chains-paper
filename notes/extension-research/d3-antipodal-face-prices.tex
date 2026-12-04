@@ -1,0 +1,151 @@
+\section{An exponential lower bound on normalized face prices}
+
+Write $Q=\{0,1,2,3\}$, $L=3k$, $m=L+1$, and
+$A_r=\{x\in Q^n:\sum_i x_i\equiv r\pmod m\}$.
+Let $c=\lfloor3n/2\rfloor$, $H=|A_c|$, $h=\lfloor m/2\rfloor$,
+and $q=c+h$. Residue subscripts are interpreted modulo $m$.
+A $k$-face $F=(J,y)$ has active coordinate set $J$ and exterior word
+$y$. Its unique local rank in $A_c$ is the representative
+$s_F\in\{0,\ldots,L\}$ of $c-\sum_i y_i$. Let
+\[
+ w_s=[z^s](1+z+z^2+z^3)^k,\qquad
+ b_F=\frac{w_{s_F}}{\binom nk}.
+\]
+Counting incidences of central words and active sets gives $\sum_F b_F=H$.
+Give each face a price $\lambda_F\ge0$ and a distribution on full
+increasing paths in that face. Assume the path visits each word at
+local rank $s_F$ with probability $1/w_{s_F}$. The coverage of a word
+is the sum of the prices times its probabilities of being visited.
+
+\paragraph{Theorem.}
+Suppose this coverage is at most one on $A_c$ and at least one on
+$A_q$. Put $D=\max_F\lambda_F/b_F$. For every sequence $k\to\infty$
+with $n/k^2\to a\in(0,\infty)$,
+\[
+ \liminf_{k\to\infty}\frac{\log D}{k}
+ \ \ge\ \log\!\left(\frac{4z_*^{3/2}}{2+z_*+z_*^3}\right)
+ =0.0768081\ldots,
+\]
+where $z_*>1$ solves $3z_*^3-z_*-6=0$.
+In particular this applies to a normalized face overcover of cost $H$.
+Indeed, each full path hits $A_c$ once, so coverage at least one there
+and total cost $H$ force coverage exactly one there. The two inequalities
+also allow singleton corrections on $A_c$ in a sharp cover. In that
+case the full paths alone supply all the coverage on $A_q$.
+
+\paragraph{A finite counting inequality.}
+Let $M(x)=|\{i:x_i\in\{1,2\}\}|$ and set
+$N_r(u)=|\{x\in A_r:M(x)\ge u\}|$ for real $u$. For $v\in Q^k$
+write $S(v)=\sum_i v_i$ and $G(v)=M(v)-|S(v)-L/2|$. Define
+\[
+ E_c(d)=\sum_{\substack{v\in Q^k\\G(v)<d}}
+ \big|\{y\in Q^{n-k}:\textstyle\sum_i y_i\equiv c-S(v)\pmod m\}\big|.
+\]
+For all real $u$ and $d>0$ one has
+\begin{equation}
+ N_q(u)\ \le\ N_c(u+d)+D E_c(d).
+ \label{eq:antipodal-face-count}
+\end{equation}
+To see this, take the path measure in each face with mass
+$\lambda_F/H$. Write $X$ and $Y$ for the respective visits to $A_c$
+and $A_q$. The mass of each $X=x$ is at most $1/H$, so these face
+measures together have mass at most one. The mass $p_y$ of each $Y=y$
+is at least $1/H$. Retain the fraction $1/(H p_y)$ of the measure at
+each such $y$. This produces a subprobability coupling of total mass
+$|A_q|/H$, with target mass exactly $1/H$ per word and source mass at
+most $1/H$ per word. Before this thinning, the mass of the pair
+$(X,J)=(x,J)$ equals $\lambda_F/(H w_{s_F})$ for the unique face with
+exterior $x_{J^c}$. Its ratio to the mass $1/(H\binom nk)$ obtained
+from an independent uniform central word and uniform $k$-set is
+$\lambda_F/b_F$. Thinning can only decrease this mass.
+
+If $s=S(X_J)$, the active rank of $Y$ is $t=(s+h)\bmod m$ in
+$\{0,\ldots,L\}$. Each inner digit uses at least one unit of rank and
+one unit of corank. Thus
+\[
+ M(Y_J)\le\min(t,L-t)\le|s-L/2|.
+\]
+For $s\le L-h$, use $L-t=L-h-s\le L/2-s$. For $s>L-h$, use
+$t=s+h-L-1\le s-L/2$. The exterior agrees, so that
+$M(Y)\le M(X)-G(X_J)$. A target word with $M(Y)\ge u$ therefore
+either has $M(X)\ge u+d$ or has $G(X_J)<d$. In the subcoupling the
+first event has mass at most $N_c(u+d)/H$. The comparison with the
+independent uniform pair bounds the second by $D E_c(d)/H$, since
+permutation symmetry gives the same exceptional count for every fixed
+active set. This proves \eqref{eq:antipodal-face-count}.
+
+For each $z\ge1$ the count in its error term satisfies
+\begin{equation}
+ E_c(d)\ \le\ 2\,4^n
+ \left(\frac{2+z+z^3}{4z^{3/2-d/k}}\right)^k.
+ \label{eq:antipodal-face-chernoff}
+\end{equation}
+Indeed, drop the restriction on the exterior. The inequality $G(v)<d$
+implies $S(v)-M(v)>3k/2-d$ for either $v$ or its digit reflection
+$3-v$. For one uniform digit $V$, the values of
+$V-\mathbf 1_{\{1,2\}}(V)$ are $0,0,1,3$. Markov's inequality applied
+to the product of the corresponding powers of $z$ gives the bound.
+
+\paragraph{The inner-digit count in a rank residue.}
+Let $R$ be the rank and $M$ the inner-digit count of a uniform word in
+$Q^n$. Along the sequence in the theorem define the positive periodic
+function
+\[
+ K_a(x)=\sum_{\ell\in\mathbb Z}
+ e^{-5\pi^2 a\ell^2/18}e^{-2\pi i\ell x}.
+\]
+Positivity follows by summing the Gaussian density of variance $5a/36$
+over integer translates, which gives the displayed Fourier coefficients.
+Uniformly over residues $r$ and sets $B\subseteq\{0,\ldots,n\}$,
+\begin{equation}
+ m\,\Pr(R\equiv r\pmod m,\ M\in B)
+ =K_a\big((r-3n/2)/m\big)\Pr(M\in B)+o(1).
+ \label{eq:inner-rank-profile}
+\end{equation}
+Given $M=j$, the centered rank has the law of the sum of $j$
+independent uniform signs of magnitude $1/2$ and $n-j$ independent
+uniform signs of magnitude $3/2$. In discrete Fourier inversion at
+$\theta=2\pi\ell/m$, its characteristic function is
+\[
+ \cos(\theta/2)^j\cos(3\theta/2)^{n-j}.
+\]
+Use representatives $|\ell|\le m/2$, with one representative per
+residue. For $|j-n/2|\le n^{2/3}$ each fixed mode converges to
+$e^{-5\pi^2 a\ell^2/18}$ uniformly in $j$ by Taylor expansion. Its
+absolute value is bounded by $e^{-j\theta^2/8}\le e^{-C_a\ell^2}$
+for some $C_a>0$ and all large $k$, since
+$|\cos(\theta/2)|\le e^{-\theta^2/8}$ for $|\theta|\le\pi$.
+Summing the modes proves the conditional estimate uniformly in these
+$j$ and all $r$. The variable $M$ has distribution
+$\operatorname{Bin}(n,1/2)$, and $m\Pr(|M-n/2|>n^{2/3})=o(1)$ by
+the binomial tail bound. This proves \eqref{eq:inner-rank-profile}.
+
+\paragraph{Passage to the exponential rate.}
+Write $\overline\Phi_\sigma(t)=\Pr(Z\ge t)$ for
+$Z\sim N(0,\sigma^2)$ with $\sigma^2=a/4$, and set
+$\beta=K_a(1/2)/K_a(0)>0$. The binomial central limit theorem and
+\eqref{eq:inner-rank-profile} give, for each fixed $t$,
+\[
+ \frac{N_q(n/2+tk)}H\longrightarrow\beta\overline\Phi_\sigma(t),
+ \qquad
+ \frac{N_c(n/2+tk)}H\longrightarrow\overline\Phi_\sigma(t),
+ \qquad
+ \frac{mH}{4^n}\longrightarrow K_a(0).
+\]
+Fix $\epsilon>0$. Choose $t>0$ with
+$\overline\Phi_\sigma(t+\epsilon)<\beta\overline\Phi_\sigma(t)$.
+Such $t$ exists since the ratio of the tails is at most
+$\exp(-(2t\epsilon+\epsilon^2)/(2\sigma^2))$, by translation of the
+Gaussian density. With $u=n/2+tk$ and $d=\epsilon k$, the difference
+$N_q(u)-N_c(u+d)$ is therefore at least a positive constant times $H$
+for all sufficiently large $k$. Apply \eqref{eq:antipodal-face-count}
+and \eqref{eq:antipodal-face-chernoff}, using $H/4^n$ of order $1/k$.
+For every fixed $z\ge1$ this gives
+\[
+ \liminf_{k\to\infty}\frac{\log D}{k}
+ \ge (3/2-\epsilon)\log z-\log\big((2+z+z^3)/4\big).
+\]
+Send $\epsilon$ to zero. Differentiation shows that the maximum over
+$z\ge1$ occurs at the unique root greater than one of $3z^3-z-6=0$,
+as claimed. The rational choice $z=4/3$ already gives the lower bound
+$\log(48\sqrt3/77)=0.0767017\ldots$.

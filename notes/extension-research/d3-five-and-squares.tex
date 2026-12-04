@@ -1,0 +1,208 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Separation five and the square scale in the four-letter cube}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\rank}{\rho}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Separation five and the square scale\\[3pt]in the four-letter cube\par}
+\end{center}
+
+\begin{abstract}
+For every dimension $n\ge5$, we prove that the only largest families of
+four-letter words whose distinct comparable members differ on more than five
+coordinates are the central rank residues modulo $16$. For variable
+separation $k\ge2$ we establish the same conclusion throughout
+$k\le n\le9k/4$. On the scale $n/k^2\to1$, we obtain the sharp leading
+constant even when membership can use the full set of positions above
+a prescribed digit threshold and the digit counts in each of a fixed
+number of blocks. At
+$(n,k)=(121,11)$ an exact rational clique cover gives the unrestricted
+maximum and both equality cases. A separate Lean proof gives the same
+classification when membership is determined by either full binary
+digit mask and the count of the other mask.
+The general unrestricted question at variable $k$ remains open.
+\end{abstract}
+
+\section{Separation five in every dimension}
+Let $P_n=\{0,1,2,3\}^n$ with the coordinatewise order, and write
+$\rank(x)=\sum_i x_i$. A family is $k$-separated if distinct comparable
+members differ on more than $k$ coordinates. Set $M=3k+1$,
+$c_n=\lfloor3n/2\rfloor$, $h_n=\lceil3n/2\rceil$ and
+$A_i^n=\{x:\rank(x)\equiv i\pmod M\}$. Any $A_i^n$ is $k$-separated
+because changing at most $k$ coordinates increases rank by at most $3k$.
+The conjecture in the four-letter case of Dillies, Johnson and
+Kowalska~\cite{djk} asks whether the largest families are exactly
+$A_{c_n}^n,A_{h_n}^n$. They coincide for even $n$.
+
+\begin{theorem}
+For every $n\ge5$, a $5$-separated family in $P_n$ has cardinality at most
+\[
+  \sum_{r\equiv c_n\ (16)}[z^r](1+z+z^2+z^3)^n .
+\]
+Equality holds precisely for $A_{c_n}^n$ and $A_{h_n}^n$.
+\end{theorem}
+
+The proof uses the previous result through $n=37$~\cite{fifth}, exact
+finite covers for $38\le n\le203$, and an estimate on disjoint coordinate
+blocks that applies for every $n\ge204$. We give the construction and the
+integer checks. Let $p_i^b=|A_i^b|$. A full path fixes $b-5$ digits and
+raises the other five by unit increments from all zero to all three. It
+contains sixteen words, one in each rank residue, and is a clique in the
+graph joining forbidden pairs. We call a path distribution normalized if
+the word visited in residue $i$ is uniform on $A_i^b$.
+
+\paragraph{The normalized blocks.}
+The following dimensions carry normalized distributions giving positive
+mass to every labelled full path:
+\begin{gather*}
+30,36,42,44,45,46,47,49,54,57,63,68,70,74,85,\\
+90,91,93,94,99,100,102,103 .
+\end{gather*}
+To see what the integer certificate proves, write $t=(t_0,t_1,t_2,t_3)$
+for a digit count vector, $N(t)=b!/\prod t_i!$ and
+$\rho(t)=t_1+2t_2+3t_3$. Enumerate every path $P$ of count vectors on five
+free digits. Each step moves one occurrence from digit $j$ to $j+1$.
+For each exterior type $z$ and path $P$, the certificate constructs a
+positive integer $W(z,P)$. It verifies, with $D=\sum_{z,P}W(z,P)$, that
+\[
+        \sum_{z,P:\ t\in z+P} W(z,P)
+                  =\frac{D N(t)}{p_{\rho(t)}^b}
+               \quad\text{for every }t .
+\]
+Choose $(z,P)$ with probabilities $W(z,P)/D$, then a uniform labelled
+realization. Permutations act transitively on each type, so the probability
+at every individual word of that type is $1/p_{\rho(t)}^b$.
+
+All path prices start with a positive reserve. Selected paths also get
+products of dyadic vertex factors. Three of the smaller dimensions and
+dimension $54$ have direct factor tables. For larger dimensions we
+lift a smaller table by adding one inactive digit at a time. Given the
+new exterior counts $z$, the removed inactive digit has probability
+$z_j/|z|$ of being $j$. Average the previous entries with those
+probabilities, rounding down in units of $2^{-84}$, and multiply by the
+new vertex factors. This defines an approximate integral price table.
+The rounding rule only specifies the input to the following exact repair.
+
+On absolute rank $s$, put the current total discrepancy onto a path
+starting at $s$. Visiting $s=0,1,\ldots,3(b-5)$ in order clears all rank
+totals, as the verifier checks. For each rank form a graph joining two
+types if there are full paths that differ only at those two vertices.
+Moving price between these paths transfers exactly the same mass
+between the two types and preserves every other incidence. A spanning
+tree moves the remaining discrepancies to a single root of zero net
+discrepancy. Finally check the price of each modified path, the total
+paid, and the entire type incidence vector. The supplement
+\texttt{d3\_five\_blocks.py} performs this calculation with integers from
+\texttt{d3-five-blocks.json.gz}. No accuracy threshold from the numerical
+search enters these checks.
+
+\paragraph{The finite splits.}
+Adjoin dimensions $0,1,2,3,4,5$ to the list. In dimension below five
+use a positive maximal-chain distribution uniform within every ordinary
+rank, supplied by normalized matching in a product of chains
+(cf.\ \cite{blocks}). Each $38\le n\le203$ is $a+b$ with entries from this
+list and $b\ge\max(a,5)$. Choose independent paths in the two blocks.
+In their grid the selected cells form a partial matching, since each
+row and column is a clique. Give cell $(i,j)$ weight $p_i^a p_j^b$.
+The expected selected weight is exactly the cardinality of the family,
+by normalization. Rearrangement bounds each matching weight by the
+scalar product of the two phase profiles sorted in the same order.
+For every selected split the verifier checks that this product is precisely
+$p_{c_n}^n$.
+
+At equality every supported row in every such grid must be used.
+Otherwise there is also an unused column of positive weight, and adding
+that cell would strictly improve the matching before rearrangement.
+Every first-block word occurs with positive probability and every full
+second-block path occurs with positive probability. Permuting the split
+therefore shows that every full five-coordinate path meets the family.
+Two such paths can agree except at the middle vertices of a diamond
+which interchanges two increments. Thus membership is unchanged under
+a unit transfer between two coordinates. These transfers connect each
+ordinary rank. The membership indicators of the ranks sum to one in
+each consecutive window of length sixteen, since every exterior rank
+$0,\ldots,3(n-5)$ is available. Subtracting adjacent window equations
+gives one full residue. The strict central-peak theorem~\cite{eventual}
+identifies the two possible residues.
+
+\input{d3-five-stability.tex}
+\input{d3-nine-quarters.tex}
+\input{d3-gaussian-types.tex}
+\input{d3-labelled-types.tex}
+\input{d3-square-eleven.tex}
+\input{d3-bit-grid-121.tex}
+
+\paragraph{Retaining all the labels on one bit.}
+For either choice of bit, let membership depend arbitrarily on its full
+set of positions and on the number of the other bit. Fix a maximal
+Boolean chain of distinguished masks. At each count $i$, restrict
+membership to the unique mask of that size on the chain. The resulting
+two-count grid is independent. Indeed the two conflicting count cells
+have comparable representatives within distance $k$ whose distinguished
+masks are nested, in the order of their sizes. For the low bit, the
+initial-segment construction permits this nesting also when its count
+decreases. A single permutation sends two nested sets to the two
+prescribed nested masks; partition the coordinates into their
+intersection, difference and common complement to obtain the permutation.
+Thus a grid conflict would give two forbidden labelled words in the
+original family. A uniform maximal Boolean chain visits a uniform mask
+of each size. The expected weighted cardinality of the independent
+grid is therefore exactly the cardinality of the labelled family.
+At equality every chain is optimal. The row at the empty mask is
+shared by all chains and distinguishes the two residues: for the
+empty high mask one can take low count $12$, and for the empty low mask
+one can take high count $6$. Hence every chain chooses the same residue;
+every mask occurs on a chain. The theorem and equality classification
+are proved in Lean as
+\texttt{BitMask121.cardinality\_and\_uniqueness}.
+
+\paragraph{The proposed lift at dimension forty.}
+At $(n,k)=(40,8)$ a smaller certificate gives the unrestricted
+maximum $68147782568498582144208$, attained only by rank $10$
+modulo $25$. Here there is one central residue. Assign a rank-uniform
+full chain in each eight-face total price
+$p_z w_{[60-r(z)]}/(10^9\binom{40}8)$, where $w_s$ is the
+ordinary rank size in eight coordinates, brackets denote reduction
+modulo $25$, and $z$ is the exterior type. The verifier
+\texttt{d3\_forty\_eight.py} reads the $3281$ positive integers
+$p_z$ up to reflection and checks all $6181$ reflected word types.
+The incident price is below one on the central residue and above
+one at every other word. Put the remaining central deficit on
+singleton cliques. Every clique now meets the residue exactly
+once, proving the stated bound and uniqueness.
+
+\input{d3-small-abelian-fibres.tex}
+\input{d3-antipodal-face-prices.tex}
+
+\section*{Verification}
+The bound for all dimensions at separation five and the $9k/4$
+interval combine mathematical arguments with exact arithmetic. Run
+\texttt{python3 -B d3\_five\_blocks.py},
+\texttt{python3 -B d3\_five\_stability.py} and
+\texttt{python3 -B d3\_nine\_quarters.py} in the research-notes
+directory. The unrestricted square verifier takes one argument.
+\begin{center}\small\texttt{python3 -B d3\_square\_eleven.py d3-square-121.json.gz}\end{center}
+The square theorem for families depending on a full bit
+mask has a separate kernel proof; from the repository root run
+\texttt{lake build WeightedChains.DThree.BitMask121}.
+The asymptotic theorem for digit types uses the Gaussian transport
+and lattice estimates given above.
+\begin{thebibliography}{9}
+\bibitem{djk} Y.~Dillies, M.~Johnson and A.~Kowalska,
+\emph{A Generalisation of Sperner's Theorem Using Weighted Chains},
+\href{https://arxiv.org/abs/2509.26493}{arXiv:2509.26493}.
+\bibitem{eventual} \emph{Eventual exactness in the four-letter cube},
+\texttt{d3-eventual-exactness.tex}, companion manuscript.
+\bibitem{blocks} \emph{Separation three and the square scale in the
+four-letter cube}, \texttt{d3-phase-blocks.tex}, companion manuscript.
+\bibitem{fifth} \emph{Central rank residues beyond twice the separation},
+\texttt{d3-fifth-diagonal.tex}, companion manuscript.
+\end{thebibliography}
+\end{document}

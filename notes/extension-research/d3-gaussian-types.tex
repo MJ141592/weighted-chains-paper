@@ -1,0 +1,233 @@
+\section{A sharp bound for unions of digit types at the square scale}
+
+Let $k\to\infty$ and $n/k^2\to1$. A type $t=(t_0,t_1,t_2,t_3)$
+records the numbers of occurrences of the four digits in a word.
+Write $\alpha_{\rm sym}(n,k)$ for the maximum size of a union of full
+types in which any two distinct comparable words have Hamming distance
+greater than $k$. Put $c=\lfloor3n/2\rfloor$ and let $H(n,k)$ be the
+size of the rank residue $c$ modulo $3k+1$. We prove
+\[
+ \frac{\alpha_{\rm sym}(n,k)}{H(n,k)}\longrightarrow1,\qquad
+ \frac{kH(n,k)}{4^n}\longrightarrow
+ \frac13\sum_{h\in\mathbb Z}\exp(-5\pi^2h^2/18)
+ =0.3763247858\ldots .
+\]
+
+\paragraph{Gaussian coordinates and the rank lattice.}
+Take $K=k-30$ and $a=n/K^2$, which eventually belongs to $[0.99,1.01]$.
+Write $T_i=(t_i-n/4)/K$. The centered Gaussian approximation has
+covariance $a(I-\mathbf1\mathbf1^{\mathsf T}/4)/4$ on the sum-zero
+hyperplane. In the coordinates
+\[
+ (T_0,T_1,T_2,T_3)=(O/2-A,-O/2-E,-O/2+E,O/2+A)
+\]
+the variables $A,E,O$ are independent with respective variances
+$s^2=a/8$, $s^2$, and $a/4$. Indeed their defining linear forms
+$(T_3-T_0)/2$, $(T_2-T_1)/2$, and $T_0+T_3$ have orthogonal
+projections to the sum-zero hyperplane. Use density coordinates
+$(x,b,d)=(3A+E,T_2,T_3)$, so $x$ is the centered rank divided by $K$.
+The transformation from $(A,E,O)$ has determinant
+\[
+ \det\begin{pmatrix}3&1&0\\0&1&-1/2\\1&0&1/2\end{pmatrix}=1.
+\]
+Thus its probability density in $dx\,db\,dd$ is
+\[
+ f_a(x,b,d)=\frac{16}{(2\pi a)^{3/2}}
+ \exp\left(-\frac2a\sum_{i=0}^3T_i^2\right),\qquad
+ T=(-x+b+2d,x-2b-3d,b,d).
+\]
+The absolute integer coordinates $(r,t_2,t_3)$ also have unit
+covolume, since $t_1=r-2t_2-3t_3$ recovers the remaining free count
+with determinant one. In particular the lattice cell volume in
+$(x,b,d)$ is $K^{-3}$. If $\gamma_v$ denotes the Gaussian density
+with variance $v$, the wrapped rank density is
+\[
+ G_a(\theta)=\sum_{j\in\mathbb Z}\gamma_{5a/4}(\theta+3j)
+ =\frac13\sum_{h\in\mathbb Z}
+ e^{-5\pi^2a h^2/18}e^{2\pi i h\theta/3}\le G_a(0).
+\]
+
+\paragraph{Coupling the conditional laws.}
+Let $\phi=\gamma_{s^2}$, $H_0(y)=\sum_j\phi(j+y)$ and
+$g_\theta(e)=\phi(e)H_0((\theta-e)/3)$. In the Gaussian law
+conditioned on $x\bmod3=\theta$, the density of $E$ is proportional
+to $g_\theta$, with $\int g_\theta=3G_a(\theta)$. Given $E=e$,
+the sheet $x=\theta+3j$ has mass proportional to
+$\phi(j+(\theta-e)/3)$. The variable $O$ keeps its independent
+Gaussian law. The factor $1/3$ in disintegrating $(A,E,O)$ along
+$x=3A+E$ equals the Jacobian of $(e,o)\mapsto(b,d)$ on each sheet,
+as seen from
+\[
+ (b,d)=\bigl(e-o/2,(x-e)/3+o/2\bigr),\qquad
+ \left|\frac{\partial(b,d)}{\partial(e,o)}\right|=\frac13 .
+\]
+Consequently the probability of choosing a given sheet and a point
+in an element $db\,dd$ there equals $f_a(x,b,d)\,db\,dd/G_a(\theta)$.
+
+Take one uniform $U\in(0,1)$ and let $e(\theta)$ be its quantile in
+the normalized density $p_\theta=g_\theta/\int g_\theta$.
+This quantile is $3$-periodic and smooth by implicit differentiation.
+Poisson summation gives
+\[
+ H_0(y)=1+2\sum_{\ell\ge1}q^{\ell^2}\cos(2\pi\ell y),\qquad
+ q=e^{-2\pi^2s^2}<0.09 .
+\]
+For $\ell\ge2$, $\ell^2\ge4+5(\ell-2)$ and
+$\ell^2\le4\cdot3^{\ell-2}$. Hence
+$\sum_{\ell\ge1}\ell^2q^{\ell^2}
+\le q+4q^4/(1-3q^5)<0.091$. It follows that
+$H_0>0.818$, $|H_0'|\le4\pi(0.091)$, and
+$|H_0''|\le8\pi^2(0.091)$. For
+$L=\|(\log H_0)''\|_\infty/9$ this yields
+\[
+ L\le\frac19\left(\frac{8\pi^2(0.091)}{0.818}
+       +\left(\frac{4\pi(0.091)}{0.818}\right)^2\right)<1.20,\qquad
+ \kappa=8/a-L>6.71 .
+\]
+The score $h(e)=\partial_\theta\log g_\theta(e)$ is $L$-Lipschitz,
+and $V=-\log p_\theta$ satisfies $V''\ge\kappa$. For $y=e(\theta)$
+and $I=\mathbf1_{\{E\ge y\}}$, implicit differentiation gives
+$p_\theta(y)e'(\theta)=\operatorname{Cov}(I,h(E))$.
+Monotonicity of $Le\pm h(e)$ and of $V'(e)-\kappa e$ gives
+\[
+ |\operatorname{Cov}(I,h(E))|\le L\operatorname{Cov}(I,E)
+ \le(L/\kappa)\operatorname{Cov}(I,V'(E))
+ =(L/\kappa)p_\theta(y).
+\]
+The last equality follows by integrating $-p_\theta'$ and using
+$\mathbb EV'(E)=0$. Gaussian tails justify the differentiations.
+This proves $|e'|<1/5$ for every quantile and phase.
+
+Fix a second independent uniform quantile for the sheet index
+$j(\theta)$. Increasing $y=(\theta-e(\theta))/3$ multiplies its
+weights $\phi(j+y)$ by a factor decreasing in $j$, so every quantile
+of $j$ is nonincreasing in $\theta$. Translation gives
+$j(\theta+3)=j(\theta)-1$ for the same choice of quantile.
+Use the same $O$ at every phase. On the unwrapped rank line define
+$E(x)=e(x)$ and $A(x)=(x-e(x))/3$. For $0\le v-u\le3$, write
+$\Delta$ for the increment from $u$ to $v$. We have
+$A'=(1-e')/3>|e'|$, $A(u+3)=A(u)+1$, and $E(u+3)=E(u)$.
+Integrating on $[u,v]$ and $[v,u+3]$ gives
+\[
+ |\Delta E|\le\min(\Delta A,1-\Delta A),\qquad
+ \tfrac12\|\Delta T\|_1=\Delta A+|\Delta E|\le1 .
+\]
+The tail counts $T_1+T_2+T_3,T_2+T_3,T_3$ have respective
+derivatives $A',A'+e',A'$. They are positive and sum to one.
+
+\paragraph{An integer clique.}
+For $i=0,\ldots,3K$ take $\theta_i=(c-3n/2+i)/K$.
+The first $3K$ absolute ranks $r_i=c+i+3Kj(\theta_i)$ are consecutive
+in circular order. Indeed the differences of consecutive sheet
+indices through $i=3K$ are nonpositive integers with sum $-1$,
+and $r_{3K}=r_0$. The resulting set of ranks is therefore an
+interval of $3K$ integers. The unwrapped $T$ at $x=(r_i-3n/2)/K$
+is exactly the selected sheet sample by periodicity of $E$.
+
+For every real absolute rank $z$, let $C_1(z),C_2(z),C_3(z)$ be
+the upper tails of the real counts $n/4+KT_i((z-3n/2)/K)$.
+They sum to $z$ and each has derivative in $(0,1)$. Their positive
+slopes are uniformly bounded below, so each crosses every integer.
+Follow the three coordinate floors in increasing time, taking the
+tied unit steps in lexicographic order. This gives one integer
+state $C^*(r)$ for each integer rank $r$. At the crossing time
+$\tau$ of that state, even during a tie,
+$0\le C_h(\tau)-C_h^*(r)\le1$, whence $r\le\tau\le r+3$.
+The speed bound gives
+$-1\le C_h^*(r)-C_h(r)\le3$.
+In particular the rounded counts for digits two and three are
+within six and three of the corresponding real counts.
+
+Two selected ranks differ by less than $3K$. Their integer tails
+are ordered. The total variation of the difference of their digit
+counts is at most $K+18\le k$. In fact each difference of rounded
+tails has error at most six, and changing a single tail by one
+changes the half-$\ell^1$ norm of counts by at most one.
+For any two feasible integer types whose tails are ordered, the
+least Hamming distance between comparable representatives equals
+half their $\ell^1$ distance. To see this, retain the common count
+at each digit. The upper-tail inequalities persist after these
+subtractions, so the two equally long remaining sorted lists can
+be matched coordinatewise in increasing order. Their supports
+are disjoint, and the number of matched positions is half the
+original $\ell^1$ distance. Every other matching changes at least
+that many positions.
+
+Independently choose $u,v$ uniformly from $\{-\ell,\ldots,\ell\}$,
+where $\ell=\lfloor\sqrt K\rfloor$, and translate every rounded type
+by the same vector
+\[
+ (u+2v,-2u-3v,u,v).
+\]
+These vectors run over a box in the full integer lattice preserving
+both rank and total count. Differences of types and tail ordering
+are preserved. Keep the feasible types at the selected ranks.
+Every two of these types admit a forbidden pair of labelled words.
+An admissible union of complete types can therefore contain at most
+one of them.
+
+\paragraph{Uniform coverage and the tails.}
+Let $D$ consist of types satisfying
+$\max_i|t_i-n/4|\le2K\sqrt{\log k}$. For a target $t\in D$ let
+$r$ be its rank, $(x,b,d)$ its scaled coordinates, $\theta$ the
+phase of its rank and $p(t)$ its probability of occurring in the
+translated clique. On the sheet of rank $r$, restrict the real
+counts for digits two and three to the square of radius $\ell-6$
+about $(t_2,t_3)$. The rounded point on that event has a unique
+translation to $t$ inside the smoothing box. Conditional on this
+event its translation probability is $(2\ell+1)^{-2}$.
+At fixed $x$, perturbations $(\delta b,\delta d)$ in this square
+change $T$ by
+$(\delta b+2\delta d,-2\delta b-3\delta d,\delta b,\delta d)$.
+The quadratic density formula therefore bounds the oscillation of
+$\log f_a$ from its central value by
+$O(\sqrt{\log k}\,\ell/K+\ell^2/K^2)=o(1)$ uniformly on $D$.
+Integrating the sheet density over this square gives
+\[
+ p(t)\ge e^{-o(1)}
+ \frac{4(\ell-6)^2}{(2\ell+1)^2K^2}
+ \frac{f_a(x,b,d)}{G_a(\theta)}
+ =(1-o(1))\frac{f_a(x,b,d)}{K^2G_a(\theta)}.
+\]
+Feasibility is tested after translation, so this lower bound counts
+every event reaching the target.
+
+For the type of a uniformly chosen word, Stirling's formula gives
+uniformly on $D$
+\[
+ P_n(t)=\frac{n!}{4^n\prod_i t_i!}
+ =K^{-3}f_a(x,b,d)\exp\left(O((\log k)^{3/2}/K)\right).
+\]
+Indeed $t_i/n=1/4+O(\sqrt{\log k}/K)$, and the entropy exponent
+$n\sum_i(t_i/n)\log(4t_i/n)$ equals
+$2\sum_iT_i^2/a+O((\log k)^{3/2}/K)$. The prefactor is
+$16(2\pi n)^{-3/2}(1+O(\sqrt{\log k}/K))$.
+Hoeffding's inequality for the four binomial counts gives
+$P_n(D^{\rm c})\le8\exp(-8K^2\log k/n)=o(1/k)$.
+For every admissible union $B$ of types, the integer clique bound
+and $G_a(\theta)\le G_a(0)$ give
+\[
+ 1\ge\sum_{t\in B\cap D}p(t)
+ \ge (1-o(1))\frac K{G_a(0)}\sum_{t\in B\cap D}P_n(t),\qquad
+ \frac{|B|}{4^n}\le(1+o(1))\frac{G_a(0)}K .
+\]
+Here $t\in B$ means that the complete type belongs to $B$.
+
+\paragraph{Matching rank residue.}
+Set $m=3k+1$. A single uniform digit centered at $3/2$ has
+characteristic function $\psi(z)=\cos(z/2)\cos z$. Rank Fourier
+inversion gives
+\[
+ \frac{mH(n,k)}{4^n}
+ =\sum_{-m/2<h\le m/2}
+ e^{2\pi i h(3n/2-c)/m}\psi(2\pi h/m)^n .
+\]
+For $|z|\le\pi$ the bound $|\psi(z)|\le e^{-z^2/8}$ gives a
+uniform summable majorant $e^{-c_0h^2}$ for some $c_0>0$.
+For fixed $h$, $\log\psi(z)=-5z^2/8+O(z^4)$ near zero, so the
+summand tends to $\exp(-5\pi^2h^2/18)$. Dominated convergence gives
+$H(n,k)/4^n=(1+o(1))G_a(0)/K$ because $a\to1$ and $K/m\to1/3$.
+This residue is a union of full types and is $k$-separated, since
+distinct comparable words differing in at most $k$ positions have
+rank difference between one and $3k$. It gives the matching lower
+bound for $\alpha_{\rm sym}(n,k)$.

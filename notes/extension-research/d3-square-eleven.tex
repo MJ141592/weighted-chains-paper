@@ -1,0 +1,129 @@
+\section{The unrestricted square at separation eleven}
+\label{sec:unrestricted-square-eleven}
+Put $n=121$, $k=11$ and $m=3k+1=34$. In the labelled product
+$\{0,1,2,3\}^{n}$, let $A_j$ denote the words of rank congruent to
+$j$ modulo $m$. A family is $k$-separated if comparable distinct
+members differ in more than $k$ coordinates. The maximum size of such
+a family is
+\[
+  238767056665345394266504982179075668876840298130153790797380072906500855.
+\]
+The only maximum families are $A_{11}$ and $A_{12}$.
+
+A clique is a family of pairwise comparable words whose pairwise
+Hamming distances are at most $k$. It meets any separated family at
+most once. We construct a nonnegative rational measure on cliques.
+Every clique used meets each of $A_{11}$ and $A_{12}$ once. The
+incident mass is exactly one at every word of those residues and is
+strictly greater than one at every other word.
+
+\paragraph{The three kinds of data.}
+A digit type $t=(t_0,t_1,t_2,t_3)$ has size $|t|=\sum_i t_i$,
+rank $r(t)=\sum_i i t_i$ and multiplicity
+$N(t)=|t|!/\prod_i t_i!$. Digit reflection reverses the list of
+counts. Write $[r]$ for the representative of $r$ modulo $34$ in
+$\{0,\ldots,33\}$ and $w_s=[q^s](1+q+q^2+q^3)^{11}$.
+The common certificate denominator is $D=10^{12}$.
+
+First, each exterior type $z$ of size $110$ has an integer multiplier
+$p_z=p_{\bar z}$. For each choice of the $11$ active positions and a
+particular exterior word of type $z$, give the full chains in this
+face the total price
+\[
+ \frac{p_z}{2D\binom{121}{11}}
+       \bigl(w_{[11-r(z)]}+w_{[12-r(z)]}\bigr).
+\]
+Use the normalized matching path law on a product of chains, whose
+marginal at each local rank is uniform on its words. After summing over
+the labelled words in one type $t$, the contribution from these prices
+is
+\[
+ \frac1{2D}\sum_{\substack{z+u=t\\|u|=11}}
+       N(z)N(u)p_z
+       \frac{w_{[11-r(z)]}+w_{[12-r(z)]}}{w_{r(u)}}.
+\]
+Indeed
+$N(t)\prod_i\binom{t_i}{u_i}/\binom{121}{11}=N(z)N(u)$.
+
+The other data specify explicit clique orbits. An integer price $q$
+gives mass $q/D$ to the orbit of the listed clique under coordinate
+permutations and the same mass to its digit reflection. In each orbit
+the measure is the uniform permutation average. Thus the mass on
+words is constant within each digit type. For either representative
+of a reflected pair of types, its total mass from these two averages
+is $q/D$ times the number of occurrences of either type in the listed
+clique. There are no self-reflected types of size $121$.
+
+A listed triple specifies one noncentral word type and two
+central types through their reflection representatives. The verifier
+tries both orientations of each central type. It requires one type
+from each central residue, and requires the sum of the componentwise
+minimum of the three count vectors to be at least $110$. Hence a
+common fixed exterior $z$ of size $110$ can be chosen. It also orders
+the types by rank and checks that the three quantities
+$t_0$, $t_0+t_1$, and $-t_3$ decrease weakly along the list.
+Subtracting the common exterior preserves these comparisons. The
+three sorted words in the remaining $11$ positions therefore increase
+coordinatewise along the list, which realizes the triple as a
+labelled clique.
+
+A listed full trace specifies an exterior and $33$ successive moves
+of active digits $a\mapsto a+1$ with $a\in\{0,1,2\}$. The verifier
+starts with eleven active zeros and checks the availability of the
+required digit at each step. This realizes a saturated chain in a
+single labelled face, visiting every rank residue exactly once.
+
+\paragraph{Integer replay and the central edges.}
+The verifier multiplies all masses by
+$S=2D\operatorname{lcm}(w_0,\ldots,w_{33})$.
+It tests all $155{,}062$ pairs of reflected word types by integer
+arithmetic. At every noncentral type $t$ the accumulated scaled price
+strictly exceeds $S N(t)$. The smallest relative excess is
+approximately $0.0000703843198793447$.
+At each central type $t$ the price leaves a positive integer deficit.
+
+Take every type edge from residue $11$ to residue $12$ that increases
+one digit by one or changes eleven threes to zeros. A uniform
+coordinate permutation of a labelled realization gives a two-word
+clique distribution with uniform marginals on both types. Reserve one
+scaled unit on every type edge. An integer bipartite flow then
+saturates all residual central deficits. This finishes the cover and
+gives positive mass to every labelled edge of the stated forms,
+since coordinate permutations are transitive on the labelled
+realizations of each type edge. The total price is $|A_{11}|$,
+by summing the exact word cover over $A_{11}$. This is the claimed
+upper bound. Each of $A_{11}$ and $A_{12}$ is separated, since
+a comparable pair differing on at most eleven coordinates changes
+rank by an integer between $1$ and $33$. Digit reflection exchanges
+the residues and direct summation gives the integer displayed above.
+
+\paragraph{Labelled equality cases.}
+Equality excludes every strictly overcovered word and selects exactly
+one endpoint of every positive central edge. The graph of all these
+labelled edges is connected. Indeed any two words of the same
+residue-$11$ absolute rank $s$ can be joined by transfers of one
+unit from a surplus coordinate to a deficient one. Increase the
+deficient coordinate first, visiting residue $12$, and then decrease
+the surplus coordinate. Between successive such ranks $s$ and
+$s+34\le 363$, take a word of rank $s+1$ with eleven zero
+coordinates. It exists because $1\le s+1\le 330=3(121-11)$.
+Decreasing a positive digit reaches rank $s$ and raising the eleven
+zeros to threes reaches rank $s+34$. Every residue-$12$ word has
+positive rank, so decreasing any positive digit connects it to
+residue $11$. This proves connectivity. On a connected bipartite
+graph a choice of exactly one endpoint of every edge is a whole
+colour class, which gives the two asserted families.
+
+\paragraph{Certificate manifest.}
+The compressed JSON contains $117{,}096$ positive face multipliers,
+$61{,}982$ three-word clique entries and $21{,}254$ full traces.
+The replay covers $310{,}124$ word types, including $18{,}222$ central
+types, and reserves all $33{,}563$ central type edges.
+The file has $4{,}298{,}907$ bytes. Its SHA-256 digest, split here
+across lines, is
+\[
+ \begin{gathered}
+ \texttt{9ec1c4a0f7a19b526219f219f2b9afec}\\
+ \texttt{4814e57faae3c3d24dd56b589d83c4cb}.
+ \end{gathered}
+\]
