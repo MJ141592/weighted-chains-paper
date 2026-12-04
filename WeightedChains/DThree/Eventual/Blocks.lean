@@ -51,14 +51,14 @@ theorem rank_insert {m : ℕ} (i : Fin (m+1)) (d : Digit) (x : Word m) :
   rw [Fin.sum_univ_succAbove _ i]
   simp
 
-private theorem dist_insert {m : ℕ} (i : Fin (m+1)) (d e : Digit) (x y : Word m) :
+theorem dist_insert {m : ℕ} (i : Fin (m+1)) (d e : Digit) (x y : Word m) :
     hammingDistance (i.insertNth (α := fun _ ↦ Digit) d x) (i.insertNth (α := fun _ ↦ Digit) e y) =
       (if d ≠ e then 1 else 0) + hammingDistance x y := by
   simp only [dist_sum]
   rw [Fin.sum_univ_succAbove _ i]
   simp
 
-private theorem le_insert {m : ℕ} (i : Fin (m+1)) (d e : Digit) (x y : Word m) :
+theorem le_insert {m : ℕ} (i : Fin (m+1)) (d e : Digit) (x y : Word m) :
     i.insertNth (α := fun _ ↦ Digit) d x ≤ i.insertNth (α := fun _ ↦ Digit) e y ↔ d ≤ e ∧ x ≤ y :=
   by
     change (∀ j, i.insertNth (α := fun _ ↦ Digit) d x j ≤ i.insertNth (α := fun _ ↦ Digit) e y j) ↔ _

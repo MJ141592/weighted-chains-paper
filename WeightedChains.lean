@@ -136,6 +136,32 @@ import WeightedChains.DThree.DeepFaces.Endpoint
 import WeightedChains.DThree.DeepFaces.Average
 import WeightedChains.DThree.DeepFaces.EndpointCost
 import WeightedChains.DThree.DeepFaces.ThirdEndpoints
+import WeightedChains.DThree.SectionPhases
+import WeightedChains.DThree.SectionBoundary
+import WeightedChains.DThree.SectionBlocks
+import WeightedChains.DThree.SectionSharp
+import WeightedChains.DThree.ResidueEdits
+import WeightedChains.DThree.SectionExceptions
+import WeightedChains.DThree.PrimePadding
+import WeightedChains.DThree.OrbitExchange
+import WeightedChains.DThree.FibreCompletion
+import WeightedChains.DThree.MiddleReserve
+import WeightedChains.DThree.FibrePrices
+import WeightedChains.DThree.FibreTypes
+import WeightedChains.DThree.FibreRadix
+import WeightedChains.DThree.FibreConvolutionDefs
+import WeightedChains.DThree.FibreConvolution
+import WeightedChains.DThree.SquareTenRows
+import WeightedChains.DThree.SquareTenData
+import WeightedChains.DThree.SquareTenReplay
+import WeightedChains.DThree.SquareTenKernel
+import WeightedChains.DThree.SquareTenCount
+import WeightedChains.DThree.SquareTen
+import WeightedChains.DThree.RankSlack
+import WeightedChains.DThree.SeparatingCoordinates
+import WeightedChains.DThree.ExchangeMajority
+import WeightedChains.DThree.ProjectionEntropy
+import WeightedChains.DThree.SideRecursion
 
 /-!
 # Weighted chains

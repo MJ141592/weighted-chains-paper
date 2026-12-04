@@ -61,7 +61,8 @@ private theorem fibre_test {k : ℕ} {i : Fin (k+1)} {t : Digit} {P : Finset (Wo
     exact le_antisymm (by simpa [ceilAt] using h.2 i) (by simpa [floorAt] using h.1 i)
   exact ⟨hp.chain x hx y hy, fixed_distance ((hv x hx).trans (hv y hy).symm)⟩
 
-private theorem bridge {n : ℕ} {a p x u b : Word n} {P Q : Finset (Word n)}
+/-- Insert a diamond midpoint between two fixed portions of a saturated path. -/
+theorem IntervalPath.bridge {n : ℕ} {a p x u b : Word n} {P Q : Finset (Word n)}
     (hP : IntervalPath a p P) (hQ : IntervalPath u b Q) (hap : a ≤ p) (hub : u ≤ b)
     (hpx : p ≤ x) (hxu : x ≤ u) (hrx : rank x = rank p + 1)
     (hru : rank u = rank x + 1) : IntervalPath a b (insert x (P ∪ Q)) := by
@@ -116,7 +117,7 @@ private theorem diamond {k : ℕ} (hk : 2 ≤ k) {B : Finset (Word (k+1))} (hB :
   obtain ⟨Q,hQ⟩ := interval_path u b hub
   have counts (z) (hpz : p ≤ z) (hzu : z ≤ u) (hz : rank z = rank p + 1) :
       ((P ∪ Q).filter (· ∈ B)).card + (if z ∈ B then 1 else 0) = 1 := by
-    have ht := hB _ (fibre_test (bridge hP hQ hap hub hpz hzu hz (by omega)))
+    have ht := hB _ (fibre_test (hP.bridge hQ hap hub hpz hzu hz (by omega)))
     have hnot : z ∉ P ∪ Q := by
       intro hin
       rcases mem_union.mp hin with hin | hin
@@ -136,9 +137,11 @@ private theorem rank_inf_sup {n : ℕ} (x y : Word n) :
   change min (x i).val (y i).val + max (x i).val (y i).val = _
   omega
 
-/-- All points of a given rank have the same membership. -/
-theorem Hits.same_rank {k : ℕ} {B : Finset (Word (k+1))} (hB : Hits k B) (hk : 2 ≤ k)
-    (x y : Word (k+1)) (he : rank x = rank y) : x ∈ B ↔ y ∈ B := by
+/-- Diamond exchanges connect the membership indicators throughout each rank. -/
+theorem same_rank_of_diamonds {n : ℕ} {B : Finset (Word n)}
+    (switch : ∀ {p x y u : Word n}, p≤x → x≤u → p≤y → y≤u →
+      rank x=rank p+1 → rank y=rank p+1 → rank u=rank p+2 → (x∈B ↔ y∈B))
+    (x y : Word n) (he : rank x=rank y) : x∈B ↔ y∈B := by
   generalize ha : rank x - rank (x ⊓ y) = a
   induction a generalizing x with
   | zero =>
@@ -177,9 +180,14 @@ theorem Hits.same_rank {k : ℕ} {B : Finset (Word (k+1))} (hB : Hits k B) (hk :
       change (p ⊔ v) ⊓ y = v
       rw [inf_sup_right, hpy, inf_eq_left.mpr hvy, sup_eq_right.mpr hlv]
     change rank x - rank l = a + 1 at ha
-    have hmem := diamond hk hB hpx (show x ≤ u from le_sup_left)
+    have hmem := switch hpx (show x ≤ u from le_sup_left)
       (show p ≤ z from le_sup_left) (sup_le_sup_right hpx v) (by omega) (by omega) (by omega)
     exact hmem.trans (ih z (hz.trans he) (by rw [hz, hzinf, hv]; omega))
+
+/-- All points of a given rank have the same membership. -/
+theorem Hits.same_rank {k : ℕ} {B : Finset (Word (k+1))} (hB : Hits k B) (hk : 2 ≤ k)
+    (x y : Word (k+1)) (he : rank x = rank y) : x ∈ B ↔ y ∈ B :=
+  same_rank_of_diamonds (diamond hk hB) x y he
 
 
 private theorem Hits.window {k : ℕ} (hk : 2 ≤ k) {B : Finset (Word (k+1))} (hB : Hits k B)

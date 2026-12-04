@@ -1,0 +1,1287 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=26mm,top=23mm,bottom=23mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Rigidity, matchings and positive covers in the four-letter cube}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rank}{\rho}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\PP}{\{0,1,2,3\}}
+\newcommand{\dist}{d_{\mathrm H}}
+\setcounter{tocdepth}{1}
+\emergencystretch=1.5em
+\begin{document}
+\begin{center}
+{\Large\bfseries Rank residues in the four-letter cube\par}
+\smallskip
+{\large Coordinate sections, local exchanges and path weights\par}
+\end{center}
+Write $P_n=\PP^n$, with coordinatewise order, and
+$\rho(x)=\sum_i x_i$. Two words conflict if they are distinct,
+comparable, and differ in at most $k$ coordinates. A $k$-separated family
+contains no conflicting pair. Throughout $2\le k\le n$, $M=3k+1$ and
+$A_r=\{x:\rho(x)\equiv r\pmod M\}$. Every $A_r$ is separated.
+The conjecture asks whether $A_{\lfloor3n/2\rfloor}$ and
+$A_{\lceil3n/2\rceil}$ are precisely the largest families. The two sets
+coincide in even dimensions. The unrestricted conjecture remains open.
+
+At $(n,k)=(100,10)$ we prove that rank $26$ modulo $31$ is the unique largest family. The first structural result concerns \emph{one fixed choice} of free
+coordinates. At $n\ge2k$, the presence of a complete rank layer on
+each parallel $k$-dimensional face forces a single global residue,
+even when the local layers are chosen separately. This is sharp.
+In any dimension, inserting even one word outside a target residue
+forces at least $n-k+1$ omissions. At $n=k^2$ a nontrivial
+exchange of equal or greater size requires at least
+$(k+1)^{\lfloor k/2\rfloor}$ insertions. We also bound arbitrary labelled
+exchanges supported on one digit type, and prove the cardinality
+bound for all additive fibres over a prime field. The last sections
+study the additional positivity required of path covers.
+\tableofcontents
+
+
+\section{Unrestricted optimality at the next square}\label{sq100}
+\begin{theorem}
+In $P_{100}$ the unique largest $10$-separated family consists of
+the words of rank $26$ modulo $31$. Its cardinality is
+\[
+ 59\,674\,581\,538\,814\,447\,048\,803\,727\,709\,832\,394\,526\,452\,423\,406\,637\,343\,269\,544 .
+\]
+\end{theorem}
+\begin{proof}
+Put $C=\binom{100}{10}$ and
+$w_j=[q^j](1+q+q^2+q^3)^{10}$.
+For a word write $t=(t_0,t_1,t_2,t_3)$ for its digit counts, and
+$\rho(t)=t_1+2t_2+3t_3$. Write $[j]$ for reduction to
+$\{0,\ldots,30\}$. The certificate supplies a positive rational $\mu_z$
+for every histogram $z$ on 90 coordinates. Digit reflection reverses
+the histogram and $\mu_{z}=\mu_{(z_3,z_2,z_1,z_0)}$. For a labelled
+word of type $t$, set
+\[
+ H(t)=\frac{1}{C}\sum_{\substack{0\le u\le t\\\sum_i u_i=10}}
+ \left(\prod_{i=0}^3\binom{t_i}{u_i}\right)
+ \frac{\mu_{t-u} w_{[26-\rho(t-u)]}}{w_{\rho(u)}} .
+\]
+If $A=A_{26}$ and $B$ is any separated family, then
+$\sum_{x\in B}H(t(x))\le\sum_{x\in A}H(t(x))$. Indeed the
+intersection of $B$ with any $10$-coordinate face is an antichain.
+Its Lubell sum, assigning $1/w_j$ to each point at local rank $j$,
+is at most one. The intersection of $A$ with that same face occupies
+exactly one full local layer, so its Lubell sum is one. Multiply these
+two local assertions by
+$\mu_z w_{[26-\rho(z)]}/C$ and sum over all faces. The displayed
+binomial product counts the coordinate choices of each active type.
+
+The integer certificate verifies the two pointwise inequalities
+\[
+ H(t)\le1\quad(\rho(t)\equiv26),\qquad H(t)>1\quad(\rho(t)\not\equiv26).
+\]
+If $B\setminus A$ is nonempty, cancellation of the common terms gives
+\[
+ |B\setminus A|<
+ \sum_{x\in B\setminus A}H(t(x))
+ \le\sum_{x\in A\setminus B}H(t(x))
+ \le |A\setminus B|.
+\]
+A proper subset of $A$ also has smaller size. Since $150\equiv26\pmod{31}$,
+counting its ranks gives the displayed maximum.
+
+The data are in \texttt{d3-square-100.json.gz}, with 64,906
+numerators in lexicographic order on the exterior histograms
+$z\le_{\rm lex}(z_3,z_2,z_1,z_0)$, all with denominator $2^{72}$.
+The command \texttt{python3 -B notes/extension-research/d3\_square\_ten.py}
+checks all $\binom{103}{3}=176{,}851$ types using exact integers.
+Multiplying by $C\cdot2^{72}\operatorname{lcm}(w_0,\ldots,w_{30})$
+clears every denominator. Reflection gives the other half of the rows,
+since $300-26\equiv26\pmod{31}$ and $w_{30-j}=w_j$.
+
+A second calculation independently verifies the same inequalities.
+Let $N(t)=(\sum t_i)!/\prod t_i!$, $D=2^{72}$, and
+$Q=\operatorname{lcm}_j w_j$. Multiply the polynomials with
+coefficients $D\mu_z w_{[26-\rho(z)]}N(z)$ and
+$Q N(u)/w_{\rho(u)}$, indexed by their digit-count monomials.
+At $t$ their product has coefficient $DQ N(t)H(t)$, since
+$N(t)\prod_i\binom{t_i}{u_i}=C N(u)N(t-u)$.
+Thus all comparisons can also be made by polynomial multiplication
+and comparison against $DQ(\sum_i X_i)^{100}$.
+\end{proof}
+
+
+\section{A single orientation of coordinate sections}
+Split each word as $(x,y)\in P_a\times P_b$ and choose any function
+$f:P_a\longrightarrow\mathbb Z/M$. Let
+$R_f=\{(x,y):\rho(y)\equiv f(x)\pmod M\}$.
+\begin{theorem}\label{full}
+If $b\ge k$, $a+b\ge2k$, and a separated family $B$ contains $R_f$,
+then $B=A_s$ for some $s$. Its cardinality is at most the central
+residue size, with equality only for the central residues.
+The dimension threshold is sharp even with one prefix digit.
+\end{theorem}
+\begin{proof}
+
+Let $M=3k+1$ with $k\ge2$, and write all integer representatives in
+$[0,M-1]$. On splitting the cube into two $k$-coordinate blocks,
+the suffix phase determined by the prefix gives a proper $M$-colouring:
+prefixes of the same colour share an actual suffix of that colour.
+Every maximal chain has $M$ vertices, so it contains every colour once.
+Two chains differing only across a single diamond agree in their other
+$M-1$ colours; hence the other two vertices of the diamond have the same
+colour. Transferring one unit at a time between coordinates of equal-rank
+words now shows that the colouring is constant on each rank. Thus the
+suffix phase is a permutation $p(i)$ of the prefix ranks.
+
+Two ranks $u\le v$ in a $k$-block can be realised by comparable words at
+distance at most $t$ whenever $v-u\le3t$. Indeed, put
+$\min(u,3(k-t))$ rank units on the $k-t$ fixed coordinates and interpolate
+the remainder in the $t$ moving coordinates. Consequently, whenever
+$i<j$ and $p(i)<p(j)$, neither
+\[
+   j-i\le3,\quad p(j)-p(i)\le 3(k-1)
+   \qquad\text{nor}\qquad
+   j-i\le3(k-1),\quad p(j)-p(i)\le 3
+\]
+can hold simultaneously. Put $q(i)=M-1-p(i)$. A descent across at most
+three indices must drop at least $M-3$, and the inverse permutation has this
+same property.
+
+We explain why the same short-descent assertion for $q$ holds on cyclic
+index intervals, including those crossing the boundary. By the inverse
+condition, each actual predecessor $q(j)-1,q(j)-2,q(j)-3$ in $[0,M-1]$,
+for $j=0,1,2$, is among the previous three cyclic positions: either it was
+earlier, or it is at least $M-3$ positions later. Similarly, each actual
+successor $q(i)+1,q(i)+2,q(i)+3$, for $i=M-3,M-2,M-1$, lies among the
+next three cyclic positions.
+
+If $q(0)=s\ge3$, the last three entries are $s-3,s-2,s-1$ in that order:
+the predecessor rule fixes the set, and the short-descent rule orders it.
+If $s\le M-3$, the successors of the last entry give the first three
+entries $s,s+1,s+2$ in order. If $s=M-2$, the successor $M-1$ of the last
+entry lies at index 1 or 2. At index 2 its three predecessors must occur
+at indices $M-1,0,1$, which would put $M-4$ at index 1, a forbidden drop
+of two. Hence $q(1)=M-1$. The remaining $q(2)$ is at most $1$ by the
+short-descent rule from index 0, and cannot equal $1$ since its predecessor
+$0$ does not occur in the previous three slots. Therefore $q(2)=0$.
+If $s=M-1$, the short-descent rule gives $q(1),q(2)\le2$. Their actual
+predecessors must already occur in the previous three positions, forcing
+$q(1)=0,q(2)=1$. Thus in each case the six boundary entries follow one
+cyclic sequence of six consecutive labels. Reversing both the index and
+value intervals gives the same conclusion whenever $q(M-1)\le M-4$.
+
+It remains that $q(0)\le2$ and $q(M-1)\ge M-3$. If $q(0)>0$, then zero is
+among the last three entries. All three of its successors $1,2,3$ must
+fill the next three cyclic slots, one of which contains $q(M-1)\ge4$.
+This is impossible, so $q(0)=0$; by symmetry $q(M-1)=M-1$.
+The predecessors of $q(1)$ are among $q(M-2),M-1,0$, so $q(1)\le2$.
+If $q(1)=2$, then $q(M-2)=1$ and three actual successors $2,3,4$ of this
+entry would fill $M-1,0,2$, a contradiction. Thus $q(1)=1$.
+The predecessors of $q(2)$ are among $M-1,0,1$, giving $q(2)=2$.
+Symmetry fixes the last three values too. This proves the cyclic
+short-descent condition at all six new pairs.
+
+The cyclic permutation rigidity lemma now gives $p(i)=c-i\pmod M$.
+If the original suffix has $b\ge k$ coordinates and $a+b\ge2k$, move
+$b-k$ suffix coordinates into the prefix, subtracting their ranks from
+the prescribed suffix phase. There remain $k$ suffix coordinates and at
+least $k$ prefix coordinates. The preceding argument handles equality.
+With a spare prefix coordinate one may realise prefix ranks $i,i+d$,
+$1\le d\le3$, without wraparound even when $i+d\ge M$, so the same cyclic
+condition follows directly. Thus the original family is one global rank
+phase. Any separated family containing the prescribed full suffix phases
+also equals that phase, by maximality of a full phase.
+
+For the last maximality statement, every word belongs to a full path in
+any $k$-face through it. Each such path contains exactly one member of
+$A_s$ and is a clique for the conflict relation. Thus a separated
+superset of $A_s$ equals $A_s$. The cyclic peak comparison for the
+four-letter cube identifies the largest residues.
+
+For sharpness take $a=1$, $b=2k-2$ and $f(i)=3k-2i\pmod M$ for
+$i=0,1,2,3$. In the suffix the residue consists of the single ordinary
+rank $3k-2i$: the representative is nonnegative, at most $3k$, and
+its next translate exceeds $3b=6k-6$. All four ranks are attained.
+As the prefix increases, the suffix rank strictly decreases, so $R_f$
+is an antichain. Its total ranks include both $3k$ and $3k-1$.
+\end{proof}
+
+There is also a quantitative statement when portions of the local
+layers are absent. Write $H_x=\{y:\rho(y)\equiv f(x),\ (x,y)\notin B\}$.
+If $x<x'$ are at distance $p$, $p+d\le k$, $k+d\le b$, and
+$f(x')=f(x)+g$ for some integer $0\le g\le3d$, then
+\[
+ |H_x|+|H_{x'}|\ \ge\ 4^{b-k-d}.
+\]
+Indeed divide the suffix into blocks of lengths $e=b-k-d$, $k$, and $d$.
+For each word in the first block, tune the rank in the second to realize
+$f(x)$. Keep both blocks fixed and change the last block from all zeros
+to a word of rank $g$. This produces $4^e$ disjoint pairs of prescribed
+words, each in conflict. At least one endpoint is missing from each pair.
+
+For $b\ge2k-1$ this gives a stability criterion. Suppose each comparable
+prefix pair of distance $1\le p\le k$ satisfies
+$|H_x|+|H_{x'}|<4^{b+p-2k}$. Then $R_f$ itself is a global residue.
+To see this, colour $(x,y)$ by $\rho(y)-f(x)\pmod M$.
+If two distinct comparable words of one colour conflict and have the
+same prefix, their suffix ranks differ by a nonzero multiple of $M$ at
+distance at most $k$, which is impossible. Otherwise take
+$d=\dist(y,y')$ and $g=\rho(y')-\rho(y)$. The disjoint pairs just
+constructed contradict the assumed bound. All $M$ colour classes
+are therefore separated. Every full $k$-path must meet each colour,
+and the full-path rigidity theorem identifies each class as one
+ordinary residue. In particular its zero class is $R_f$.
+
+A further consequence of Theorem~\ref{full} concerns the total number of
+holes. Put $e=\min(b-k,a+b-2k)$ in its range. Each fixing of $e$
+designated suffix digits leaves an instance of the same theorem.
+If even one of the $4^e$ slices has no holes, a global residue on that
+slice forces $f(x)+\rho(x)$ to be constant for every prefix, since
+every suffix phase occurs on the remaining $b-e\ge k$ digits.
+Consequently any prescription differing from all global residues
+has at least $4^e$ missing words.
+
+There is a stronger conclusion if only the number of exceptional faces is known.
+Suppose $a,b\ge k$ and for all but $t\le a-k$ prefixes some entire
+suffix residue is present, with arbitrary behaviour at the exceptional
+prefixes. Then $B$ is a subset of a single global residue. Hence a family
+at least as large as a central residue must itself be central.
+
+To see this, first show that all nonexceptional prefixes have the same
+value of $f(x)+\rho(x)$. Induct on $a$, using Theorem~\ref{full} at
+$t=0$. For $t>0$, call a one-coordinate slice thin if it contains
+fewer than $t$ exceptions. Within each thin slice the induction applies,
+since $t-1\le(a-1)-k$. Two thin slices in distinct coordinates intersect
+in $4^{a-2}>t$ points, so they share a nonexceptional prefix and must
+carry the same total phase. Two thin slices in one coordinate can be
+compared through a thin slice in a different coordinate: at most one
+slice per coordinate contains all exceptions. Every good prefix
+belongs to a thin slice, by choosing a coordinate on which it differs
+from any one exceptional prefix. This proves the common phase assertion.
+Now fix an arbitrary suffix $y$. In its prefix section at most $t$ words
+of the common target residue can be missing. An outsider would force
+at least $a-k+1$ missing words by the next theorem. Thus the containment
+holds on every such section.
+
+\section{The cost of inserting a labelled word}
+\begin{theorem}
+Fix any residue $A_r$, any separated family $B$, and $x\in B\setminus A_r$.
+At least $n-k+1$ words of $A_r$ are missing from $B$. More generally put
+$g=\min\big([r-\rho(x)]_M,[\rho(x)-r]_M\big)$, with representatives in
+$\{0,\ldots,M-1\}$. For $k\le m\le n$ and
+$0\le h\le\min(m,\lceil g/3\rceil)$,
+\[
+ |A_r\setminus B|\binom{n-h}{m-h}\ \ge\ \binom nm (m-k+1).
+\]
+In particular any nontrivial change adding at most $n-k$ words to $A_r$
+strictly decreases its cardinality.
+\end{theorem}
+\begin{proof}
+A full path through $x$ in each $k$-face meets $A_r$ in a word comparable
+to $x$. This word must be missing. Inside any specified set $T$ of $m$
+coordinates look at the holes differing from $x$ only inside $T$.
+For every such hole mark one coordinate on which it differs.
+If there were at most $m-k$ holes, there would be a $k$-subset of $T$
+avoiding all marks. The corresponding face through $x$ supplies a missing
+word whose mark must belong to that $k$-subset. This proves the first
+bound and its version $m-k+1$ inside $T$.
+
+Summing over all $m$-subsets counts at least $\binom nm(m-k+1)$ incidences.
+The rank difference between words at Hamming distance $j$ is at most
+$3j$ in absolute value. Thus the support of every missing word relative
+to $x$ has size at least $h$. It lies in at most
+$\binom{n-h}{m-h}$ sets $T$, giving the displayed bound.
+Subtracting the missing words and adding the inserted words proves
+strict loss.
+\end{proof}
+The universal single-word bound is attained. Choose $x$ with $k-1$ zeros
+and $n-k+1$ ones, and take $r=\rho(x)-1\pmod M$. A downward
+conflict lowers just one of its ones. An upward conflict would have
+to gain $3k$ by raising $k$ zeros to threes, and $x$ has only $k-1$
+zeros. Removing the $n-k+1$ downward neighbours permits insertion of $x$.
+
+\subsection{How many insertions can compete with a rank residue?}
+Let $A=A_r$ be any target residue, $X=B\setminus A$ and
+$H=A\setminus B$. If $n>k$ and $B\ne A$, then
+\[
+   |X|\le\binom{n-k+1}{2}\quad\Longrightarrow\quad |B|<|A|.
+\]
+There is a stronger estimate at the square. For every $k\ge2$ and $n=k^2$,
+\[
+ |B|\ge|A|,\quad B\ne A
+ \quad\Longrightarrow\quad |X|\ge (k+1)^{\lfloor k/2\rfloor}.
+\]
+At $(n,k)=(121,11)$ the block estimate below rules out any
+nontrivial competitive exchange inserting fewer than one million words.
+
+First observe that fixing $t$ digits of an outsider leaves at least
+$n-t-k+1$ holes with those very digits whenever $t\le n-k$, by applying
+the preceding face argument on the remaining coordinates. Pick $m$ distinct
+outsiders, where $1\le m\le n-k+1$. Surround them by disjoint sets of
+words specified by fixed digits. The total number of fixed digits,
+summed over all $m$ sets, can be kept at most $m(m+1)/2-1$, with at
+most $m-1$ fixed digits for any individual set. Indeed start with the
+whole cube at the first outsider. If the next outsider lies in a current
+set, split that set on one coordinate where the two outsiders differ,
+retaining their two branches. Going from $j$ to $j+1$ outsiders
+therefore increases the total depth by at most $(j-1)+2=j+1$.
+If it lies in none, choose one conflicting fixed digit from each
+current set and fix these at the new outsider. Its set is disjoint
+from all earlier ones and its depth is at most $j$.
+The hole sets in these cylinders are disjoint, giving
+\[
+  |H|\ge m(n-k+1)-\frac{m(m+1)}2+1 .
+\]
+For $|X|\ge n-k$ take $m=n-k$ to get $|H|>\binom{n-k+1}2$.
+For fewer outsiders the single-word estimate suffices. A proper
+subset of $A$ is already strictly smaller.
+
+For the second estimate we prove a general block bound. Suppose $d$
+disjoint sets of coordinates each have at least $k+q-1$ elements,
+where $q\ge1$. Every nontrivial competitive exchange has
+$|X|\ge q^d$. Here $X\ne\varnothing$ and $|H|\le |X|$.
+For each such block $T$, every pattern on its complement occurring
+in $X$ requires at least $q$ distinct holes with that pattern. Thus
+the number of those patterns is at most $|X|/q$.
+
+Here is the projection inequality underlying the conclusion. Take a
+uniformly random word from $X$ and denote its restrictions to the
+successive disjoint blocks by $Z_1,\ldots,Z_d$. For each $T$, fixing
+the entire complement leaves average conditional entropy at least
+$\log q$, since that complement has at most $|X|/q$ possible values
+and the whole word has entropy $\log |X|$. Conditioning on just the
+previous blocks can only increase this entropy. The chain rule gives
+\[
+ d\log q\ \le\ \sum_{j=1}^d H(Z_j\mid Z_1,\ldots,Z_{j-1})
+    =H(Z_1,\ldots,Z_d)\ \le\ \log |X|.
+\]
+The Lean proof derives these inequalities for finite sets by summing
+$\log t\le t-1$ on the relevant fibres. At $n=k^2$, take
+$\lfloor k/2\rfloor$ disjoint blocks of size $2k$, with $q=k+1$.
+At $(121,11)$ six blocks of size twenty give the stronger bound $10^6$.
+
+\section{Exchanging one digit type}\label{sec:single-orbit}
+For a histogram $t=(t_0,t_1,t_2,t_3)$ let $O_t$ be the set of words
+with exactly these digit counts and let $N(t)=n!/\prod_a t_a!$.
+Write $u\preceq t$ if the sum of the $j$ largest entries of $u$ is at
+most the sum of the $j$ largest entries of $t$ for each $1\le j\le4$,
+with equality for $j=4$.
+\begin{theorem}
+Fix $2\le k\le n$ and $M=3k+1$. Every $x\in O_t$ has a comparable word
+$y\in O_u$ at Hamming distance at most $k$, with $u\preceq t$ and with
+$\rho(y)$ in either prescribed central residue modulo $M$.
+If $\max_a t_a-\min_a t_a\ge k$, one may prescribe \emph{any} residue.
+For either central family $A$, every separated $F$ with $F\setminus A$
+contained in one digit type satisfies $|F|\le |A|$.
+\end{theorem}
+\begin{proof}
+Arrange the digits of $x$ in columns
+$S_i=\{a:t_a\ge i\}$, $1\le i\le\max_a t_a$, assigning a distinct
+actual coordinate to every appearance of a digit. The columns are nested
+subsets of $\{0,1,2,3\}$. Replacing each $S_i$ by a set of the same
+size produces a histogram $u\preceq t$. Indeed every set of $j$ digits
+contains at most $\sum_i\min(j,|S_i|)$ entries in the new columns,
+and the $j$ most frequent original digits attain this bound.
+Such a replacement below either leaves a column fixed or substitutes
+one absent digit for one present digit. If all substitutions increase
+their digits, or all decrease them, the new word is comparable to $x$.
+The Hamming distance is the number of columns changed.
+
+For each column let $D$ and $U$ be the attainable magnitudes of one
+downward and upward change, including zero. Here $[0,j]$ denotes an
+interval of integers.
+\[
+\begin{array}{c|c|c}
+S&D&U\\ \hline
+\{a\}&[0,a]&[0,3-a]\\
+\{0,1,2,3\}\setminus\{a\}&[0,3-a]&[0,a]\\
+01 &[0,0]&[0,3]\\
+02 &[0,1]&\{0,1,3\}\\
+03,12 &[0,2]&[0,2]\\
+13 &\{0,1,3\}&[0,1]\\
+23 &[0,3]&[0,0]
+\end{array}
+\]
+The number of nonfull columns is $h=\max t_a-\min t_a$.
+If $h<k$, put $e_i=3|S_i|/2-\sum_{a\in S_i}a$. Every column with
+$e_i>0$ can gain any integer from zero through $\lceil e_i\rceil$.
+A column with $e_i<0$ can lose any integer from zero through
+$\lceil-e_i\rceil$. This follows from the table, while full columns have
+$e_i=0$. Since $\sum_i e_i=3n/2-\rho(x)$, either prescribed ordinary
+middle rank can be reached using at most $h$ columns, all changed in
+the same direction.
+
+If $h\ge k$, choose any $k$ nonfull columns. In the absence of $02$ and
+$13$, their upward sums and downward sums are intervals starting at zero
+whose two maxima add to at least $3k$. The attainable signed changes then
+meet every residue modulo $3k+1$. Otherwise reflect all digits if necessary
+to treat $02$. Nesting ensures no column $13$ occurs. If $p\ge1$ chosen
+columns are $02$, their attainable upward changes cover $[0,3p]$ except
+$3p-1$. This follows by induction after adding $0,1$ or $3$.
+If $p<k$, each other chosen column is either the singleton $0$ or $2$,
+or a triple missing $1$ or $3$. In every case its upward interval contains
+$0$ and $1$. Adding this interval fills the missing integer, so again the
+total upward and downward widths add to at least $3k$. If $p=k$, the only
+missing integer among $0,\ldots,3k$ is $3k-1$, represented by a decrease
+of two using distinct columns. This uses $k\ge2$ and includes $k=2$.
+
+It remains to pass from a word to a labelled family. Majorization gives
+$N(u)\ge N(t)$ because $a\mapsto\log(a!)$ is convex on the nonnegative
+integers. Join the two orbits by all simultaneous coordinate permutations
+of the pair $(x,y)$. Each permutation acts transitively on either side,
+so this bipartite graph has constant positive degrees $b_t,b_u$ on its
+two sides, with $N(t)b_t=N(u)b_u$. For $X\subset O_t$ this implies
+$|N(X)|\ge |X|b_t/b_u\ge |X|$. Hall's theorem matches $X$ into $O_u$.
+When $X=F\setminus A$ and the target phase is $A$, the matched words
+belong to $A\setminus F$ by separation.
+\end{proof}
+
+The same argument bounds overlap when several digit types are inserted.
+For a target phase $A$, write $s(t)$ for the circular distance between
+the rank residue of $O_t$ and that of $A$. Put $h(t)=\max_a t_a-\min_a t_a$.
+If $h(t)\ge k$, let $L(t)=\lfloor(h(t)-k)/3\rfloor$. One can choose
+the target orbit above so that
+\[
+ \log\frac{N(u)}{N(t)}\ge \frac{s(t)L(t)}{3(n+1)}.
+\]
+Indeed if $m_j$ original columns have size $j$, reserve
+$\min(L(t),m_j)$ unchanged copies for each $j=1,2,3$. At least $k$
+nonfull columns remain. Every size used in these $k$ columns has
+$L(t)$ reserved copies. If $\ell$ columns change then $3\ell\ge s(t)$,
+since each change moves rank by at most three. Let $S'_i$ denote the
+new columns. The original columns attain the largest possible
+intersection $\min(|S_i|,|S_j|)$ for every pair $i,j$. A changed column
+loses at least one common digit with each of its reserved copies.
+Counting both orders of these pairs gives
+\[
+ \sum_a(t_a^2-u_a^2)
+   =\sum_{i,j}\bigl(|S_i\cap S_j|-|S'_i\cap S'_j|\bigr)
+   \ge 2L(t)\ell.
+\]
+The function $f(a)=\log(a!)-a(a-1)/(2(n+1))$ is convex on the integers
+from zero to $n$, because its second difference is
+$\log(1+1/a)-1/(n+1)\ge0$ for $1\le a<n$. Applying majorization to
+$f$ gives the displayed multiplicity bound. In particular every
+nonempty exchange supported on one external type with $h(t)\ge k+3$
+strictly loses.
+
+For a separated family $F$, let $X_t=(F\setminus A)\cap O_t$. The
+biregular graph in the proof gives
+$|X_t|\le N(t)|O_u\setminus F|/N(u)$. Each of the first three digit
+counts of $t$ is within $k$ of the corresponding count of $u$, and the
+fourth count is then determined. Thus a fixed target type can receive
+at most $(2k+1)^3$ source types. Summing first over all types sent to
+each target proves that $|F|\le|A|$ whenever every nonempty $X_t$ satisfies
+\[
+ h(t)\ge k,\qquad
+ s(t)\left\lfloor\frac{h(t)-k}{3}\right\rfloor
+     \ge 9(n+1)\log(2k+1).
+\]
+If the second inequality is strict for every such type and
+$F\setminus A\ne\varnothing$, the size inequality is strict.
+
+\section{Additive fibres in a prime cyclic group}\label{sec:prime-fibres}
+Let $d\ge1$ and $2\le k\le n$. Put $M=dk+1$ and $c=\lfloor nd/2\rfloor$.
+For a prime $p$, choose arbitrary functions
+$f_i:\{0,\ldots,d\}\longrightarrow\mathbb Z/p\mathbb Z$ and a target $z$.
+\begin{theorem}
+If $B=\{x:\sum_i f_i(x_i)=z\}$ is $k$-separated, its size is at most that
+of the central rank residue modulo $M$. If $n>2k$, equality requires
+$p=M$ and $f_i(a)=b_i+ga$ for constants $b_i$ and a common nonzero $g$.
+The equality families are exactly the central rank residues that admit
+such a representation.
+\end{theorem}
+For $n\le2k$ the cardinality bound is the existing two-block theorem:
+split the coordinates into two blocks of size at most $k$, take independent
+rank-uniform saturated chains, and apply rearrangement to the partial
+matching of their selected cells. Below assume $n>2k$ and $B\ne\varnothing$.
+
+Let $D_i$ be the digits appearing at position $i$ among members of $B$.
+The restriction of $f_i$ to $D_i$ is injective. Otherwise replacing one
+digit by a different one with the same score creates two comparable
+members differing at just that position. Thus $S_i=f_i(D_i)$ is a
+set of size $a_i+1=|D_i|$, with $0\le a_i\le\min(d,p-1)$, and $|B|$
+is the number of representations of $z$ from the ordered tuple of sets
+$(S_1,\ldots,S_n)$. Write $\delta=\sum_i(d-a_i)$.
+
+We claim that $p+\delta\ge M$. If $p+\delta<M$, take disjoint blocks
+$I,J$ of $k$ coordinates each. On each block the sum of the corresponding
+$a_i$ is at least $dk-\delta\ge p$. Iterated Cauchy--Davenport therefore
+gives $\sum_{j\in J}S_j=\mathbb Z/p\mathbb Z$. Order the digits in
+$D_i$ by their original integer order. A maximal path on $\prod_{i\in I}D_i$
+visits $1+\sum_{i\in I}a_i>p$ vertices, so two of them have the same score.
+Fix all coordinates outside $I\cup J$ at any allowed digits and use the
+same assignment on $J$ to bring these two scores to the target. This
+contradicts separation.
+
+For a nonnegative integer vector $a$ let $Q_m(a)$ be the number of words
+in $\prod_i\{0,\ldots,a_i\}$ whose rank is congruent to
+$\lfloor\sum_i a_i/2\rfloor$ modulo $m$. Pollard's rearrangement theorem
+gives $|B|\le Q_p(a)$. More explicitly, if $r_v$ counts representations
+from the sets $S_i$ and $r'_v$ from the intervals $[0,a_i]$, the theorem
+gives $\sum_v\min(l,r_v)\ge\sum_v\min(l,r'_v)$ for each integer
+$l\ge1$. Taking $l=\max_v r'_v$ makes the right side equal to
+$\prod_i|S_i|$, the total on the left before truncation, so $r_v\le l$
+for every $v$.
+
+For precision about the choice of center on a circle, suppose a cyclic
+function $f$ decreases weakly with circular distance from $h$, an integer
+or half-integer, and convolve it with $[0,L-1]$, where $L\le p$.
+The new function $g$ is symmetric about $H=h+(L-1)/2$ and satisfies
+$g(x)-g(x-1)=f(x)-f(x-L)$. On the ascending semicircle
+$0\le H-(x-1/2)\le p/2$ after choosing a lift. Write
+$\alpha=H-(x-1/2)$ and $\beta=L/2$. Relative to the midpoint
+$x-L/2$, the arguments $x,x-L$ lie at $+\beta,-\beta$ and $h$ at
+$\alpha$. Since $|\alpha-\beta|\le\min(\alpha+\beta,p-\alpha-\beta)$,
+the first argument is at least as close to $h$; hence $g(x)\ge g(x-1)$.
+Starting with a single interval proves the maximum occurs at the nearest
+integers to $\sum_i a_i/2$, including all parity and full-interval cases.
+The multi-summand, prime-order rearrangement used above is
+\href{https://doi.org/10.1112/jlms/s2-11.2.147}{J.~M.~Pollard,
+\emph{Addition properties of residue classes}, 1975}, also stated as
+Theorem~9 of
+\href{https://pikhurko.github.io/E/ChervakPikhurkoStaden19ejc.pdf}{O.~Chervak,
+O.~Pikhurko and K.~Staden, \emph{Minimum number of additive tuples in
+groups of prime order}, 2019}.
+
+We next prove the padding inequality $Q_p(a)\le Q_{p+1}(a+e_i)$ whenever
+$a_i<p$, for any integer modulus $p\ge1$. Write $a_i=b$ and let $S$ be
+the total span of the other coordinates. Their ordinary rank weights
+$w_t$ are symmetric unimodal about $S/2$ with zero extension to all
+integers, by convolution of intervals. Put $c_0=\lfloor(S+b)/2\rfloor$
+and $e=\lfloor(S+b+1)/2\rfloor-c_0\in\{0,1\}$.
+For each fixed rank $t$ of the other coordinates there is at most one
+allowed final digit. Such a digit exists exactly outside the gaps
+\[
+ J_j=[c_0+jp+1,\ c_0+(j+1)p-b-1]\cap\mathbb Z,\qquad j\in\mathbb Z .
+\]
+After padding, the gaps have the same length and are $J_j+(j+e)$.
+For $j\ge0$, each point of $J_j$ is above $S/2$ and the translation is
+nonnegative. For $j<0$, each point is below $S/2$ and the translation is
+nonpositive. Hence the new omitted weight is at most the old omitted
+weight after summing over each gap. This also covers $b=p-1$, when all
+gaps are empty.
+
+Apply padding $\delta$ times, ending at the full box with modulus
+$q=p+\delta\ge M$. Its central residue size is at most that for $M$:
+in the sum of ordinary widths at $c+jq$, every term lies at least as
+far from the middle as the term at $c+jM$. This proves the bound.
+
+For equality, the ordinary rank widths of an equal-sided cube with at
+least two coordinates are strictly decreasing away from the middle,
+up to the two central ties. If $q>M$, then the term $c+M$ is present
+since $\lceil nd/2\rceil\ge M$ and its contribution strictly exceeds
+the term at $c+q$. If $q=M$ and $\delta>0$, the final padding step has
+$b=d-1$, old modulus $dk$, and $S=(n-1)d$. Its nonempty gap $J_0$
+moves one unit to the right when $nd$ is even. Its first point $nd/2$
+is above the midpoint of the other coordinates and has strictly higher
+weight than its translate. When $nd$ is odd, $J_{-1}$ moves one unit to
+the left and its last point $(nd-2d-1)/2$ gives the same strict comparison.
+Both indicated points are inside $[0,S]$. Thus equality forces
+$\delta=0$ and $p=M$.
+
+Now all scores on every coordinate are distinct. Any block of $k$
+coordinates realizes every score by Cauchy--Davenport. With these
+coordinates reserved as a complement, every saturated path on any other
+$k$ coordinates must visit every score exactly once; repeated scores
+could both be completed to $z$. Swap two successive unit increments in
+different coordinates on one such path. Its only replaced vertex must
+have the same score. Placing any two specified increments in this
+diamond shows that all unit increments of the $f_i$ have a common
+nonzero value $g$. Consequently $B$ is an ordinary rank residue; the
+central peak theorem selects the stated equality families.
+
+The prime rearrangement step can fail even for separated fibres using
+all coordinate digits and generating the whole score group. For example,
+in $\mathbb Z/14\mathbb Z$ take $(n,k,d)=(17,2,3)$. Use the ordered
+scores $(0,2,4,13)$ in two coordinates and $(0,2,4,6)$ in the other
+fifteen. The fibre of $6$ is separated as it requires ordinary rank
+$3$ modulo seven. Elementary cyclic convolution gives $1{,}534{,}127{,}660$
+members, exceeding the largest modulus-fourteen fibre of seventeen
+ordinary four-element intervals, of size $1{,}491{,}188{,}354$. These
+integers are respectively the coefficient of $x^6$ in
+$(1+x^2+x^4+x^{13})^2(1+x^2+x^4+x^6)^{15}$ and the largest coefficient
+in $(1+x+x^2+x^3)^{17}$, both reduced modulo $x^{14}-1$.
+
+\section{Unconditional one-sided expansion on the two central residues}
+\label{sec:uniform-side}
+Let $n$ be odd, $2\le k\le n$, $M=3k+1$,
+$c=(3n-1)/2$, $h=c+1$. Set $X_+=\bigcup_{j\ge1} L_{c+jM}$.
+For every nonempty set $X\subseteq X_+$ the number of neighbors in
+$A_h$ is strictly greater than $|X|$. Reflection gives the same
+strict expansion of all lower $A_h$ layers $L_{h-jM}$, $j\ge1$,
+into $A_c$. There is no restriction on the ratio $n/k^2$.
+The proof works on labelled words.
+
+On the complex vector space with the words as a basis use local
+digit matrices $e_{ba}$ sending $a$ to $b$ with the other basis
+vectors sent to zero. Let
+\[
+ S=\sum_i(e_{10}+e_{32})^{(i)},\quad
+ D=\sum_i(e_{21})^{(i)},\quad F=\sum_i(e_{03})^{(i)} .
+\]
+We use both $E=S+D$ and $E=S$. The nonzero entries of $E+F^k$
+are permissible edges from a source phase to its successor: $F^k$
+lowers $k$ threes to zeros, each choice with coefficient $k!$.
+In particular, any injective restriction on a coordinate subspace
+gives a matching of its labelled basis, since a nonzero maximal minor
+has a nonzero determinant term.
+
+For an absolute grade let $p=\#3-\#0$, $q=\#2-\#1$ and let
+$H=3p+q=2\operatorname{rank}-3n$.
+We first prove that $Ev=F^s v=0$ for a nonzero vector $v$ homogeneous
+of weight $H$ implies $H\le4(s-1)$, for $s\ge1$.
+The operator $F$ is the lowering operator of the outer-digit
+$\mathfrak{sl}_2$, with Cartan weight $p$ (the inner digits are
+trivial summands). In any finite-dimensional $\mathfrak{sl}_2$-string
+the $s$-fold lowering is injective on weights at least $s$.
+All nonzero $p$-components of $v$ therefore satisfy $p\le s-1$.
+Take the largest of them $P$. As $S$ raises $p$ by one while $D$
+keeps it fixed, the $(P+1)$-component of $Ev$ shows $Sv_P=0$
+for either choice of $E$. On each coordinate $S$ is the raising
+operator on the two doublets $(0,1)$ and $(2,3)$, with Cartan
+weight $p-q$. A nonzero highest vector has nonnegative weight,
+so at this component $q\le P$. Hence $H=3P+q\le4(s-1)$.
+
+Further, $[F,[F,E]]=0$. Terms on different coordinates commute.
+On a single coordinate $f=e_{03}$ has square zero and
+$f(e_{10}+e_{32})f=f e_{21}f=0$, proving the assertion.
+The commutator identity consequently yields
+$F^{s+1}E=EF^{s+1}+(s+1)[F,E]F^s$.
+Suppose now $v\ne0$ were killed by $E+F^k$ on the upper source.
+Write $v_j$ for its part in grade $c+jM$, with first and last
+nonzero parts at $j_0,J$, where $1\le j_0\le J$.
+Comparison of output grades gives
+\[
+ F^kv_{j_0}=0,\quad F^kv_{j+1}=-Ev_j,\quad Ev_J=0 .
+\]
+Zeros in the intervening grades cause no problem. Inductively
+$F^{(j-j_0+1)(k+1)-1}v_j=0$. Thus the highest-vector bound
+at the top yields
+\[
+ 2JM-1\le4\big((J-j_0+1)(k+1)-2\big)\le4J(k+1)-8,
+\]
+which would imply $(2k-2)J\le-7$. This proves injectivity for
+both choices of $E$.
+
+We may even freeze any given $t$ coordinates, provided
+$3t<2k+5$, by using only operators on their complement.
+Split the input by the frozen digit string. The active principal
+weight of the top component drops by at most $3t$, giving
+$(2k-2)J\le3t-7$ in the same argument; this contradicts $J\ge1$.
+In particular every single chosen coordinate may be frozen.
+If $|N(X)|=|X|$, the frozen-$i$ injection gives, separately for
+each $i$, a bijective matching of $X$ to $N(X)$ preserving digit $i$.
+Therefore the single-coordinate digit distributions on the two sets
+agree for every coordinate. On the other hand, the injection obtained
+from $E=S$ without freezing anything also gives a bijective matching.
+Assign the strictly increasing digit scores $2<3<0<1$ (so their
+numerical scores are respectively $0,1,2,3$). Every $S$ step, and
+every $F^k$ step, strictly increases the sum of these scores. This
+contradicts equality of the single-coordinate marginals and gives
+the claimed strict expansion.
+
+\paragraph{Consequences for mixed families.}
+Every separated family $B\subseteq A_c\cup A_h$ omitting any one
+of the absolute ranks $h$, $h-M$, $c$, $c+M$ has size at most $|A_c|$.
+For omission of $h$, the unique maximizer is $A_c$, and for omission
+of $c$ it is $A_h$. For omission of $h-M$ or $c+M$, the only possible
+maximizers are $A_c$ and $A_h$; when the omitted level is nonempty,
+only the residue avoiding it can attain equality.
+
+Indeed, when $h$ is omitted use lower strict expansion on all
+$A_h$-sources below $h$, whose targets have rank at most $c$.
+Each upper source rank $h+jM$, $j\ge1$, expands strictly by ordinary
+normalized matching down to $c+jM$; these latter targets are disjoint.
+Every nonempty collection of allowed $A_h$-sources therefore forces
+more deletions from $A_c$ than insertions. When $h-M$ is omitted,
+the lower sources instead begin at $j=2$ and their targets have rank
+at most $c-M$. We may now send the entire central $L_h$ down to $L_c$
+along with the strictly expanding ordinary upper ranks. The central
+ranks have a positive fractional perfect unit-edge matching and connected
+bipartite cover graph, so every nonempty proper subset of $L_h$ expands
+strictly. The only possible nonempty source subset without strict
+expansion is the whole $L_h$ by itself. If $c+M\le3n$, it has an extra
+batch neighbor there (choose a rank-$h$ word with $k$ zeros; such a
+word exists since $h+3k=c+M\le3n$). If $c+M>3n$, then $h-M<0$ by
+reflection, there are no other absolute levels in either class, and
+selecting all of $L_h$ gives $A_h$. The other two omissions follow
+by digit reflection. Positive matching and connectedness of the two
+central ordinary ranks follow from the explicit middle reserve for
+$n\ge5$; for $n=3$ they follow directly from the four-column table
+with $m=1$, or the usual full-support normalized matching.
+
+\section{A positive two-residue matching at the square scale}
+Let $k\ge100$, $8k\le n\le k^2$, $M=3k+1$, and $c=\lfloor3n/2\rfloor$.
+For either $b=c+1$ or $b=c+1-M$, take
+$Y=A_{c+1}\setminus L_b$. Every nonempty labelled $X\subseteq Y$
+has strictly more comparable neighbors in $A_c$ at Hamming distance
+at most $k$ than $|X|$. In particular $A_c$ is the unique largest
+separated family contained in $A_c\cup Y$.
+For odd $n$, any additional maximizer or strict counterexample supported
+on the two central residues must therefore meet all four absolute layers
+$c+1,c+1-M,c,c+M$.
+
+We construct a fractional matching on all the lower source layers
+$p_j=c+1-jM$, $j\ge1$. Denote zero and three counts by $a,d$, set
+$e=a-d$, and let $u$ count the odd digits. The identity
+$D=2u-n=3n-2p_j-4e$ gives $D\ge6k-4e$ on these layers.
+A source sends the fraction
+\[
+ g(e)=\min(1,20(e-k)_+/n)
+\]
+of its unit mass uniformly over all choices of $k$ zeros to raise to
+threes. It sends the rest uniformly over single odd digits to lower
+by one. Both moves have targets in $A_c$. A positive batch fraction
+ensures $a\ge k$; if $u=0$ then $4e\ge n+6k$, so $g(e)=1$.
+
+At a shared target the downward sources have the same $j,e,u$ and
+their total inflow is $(1-g(e))R$, where $R=(n-u+1)/u$. Indeed
+their reverse moves choose an even digit. The batch sources lie one
+source layer lower, with extreme-count difference $e_b=e+2k+1$.
+Write $y=e_b-k=e+k+1$. When $y>0$ their total inflow is
+\[
+ g(e_b)\frac{\binom{d_b+k}{k}}{\binom{a_b}{k}}
+ \le \frac{20y}{n}\exp(-ky/a_b),\qquad
+ a_b\le(n+y+k)/2 .
+\]
+For $y\le0$ it vanishes. Here $a_b,d_b$ are the batch source counts,
+determined by the target. The bound follows by taking the product
+of $k$ factors $1-y/(a_b-i)$. At a target with only a batch input
+the inflow is always strictly below one, since any participating
+source has $e_b>k$.
+
+We check that the batch inflow is smaller than the spare downward
+capacity whenever there is also a downward input.
+\begin{itemize}
+\item If $e\le k/2$, then $D\ge4k$ and
+$1-R=2(D-1)/(n+D)>5k/n$. Since $y\le1.5k+1$, maximizing
+$y\exp(-2ky/(n+2.5k+1))$ bounds batch inflow by
+$10(n+2.5k+1)/(\mathrm e k n)<4k/n$.
+\item If $k/2<e\le k$, then $D\ge2k$ and $1-R>3k/n$.
+Here $1.5k<y\le2k+1$, and the batch bound is at most
+$(40+20/k)(k/n)\exp(-3k^2/(n+3k+1))<2.5k/n$.
+\item If $e>k$, the batch bound is less than $1.9k/n$. For
+$2k\le y\le4k$ use $80(k/n)\exp(-4k^2/(n+5k))$; for $y\ge4k$
+use $80(k/n)\exp(-4)$, since $a_b\le n$ and
+$y\exp(-ky/n)$ decreases on this interval. When $g(e)=1$ there
+is no downward input. Otherwise if $R\le1$ then either
+$e\ge1.1k$ and $g(e)\ge2k/n$, or $D\ge1.6k$ and
+$1-R>2k/n$. Finally if $R>1$, then
+$1-1/R\le(8e-12k+2)/n$, giving
+\[
+ 1-(1-g(e))R=R(g(e)-(1-1/R))
+ \ge(12e-8k-2)/n>2k/n .
+\]
+\end{itemize}
+All numerical comparisons use only $k\ge100$ and $8k\le n\le k^2$.
+Thus every target receiving positive lower-side mass receives less
+than one, and every nonempty set of lower sources expands strictly,
+including simultaneous sources at arbitrarily many absolute ranks.
+
+Send sources on upper layers $p\ge c+1$ down one rank, using normalized
+matching of consecutive layers. For $b=c+1$ the upper sources start
+at $c+1+M$, so their targets are disjoint from those just used; for
+$b=c+1-M$ the lower sources start at $j=2$, also giving disjoint
+targets. The upper parts expand strictly except possibly on the two
+tied central ranks in odd dimension. The strictly positive normalized
+matching there and connectedness give strict expansion for every
+proper nonempty subset of $L_{c+1}$. The whole layer has an additional
+neighbor in $L_{c+M}$ by filling $k$ zeros of a word of rank $c+1$.
+This proves the assertion.
+
+\section{Perfect matching between the two central residues}
+\label{sec:central-stitch}
+Write $L_s=\{x\in\{0,1,2,3\}^n:\sum x_i=s\}$,
+$M=3k+1$, $c=\lfloor 3n/2\rfloor$, $h=c+1$ and
+$A_j=\bigcup_{s\equiv j\pmod M}L_s$. Edges join comparable words
+differing on at most $k$ coordinates. For odd $n$, digit reflection
+$x\mapsto\bar x=3-x$ interchanges $A_c$ and $A_h$.
+\begin{theorem}
+Suppose $n$ is odd, $k\ge100$, and $8k\le n\le k^2/20000$.
+There is a positive fractional perfect matching on all edges
+between $A_c$ and $A_h$. The only largest separated families
+contained in their union are $A_c$ and $A_h$.
+\end{theorem}
+Here every edge is either a unit step or a step raising precisely $k$
+zeros to threes. This follows by taking the allowed rank differences
+in $[1,3k]$ and using $M=3k+1$.
+
+\paragraph{Holes in the middle.}
+Use the lower-side fractional matching of the preceding section:
+every low source $L_{h-jM}$, $j\ge1$, sends one unit, and every
+receiving target sees strictly less than one. At $z\in L_c$ its
+only contribution comes from a batch. With $A$ the number of zeros
+before this batch and $y$ the number of zeros minus the number of
+threes minus $k$ before it, the contribution is bounded, for $y>0$, by
+\[
+ (20y/n)\exp(-ky/A)\le20/(\mathrm e k)<8/k
+\]
+and is zero for $y\le0$. All low targets $L_{c-jM}$ also admit a reverse
+fractional injection into corresponding $L_{h-jM}$ with strictly
+less than unit load at each source, by consecutive-rank normalized
+matching and strict increase of the rank widths below the middle.
+Consequently we can saturate all low sources and all low targets
+simultaneously, using at most $9/k$ at each middle target. Here are
+the capacity details. Assign a small rational weight $\delta>0$ to every
+incident lower-side edge in advance. The remaining low supplies and
+capacities are $1-\delta\deg(v)$, and the middle capacities are
+$9/k-\delta\deg(v)$. The first injection scaled separately by its
+source's remaining supply still obeys all capacities for sufficiently
+small $\delta$, by strict slack at all targets. The reverse injection,
+scaled by each low target's remaining capacity, strictly obeys the
+remaining source capacities. Each finer real capacity used below can be replaced by a rational strictly between the old load and that capacity, using the positive margin. Taking rational weights and clearing
+denominators, replace each vertex by as many copies as its capacity.
+The first matching saturates all left copies and the second all
+prescribed right copies. In their union, choose alternating edges on
+each path or cycle to saturate both prescribed sides. Indeed a
+noncommon path whose two endpoints require competing choices would
+have to start with the first matching at a left endpoint and end with
+the second at a right endpoint, which its parity forbids. Averaging
+over coordinate permutations produces loads $H(t)\le\epsilon=9/k$
+at each word of middle type $t$, and keeps every lower-side edge
+positive. We can impose the finer middle capacity
+\[
+ H(t)\le F(e)= k^{-2}+\begin{cases}
+ \min\{8/k,20(k+e)n^{-1}\exp(-k(k+e)/n)\},&e>-k,\\
+ 0,&e\le-k,
+ \end{cases}
+\]
+where $e=\#0-\#3$ at the target. Indeed $y=k+e$ for its batch
+inputs, so the original injection has a strict margin of at least
+$k^{-2}$ here too. Choose $\delta$ small enough for these capacities.
+Reflect this construction to cover the upper side. The two
+middle layers now have prescribed loads $H(t)$ at a lower word and
+the same load at its reflection.
+
+\paragraph{An explicit reserve on every middle edge.}
+There exists a doubly stochastic flow between $L_c,L_h$ with at least
+$3/(8n)$ on every edge. Reserve $(j+1)(3-j)/(8n)$ on an edge raising
+$j$ to $j+1$. At a middle vertex put $J=\#0+\#3$. The incident reserved
+mass at either rank equals $((7n+1)/2-2J)/(8n)$ by reflection and the
+rank equation. The required residual per vertex is therefore
+$(9n-1)/(16n)+J/(4n)$. It is the sum over distinguished coordinates
+of weights taking the values $p=(13n-1)/(16n^2)$ on outer digits and
+$q=(9n-1)/(16n^2)$ on inner digits.
+For a fixed such coordinate write $n=2m+1$ and let
+$W,u,v$ be the ranks $3m,3m-1,3m-2$ widths in the remaining $2m$
+coordinates. The four lower totals are $pu,qW,qu,pv$ and the four
+upper totals are their reverse. Advance the distinguished digit across
+the three successive cuts by totals $p(u-v),p(u-v)+q(W-u),p(u-v)$,
+respectively; keep the residual at its digit. All these masses are
+admissible since $p/q<3/2$ for $n>1$ and $v/u\ge(3m-1)/(3m+2)\ge2/5$.
+For the latter bound, writing $B=1+t+t^2+t^3$, $w_s=[t^s]B^a$,
+the identity
+\[
+ (3a+1-s)w_{s-1}-sw_s
+ =2a[t^{s-1}](1-t^2)B^{a-1}
+\]
+has nonnegative right side for $a=2m$, $s=3m-1$ by symmetry and
+unimodality. When the digit advances, use the identity coupling on the
+remaining words; when it stays, use normalized matching of their
+adjacent ranks. The resulting flow has exactly the required uniform
+per-word marginals within each digit.
+
+\paragraph{Repairing reflected loads.}
+For any coordinate-invariant $0\le H(t)\le\epsilon$ there is a signed
+flow on the unit edges between $L_c,L_h$ having marginal
+$-H(t)$ at $t$ and its reflection, whose negative part on each edge is
+at most $100000\epsilon/\sqrt n$, for $n\ge1000$.
+We describe the routing and congestion bound. For a low type
+$t=(a,b,d_2,d)$ let
+\[
+ J=a+d,\quad e=a-d,\quad b-d_2=1-3e,\qquad
+ N(t)=n!/(a!b!d_2!d!).
+\]
+Types are determined by $(J,e)$. A unit edge type from $t$ raising
+digit $j$ has $N(t)t_j$ labelled edges and is biregular between its
+endpoint orbits. A type path contributes alternating negative and
+positive flow, equally on the labelled edges within each traversed edge
+type. Intermediate per-word marginals cancel. Route mass $H(t)N(t)$
+from $t$ to its reflection via alternating steps; the first and last
+steps are negative. It is enough to give the first half of the path
+from low $t$ to a low type with $e=0$. There take the central edge
+raising $1$ to $2$, which reaches its reflection, and follow the reflected
+reverse of the first half.
+
+To avoid congestion from scarce digits, first move one step pair if
+$J<n/8$ or $n-J<n/8$. For $J<n/8$, first raise $2$ to $3$ then
+lower $1$ to $0$; $b,d_2\ge(n-4J-1)/2\ge n/5$.
+For $n-J<n/8$, first raise $0$ to $1$ then lower $3$ to $2$;
+$a,d\ge n/4$, since $|e|\le(n-J+1)/3$. The resulting low type $t'$
+has $J'=J+2$ or $J-2$ respectively and the same $e$. Set
+$Q=\min(J'+1,n-J'+1)$. In all cases
+\[
+ N(t)\le64(Q/n)^2N(t').
+\]
+Indeed in the first case the ratio $N(t')/N(t)$ is
+$b d_2/((a+1)(d+1))\ge n^2/(25(J+1)^2)$;
+in the second it is $ad/((b+1)(d_2+1))\ge n^2/(16(n-J+1)^2)$.
+In the unaltered region $Q\ge n/8$. At most three types contribute to
+each $t'$, hence the mass starting the subsequent routing there is
+at most $192\epsilon(Q/n)^2N(t')$. Each initial preprocessing
+negative edge by itself receives at most $5\epsilon/n$.
+
+Fix the new value $J$ and move $e$ towards zero in pairs of steps.
+Each line in the following table is an upward move followed by
+a downward move; execute both lines when $|e|\ge2$ and just the
+first when $|e|=1$. Repeat from the resulting low type if needed.
+\[
+\begin{array}{c|cc|cc}
+ &\multicolumn{2}{c|}{e>0}&\multicolumn{2}{c}{e<0}\\
+ &\mathrm{up}&\mathrm{down}&\mathrm{up}&\mathrm{down}\\
+ 1&0\to1&2\to1&1\to2&3\to2\\
+ 2&2\to3&2\to1&1\to2&1\to0
+\end{array}
+\]
+After the first line $J$ decreases by one and $|e|$ by one; after the
+second $J$ is restored and $|e|$ has decreased by two.
+For an anchor $u=(J,e)$ at the start of the table,
+each of its negative edge types, including the self-reflection edge
+after a sole line at $|e|=1$, has at least $Q N(u)/2$ labelled edges,
+where $Q=\min(J+1,n-J+1)$.
+For $e>0$ the first has $aN(u)$, $a\ge Q/2$. The second after updating
+has ratio to $N(u)$ equal to
+$a d_2(d_2-1)/((b+1)(b+2))\ge a$ for $e\ge2$.
+For $e=1$ the self-reflection edge ratio is $ad_2/(b+1)\ge a$.
+For $e<0$ the first has $bN(u)$, $b\ge Q/2$. The next negative
+edge (also at $e=-1$) has ratio
+$db(b-1)/((d_2+1)(d_2+2))\ge d\ge Q/2$.
+These inequalities and the rank equation also ensure that the indicated
+moves are feasible (two down moves from $2$ in the positive case use
+$d_2\ge5$ when $e\ge2$; two moves from $1$ in the negative case use
+$b\ge7$ when $e\le-2$). An initial or terminal anchor $e=0$
+uses its self-reflection edge with $b=(n-J+1)/2\ge Q/2$.
+
+The sum of the sizes of outward anchor types
+$(J,e),(J,e\pm2),(J,e\pm4),\ldots$ on either single ray is bounded
+by $2\sqrt{n+1}\,N(J,e)$. In a step away from zero, the outer-digit
+binomial factor changes by at most $1-(|e|+1)/(n+1)$, whereas the
+inner-digit factor never increases because $b-d_2=1-3e$.
+Thus the term $i$ steps away is bounded by $N(J,e)\exp(-i^2/(n+1))$;
+summing by an integral proves the claim. Including both rays if
+$e=0$, the total mass passing this anchor is at most
+$768\epsilon(Q/n)^2\sqrt{n+1}\,N(u)$. Dividing by $QN(u)/2$
+bounds its load per edge occurrence by
+$1536\epsilon\sqrt{n+1}/n$, since $Q\le n$.
+Given a specific low endpoint of a negative edge, the table anchor
+has $J$ either the endpoint's $J$ or one larger and $e$ within one of
+the endpoint's $e$. Thus at most six anchors contribute, with at most
+three occurrences each. Reflection contributes at most the same
+bound again (a reflected labelled edge corresponds to a unique edge).
+Adding preprocessing gives total negative load at most
+\[
+ 2\cdot18\cdot1536\epsilon\sqrt{n+1}/n+10\epsilon/n
+ <100000\epsilon/\sqrt n .
+\]
+The repair decreases both middle marginals by their prescribed loads.
+For the stated parameter range we use the finer capacity $F$ to show
+that this repair leaves every middle edge positive.
+The mass starting after preprocessing at $(J,e)$ is at most
+$12(Q/n)F(e)N(J,e)$. An unaltered start contributes at most $8(Q/n)$
+times $F(e)N(J,e)$. There is at most one additional preprocessed start:
+the two ends $J<n/8$ and $n-J<n/8$ cannot both map here. For such
+a start $Q/n\le1/8+3/n$; the ratio bounds above give at most
+$25(Q/n)^2\le4(Q/n)$ times $F(e)N(J,e)$.
+
+Put $T=k^2/n\ge20000$ and
+$F_0=k^{-2}+25(k/n)\exp(-3T/4)$. On $|e|\le k/4$ one has
+$F(e)\le F_0$. The near portion of each outward ray therefore has
+weighted size at most $2\sqrt{n+1}F_0N(J,e)$. Beyond $|e|\ge k/4$,
+successive type sizes decrease by a factor at most
+$1-k/(4(n+1))$. The size of the first such type is no more than
+$N(J,e)$ even if the ray starts nearer zero. Since $F\le9/k$,
+the entire far tail has weighted size at most
+$36(n+1)N(J,e)/k^2$. After dividing by the edge count,
+the resulting negative load from an anchor ray is at most
+\[
+ \frac{24}{n}\left(2\sqrt{n+1}F_0+\frac{36(n+1)}{k^2}\right).
+\]
+At most four anchor rays use a fixed negative edge in the first half
+including the self-reflection step. For a $0\to1$ or $2\to3$ edge the
+table gives just one anchor and one ray. For a $1\to2$ edge at
+negative $e$ it gives at most two anchors on negative rays. At $e=0$
+there are the two rays of the $e=0$ anchor and one ray from each of
+the $e=\pm1$ anchors. At positive $e$ there is no such edge.
+Double this bound for the reflection and add the preprocessing.
+Consequently $n$ times the largest negative load is at most
+\[
+ 192\left(2\sqrt{n+1}F_0+36(n+1)/k^2\right)+90/k<3/8.
+\]
+Indeed $k\ge160000$, $n\ge1280000$, $(n+1)/k^2\le1/20000+1/k^2$,
+and $\sqrt{n+1}F_0<10^{-6}$, using
+$\exp(3T/4)\ge(3T/4)^3/6$ and $T\ge20000$.
+Every middle edge retains positive weight.
+
+Combining the pieces gives a positive fractional perfect matching.
+The two-residue bipartite graph is connected: each pair of ranks
+$L_s,L_{s+1}$ with $s\equiv c\pmod M$ is connected by unit edges
+(one can transfer a unit between coordinates within either rank via
+the other). Consecutive such blocks are joined by a batch edge from
+$L_{s+1}$ to $L_{s+M}$, since $s+1\le3(n-k)$ whenever $s+M\le3n$.
+The same condition handles a singleton end block at rank zero or
+$3n$. On a connected bipartite graph with positive doubly stochastic
+edge weights, every nonempty proper subset of one side has strictly
+more neighbors than elements: equality would isolate its incident
+component. Both sides are separated families. This proves the theorem.
+
+\section{Signed completion on any two adjacent residues}
+Put $M=3k+1$ and consider normalized full paths on $k$ active
+coordinates, uniform inside every local rank. Assign each exterior type
+an arbitrary rational weight, allowing either sign.
+\begin{theorem}
+If $n\ge7k-3$, the total coverages of the individual types on any two
+consecutive rank residues can be prescribed arbitrarily over $\mathbb Q$
+subject to equality of their two sums. In particular this holds on every
+square $n=k^2$ with $k\ge7$.
+\end{theorem}
+A type's total coverage is the sum of its labelled words' coverages.
+The necessity of the condition follows because each path visits both
+residues once. This theorem concerns signed weights; a sharp upper bound
+requires nonnegative weights as well.
+
+Let $R=\mathbb Q[X_0,X_1,X_2,X_3]$ with ordinary degree and with second
+degree in $\mathbb Z/M$, assigning degree $j$ to $X_j$. Define
+\[
+ P_s(X)=\frac{[t^s](X_0+tX_1+t^2X_2+t^3X_3)^k}
+ {[t^s](1+t+t^2+t^3)^k},\qquad 0\le s<M,
+\]
+and take subscripts cyclically thereafter. Its coefficient at an active
+type is the probability of that type at rank $s$ on a normalized path.
+On the degree-$n$ part of $R^2$ use the second grading in which
+component two has degree shifted down by one. Form the quotient by
+the homogeneous submodule generated by all $V_s=(P_s,P_{s+1})$.
+In residue degree $c$ this quotient measures precisely the missing
+signed coverages: the column $X^z V_{c-\rank(z)}$ is the contribution
+of an exterior of type $z$ at residues $c,c+1$. The free variable
+on each exterior type absorbs its multiplicity.
+
+For $a=1,2,3$ the minor
+\[
+ Q_a=P_{ak}^2-P_{ak-1}P_{ak+1}
+\]
+annihilates the quotient, by the two-by-two determinant identity.
+In graded reverse lexicographic order $X_3>X_2>X_1>X_0$, its leading
+monomial is $X_a^{2k}$. Indeed discard all terms containing any
+$X_0,\ldots,X_{a-1}$. Then $P_{ak-1}$ vanishes and $P_{ak}$ is a
+nonzero multiple of $X_a^k$. Every discarded monomial is smaller in
+the indicated order. The three leading monomials are relatively prime,
+so the three polynomials form a Gr\"obner basis. Thus
+$B=R/(Q_1,Q_2,Q_3)$ is free over $\mathbb Q[X_0]$ on the monomials
+$X_1^iX_2^jX_3^l$, $0\le i,j,l<2k$. Their degrees are at most $6k-3$.
+The original quotient is $B^2/\sum_s B V_s$.
+
+For $n\ge6k-3$, setting $X_0=1$ identifies $B_n$ with
+$B/(X_0-1)$: the displayed monomial basis gives the identification,
+using $X_0$ to supply any missing degree. For $n\ge7k-3$ the same
+identification holds in degree $n-k$, so every dehomogenized multiple
+of a $V_s$ lifts in degree $n$. The dimension of the required cokernel
+summed over all residues is therefore its dimension at $X_0=1$.
+There the column $V_0=(1,X_1)$ removes the first component. The
+remaining quotient is
+\[
+ \mathbb Q[X_1,X_2,X_3]/(P_{s+1}-X_1 P_s:0\le s<M).
+\]
+The three minors are redundant here. The relations imply
+$P_s=X_1^s$ and $X_1^M=1$. In succession the equations for $P_2,P_3$
+give $X_2=X_1^2$ and $X_3=X_1^3$ (the new variable has a nonzero
+linear coefficient in each). Conversely these substitutions satisfy
+all relations. The quotient is exactly $\mathbb Q[X_1]/(X_1^M-1)$,
+of dimension $M$.
+Every residue degree already contributes at least one dimension,
+from the difference of its two total masses. Since all $M$ residue
+degrees occur for these $n$, the dimension is exactly one in each.
+\qed
+
+\subsection{Three adjacent residues}
+For $k\ge3$ and $n\ge10k-3$ the same conclusion holds on three
+consecutive residues. Equality of the three total masses is the only
+restriction on signed type coverages.
+
+Use columns $(P_s,P_{s+1},P_{s+2})$, with cyclic indices. For
+$a=1,2,3$ take the determinant of columns $ak-2,ak-1,ak$.
+Its leading monomial is $X_a^{3k}$: setting all smaller-indexed
+variables to zero makes the three-by-three matrix anti-triangular
+with $P_{ak}$ on its anti-diagonal. The preceding basis argument
+thus identifies the degree-$n$ cokernel with its value at $X_0=1$
+for $n\ge3(3k-1)+k$. We compute its dimension over $\mathbb C$,
+which preserves the rational matrix ranks.
+
+Fix a point in this affine chart. Applying the discrete Fourier
+transform to the columns gives scalar multiples of
+$(1,\zeta,\zeta^2)$ for the distinct $M$th roots of unity $\zeta$.
+Thus if the matrix has rank below three its sequence must have the
+form $P_s=A\alpha^s+B\beta^s$, where $\alpha,\beta$ are
+distinct $M$th roots. Put $U(T)=1+X_1T+X_2T^2+X_3T^3$,
+$L_z(T)=1+zT+z^2T^2+z^3T^3$. There cannot be two nonzero Fourier
+terms: otherwise $U^k=A L_{\alpha}^k+B L_{\beta}^k$. Absorb the
+constants by taking $k$th roots, and divide the three polynomials
+by their common greatest divisor to obtain $f^k+g^k=h^k$
+with pairwise coprime polynomials, no two proportional.
+Differentiation gives
+$f^{k-1}(f'g-fg')=h^{k-1}(h'g-hg')$.
+Consequently $(k-1)\deg h\le\deg f+\deg g-1$.
+The Wronskian is nonzero since $f/g$ is nonconstant.
+The two cyclic inequalities produce a contradiction on summing for
+$k\ge3$. A single Fourier term gives precisely the $M$ curve points
+of the preceding calculation.
+
+It remains to check the local multiplicities of the cokernel.
+The cyclic scaling $X_i\mapsto\zeta^i X_i$ permutes these
+points and preserves the presentation up to invertible scaling. At the
+point $(1,1,1)$ of the chart, eliminate the first component using
+the zeroth column. This gives columns
+$(P_{s+1}-P_sP_1,P_{s+2}-P_sP_2)$ in the direct sum $\mathfrak m\oplus\mathfrak m$
+of the local maximal ideal with itself.
+Their images span
+$(\mathfrak m/\mathfrak m^2)\oplus(\mathfrak m/\mathfrak m^2)$
+as follows. In coordinates $u=X_1$, $v=X_2-X_1^2$, $w=X_3-X_1^3$
+the $u$-derivative of $P_s$ is $s$. The derivatives in $v,w$ are
+respectively $A_2(s),A_3(s)$, where
+\[
+ A_d(s)=k\,[z^{s-d}](1+z+z^2+z^3)^{k-1}/[z^s](1+z+z^2+z^3)^k.
+\]
+Columns $s=M-2,M-1$ give independent $u$-components $(0,-M)$,
+$(-M,-M)$. The four columns $s=1,2,3,4$ have zero $u$-components.
+Their other four components are
+$A_d(s+j)-A_d(s)-A_d(j)$, in order
+$(j,d)=(1,2),(1,3),(2,2),(2,3)$. The determinant equals
+\[
+\frac{552960(131k^6-44k^5+2547k^4-58k^3+5596k^2+3336k+10080)}
+{(k+1)^3(k+2)^2(k^2+7k+18)^2(k^3+11k^2+46k-24)^2(k^3+15k^2+86k-120)}.
+\]
+This follows by substituting
+$[z^i](1+z+z^2+z^3)^k=
+\binom{k+i-1}{i}-k\binom{k+i-5}{i-4}$
+for $0\le i\le6$, taking negative lower indices to give zero.
+The determinant is positive for $k\ge3$. Nakayama's lemma
+therefore gives the full submodule $\mathfrak m\oplus\mathfrak m$
+after localization. Each point contributes exactly two dimensions.
+The entire cokernel is finite dimensional by the three-monomial
+basis argument. It has dimension $2M$, and every residue degree
+already contributes the two independent total-mass constraints.
+
+
+\section{An obstruction even with central singleton corrections}
+Consider a rank-uniform four-coordinate fibre, weighted by an arbitrary
+nonnegative function $L_h$ of the exterior rank $h$. Normalize over the
+$\binom n4$ choices of active coordinates. Write $w_s=[z^s](1+z+z^2+z^3)^4$.
+For a word of rank $r$, if $S$ is the rank in a uniformly random set of
+four active coordinates, its coverage is $\mathbb E[L_{r-S}/w_S]$.
+Suppose every central word has coverage at most one. All other words must
+already have coverage at least one if the only completion uses central
+singletons.
+
+Let $n=2m$, $c=3m$ and $h_0=c-6$. We may average the weights with their
+reflection $L_h\mapsto L_{2h_0-h}$ because the numerical hypotheses must
+hold on every reflected word as well. On the four addresses we use, put
+$G_j=L_{h_0+j}/w_{6-j}$ for $0\le j\le3$. A word of rank $c$ with symmetric
+type has coefficient $\Pr(|6-S|=j)$ at $G_j$. Take the two outside words
+of types $(0,m-1,m+1,0)$ and its reflection. Their mean coverage equals
+that of the higher word after symmetrization. Its coefficient at $G_j$ is
+\[
+ Y_j=\sum_{s:\,|7-s|=j}\Pr(S=s)\frac{w_{s-1}}{w_s}.
+\]
+Here $4\le S\le8$, so the four displayed addresses are all of its support.
+
+At $n=16$ let $C,D$ denote the folded coefficient rows for the central
+types $(0,8,8,0)$ and $(1,7,7,1)$, respectively. Hypergeometric sampling
+gives the entries below.
+\[
+\begin{array}{c|rrrr}
+j&0&1&2&3\\\hline
+ C_j&28/65&32/65&1/13&0\\
+ D_j&4/13&59/130&1/5&1/26\\
+ Y_j&231/650&2070/4433&279/2080&5/403
+\end{array}
+\]
+Direct cross-multiplication gives $71Y_j\le36C_j+34D_j$ for each $j$.
+Every $G_j$ is nonnegative, so the mean coverage of the two outside words
+is at most $70/71$ whenever the two displayed central types have coverage
+at most one. Thus rank-only exterior weights cannot certify the
+$(16,4)$ square, even allowing arbitrary slack on the central family.
+
+For all sufficiently large even $n$, take the single central type
+$(b,m-b,m-b,b)$ with $b=\lfloor n/18\rfloor$. Four draws without
+replacement converge in distribution to independent draws with respective
+digit probabilities $(1/18,4/9,4/9,1/18)$. The outside word instead
+has limiting probabilities $(0,1/2,1/2,0)$. Thus the first four
+coefficients $C_j$ of this central type and the four $Y_j$ above have the
+following limits:
+\[
+\begin{array}{c|rrrr}
+j&0&1&2&3\\\hline
+\lim C_j&15107/52488&2924/6561&1340/6561&235/4374\\
+\lim Y_j&11/40&575/1364&31/160&5/124
+\end{array}
+\]
+These entries follow by expanding the fourth power of the corresponding
+one-digit generating polynomial, folding the coefficient about $6$ or
+$7$, and applying the displayed ratio to $Y$. The largest of the four
+limiting ratios $Y_j/C_j$ is $72171/75535<0.96$. Hence for every
+even $n\ge22000$, the mean coverage of the two outside types
+is at most $0.96$ times the coverage of this one central type. Indeed
+sampling four positions with replacement repeats a position with
+probability at most $6/n$. Rounding the digit counts changes the
+one-draw total variation distance by at most $2/n$ for the central
+type and $1/n$ for the outside type. Thus each $C_j$ differs from
+its limit by at most $14/n$, and each $Y_j$ by at most
+$(40/31)(10/n)$ since $\max_{4\le s\le8}w_{s-1}/w_s=40/31$.
+The smallest of the four limiting gaps $(24/25)C_j-Y_j$ is
+$571/437400$, greater than $((24/25)14+400/31)/22000$. More generally, suppose the exterior weight $w(v)$ satisfies
+$L_{\rho(v)}\le w(v)\le R L_{\rho(v)}$ for some nonnegative $L$.
+Coverage increases with every weight. If the two outside words have unit
+coverage, their mean is therefore at most $R$ times the rank-weight
+mean, and the rank-weight central coverages are at most one whenever
+the original central coverages are at most one. We obtain $R\ge71/70$
+at $(16,4)$ and $R\ge25/24$ for every even $n\ge22000$ at
+$k=4$. The conjectured extremal size and families for $k=4$ are known
+from the earlier separation-four theorem.
+
+\section{Verification and scope}
+The extremal question concerns arbitrary labelled subsets of the four-letter
+cube. Section~\ref{sq100} treats all such subsets at one new square, extending
+the consecutive verified squares $n=k^2$ through $k=10$.
+The one-orientation criterion in Theorem~\ref{full} is uniform, but we have
+no proof that an extremizer in the remaining dimensions must satisfy its
+hypothesis. The matching in Section~\ref{sec:central-stitch} permits arbitrary
+mixtures of the two central residues. Other residues are also available to a
+general family. The signed completion theorem gives no uniform guarantee
+that all exterior weights can be chosen nonnegative while the other
+residues receive enough coverage.
+
+The proof of rigidity uses \texttt{SectionBlocks} and \texttt{SectionBoundary}.
+The sharpness example is in \texttt{SectionSharp}, and the proof allowing
+exceptional faces is in \texttt{SectionExceptions}. \texttt{SectionPhases} and
+\texttt{ResidueEdits} prove the local hole and insertion bounds.
+
+
+The quadratic bound on competitive exchanges is in \texttt{ExchangeMajority}.
+The disjoint-block and square bounds are in \texttt{ProjectionEntropy}.
+
+The final Lean theorem at $(100,10)$ is
+\texttt{SquareTen.\allowbreak cardinality\_and\_uniqueness}. The kernel checks the inequalities on every
+digit-count type, the translation to all labelled words, the cardinality
+of the family and its unique optimality. Python 3.10 or later reads the
+compressed certificate into natural-number literals. The kernel verifies
+the resulting witness. The module can be built directly with
+\texttt{lake build WeightedChains.DThree.SquareTen}.
+
+The finite obstruction at $(16,4)$ and its multiplicative lower bound on
+the required spread of exterior type weights are formalized in
+\texttt{RankSlack}. The one-column estimates and the orbit matching step are in
+\texttt{OrbitExchange}. The modular padding inequality is in
+\texttt{PrimePadding}. \texttt{FibreCompletion} verifies the two-row cyclic-minor
+identity on the affine chart. \texttt{MiddleReserve} proves the labelled
+middle-layer comparison used to reserve mass on every unit edge. The full
+prime-fibre, orbit assembly, signed-completion and two-phase matching
+arguments are supplied in the manuscript. The uniform one-sided expansion
+proof in Section~\ref{sec:uniform-side} uses the nilpotence propagation
+formalized in \texttt{SideRecursion}. Its representation-theoretic and
+matching steps are given in the text.
+
+The problem and the ternary theorem are due to Yaël Dillies, Matthew Johnson
+and Aleksandra Kowalska, \href{https://arxiv.org/abs/2509.26493}{\emph{A
+Generalisation of Sperner's Theorem Using Weighted Chains}}. The earlier
+four-letter bounds, the cyclic peak theorem, the full-path rigidity
+criterion, and their proofs are indexed in the repository's
+\texttt{d3-investigation.md}.
+\end{document}

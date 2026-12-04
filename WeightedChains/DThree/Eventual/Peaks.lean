@@ -36,6 +36,15 @@ private theorem weight_step (k n : ℕ) (r : ℤ) :
   rw [Fin.sum_univ_four]
   norm_num
 
+/-- Adjoining a digit gives the four-term recurrence for residue counts. -/
+theorem card_family_step (n k : ℕ) (r : Phase k) :
+    (family (n+1) k r).card = (family n k r).card + (family n k (r-1)).card +
+      (family n k (r-2)).card + (family n k (r-3)).card := by
+  have h := weight_step k n (r.val : ℤ)
+  simp only [weight,Int.cast_natCast,ZMod.natCast_zmod_val,Int.cast_sub,Int.cast_one,
+    Int.cast_ofNat] at h
+  exact_mod_cast h
+
 private theorem weight_period (k n : ℕ) (r : ℤ) :
     weight k n (r + (3*k+1 : ℕ)) = weight k n r := by
   unfold weight
