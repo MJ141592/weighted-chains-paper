@@ -1,0 +1,166 @@
+\section{A range of linearly many diagonals}\label{sec:linear}
+The estimates needed for the fifth diagonal leave enough room for the
+number of exceptional digits to grow with the separation. The earlier
+large-dimension theorem in \emph{Near half the dimension in the four-letter
+cube} treats $n-2k\le n/10000$. The following gives a wider interval
+for every separation $k\ge2$.
+\begin{theorem}\label{thm:wedge}
+For $k\ge2$ and $k\le n\le 201k/100$, the only largest
+$k$-separated families are the two central residues (one when they coincide).
+\end{theorem}
+\begin{proof}
+For $k<600$, an integral excess $n-2k\le k/100$ is at most five,
+so the fifth-diagonal theorem and the earlier diagonals suffice.
+Fix $k\ge600$ and put $u=\lfloor k/100\rfloor$. Induct on $n$.
+The preceding results cover $n\le2k+4$. In the induction step write
+$n=2k+b$, $5\le b\le u$. We bound the deficit along nested $E$-faces,
+exclude a set of words near the two constant words, and then show that
+every term of the seeded expansion is paid by its central residue.
+
+\paragraph{The total error on the faces.}
+Use the seeded expansion with both $D$ and $E$ faces retained, as in
+the fifth-diagonal argument. At any intermediate dimension $q\le n$,
+a short leaf has row span $3j$, $t$ fixed outer pairs, and binary
+span $s=q-j-2t$. Its rank span is $T=q+2j-2t$, with center $3q/2$.
+Apart from the two saved faces, a binary profile is either
+$(1+z)^s$ or $(1+z+z^2)(1+z)^{s-2}$, the latter coefficientwise
+dominated by the former. Full leaves are paid. The rectangle tiling
+pays every short leaf with $T\le2(k+2j)$, and otherwise bounds its
+cost by the size of its local central residue of period $K=k+2j+1$.
+In particular a leaf with a positive unpaid amount has
+$2(j+t)<q-2k\le u$.
+
+Count such leaves with their multiplicities. In the four-letter
+walk an up step increases $j$, a down step decreases $j$ and increases
+$t$, and a stay adds one binary factor. Thus after a seed branch
+the number of non-stays is at most $j+2t\le u$. There are at most
+four continuing branches after saving the two faces. In each the number of continuations with
+at most $u$ non-stays is at most
+\[
+  \sum_{i\le u}\binom ni2^i
+       \le 100^u(1+2/100)^n < e^{0.087k},
+\]
+using $n\le2.01k$ and $\log(1+x)\le x$. For an unpaid leaf, the
+additional ranks of the local residue lie within $u$ of an endpoint:
+their distance from the center is at least $K-1/2$, and
+$T/2-(K-1/2)\le b/2-j-t$. At either end their total weight is at
+most $(3j+1)\sum_{i\le u}\binom ni$, by summing over the row
+and allowing all binary ranks at that end. Here
+$\sum_{i\le u}\binom ni\le100^u(1+1/100)^n<e^{0.067k}$.
+Thus in any dimension $q$ above the terminal one,
+\[
+ \delta(F)\ge \mathbb E\delta(F|_D)+\mathbb E\delta(F|_E)
+                -10(3n+1)e^{0.154k}.
+\]
+All $D$ deficits encountered are nonnegative by the induction
+hypothesis or the established range $q-2\le 2k+4$
+(in dimension below $k$ use the ordinary antichain bound).
+Start with $|F|\ge|A_c|$ and iterate with uniformly chosen disjoint
+$E$-pairs until $m\in\{k-1,k\}$ free positions remain, with
+$m\equiv n\pmod2$. Since $10n(3n+1)\le140k^2<e^{0.030k}$ for
+$k\ge600$, the mean terminal deficit is less than $e^{0.184k}$.
+The exponential comparison holds at 600 and increases relative to $k^2$ thereafter.
+
+\paragraph{Excluding near-constant words.}
+Suppose $x\in F$ has at most $u$ digits below two and at most $u$ above
+two. Mark exactly $u$ positions, including all digits below two.
+The probability that all marks remain free is at least
+$((m-u)/n)^u\ge3^{-u}>e^{-0.012k}$.
+On that event set every marked digit to zero. On the $m-u$ ordinary
+free positions put $a$ zeros, $v$ ones and otherwise twos, where
+\[
+   2a+v=2(m-u)-\lfloor3m/2\rfloor,\qquad v\in\{0,1\}.
+\]
+These are words at the lower middle rank. Each full word so constructed
+is dominated by $x$ and differs from it in at most
+$(n-m)/2+u+u+a+1<k$ positions. The four terms pay for fixed ones,
+digits three of $x$, marks, and ordinary decreases. At least one
+fixed one is strictly below its digit in $x$, since more than $u$
+ones are fixed. All these words are absent; increasing an ordinary
+zero to one gives an absent upper neighbor by exactly the same argument.
+There are at least $\binom{m-u}{a}\ge 3.9^a>e^{0.322k}$ distinct lower
+words, since $0.24k-1.25\le a\le k/4+1$, $a\ge0.237k$, and
+$m-u\ge0.99k-1\ge3.9(k/4+1)$.
+
+For odd $m$, these give as many distinct missed middle edges.
+The middle-edge loss lemma of \emph{Near half the dimension in the
+four-letter cube}, applied to the terminal antichain, bounds their
+number by $5m^{11}$ times its deficit. Its LYM argument applies
+directly to the entire antichain. For even $m$, let $W,W'$ be the
+middle and neighboring widths. Then $(W-W')/W\ge(2m)^{-3}$.
+For a direct bound, let $a_i$ be the widths in dimension $m/2$,
+zero outside their $L=3m/2+1$ possible ranks. Symmetry and convolution give
+$W=\sum_i a_i^2$ and $2(W-W')=\sum_i(a_i-a_{i-1})^2$.
+Telescoping from the left endpoint and Cauchy--Schwarz bound each $a_i^2$
+by $L$ times that last sum. Summing gives $W\le2L^2(W-W')$,
+which implies the displayed bound. A rank-uniform chain through a
+missing central word earns at most $W'$, proving a deficit of at least
+the number of missing central words times $(W-W')/W$.
+In either parity the conditional deficit is at least $e^{0.322k}/(5m^{11})$.
+As $5k^{11}<e^{0.121k}$ for $k\ge600$ (check 600 and differentiate),
+the unconditional deficit exceeds $e^{0.189k}$. This contradicts
+the face budget. Reflection excludes the corresponding words near one.
+
+\paragraph{Paying each short leaf.}
+For an unpaid candidate, $2(j+t)<b\le u$.
+Write $d=3j$ and take a rank-uniform chain in the binary factor.
+Hamming distance along this chain equals rank difference.
+In a centered window of $L=k-j+1$ columns the selected rows strictly
+decrease. A single column has at most one selection, since any two
+rows in the same column are comparable within $j\le k$ coordinates.
+There are at most $d+1$ selections in the window. Denote the sum of the
+$d+1$ largest column weights by $W_d$; it is the central absolute
+rank size of this leaf. We show that any loss inside the window
+exceeds the entire weight outside it.
+
+The column weights are the coefficients of
+$(1+\cdots+z^p)(1+z)^N$, $p\in\{0,2\}$, $N=s-p$.
+They increase strictly up to the middle, apart from the symmetric tie
+when $s$ is odd. A positive adjacent gap is
+$\binom Ny-\binom N{y-p-1}$ on the increasing half. For the gaps
+through the first distinct weight below the $(d+1)$st in decreasing
+order, $i=\min(y,N-y)$ is within $0.02k$ of $\lfloor N/2\rfloor$:
+these columns are within $(d+1)/2+2$ of the middle and $p\le2$,
+$d\le0.015k$. Positivity implies $y-p-1<i$. Hence the gap is at
+least $\binom Ni/(N+1)$ by the adjacent binomial ratio.
+Since $2(j+t)<b$ and $N=2k+b-j-2t-p$, we have
+$2k-1\le N\le2.01k$. Each step from the central binomial
+coefficient to $i$ retains at least half its value. Every such gap is
+therefore at least
+\[
+       \frac{2^N 2^{-0.02k}}{(N+1)^2}>2^N e^{-0.04k}.
+\]
+For columns outside the centered window starting at
+$\lfloor(s+1-L)/2\rfloor$, each contributing binomial index is at
+least $0.49k$ from $N/2$ (the window half-width is at least
+$(k-j)/2$ and the shift costs at most two). Hoeffding's inequality
+bounds their total weight by
+$6\cdot2^N\exp(-2(0.49k)^2/N)<2^N e^{-0.04k}$.
+These inequalities hold already at $k=600$ and their exponential
+factors increase relative to the polynomial factors thereafter.
+
+Thus a strip with inner score less than $W_d$ has total score less
+than $W_d$. Otherwise the $d+1$ selected columns form a centered
+consecutive interval with descending rows $d,\ldots,0$. Its start
+is $A\le\lceil(s-d)/2\rceil$. A selected column $y<A$ must satisfy
+$A-y+j>k$, so $y\le b/2-j-t$. The corresponding word differs from
+the constant one in at most $j+t+y$ positions on either side of digit
+one: the $j$ full coordinates, $t$ fixed pairs (one digit on each side),
+and at most $y$ binary increases account for all exceptions on each side.
+This is forbidden by the reflected exclusion. The right endpoint is
+identical after reflection. No additional column can be selected.
+
+Every seed leaf outside the saved faces is now paid by its central
+absolute rank or central residue. Nonnegativity of the two saved
+deficits forces equality on every $D$- and $E$-face. By induction these
+are central residues. Disjoint-pair overlap aligns their phases.
+The middle-gap and full-middle rigidity argument of
+\emph{The first four diagonals} then gives the whole residue: here
+$2k<n\le2.01k<4k$, the middle ranks lie strictly between $n$ and
+$2n$, each required distinguished digit occurs at least three times,
+and $(\lceil3n/2\rceil-n)/2<k$. This proves the induction step and the theorem.
+\end{proof}
+The endpoint exclusion has a concrete limit. At $n=6k+2$ the all-one
+and all-two words have ranks $n$ and $2n$. These are exactly
+$3n/2-(3k+1)$ and $3n/2+(3k+1)$, so both words belong to the
+central candidate. The conjecture in general dimension remains open.

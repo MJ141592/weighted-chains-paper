@@ -114,7 +114,10 @@ private theorem third {α : Type*} [DecidableEq α] {Z : Finset α} (many : 3 �
   simp only [card_singleton] at two
   omega
 
-theorem accessible_pair {n k : ℕ} {x y : Word n} (hk : 2 ≤ k) (hn : 5 ≤ n) (lim : n ≤ 2*k+2)
+/-- With two coordinates of room below `4 * k`, a reachable middle word
+can be chosen to have a pair of digits summing to three. -/
+theorem accessible_pair_of_room {n k : ℕ} {x y : Word n} (hk : 2 ≤ k) (hn : 5 ≤ n)
+    (room : n+2 ≤ 4*k)
     (le : x ≤ y) (lt : rank x < rank y) (near : hammingDistance x y ≤ k)
     (lo : 3*n ≤ 2*rank y+1) (hi : 2*rank y ≤ 3*n+1) :
     ∃ z : Word n, x ≤ z ∧ rank z=rank y ∧ hammingDistance x z ≤ k ∧ Paired z := by
@@ -184,6 +187,12 @@ theorem accessible_pair {n k : ℕ} {x y : Word n} (hk : 2 ≤ k) (hn : 5 ≤ n)
     refine ⟨z,xz,rz,dz,make_pair z (i := h) (j := j) (a := 1) (b := 2) ?_ ?_ rfl⟩
     · exact (rest h ei ej).trans ((pos_mem ..).mp hz)
     · apply Fin.ext; rw [yj] at zj; exact zj
+
+theorem accessible_pair {n k : ℕ} {x y : Word n} (hk : 2 ≤ k) (hn : 5 ≤ n) (lim : n ≤ 2*k+2)
+    (le : x ≤ y) (lt : rank x < rank y) (near : hammingDistance x y ≤ k)
+    (lo : 3*n ≤ 2*rank y+1) (hi : 2*rank y ≤ 3*n+1) :
+    ∃ z : Word n, x ≤ z ∧ rank z=rank y ∧ hammingDistance x z ≤ k ∧ Paired z :=
+  accessible_pair_of_room hk hn (by omega) le lt near lo hi
 
 end
 end WeightedChains.DThree.TwoDiagonals

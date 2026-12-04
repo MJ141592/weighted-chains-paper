@@ -1,0 +1,559 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Central rank residues beyond twice the separation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rank}{\rho}
+\newcommand{\rk}{\rho}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\card}[1]{\lvert#1\rvert}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Central rank residues beyond twice the separation\par}
+\smallskip
+{\large The fifth diagonal, a linear range, and an exchange bound\par}
+\end{center}
+\begin{abstract}
+In the coordinatewise order on $\{0,1,2,3\}^{2k+5}$, suppose that
+comparable distinct members of a family differ on more than $k$
+coordinates. For every $k\ge2$, the only largest families are the two
+central rank residues modulo $3k+1$. We bound the total deficit on
+random coordinate faces, then show that a word close to either end of a
+binary path would force a larger deficit. This removes the entire
+excess in a capped-path bound. Exact rational covers handle the nine
+small separations outside the previously known cases. They also give the
+extremal families for separation five through dimension 37. The face
+argument extends to $k\le n\le2.01k$ for every $k\ge2$. In the
+opposite range $n\ge40000k$, we prove in Lean that a distinct separated
+family at least as large as a prescribed residue must insert at least
+$2^{n/(2\cdot10^{10})}$ words outside it.
+\end{abstract}
+
+\section{The extremal families}
+Let $P_n=\{0,1,2,3\}^n$, ordered coordinatewise. Write $\rank(x)=\sum_i x_i$,
+$L_r=\{x:\rank(x)=r\}$ and
+\[
+ w_m(i)=[z^i](1+z+z^2+z^3)^m,\qquad c_m=\lfloor 3m/2\rfloor,
+ \qquad h_m=\lceil 3m/2\rceil.
+\]
+A family is \emph{$k$-separated} if its distinct comparable members differ
+in more than $k$ positions. Put $M=3k+1$ and
+$A_r=\{x:\rank(x)\equiv r\pmod M\}$ in the ambient dimension.
+These are the rank families proposed in the weighted-chain problem
+of Dillies, Johnson and Kowalska~\cite{paper}. Each $A_r$ is separated, since increasing at most $k$ digits adds at
+most $3k$ to the rank. Digit reflection $x\mapsto 3-x$ interchanges
+$A_{c_n}$ and $A_{h_n}$.
+
+\begin{theorem}\label{fifth-thm}
+For $n=2k+5$ and every $k\ge2$, the only largest $k$-separated families
+in $P_n$ are $A_{c_n}$ and $A_{h_n}$. Their size is
+\[
+ w_n(c_n)+w_n(6)+w_n(7)+\mathbf 1_{\{k=2\}}.
+\]
+\end{theorem}
+The lower central residue has ranks $6,c_n,3n-7$, with the additional
+rank $3n$ at $k=2$. The assertion for all $2\le k\le n\le 2k+4$ is
+the earlier four-diagonal theorem~\cite[Section 2]{four}. Thus
+Theorem~\ref{fifth-thm} extends this entire range to $n\le2k+5$.
+For $k=2,3,4$, the respective all-dimensional results are in
+\cite{paths,blocks,four}. Section~\ref{fifth-fibres} handles $5\le k\le13$.
+Until then take $k\ge14$, $n=2k+5$, $c=c_n$ and $h=h_n$.
+
+\section{A deficit on random faces}
+Write $\delta(F)=\abs{A_{c_m}}-\abs F$ for a family in $P_m$, keeping
+$k$ fixed. A $D$-face fixes one specified coordinate to 0 and a second
+to 3. An $E$-face similarly fixes 1 and 2. Choose each ordered pair
+of distinct coordinates uniformly. Both faces shift every rank by 3
+and preserve the designation of the lower and upper central residues.
+
+\begin{lemma}\label{fifth-budget}
+If $\delta(F)\le0$ in dimension $n$, take successive random $E$-faces,
+choosing fresh coordinates at each step. For every odd remaining
+dimension $5\le m\le n-2$,
+\[
+                 \E\delta(F_m)\le n(n+1).
+\]
+\end{lemma}
+\begin{proof}
+We recall the capped-path expansion~\cite[Sections 1--3]{capped} to
+keep track of the two specified faces. Give a word the commutative
+type monomial $\prod_iX_{x_i}$. Set
+\[
+ S=X_0+X_1+X_2+X_3,\quad B=X_1+X_2,\quad D=X_0X_3,\quad E=X_1X_2.
+\]
+Let $C_j$ be the type polynomial of the path filling $j$ coordinates
+in sequence from 0 to 3, and let $C_0=1$. We have $SC_0=C_1$ and
+\[
+             SC_j=C_{j+1}+BC_j+DC_{j-1}\qquad(j\ge1).
+\]
+Apply this recurrence to $S^N$, freezing the unused letters when
+$j=k$. The score of a shape is its selected cardinality averaged over
+coordinate permutations. It is linear in its type polynomial, so these
+identities apply to arbitrary labelled families.
+
+A term reaching $j=k$ is paid for by its central residue, since each
+full path meets this residue exactly once and the family at most once.
+Each other term has the form $D^tB^sC_j$, where $j+s+2t=N$.
+Its rank interval is centered at $3N/2$ and has span
+$T=s+3j=N+2j-2t$. Put $L=k+2j$. The rectangle tiling of
+\cite[Section 2]{capped} bounds its score by its lower central residue
+of local period $L+1$. This follows by expanding the binary factor
+into paths capped at $L$. A shorter binary path gives a centered
+rectangle whose tiles all cross the middle. A binary path of length
+$L$ gives tiles of $L+1$ consecutive ranks. Each tile varies at most
+$k$ coordinates. When $T\le2L$, only the middle rank occurs in the
+local residue. In general the local score minus the global residue
+score is nonnegative. Indeed the rank profile is symmetric unimodal,
+and its terms at $c_N\pm a(L+1)$ dominate those at $c_N\pm aM$
+for $a\ge1$, using zero outside the interval.
+
+For $N=2k+5$, only $j+t=1,2$ can contribute an excess because
+$T=2L+5-2(j+t)$, and the first step is an upward step. For these
+five possibilities the global residue contains just the middle rank.
+The table gives the multiplicity and the excess of one term.
+\[
+\begin{array}{ccc}
+\toprule
+(j,t)&\text{multiplicity}&\text{excess}\\\midrule
+(2,0)&N-1&1\\
+(1,1)&(N-2)(N+1)/2&1\\
+(0,2)&N(N-3)/2&1\\
+(1,0)&1&N+1\\
+(0,1)&1&N-1\\\bottomrule
+\end{array}
+\]
+Here $j+t$ counts upward steps. When it is two, the second upward
+step either occurs before the first descent or immediately after
+that descent, since width zero permits only an ascent. Counting these
+choices gives respectively $N-1$, $\binom{N-1}{2}+N-2$ and
+$\binom{N-2}{2}+N-3$ for zero, one and two descents. In the last
+case the final descent must be the last step. With just one ascent a
+descent can only be the last step. At $T=2L+1$ the extra local rank
+is the top. At $T=2L+3$ the extra ranks are the bottom and the
+penultimate rank, of respective sizes $1$ and $s+\mathbf 1_{\{j>0\}}$.
+The total excess is $N^2+N-2$. For $N=2k+3$, only the two walks
+with $j+t=1$ contribute, each by one. For $N\le2k+2$ it is zero.
+
+To extract both faces, take the first three steps in the form
+\begin{align*}
+ S^N={}&C_2S^{N-2}+DS^{N-2}+BC_2S^{N-3}
+                 +DBS^{N-3}+(H_2+E)S^{N-2},\\
+ H_2={}&X_1^2+X_1X_2+X_2^2.
+\end{align*}
+Here $B^2=H_2+E$. Keep $DS^{N-2},ES^{N-2}$ as labelled faces.
+For the $H_2$ branch, expand the free $S$ factors as above, then
+start the binary recurrence at length two. Its path is $11,12,22$,
+so the same rectangle comparison holds. To compare the tolls before
+and after this split, temporarily expand both saved faces as well.
+The original $B^2C_1S^{N-3}$ equals $B^2S^{N-2}$ because the first
+free step is forced. For each subsequent four-letter walk the central
+scores at both moduli add under $B^2=H_2+E$. The $E$ factor has
+constant rank 3. Each resulting local-minus-global difference remains
+nonnegative by the same symmetry and unimodality. Consequently the
+sum of these differences outside the two saved faces is at most the
+unsplit total $R_N$ just calculated. Comparing the remaining terms gives
+\begin{equation}
+ \delta(F)\ge \E\delta(F|_D)+\E\delta(F|_E)-R_N. \label{fifth-seed}
+\end{equation}
+Each $D$-face encountered has dimension at most $2k+3$ and nonnegative
+deficit by the four-diagonal theorem (or ordinary Sperner when the
+dimension is below $k$). Discard its contribution at each step and
+iterate. The only tolls are $n^2+n-2$ and $2$, proving the lemma.
+\end{proof}
+
+\section{Which words can occur near the binary endpoints?}
+Say that a word is \emph{near two} if it has at most two digits below
+2 and at most two digits above 2. Define \emph{near one} by reflection.
+We prove that a family with $\delta(F)\le0$ contains neither kind of
+word. The following quantitative form of normalized matching will be
+used twice. In odd dimension $m\ge3$ there is a random saturated
+chain, uniform on each rank, for which every middle edge has probability
+at least $3/(8m w_m(c_m))$. Indeed the doubly stochastic flow between
+the middle levels with reserve $3/(8m)$ on every edge is constructed
+in \cite[paragraph ``An explicit reserve on every middle edge'']{sections}.
+Use that transition at the middle and normalized matchings elsewhere.
+Products of chains have these matchings and symmetric unimodal rank
+profiles~\cite{HK}.
+
+\subsection[Two blocks for separations 14 through 28]{Two blocks for $14\le k\le28$}
+Suppose $x\in F$ is near two. Choose three successive random $E$-faces.
+Partition the remaining $2k-1$ coordinates uniformly into an even
+block of size $e=2\lfloor k/2\rfloor$ and an odd block of size
+$o=2k-1-e$. Independently sample rank-uniform chains in the two blocks,
+using the preceding middle transition in the odd block. Write
+$r=3e/2$, $s=c_o$, $u_i=w_e(i)$, $v_j=w_o(j)$.
+
+A selected grid cell $(i,j)$ has weight $u_i v_j$. Its expected
+contribution, summed over the grid, is the cardinality on the fixed
+face. Since $e,o\le k$, a selection uses each row and column at most
+once. Its maximum weight is the dot product of the decreasingly sorted
+widths, with zero padding. This equals $w_{e+o}(r+s)$, the central
+residue size on the face. In fact pairing $i$ with $r+s-i$ aligns the
+widths because their symmetric superlevel intervals have centers differing
+by one half and are nested after this reflection.
+
+If $(r,s)$ and $(r,s+1)$ are both absent, the grid loses at least
+\[
+                      G=(u_r-u_{r-1})(v_s-v_{s-1}).
+\]
+For thresholds $a,b>0$ the matching uses at most the smaller of the
+numbers of rows and columns above the respective thresholds. The
+sorted matching attains each of these bounds. For $u_{r-1}<a\le u_r$
+and $v_{s-1}<b\le v_s$ the eligible cells are exactly the indicated
+two. Integration of the threshold counts gives the claimed loss.
+
+Keep an allocation if its fixed ones and twos are all at most their
+counterparts in $x$, and let $d$ count the strict inequalities there.
+For the digits $A=(A_1,\ldots,A_m)$ of $x$ on one block, set
+\[
+ N_A(i)=[y^i z^{\sum A_l-c_m}]
+             \prod_{l=1}^m\left(1+y\sum_{a=1}^{A_l}z^a\right).
+\]
+This counts dominated lower-middle words with $i$ strict coordinates.
+For even and odd cap words $A,B$, every such pair of costs $i,j$ with
+$d+i+j\le k$ gives $j$ odd middle edges, by incrementing one of the
+strict odd coordinates. Both of their grid cells are below $x$ within
+distance $k$. At least one fixed one is strictly below its counterpart
+in $x$, since only two positions of $x$ can be below 2. Both cells
+therefore differ from $x$ and are absent. Distinct choices of an even
+middle word and an odd middle edge are disjoint events for the chains.
+The expected deficit conditional on the allocation is at least
+\begin{equation}
+          \frac{3G}{8o u_rv_s}\sum_{i+j\le k-d}jN_A(i)N_B(j).
+          \label{fifth-grid}
+\end{equation}
+Discarded allocations have nonnegative deficit by the grid bound.
+
+There are eighteen possible exceptional digit types, given by
+$t_0+t_1\le2$, $t_3\le2$, the remaining digits being two. Label their
+$\ell\le4$ exceptional positions and assign them to bins of sizes
+$(3,3,e,o)$ for the fixed ones, fixed twos and two free blocks.
+An assignment with bin occupancies $H_i$ has probability
+$\prod_i(b_i)_{H_i}/(n)_\ell$, where $(a)_h$ is the falling factorial
+and $b_i$ is the bin size. This gives a short rational calculation of
+the mean of~\eqref{fifth-grid}. At $k=14$ its minimum over the eighteen
+types is $13377941739409/8046573680>1122=n(n+1)$. For
+$15\le k\le28$ every minimum is at least $8743>61\cdot62$.
+The exact computation is specified in Section~\ref{fifth-replay}.
+This contradicts Lemma~\ref{fifth-budget}.
+
+\subsection[One antichain for separations 29 and above]{One antichain for $k\ge29$}
+Let $m$ be the greatest odd integer at most $k$. Mark two locations
+including every digit of $x$ below 2, padding arbitrarily. The probability
+that both marks survive in a random $m$-dimensional iterated $E$-face is
+$m(m-1)/(n(n-1))$. Given survival, set the two marks to zero. In the
+remaining $m-2$ free positions take $a$ zeros, $b$ ones and otherwise
+twos, with
+\[
+ 2a+b=(m-7)/2,\qquad a+b\le(m-13)/2,\qquad a,b\ge0.
+\]
+The free word has rank $c_m$. It is dominated by $x$ and differs from
+it in at most $(n-m)/2+2+2+a+b\le k$ positions. This counts the fixed
+ones, the at most two threes of $x$, the marks and the ordinary lowerings.
+Every fixed one is below its counterpart in $x$. Increasing any ordinary
+zero or one preserves domination and the distance bound. Consequently the number of distinct middle edges with both endpoints
+absent from the final face family is at least
+\[
+ H_m=\sum_{a,b}\binom{m-2}{a}\binom{m-2-a}{b}(a+b).
+\]
+On the terminal face the family is an antichain, since $m\le k$.
+A rank-uniform chain that meets this antichain at rank $i$ earns
+$w_m(i)$, giving expected score equal to its cardinality. A chain
+through a missed middle edge can earn at most $w_m(c_m-1)$. The edge
+reserve and disjointness of the edge events thus give mean deficit
+at least
+\begin{equation}
+ \frac{m(m-1)}{n(n-1)}\,
+ \frac{w_m(c_m)-w_m(c_m-1)}{w_m(c_m)}\,\frac{3H_m}{8m}.
+ \label{fifth-odd}
+\end{equation}
+This exceeds $n(n+1)$ for $29\le k\le401$ by exact coefficient
+arithmetic. In particular its value at $k=29$ exceeds $87414$ while
+the budget there is $4032$.
+
+For $k\ge402$ take $a=\lfloor(m-7)/4\rfloor$ and the resulting
+$b\in\{0,1\}$. These choices satisfy the distance bound, and
+\[
+ H_m\ge\binom{m-2}{a}\ge\big((m-2)/a\big)^a\ge4^a
+         \ge 2^{(m-11)/2}.
+\]
+For $m=2l+1$ the central-gap estimate in the proof of
+\cite[Lemma 2]{first} gives
+$w_m(c_m)-w_m(c_m-1)\ge4^{m-1}/P$, where
+$P=l^2(3l+1)^3\le m^5$. Since $w_m(c_m)\le4^m$, the middle
+factor in~\eqref{fifth-odd} is at least $1/(4m^5)$. Also $n\le2m+7$
+gives survival probability at least $1/8$. We obtain
+\[
+ \E\delta(F_m)\ge\frac{3\cdot 2^{(m-11)/2}}{256m^6}
+          >9m^2\ge n(n+1).
+\]
+Indeed $2^{(m-11)/2}>768m^8$ at $m=401$, and increasing odd $m$ by
+two multiplies the left side by two and the right by at most
+$(403/401)^8<2$. This contradicts Lemma~\ref{fifth-budget} again.
+Reflection of the whole argument excludes words near one, since it
+interchanges the two orders of the fixed $E$-pair. We have proved
+\begin{equation}
+ \delta(F)\le0\quad\Longrightarrow\quad
+ F\text{ contains no word near one or near two}. \label{fifth-exclude}
+\end{equation}
+
+\section{The five short path types}
+Return to the seeded expansion in the proof of Lemma~\ref{fifth-budget},
+retaining the $D$- and $E$-faces. The full paths and every short term
+with $j+t\ge3$ are already bounded by the central residue. Each
+remaining term consists of $t$ fixed outer pairs, a full path $C_j$
+on $j$ coordinates, and a binary product of span $s=n-j-2t$.
+Here $(j,t)$ is one of the five rows in the table. The rank profile
+of the binary product is
+\[
+              v_y=[z^y](1+\cdots+z^p)(1+z)^N,
+          \qquad p\in\{0,2\},\quad N=s-p.
+\]
+When $p=2$ one binary pair follows $11,12,22$. Thus a rank-uniform
+chain in either product changes exactly $z-y$ coordinates between
+binary ranks $y<z$. Write $d=3j$, let $a\in[0,d]$ index the row of
+$C_j$, and let $y\in[0,s]$ index a column of the chain. Give a selected
+cell in column $y$ weight $v_y$. Its expected score summed over all
+cells is the family cardinality on this shape. The middle rank has
+cardinality $W_d$, the sum of the $d+1$ largest $v_y$. Indeed its
+columns are consecutive, centered, and have descending rows from $d$
+to zero. All other global residue ranks lie outside the shape.
+
+At most one row can be selected per column. In any $L=k-j+1$
+consecutive columns the selected rows strictly decrease, because two
+ordered rows with nondecreasing columns would be comparable and differ
+in at most $j+L-1=k$ places. Take the central window starting at
+$\lfloor(s+1-L)/2\rfloor$.
+
+\paragraph{The finite strips.}
+For $14\le k\le28$, we check the upper bound $W_d$ directly, including
+the constraints~\eqref{fifth-exclude}. The word in row $a$ of $C_j$
+has digits $u_i(a)=\max(0,\min(3,a-3i))$ for $0\le i<j$. A strip
+word has at most $t+j\le2$ threes and at most $t+j$ zeros. Formula
+\eqref{fifth-exclude} leaves exactly the cells satisfying both
+\[
+ y+t+\#\{i:u_i(a)\ge2\}>2,\qquad s-y+t+\#\{i:u_i(a)\le1\}>2.
+\]
+When a peripheral cell is chosen, delete every comparable remaining
+cell whose column difference plus the Hamming distance of its row
+words is at most $k$. Branch on omitting a peripheral column or choosing
+each of its remaining cells. To bound the unfinished score, partition
+the unprocessed columns on each side of the central window into blocks
+of at most $L$ successive columns, and keep the central window as one
+block. Within any block, dynamic programming maximizes the weight of a
+strictly decreasing sequence of available rows. In order of increasing
+column, if $D_b$ is the previous optimum using rows at least $b$, the
+new optimum is the maximum of $D_b$, the new optimum for rows at least
+$b+1$, and $D_{b+1}+v_y$ when row $b$ is available. Start with all
+values zero, and process $b$ in decreasing order. The sum over blocks
+upper-bounds all completions, since it discards cross-block constraints.
+Once only the central window remains, its decreasing sequences obey
+all internal constraints. This recurrence certifies all
+$15\cdot5\cdot2=150$ strips.
+
+\paragraph{The longer strips.}
+For $k\ge29$, let $g$ be the least positive adjacent gap in the list
+of decreasing distinct column weights through the step below the
+$(d+1)$st largest column weight, with multiplicities used for this
+last index. The window selects at most $d+1$ columns. If it fails
+to attain $W_d$, its loss is at least $g$, whether it omits a column
+or replaces one by a lower weight. Exact binomial arithmetic verifies
+\begin{equation}
+                 \sum_{y\text{ outside the window}} v_y<g
+                 \qquad(29\le k\le401) . \label{fifth-strip-gap}
+\end{equation}
+For $k\ge402$ the same inequality follows as follows. Every gap in
+question is a positive difference on the increasing side
+\[
+         v_y-v_{y-1}=\binom Ny-\binom N{y-p-1}.
+\]
+Here $\abs{y-s/2}\le5$ since $d\le6$ and the profile is strictly
+increasing up to its one or two middle modes, as follows also from
+the displayed difference. Set $i=\min(y,N-y)$. Then
+$i\ge\lfloor N/2\rfloor-6$ and $y-p-1<i$. The gap is at least
+$\binom Ni/(N+1)$ by the successive binomial ratio, with coefficients
+outside the range taken as zero. The central coefficient is at least
+$2^N/(N+1)$. For $N\ge795$ each of the first six ratios going down
+from the center exceeds $9/10$, and $(9/10)^6>1/2$. Thus
+$g\ge2^N/(2(N+1)^2)$.
+
+Outside the window $\abs{y-s/2}\ge L/2$, so every contributing
+binomial index, after its shift by $0,\ldots,p$, is at distance at
+least $(k-6)/2$ from $N/2$. The two-sided binomial tail inequality
+bounds the outside sum by
+\[
+       6\cdot 2^N e^{-(k-6)^2/(2N)}<\frac{2^N}{2(N+1)^2}.
+\]
+For completeness, the tail probability at distance $a$ is at most
+$2e^{-2a^2/N}$ by the moment bound
+$\cosh(t/2)^N\le e^{Nt^2/8}$. Here $N\le2k+4$,
+$(k-6)^2/(2N)\ge k/5$, and $e^{k/5}>12(2k+5)^2$ at 402 and
+thereafter by logarithmic differentiation. This proves~\eqref{fifth-strip-gap}
+for the full range $k\ge29$.
+
+It remains to consider a window attaining $W_d$. Its columns then
+form a consecutive maximally centered interval, since only reflected
+weights on its boundary can tie. Its $d+1$ distinct rows are exactly
+$d,\ldots,0$. Its first column satisfies
+$A\le\lceil(s-d)/2\rceil=k+3-2j-t$. Any additional selected column
+$y<A$ is comparable to the cell in row $d$ at $A$, so
+$A-y+j>k$ and $y\le2-j-t$. The additional word would have at most
+$j+t+y\le2$ digits above one and at most $j+t\le2$ below one.
+It is excluded by~\eqref{fifth-exclude}. Reflection gives the same
+conclusion beyond the last column. All strips now cost at most $W_d$.
+
+\section{Equality on the faces and in the tails}
+Let $F$ be any family at least as large as $A_c$. Every term in the
+seeded expansion outside the two saved faces has just been bounded
+by its central score. The two face deficits are nonnegative, so
+\[
+ 0\ge\delta(F)\ge\E\delta(F|_D)+\E\delta(F|_E)\ge0.
+\]
+Thus $F$ has size $\abs{A_c}$, and every labelled $D$- and $E$-face
+is optimal. In dimension $n-2$ the earlier theorem~\cite{four} makes
+each of these faces an entire central residue. The choices agree.
+Indeed two disjoint assignments extend to a common word of rank $c$,
+as $0\le c-6\le3(n-4)$. This word distinguishes the two choices.
+Two overlapping assignments can be compared to a third disjoint from
+both. Hence for one $r\in\{c,h\}$, every word containing a pair of
+digits summing to three agrees in membership with $A_r$.
+
+We include the completion argument to specify the equality use of
+these faces. For $r-M<\rank(x)<r$, filling the $k$ smallest digits
+to three reaches rank at least
+\[
+      \min\{\rank(x)+3k,\ \rank(x)+\#\{i:x_i=0\}+2k,\ 2n+k\}.
+\]
+The three terms correspond to whether the last of the $k$ smallest
+digits is zero, one, or at least two. Each term is at least $r$, since
+$\rank(x)+\#\{i:x_i=0\}\ge n$ and $r\le n+2k$. Stop upon reaching
+a word $y$ of rank $r$. If it lacks a complementary pair, its digits
+are in $\{0,2\}$ or $\{1,3\}$, as $n<r<2n$. Call respectively 2
+or 1 distinguished. There are at least three copies of that digit,
+and in the second case the number $(r-n)/2$ of threes is less than $k$.
+If all $k$ changes were used, choose a changed coordinate $j$ ending
+in the distinguished digit and another changed coordinate $i$. Such a
+$j$ exists by the bound on the threes, or because every change ended
+at a two in the first case. With spare capacity take any changed $i$
+and a distinct distinguished $j$. Lower $y_i$ by one and raise $y_j$
+by one. The result still dominates $x$ within distance $k$ and has a
+complementary pair, using an untouched distinguished digit. It belongs
+to $F$, which excludes $x$. Reflection excludes the gap above $r$.
+
+Adding the whole middle layer $L_r$ now preserves separation, so it
+is already present by maximality. The two remaining tails, after
+reflecting the upper one, end at ranks 6 and 7. Each tail of $F$ is
+an antichain, since its span is at most $7\le k$ and comparable words
+have distance at most their rank difference. Rank sizes are strictly
+increasing there (for example every word below rank seven has at least
+$n-6$ upward neighbors and any next word has at most seven predecessors).
+The rank-uniform-chain inequality therefore bounds each tail uniquely
+by its full last layer. These bounds add to $\abs{A_r}$, and equality
+forces $F=A_r$.
+
+\section{Positive fibre covers and separation five}\label{fifth-fibres}
+For $5\le k\le13$ on the fifth diagonal, we use the integer bases in
+\texttt{d3-fifth-bases.json.gz}. Here are the precise inequalities they
+certify. Write $t=(t_0,t_1,t_2,t_3)$ for a digit type, $\rank(t)=\sum i t_i$
+and $|t|=\sum t_i$. A $k$-fibre fixes all but $k$ coordinates. Give
+it positive rational weight $\lambda_z$ depending only on its exterior
+type $z$. The probability that a rank-uniform chain in a given fibre
+visits a word of active type $u$ is $1/w_k(\rank(u))$. The total
+cover weight of a word of type $t$ is thus
+\[
+ H(t)=\sum_{\substack{u\le t\\|u|=k}}
+         \lambda_{t-u}\frac{\prod_i\binom{t_i}{u_i}}{w_k(\rank(u))}.
+\]
+The checker reconstructs the rationals and verifies $\lambda_z>0$,
+$H(t)\ge1$ for every type, equality on the central residues and total
+fibre weight $\abs{A_{c_n}}$. Summing the chain inequalities bounds
+$|F|$ by this weight, since a separated family meets each path at
+most once.
+
+For equality it checks that the local rank-uniform transitions can
+give every edge positive mass, as in \cite[Section 4]{first}.
+Composing the transitions gives positive mass to every saturated path.
+Thus every labelled full path must meet a maximizing family exactly
+once. The two paths differing only around a diamond of a $k$-fibre
+force its two intermediate words to agree in membership. Unit transfers
+of one digit between two coordinates connect a whole rank and lie in
+such diamonds because $k\ge2$. Membership therefore depends only on
+rank. Every interval of $M$ consecutive ranks starting at
+$0,\ldots,3(n-k)$ occurs on a full fibre path, by choosing the exterior
+rank. Each interval contains one selected rank, and subtracting
+consecutive interval equations gives periodicity with period $M$.
+The checker computes all residue sizes and verifies that precisely
+$c_n,h_n\pmod M$ are largest. This completes Theorem~\ref{fifth-thm}.
+
+\begin{corollary}\label{fifth-five}
+For $5\le n\le37$, the only largest $5$-separated families in $P_n$
+are the central residues modulo 16, coinciding for even $n$.
+\end{corollary}
+\begin{proof}
+The first four diagonals give $5\le n\le14$~\cite{four}.
+The same exact fibre argument covers $15\le n\le37$, using the
+previous square basis at $n=25$~\cite{paths} and the accompanying
+bases elsewhere. For example, at $n=37$ the maximum is
+$1\,240\,946\,091\,826\,520\,444\,928$ and its residue classes
+are $7,8\pmod{16}$.
+\end{proof}
+
+\subsection{Reproducing the finite arguments}\label{fifth-replay}
+With \texttt{python-flint} installed, run the following command in the
+research notes directory.
+\begin{quote}\ttfamily
+python3 d3\_fifth\_diagonal.py
+\end{quote}
+The program calls \path{d3_first_diagonal.verify} on the original type
+inequalities, using the integer bases only to reconstruct candidate
+rational weights. The grid calculation enumerates the labelled
+exceptional digits' bin assignments. To evaluate $N_A(i)$, enumerate
+their individual rank losses. If $h$ ordinary twos change and their
+required rank loss is $q$, then $q-h$ of them decrease by two, giving
+$\binom{t_2}{h}\binom{h}{q-h}$ choices. Formula~\eqref{fifth-odd} uses
+integer rank profiles and rational comparisons. The strip calculations
+use the decreasing-row recurrence and the exact binomial gaps above.
+Each calculation can also be run separately with \texttt{--part}.
+
+The fifth-diagonal and separation-five extremal results combine the
+written deductions with these exact finite certificates. Theorem~\ref{thm:wedge}
+uses an analytic argument for $k\ge600$ and the preceding diagonals below.
+Lean checks the two-chain grid deficit and its average,
+the binomial count of excluded terminal words, the antichain losses
+in both parities, and the numerical comparisons in the growing range. It also gives
+a reduction from cardinality and uniqueness to the unpaid strip
+inequalities, and verifies the complete exchange bound of
+Theorem~\ref{thm:expdistance}. The end-to-end extremal proofs are given in the manuscript.
+
+\input{d3-linear-diagonals.tex}
+\input{d3-exchange-entropy.tex}
+
+\begin{thebibliography}{9}
+\bibitem{paper} Y. Dillies, M. Johnson and A. Kowalska,
+\emph{A generalisation of Sperner's theorem using weighted chains}.
+\href{https://arxiv.org/abs/2509.26493}{arXiv:2509.26493}.
+\bibitem{HK} W.-N. Hsieh and D. J. Kleitman,
+\emph{Normalized matching in direct products of partial orders},
+Studies in Applied Mathematics \textbf{52} (1973), 285--289.
+\bibitem{paths} \emph{Path polynomials in the four-letter cube},
+\href{https://github.com/MJ141592/weighted-chains-paper/blob/4c05d177651fbd71ee11475c12d0f200caa7cca3/output/pdf/d3-path-polynomials.pdf}{companion manuscript}.
+\bibitem{blocks} \emph{Separation three and the square scale in the four-letter cube},
+\href{https://github.com/MJ141592/weighted-chains-paper/blob/4c05d177651fbd71ee11475c12d0f200caa7cca3/output/pdf/d3-phase-blocks.pdf}{companion manuscript}.
+\bibitem{first} \emph{Near half the dimension in the four-letter cube},
+\href{https://github.com/MJ141592/weighted-chains-paper/blob/4c05d177651fbd71ee11475c12d0f200caa7cca3/output/pdf/d3-first-diagonal.pdf}{companion manuscript}.
+\bibitem{capped} \emph{Capped paths in the four-letter cube},
+\href{https://github.com/MJ141592/weighted-chains-paper/blob/4c05d177651fbd71ee11475c12d0f200caa7cca3/output/pdf/d3-capped-paths.pdf}{companion manuscript}.
+\bibitem{four} \emph{Central rank residues in the four-letter cube},
+\href{https://github.com/MJ141592/weighted-chains-paper/blob/4c05d177651fbd71ee11475c12d0f200caa7cca3/output/pdf/d3-four-and-overlaps.pdf}{companion manuscript}.
+\bibitem{sections} \emph{Rank residues in the four-letter cube. Coordinate
+sections, local exchanges and path weights}, \href{https://github.com/MJ141592/weighted-chains-paper/blob/4c05d177651fbd71ee11475c12d0f200caa7cca3/output/pdf/d3-sections-and-covers.pdf}{companion manuscript}.
+\end{thebibliography}
+\end{document}

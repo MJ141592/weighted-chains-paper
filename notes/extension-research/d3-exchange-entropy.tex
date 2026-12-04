@@ -1,0 +1,88 @@
+\section{An exponential distance bound in large dimension}
+\label{sec:expdistance}
+There is also a restriction on possible counterexamples far from the
+diagonal. It applies to every rank residue, including a central one.
+\begin{theorem}\label{thm:expdistance}
+Suppose $k\ge2$ and $n\ge40000k$. Fix any residue $r$ modulo $3k+1$.
+If $B$ is $k$-separated, $B\ne A_r$, and $|B|\ge|A_r|$, then
+\[
+       |B\setminus A_r|^{20\,000\,000\,000}\ \ge\ 2^n.
+\]
+\end{theorem}
+In particular, along $n=k^2$ the number of insertions in any such
+exchange grows at least exponentially in $n$ as $k$ tends to infinity.
+The constants below are chosen to keep the counting uniform in $k$.
+
+\begin{proof}
+Write $X=B\setminus A_r$, $H=A_r\setminus B$. Then $0<|X|$ and
+$|H|\le |X|$. For a word $x\in X$ let $d_-$ and $d_+$ be its
+positive downward and upward rank distances to $r$ modulo $3k+1$.
+Their sum is $3k+1$. Write $t_i$ for the number of digits $i$ in $x$.
+
+\emph{Charging sparse words.}
+Call $x$ sparse if either $d_-\le k$ and $10000t_0\le n$, or
+$d_+\le k$ and $10000t_3\le n$. In the first case put $d=d_-$.
+There is an $i\in\{0,1,2\}$ with
+$16(t_i+d)\le t_{i+1}+1-d$. Indeed, failure at all three steps
+gives $t_{j+1}\le16t_j+17d$ at each step. Summing the iterated
+bounds yields $n\le4369t_0+4947d$, contradicting
+$t_0,d\le n/10000$. (The sum of the three error coefficients is
+$17+289+4641=4947$.) Change any $d$ copies of $i+1$ to $i$.
+Every resulting word $y$ belongs to $H$ by separation. Assign each such
+edge weight $1/\binom{t_i(y)}d$. For fixed $i,d$ every $y$ receives
+total weight at most one, by counting reverse edits. Every qualifying
+$x$ emits at least $16^d$, since
+\[
+ \frac{\binom{t_{i+1}}d}{\binom{t_i+d}d}\ge16^d .
+\]
+For upward edits reflect all digits. Summing over the six directed digit
+pairs and all $d\ge1$ bounds the number of sparse words by
+$6|H|\sum_{d\ge1}16^{-d}=2|H|/5$. At least half of $X$ is nonsparse.
+
+\emph{Counting holes in windows.}
+Partition the coordinates into blocks $T$ with $40000k\le |T|\le80000k$,
+by taking blocks of size $40000k$ and adding the remainder to the last.
+Let $h_T(x)$ count the words of $H$ agreeing with $x$ off $T$, and put
+$b_T(x)=\lfloor\log_2 h_T(x)\rfloor$. Each $k$-subset of $T$ supports
+a comparable hole: choose a saturated chain in that $k$-face through $x$.
+Its $3k+1$ ranks visit every residue once. A hole changing at least $a$
+coordinates of a $t$-set belongs to at most
+$\binom{t-a}{k-a}$ of these faces. Thus if $t\ge2k$ and each face has
+such a hole, there are at least
+$\binom tk/\binom{t-a}{k-a}\ge2^a$ distinct holes.
+
+If both directed distances are at least $k$, any comparable hole changes
+at least $\lceil k/3\rceil$ digits. This gives $3b_T(x)\ge k$ on
+every block. If $d_-\le k$ and $x$ is nonsparse, then $10000t_0>n$.
+In a block with at least $2k$ zeros, apply the same count within the zero
+positions. A hole there can only move upward and must change at least
+$\lceil d_+/3\rceil\ge\lceil k/3\rceil$ digits. Write $z_T$ for the
+number of zeros in a block. In a block with fewer than $2k$ zeros,
+$20000z_T\le|T|$. In a block with at least $2k$ zeros,
+$z_T\le80000k$ and $k\le3b_T(x)$. Together these give
+\[
+  20000z_T\le |T|+4\,800\,000\,000\, b_T(x).
+\]
+Sum over $T$ and use $10000t_0>n$. The case $d_+\le k$ uses the
+threes in the same way. In all three cases a nonsparse word satisfies
+\begin{equation}\label{eq:windowbudget}
+          n\le 10^{10}\sum_T b_T(x).
+\end{equation}
+
+\emph{Combining all the windows.}
+Take $U$ uniformly from $X$. For fixed $T$ let $f$ be restriction to the
+complement of $T$, and let $c_T(x)$ be the number of words of $X$
+in the same fibre as $x$. Summing $h_T(x)/c_T(x)$ over $X$ counts the
+holes above the occupied exterior patterns, so the sum is at most
+$|H|\le|X|$. Concavity of the logarithm gives
+\[
+  \mathbb E\log_2 h_T(U)\ \le\ \mathbb E\log_2 c_T(U)
+     = \mathop{\rm Ent}(U_T\mid U_{T^c}).
+\]
+Here entropy is in bits. Order the blocks. Conditional entropy can only
+increase when we replace all the other blocks by just the preceding ones.
+The chain rule therefore bounds the sum of these conditional entropies by
+$\mathop{\rm Ent}(U)=\log_2 |X|$. Averaging
+\eqref{eq:windowbudget} over $X$, using the nonsparse half and
+$b_T(x)\le\log_2 h_T(x)$, now gives $n/2\le10^{10}\log_2 |X|$.
+\end{proof}

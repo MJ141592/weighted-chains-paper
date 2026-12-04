@@ -181,6 +181,78 @@ theorem block_distance {k : ℕ} (B : Finset (Word n))
   have holes := ExchangeMajority.projection_holes B sep r Tᶜ (by omega)
   exact (Nat.mul_le_mul_right _ (show q ≤ n-Tᶜ.card-k+1 by omega)).trans (holes.trans budget)
 
+
+/-- Logarithmic hole counts seen from each outsider in a coordinate
+section. The section may have a different size at each exterior pattern. -/
+noncomputable def sectionLog (X H : Finset (Word n)) (T : Finset (Fin n)) : ℝ :=
+  ∑ x ∈ X, Real.log ((H.filter fun y ↦ restriction Tᶜ y = restriction Tᶜ x).card : ℝ)
+
+private theorem sectionLog_le (X H : Finset (Word n)) (T : Finset (Fin n)) (budget : H.card ≤ X.card)
+    (hit : ∀ x ∈ X, ∃ y ∈ H, restriction Tᶜ y = restriction Tᶜ x) :
+    sectionLog X H T ≤ information X (restriction Tᶜ) := by
+  classical
+  let f := restriction Tᶜ
+  let z (x : Word n) := (cell H f x).card
+  have nz (x) (hx : x ∈ X) : 0 < (z x : ℝ) := by
+    obtain ⟨y,hy,eq⟩ := hit x hx
+    exact_mod_cast card_pos.mpr (show (cell H f x).Nonempty from ⟨y,mem_filter.mpr ⟨hy,eq⟩⟩)
+  have sumBound : ∑ x ∈ X, (z x : ℝ)/(cell X f x).card ≤ H.card := by
+    rw [← sum_fiberwise_of_maps_to (fun x hx ↦ mem_image_of_mem f hx : ∀ x ∈ X, f x ∈ X.image f)]
+    let count (a : ↥(Tᶜ) → Digit) := (H.filter fun y ↦ f y = a).card
+    calc
+      _ = ∑ a ∈ X.image f, (count a : ℝ) := by
+        refine sum_congr rfl fun a ha ↦ ?_
+        obtain ⟨u,hu,rfl⟩ := mem_image.mp ha
+        have ne : ((cell X f u).card : ℝ) ≠ 0 := by exact_mod_cast (has_self (f:=f) hu).ne'
+        calc
+          _ = ∑ _ ∈ cell X f u, (count (f u) : ℝ)/(cell X f u).card := by
+            apply sum_congr rfl; intro x hx
+            simp only [z,cell,count,(mem_filter.mp hx).2]
+          _ = _ := by simp only [sum_const,nsmul_eq_mul]; field_simp
+      _ ≤ _ := by
+        exact_mod_cast (show ∑ a ∈ X.image f, count a ≤ H.card from
+          (by unfold count; rw [sum_card_fiberwise_eq_card_filter]; exact card_filter_le ..))
+  have cost := log_bound X (fun x ↦ (z x : ℝ)/(cell X f x).card)
+    (fun x hx ↦ div_pos (nz x hx) (by exact_mod_cast has_self (f:=f) hx))
+    (sumBound.trans (by exact_mod_cast budget))
+  have logs : ∑ x ∈ X, Real.log ((z x : ℝ)/(cell X f x).card) =
+      sectionLog X H T - information X f := by
+    rw [sectionLog,information,←sum_sub_distrib]
+    exact sum_congr rfl fun x hx ↦ log_div (nz x hx).ne' (by exact_mod_cast (has_self (f:=f) hx).ne')
+  linarith
+
+private theorem chain_information (X : Finset (Word n)) (L : List (Finset (Fin n)))
+    (sep : L.Pairwise Disjoint) (S : Finset (Fin n)) (away : ∀ T ∈ L, Disjoint S T) :
+    (L.map (fun T ↦ information X (restriction Tᶜ))).sum ≤ information X (restriction S) := by
+  induction L generalizing S with
+  | nil =>
+    simpa [information] using sum_nonneg (s := X) (fun x _ ↦ log_natCast_nonneg (cell X (restriction S) x).card)
+  | cons T L ih =>
+    obtain ⟨hd,tl⟩ := List.pairwise_cons.mp sep
+    have prev := ih tl (S ∪ T) (by
+      intro t ht; exact Disjoint.sup_left (away t (by simp [ht])) (hd t ht))
+    simp only [List.map_cons,List.sum_cons]
+    exact (add_le_add_right prev (information X (restriction Tᶜ))).trans (block_step X S T (away T (by simp)))
+
+/-- A competitive exchange must pay simultaneously for the number of actual
+holes in each occupied section of every block. -/
+theorem section_entropy (X H : Finset (Word n)) (budget : H.card ≤ X.card)
+    (L : List (Finset (Fin n))) (dis : L.Pairwise Disjoint)
+    (hit : ∀ T ∈ L, ∀ x ∈ X, ∃ y ∈ H, restriction Tᶜ y = restriction Tᶜ x) :
+    (L.map (sectionLog X H)).sum ≤ X.card * Real.log X.card := by
+  have first : (L.map (sectionLog X H)).sum ≤ (L.map
+      (fun T ↦ information X (restriction Tᶜ))).sum := by
+    induction L with
+    | nil => simp
+    | cons T L ih =>
+      simp only [List.map_cons,List.sum_cons]
+      apply add_le_add (sectionLog_le X H T budget (hit T (by simp)))
+      exact ih (List.pairwise_cons.mp dis).2 (fun t ht ↦ hit t (by simp [ht]))
+  have last := chain_information X L dis ∅ (by simp)
+  have e (x : Word n) : cell X (restriction (∅ : Finset (Fin n))) x = X := by
+    apply filter_true_of_mem; intro y _; apply same_iff.mpr; simp
+  exact first.trans (by simpa only [information,e,sum_const,nsmul_eq_mul] using last)
+
 /-- Partition the first d*b indices into d disjoint blocks of size b. -/
 private theorem exists_disjoint_blocks {n b d : ℕ} (fit : d*b ≤ n) :
     ∃ L : List (Finset (Fin n)), L.length=d ∧ L.Pairwise Disjoint ∧ ∀ T∈L, T.card=b := by

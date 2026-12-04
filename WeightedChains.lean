@@ -162,6 +162,17 @@ import WeightedChains.DThree.SeparatingCoordinates
 import WeightedChains.DThree.ExchangeMajority
 import WeightedChains.DThree.ProjectionEntropy
 import WeightedChains.DThree.SideRecursion
+import WeightedChains.DThree.WindowPartition
+import WeightedChains.DThree.WindowHoles
+import WeightedChains.DThree.SparseCharge
+import WeightedChains.DThree.AbundantWindows
+import WeightedChains.DThree.ExponentialExchange
+import WeightedChains.DThree.FifthDiagonal
+import WeightedChains.DThree.DiagonalEstimates
+import WeightedChains.DThree.DiagonalStrips
+import WeightedChains.DThree.DiagonalWitnesses
+import WeightedChains.DThree.EvenMiddleGap
+import WeightedChains.DThree.OddMiddleGap
 
 /-!
 # Weighted chains
