@@ -1,0 +1,240 @@
+\section{Phase rigidity for unrestricted near-optimal families}
+\label{sec:unrestricted-phase-rigidity}
+
+Put $m=3k+1$, $q=m/3$, $\tau=n/q^2$, $c=\lfloor3n/2\rfloor$.
+Let $A_s$ be the words of rank $s\bmod m$ and $H=|A_c|$. Write
+$\vartheta_s=(s-3n/2)/q\bmod3$ and
+$d_s=\operatorname{dist}(\vartheta_s,3\mathbb Z)$.
+
+\begin{theorem}\label{thm:interpolated-phase-rigidity}
+For every compact interval $I\subset(0,\infty)$ there are
+$\lambda_I,c_I,C_I>0$, with $\lambda_I\le1$, such that for
+$\tau\in I$, all sufficiently large $k$, and every labelled
+$k$-separated family $B$,
+\begin{align}
+ (1-\lambda_I)\frac{|B|}{H}
+  +\lambda_I\sum_{s\bmod m}\frac{|B\cap A_s|}{|A_s|}
+   &\le 1+C_I\sqrt{\frac{\log k}{k}},                  \label{eq:phase-interp}\\
+ \frac{|B|}{H}
+  +\frac{c_I}{H}\sum_{s\bmod m}d_s^2|B\cap A_s|
+   &\le 1+C_I\sqrt{\frac{\log k}{k}}.                  \label{eq:phase-second}
+\end{align}
+For every $\tau\in I\cap[3/5,\infty)$ the first inequality also holds with $\lambda_I$ replaced by one.
+Consequently if $n/k^2\to a\in(0,\infty)$ and $|B|/H\to1$, all
+but $o(|B|)$ members have rank residue within $o(k)$ of $c$.
+More precisely, put $D=(1-|B|/H)_++\sqrt{\log k/k}$. When
+$|B|\ge H/2$ the fraction with $d_s>u$ is $O_I(D/u^2)$.
+Taking $u=D^{1/3}$ gives both a radius $O(kD^{1/3}+1)$ in ranks
+and an exceptional fraction $O_I(D^{1/3})$.
+\end{theorem}
+
+\paragraph{A uniform gain in the Gaussian sheet measure.}
+Use $G_b(\theta)=\sum_j\gamma_{5b/4}(\theta+3j)$ and put
+$V_b(\theta)=G_b(0)/G_b(\theta)$. We claim that the Gaussian
+construction of Section~\ref{sec:all-square-ratios}, with square-scale
+parameter $b$ in a fixed compact subinterval of $(0,\infty)$, can
+give every sheet the density lower bound
+\[
+   \frac{f_b(x,t_2,t_3)}{G_b(0)}
+       \{1+\lambda(V_b(\theta)-1)\},\qquad x=\theta+3j,       \tag{1}
+\]
+where $\lambda>0$ is uniform on that compact interval. Here the two
+free arguments of $f_b$ denote centered, scaled counts. For $b\ge3/5$
+the original conditional law gives (1) with $\lambda=1$.
+
+For $b\le3/5$ let $p_F$ and $p_C$ be the filled and conditional
+$E$-densities from that section, and write $u_F(e),u_C(e)$ for their
+quantile velocities at the phase and value $e$. In the notation
+of (C)--(E) there, $2R\le F+S-Z_\theta$ and $S<1+F/5$ give
+\[
+  u_F+\tfrac12\ \ge\
+       \frac{F/5+Z_0-S}{2(F+W)}\ \ge\ \eta>0.                \tag{2}
+\]
+Indeed $Z_0-1$ has a positive minimum, and $S,W,Z_0$ are bounded,
+on the compact parameter range and phase circle. For bounded $F$ the
+numerator exceeds $Z_0-1$, and for sufficiently large $F$ it exceeds
+$F/10$. Both velocities are at most $1/10$. For $u_C$ this follows
+from (B) and $(-\log p_C)''\le10/(9v)$, $v=b/8$, an upper
+curvature bound valid at every $b>0$. Also $u_C\ge-M$ uniformly.
+Indeed $p_C$ is $\gamma_v$ times a bounded, positive periodic factor
+with a uniform lower bound and its phase score
+$\partial_\theta\log p_C$ is bounded. Differentiating the upper or
+lower tail gives
+\[
+ |u_C(e)|\le C\,\frac{\min\{\Pr_C(E\le e),\Pr_C(E\ge e)\}}{p_C(e)}.
+\]
+The Gaussian one-sided tail divided by its density is bounded on
+the corresponding half-line, uniformly for these variances.
+
+Take $p=(1-\lambda)p_F+\lambda p_C$. The identity
+$p(e)u(e)=-\partial_\theta\int_{-\infty}^e p(z)\,dz$ shows
+that its velocity is the density-weighted average of the two
+velocities. Since $p_C/p_F\le V_b(\theta)$ is bounded, (2) gives
+$-1/2<u\le1/10$ for every sufficiently small fixed $\lambda>0$.
+Moreover $p_F\ge p_C/V_b(\theta)$. Sampling the original Gaussian
+sheet and $O$ conditionally on $E$ as before now gives (1).
+
+\paragraph{The integer and labelled transfer.}
+Take $L=\lceil5\sqrt{k\log k}\rceil$, $K=k-L-18$ and $b=n/K^2$.
+Then $b$ stays in a fixed compact enlargement of $I$. Write
+$\theta_K(r)=(r-3n/2)/K\bmod3$ and let $P$ denote uniform word
+probability. The integer rounding gives at most $3K$ ordered types,
+at pairwise half-$\ell^1$ distances at most $k-L$.
+The bound \eqref{eq:orbit-list} on the sum of their orbit occupancies
+is $1+O(k^2e^{-L^2/(8k)})$.
+The multiplier in braces in (1) depends only on the rank. It thus
+passes unchanged through the centered smoothing square in (F).
+With smoothing radius $\ell=\lfloor K^{2/3}\rfloor$ the square-area
+loss is $O(\ell^{-1})$, and Jensen's inequality costs
+$O(\ell^2/n)$ in the Gaussian exponent. Stirling's relative error
+on $\max_i|t_i-n/4|\le2\sqrt{n\log k}$ is
+$O_I((\log k)^{3/2}/k)$, and the complementary probability is
+at most $8k^{-8}$. The multiplier is uniformly bounded. Summing
+the resulting selection probabilities against the type occupancies
+gives, with $r$ the rank of a uniform random word,
+\[
+ \frac{K}{G_b(0)}\mathbb E\!
+   \left[\mathbf1_B\{1+\lambda(V_b(\theta_K(r))-1)\}\right]
+ \le1+O_I(k^{-2/3}+k^2e^{-L^2/(8k)}).                        \tag{3}
+\]
+
+To compare phases on the unbounded collection of absolute sheets, put
+$X=(r-3n/2)/q$. Uniformly in $B$ and $h\ge0$,
+\[
+ P(B,|X|>h)\le (C_I/k)e^{-c_I h^2}.                           \tag{4}
+\]
+Split the coordinates into two nearly equal halves. A rank deviation
+of $hq$ forces one half to deviate by $hq/2$, with probability
+$O(e^{-c_Ih^2})$ by Hoeffding. Fix that half. The Boolean-chain
+bound on the other $d$ coordinates gives conditional density at most
+$1/(k+1)+2\max_j2^{-d}\binom dj=O_I(1/k)$. The same bound without
+a deviation gives $P(B)=O_I(1/k)$. Hence
+$k\mathbb E[\mathbf1_B(1+|X|)]=O_I(1)$.
+The circle distance of $\theta_K(r)$ from $\vartheta_r$ is at most
+$|X|(q/K-1)$, and $|b-\tau|=O_I(L/k)$. Smoothness of $V_b,G_b(0)$
+on the compact parameter interval therefore permits replacing
+$(K,b,\theta_K)$ in (3) by $(q,\tau,\vartheta_r)$ at cost $O_I(L/k)$.
+The choice $L=\lceil k^{2/3}\rceil$ gives the same argument with
+total error $O_I(k^{-1/3})$.
+
+Uniformly in $s$,
+\[
+ qP(A_s)=G_\tau(\vartheta_s)+O_I(k^{-2}),\qquad
+ qH/4^n=G_\tau(0)+O_I(k^{-2}).                                \tag{5}
+\]
+Indeed the centered digit characteristic function is
+$\psi(z)=\cos(z/2)\cos z$. In rank Fourier inversion at
+$z=2\pi h/m$, its expansion $\log\psi(z)=-5z^2/8+O(z^4)$ near
+zero and $|\psi(z)|\le e^{-z^2/8}$ on $[-\pi,\pi]$ give a summable
+error $O_I(k^{-2}h^4e^{-c_Ih^2})$ near zero and an exponentially
+small remaining sum. The central phase differs from zero by at most
+$1/(2q)$ and $G_\tau$ is even. This proves (5). Its positive
+uniform denominator yields \eqref{eq:phase-interp} from (3).
+For the squared penalty use the first harmonic in the Poisson series,
+\[
+ G_\tau(0)-G_\tau(\theta)\ge
+ \tfrac23 e^{-5\pi^2\tau/18}(1-\cos(2\pi\theta/3))
+ \ge c_I\operatorname{dist}(\theta,3\mathbb Z)^2 .
+\]
+Now (5) gives \eqref{eq:phase-second}, and Markov's inequality
+gives the stated concentration.
+
+\paragraph{Sharpness and diffuse near-optimal examples.}
+For even $n$, $n/k^2\to a$, and $1\le h=o(k)$, Fourier inversion gives
+\[
+ 1-\frac{|A_{c+h}|}{H}\sim
+    \frac{-G_a''(0)}{2G_a(0)}\,(h/q)^2.
+\]
+Indeed, after subtracting the two real Fourier sums, divide
+$1-\cos(2\pi jh/m)$ by $(h/q)^2$. The resulting terms are dominated
+by $Cj^2e^{-c_a j^2}$ and converge termwise. The coefficient is
+strictly positive. Thus a quadratic loss already occurs for single
+residues.
+
+There are also near-optimal families for which every original residue
+has vanishing relative size. Given any prescribed widths $w_k=o(k)$,
+choose $p\to\infty$ so that $w_k+1=o(D)$ and $D=4^p-1=o(k)$.
+Encode the first $p$ digits by
+$U=\sum_{i=1}^p4^{i-1}x_i$, uniform on $\{0,\ldots,D\}$.
+Set $F=r+U$, $M=m+D$, and let $B$ be the level
+$F\equiv b_0\pmod M$ with $b_0$ a nearest integer to $\mathbb EF$.
+On comparable distinct words at Hamming distance at most $k$,
+$1\le\Delta F\le3k+D=M-1$, so $B$ is separated.
+Conditional on any prefix, the remaining rank has wrapped target
+within $O((D+p)/k)=o(1)$ of its Gaussian central phase for modulus
+$M$; Fourier estimate (5), with $q=M/3$ and dimension $n-p$, gives
+$|B|/H\to1$.
+
+Fix $s\bmod m$. On the sheet $F=b_0+jM$ a word in $A_s$ must have
+$U\equiv b_0+jM-s\pmod m$, which identifies at most one prefix
+since $D<m$. For that prefix the required remaining rank differs
+from its mean by $jM+O(D+p)$. For a sum $R_d$ of $d\asymp_I k^2$
+ordinary digits,
+\[
+ \Pr(R_d=z)\le (C_I/k)
+   \exp[-c_I(z-3d/2)^2/k^2].
+\]
+To see this, split the sum in two. In one half at least half the
+target deviation is necessary, and after fixing that half the other
+has maximum point mass $O_I(1/k)$ by the Fourier bound on $|\psi|$.
+Hoeffding and the union bound prove the display. Summing over $j$
+and multiplying by the prefix probability $1/(D+1)$ gives
+$\max_s |B\cap A_s|/|B|=O_I(1/(D+1))$. Every interval of $w_k$
+consecutive residues therefore contains $o(|B|)$ members. The
+width $o(k)$ in the rigidity theorem must depend on the family
+sequence or its deficit.
+
+\paragraph{The full residue normalization at small ratios.}
+For every compact square-ratio interval $I$ the Gaussian construction
+also gives the unconditional estimate
+\[
+       \sum_{s\bmod m}\frac{|B\cap A_s|}{|A_s|}
+                 \le 2+O_I(k^{-2/3}).                           \tag{6}
+\]
+Use the physical scale $q=m/3$. Choose the sheet $x=\vartheta_s+3j$
+at every phase by the common rank quantile with weights
+$\gamma_{5\tau/4}(\vartheta_s+3j)$. Increasing the phase decreases
+the sheet index, and traversing one period decreases it by one, so
+the $m$ absolute ranks form a consecutive interval. On this interval
+use the exact conditional regression $E(x)=Z+x/10$,
+$Z\sim N(0,9\tau/80)$, and the same independent $O$ at all ranks.
+Then $A=(x-E)/3$, and $A,E$ both increase. In each of the two
+halves of the interval the active-coordinate count is
+$q(\max A-\min A+\max E-\min E)=(2/5)$ times the absolute rank
+span, at most $(3/5)q+1$. Crossing-time rounding costs at most
+24 active coordinates and a common translation preserves the count.
+Subtracting $n-k$ common exterior digits and sorting the remaining
+digits gives a labelled clique on each half as in
+Section~\ref{sec:joint-phase-gaps}. Uniform permutation in each
+clique gives at most two hits in total. Each rank has the exact
+Gaussian sheet density $f_\tau/G_\tau(\vartheta_s)$. Smoothing with
+$\ell=\lfloor q^{2/3}\rfloor$, Stirling and (5) give (6) directly.
+
+The factor two is sharp as $a\downarrow0$ through fixed square ratios.
+In fact \eqref{eq:phase-interp} with $\lambda_I=1$ fails for each
+$0<a\le1/4$. Take even $n$ with $n/k^2\to a$ and put $t=11/8$.
+At ordinary rank $r_+=c+\lfloor tq\rfloor$ keep the words with
+$U=\#\{i:x_i\ge2\}>n/2+k/2$. At $r_-=c-\lfloor tq\rfloor$ keep
+those with $U<n/2-k/2$. A cross pair differs in more than $k$
+coordinates because its two values of $U$ differ by more than $k$.
+The residue-normalized sum of this separated family tends to
+\[
+ 2\,\frac{\gamma_{5a/4}(t)}{G_a(t)}
+    \Phi\!\left(\frac{2t/5-1/2}{\sqrt{a/20}}\right),            \tag{7}
+\]
+where $\Phi$ is the standard normal distribution function. Indeed,
+writing each digit as $2h+l$ makes $U=\sum h_i$ and $V=\sum l_i$
+independent $\operatorname{Bin}(n,1/2)$ variables with rank $2U+V$.
+The two binomial local limits on $2U+V=r_+$, summed over $U$,
+give ordinary rank density $\gamma_{5a/4}(t)$ and conditional limit
+$(U-n/2)/q\sim N(2t/5,a/20)$. For this summation the pointwise
+binomial bounds $C n^{-1/2}\exp[-c(u-n/2)^2/n]$ follow by the same
+half-splitting argument used above. Reflection gives the other rank.
+
+Both factors multiplying two in (7) increase to one as $a\downarrow0$.
+At $a=1/4$ the normal argument is $1/\sqrt5$ and
+$\Phi(1/\sqrt5)\ge 1/2+e^{-1/10}/\sqrt{10\pi}>0.66$.
+In $G_a(t)/\gamma_{5a/4}(t)$ the $j=-1$ term is $e^{-6/5}<0.302$.
+For $j\ge1$ and $j\le-2$ the respective first terms are below
+$e^{-27}$ and $e^{-31}$, and successive ratios are below $e^{-1}$,
+so their total is below $0.001$. Hence (7) exceeds $1.32/1.303>1$.
