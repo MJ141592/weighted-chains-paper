@@ -1,0 +1,253 @@
+\subsection{Exact matching on four consecutive central residues}
+\label{subsec:d3-exact-four-residues}
+
+\begin{theorem}\label{thm:d3-exact-four-residues}
+For every compact \(I\subset(0,\infty)\) there are \(\eta_I>0\) and
+\(k_I\) such that, whenever \(k\ge k_I,\ n/k^2\in I\) and
+\(|s-3n/2|\le\eta_I k\), the largest \(k\)-separated families supported
+on \(A_s,\ldots,A_{s+3}\) are exactly the individual residues of largest
+width. If both inner residues have maximum width, the four uniform laws
+admit a coupling on conflict cliques.
+\end{theorem}
+
+\begin{proof}
+As in Theorem~\ref{thm:d3-exact-central-triples}, it suffices to prove the
+assertions along \(k\to\infty,\ n/k^2\to a>0,\ s-3n/2=o(k)\).
+
+\paragraph{Gluing four words.}
+Number the three adjacent edges \(1,2,3\). A reset on edge 1 can use the label
+patterns \(R00,R01\), a reset on edge 2 uses \(2R0\), and a reset on edge 3 uses
+\(22R,12R\). Each such path has a labelled witnessing clique for large \(k\). In
+\(R01\) and \(12R\) use the same distinguished coordinate for both ordinary
+increments. In \(R00,22R\) take distinct reset coordinates, and in \(2R0\) all
+increments occur on reset coordinates. In \(2R0\) one may use the same coordinate
+for both increments, since its initial value is 2 and its final value is 1.
+Three unrestricted ordinary steps also form a clique when
+\(k\ge3\). Uniform common coordinate permutations lift mixtures of these paths to labelled
+marginals uniform on each type.
+
+Write \(M(x)=4^{-n} n!/\prod x_i!\) for the baseline type mass and set
+\(d_i=e_{i+1}-e_i,\ d_R=k(e_0-e_3)\). For the outer left transport (phase 0 to 1), at
+each target \(y\) impose
+\[
+ \begin{aligned}
+ R_1(y)&\le U(y)=(y_0/n)M(y),\\
+ F_2(y)&\ge L(y)=\mathbf1_{\{y_3\ge k\}}(y_3/n)M(y),\\
+ F_1(y)+F_2(y)&\ge L(y)+K(y),\qquad
+ K(y)=\mathbf1_{\{y_3\ge k-1\}}(y_2/n)M(y).
+ \end{aligned}
+\]
+Here \(F_1,F_2\) are incoming ordinary label masses, and \(R_1\) is incoming reset
+mass. Impose reflected requirements on the right outer transport. On the central
+transport \(y\mapsto z\) impose
+\[
+\begin{array}{ll}
+F^{\rm out}_0(y)\ge\mathbf1_{y_0\ge k}(y_0/n)M(y),
+ &F^{\rm in}_2(z)\ge\mathbf1_{z_3\ge k}(z_3/n)M(z),\\
+R^{\rm out}(y)\le(y_3/n)M(y),
+ &R^{\rm in}(z)\le(z_0/n)M(z).
+\end{array}
+\]
+Mark on each central 0-edge precisely the first-reset amount at its source \(y\) and
+on each central 2-edge precisely the last-reset amount at its target \(z\). Mark
+every central reset separately. Both endpoint assignments fit the stated lower bounds
+because first resets require \(y_0\ge k\), last resets \(z_3\ge k\), and 0- and
+2-edges are disjoint. At \(y\), a central reset needs an incoming 2 and an edge
+marked for a last reset needs an incoming 1 or 2. The former demand is at most
+\(L(y)\), and the latter, from \(z=y+d_2\), is at most \(K(y)\) by
+\(z_3M(z)=y_2M(y)\). The individual and aggregate lower bounds permit disjoint
+assignments. Assign all first resets to their mark, then fill
+the ordinary unmarked parts arbitrarily. At \(z\) the reflected argument uses \(y_0
+M(y)=z_1 M(z)\) on the marked 0-edge. Couple the two assignments independently
+conditional on the central edge and its mark. They give only the listed permitted
+patterns.
+
+\paragraph{Allocations away from uniform proportions.}
+
+Use the explicit polynomial forward allocation of
+Section~\ref{subsec:d3-exact-peak-triple}. With \(\theta=(1-1/k)/3\), its ordinary probabilities at \(t\) are
+\[
+ p_0=(t_0+\theta t_3)/n+w+v/2,\quad
+ p_1=(t_1+\theta t_3)/n-w+v/2,\quad
+ p_2=(t_2+\theta t_3)/n-v .
+\]
+Here \(w,v\ge0\) vanish when \(t_3\ge k-1\), with the polynomial definitions and the
+arrival bound in \eqref{eq:d3-peak-ordinary-surplus}. Its reset flow is the smaller
+of \((t_3/(kn))M(t)\) and \((b_0/n)M(b)\) at its target \(b\). It spends at most
+\(M(t)\), delivers at least \(M(b)\) when \(r(b)\ge\delta n\) for every fixed
+\(\delta>0\), and has a fixed positive excess on compact proportion annuli in the
+positive orthant separated from uniform.
+
+For the outer pair in the forward direction, \(p_1(t)\ge t_1/n,\ p_2(t)\ge t_2/n\)
+when \(t_3\ge k-1\). These inequalities give \(F_2\ge L,\ F_1\ge K\) by the ordinary
+mass identities. For the central pair, \(p_0\ge t_0/n\) holds everywhere and \(p_2\ge
+t_2/n\) exactly where the latter is needed. The two reset capacities hold. The
+central conditions are invariant on reflection, so this proves the tail
+estimates in both orientations for the central pair.
+
+For the reverse outer pair, use the same polynomial kernel in reflected digits, whose
+source \(t\) is the reflected inner type. Before discarding infeasible moves it
+satisfies
+\[
+             p_0\ge t_0/n,\qquad p_0+p_1\ge(t_0+t_1)/n.
+\]
+The reflected individual requirement is \(\mathbf1_{\{t_0\ge k\}}t_0/n\). The
+aggregate also requires \(\mathbf1_{\{t_0\ge k-1\}}t_1/n\). If the latter is
+positive, both ordinary moves are feasible. Otherwise the individual bound suffices.
+Thus discarding infeasible moves preserves both requirements. Its source reset cap is
+obeyed since \(p_R\le t_3/(kn)\). At the receiving outer phase the reset has no
+prescribed cap. Replace the original receiving cap by the larger cap
+\((b_0/n+1/100)M(b)\). Uniformly for \(r(b)\ge\delta n\), the resulting
+arrival in units of \(M(b)\) exceeds one by an amount whose product with \(k\)
+tends to infinity. To verify
+this, a saturated cap plus the polynomial ordinary bound gives \(1+1/100\). For an
+unsaturated cap with \(b_0\ge k\), the binomial ratio in the proof of
+\eqref{eq:d3-peak-unsaturated} is less than \(k(1+n/(100b_0))=O_a(k^2)\). Its
+\((k-1)\)-st root still tends to one. Thus \(b_0\le(1+o(1))b_3+O(k)\), also when
+\(b_0<k\). Along a convergent proportion sequence with \(x_3>0\), the same strict
+arithmetic-geometric mean or divergent ratio gives fixed positive excess, as in that
+section. If \(x_3=0\), then \(x_0=0\) and \(r_0+r_1\to\infty\) for
+\(r_i=b_{i+1}/(b_i+1)\). For \(b_3\ge k-1\), the ordinary excess over unit mass is at
+least
+\[
+       (b_3/n)((\theta-\gamma)(r_0+r_1)-C),
+\]
+using \(b_0=O(b_3)\). Its product with \(k\) diverges. For \(b_3\le k-2\), the
+positive \(w(b-d_0)r_0\) or \(v(b-d_1)r_1/2\) already diverges. The same proof by
+subsequences is uniform. In the positive orthant on a fixed proportion annulus the
+excess is uniformly positive as before.
+
+\paragraph{Allocations near uniform proportions.}
+
+Use the forward Gaussian--logarithmic \(P\) of the pair proof, before and after
+reflecting digits, in all four orientations (outer left/right by symmetry, central in
+two directions). Its Gaussian ordinary probabilities are \(w_G-O_D(1/k),v_G,w_G\),
+with \(v_G+2w_G=1\), \(3/10\le w_G<1/2\). On each fixed scaled compact \(w_G\) is
+bounded strictly below \(1/2\) by continuity. Hence either sum of the two consecutive
+ordinary fractions is \(1-w_G-O_D(1/k)>1/2+c_D\) there. For incoming masses the
+three neighboring source types have ordinary mass ratios
+\(1+O_D(1/k)\), and the continuous limiting \(v_G,w_G\) agree at ordinary neighbors.
+Thus the same strict inequality holds for the relevant aggregate at a target. Each of
+ordinary edges 0 and 2 has mass at least \(0.29M\) in their requisite orientation.
+The logarithmic choice with small coefficient has all three ordinary probabilities
+\(>0.31\). These statements also hold for their mixture on each fixed scaled compact.
+Specifically the interpolation weight's changes along ordinary edges are \(O(1/k)\),
+so the aggregate incoming estimates may use its value at the target. The constants
+needed for the final fixed Hall rectangle are independent of the interpolation
+parameter \(\epsilon\).
+
+The Gaussian kernel has reset probability and incoming reset density \(O_D(1/k)\) on
+fixed compacts. The logarithmic reset fraction is \(O(1/k)\), respecting the source
+cap in \(r\le3\delta n\), \(\delta=1/1000\). Clip the incoming side at \(b_0/n\) (or
+\(b_0/n+1/100\) for reverse outer). The interpolation estimate of
+Section~\ref{subsec:d3-exact-peak-triple} supplies the same central
+\(O(\epsilon/k)+o_\epsilon(1/k)\) deficit and outer drift after clipping because
+whenever the clip is active outside a fixed scaled compact, the reset plus the other
+three ordinary terms exceed 1 by a fixed amount. The logarithmic ordinary fractions
+times their incoming ratios separately exceed \(0.29\) throughout this zone. On fixed
+scaled compacts the aggregate lower bound follows from \(1-w_G>1/2\) as above. The
+uniform positive margins in the macroscopic transition \(\delta n\le r\le2\delta n\)
+permit the same Lipschitz mixture with the macro kernels, since both reset densities
+are bounded by \(1+1/100\). On this transition the logarithmic and macro kernels on
+the outer forward pair separately meet the individual label-1 and label-2 coordinate
+requirements, so their differently weighted source rows preserve the aggregate
+requirement exactly. In reverse outer, the aggregate is at the allocating source,
+where ordinary mixing preserves it. The central pair's ordinary constraints are
+edgewise and preserved by mixing. Outside the fixed exceptional \(R_0 k\) box, the
+reverse outer construction delivers even \((1+o(1/k))M\) when this factor is
+prescribed, by the near-uniform drift margin of the pair proof and the macro estimate
+above.
+
+\paragraph{The three finite networks.}
+
+Write \(\mu,\nu\) for the prescribed type masses on an adjacent pair, with
+equal totals and both dominating \(M\). For the outer pair remove \(L\) along the individual
+ordinary 2-edge. Call the remaining target mass \(B=\nu-L\). Split it into demand
+vertices \(J,O,R\) of masses \(K,\ B-K-U,\ U\). They are nonnegative since
+\(b_0+b_2+b_3\le n\). Vertex \(J\) accepts only
+ordinary labels 1 and 2, \(O\) all ordinary labels, and \(R\) all four labels. Omit
+empty vertices. Given a forward or reverse allocation after the fixed subtraction,
+let \(E=F_1+F_2-L\ge K\), and send the fraction \(K/E\) of both eligible residual
+edges to \(J\) (zero if \(E=0\)). Split every remaining ordinary edge between \(O,R\)
+in proportions \(B-K-U,\ U-R_{\rm actual}\), assigning the reset to \(R\). As in
+Section~\ref{subsec:d3-exact-peak-triple}, this meets each supplying vertex capacity
+in reverse and covers every target demand in forward when its physical type is
+covered. A local forward deficiency on any one vertex is no greater than the physical
+shortfall. If the remaining two shares vanish, the requisite vertices are already
+served, so surplus ordinary mass can be discarded. The hypotheses \(E>K+c_DM\),
+\(K/M\to1/4\) on the fixed Hall box follow from the strict aggregate Gaussian
+inequality above. Each eligible ordinary edge thus retains a positive fixed fraction
+in every incident vertex there. Edge 0 has positive fixed fractions at \(O,R\), and
+the reset mass is \(\gg_D M/k\).
+
+On the central pair preassign both ordinary lower bounds (different labels). The
+total removed at a source is at most \((t_0+t_2)M(t)/n\), and at a target at most
+\((b_1+b_3)M(b)/n\). Sources thus have residual mass at least \((t_3/n)M(t)\), and
+targets at least \((b_0/n)M(b)\). Split each end into ordinary and reset vertices of
+masses residual minus its cap and its cap. Every ordinary edge connects each extant
+pair of split vertices. A reset connects only the two reset vertices. Given an
+allocation, divide ordinary flows independently at both ends in the proportions
+(ordinary vertex mass, reset vertex mass minus its actual reset). The allocating end
+is substochastic, and the receiving end gets its required masses up to at most the
+original shortfall. If both shares at the allocating end vanish then it has no
+ordinary flow. If both vanish at a receiving end, discard unneeded ordinary mass
+there. Splitting at an allocating end first and then discarding any receiving surplus
+preserves its capacity. On the fixed Hall box reserve ratios \(1/4+O_D(1/k)\),
+ordinary probabilities \(>0.29\) on the constrained labels, and reset densities
+\(O_D(1/k)\) ensure uniform lower bounds on all incident ordinary fractions, and the
+reset is \(\gg_D M/k\).
+
+Use the two minority Hall tests of Section~\ref{subsec:d3-exact-peak-triple}.
+For any set of split vertices let
+\(V\) be its physical box indices. An inside index with only some vertices selected
+can be charged to a fixed ordinary neighbor whose appropriate vertex sends positive
+flow to every split vertex of the inside index. On an outer target use label 1,
+admissible at each of \(J,O,R\). On the central pair any ordinary edge works on
+either side. Such a neighbor lies in the neighborhood of the selected set and sends
+\(\gg_D k^{-3}\) outside the set. At a fully selected inside index a physical box
+edge leading outside \(V\) has a common opposite type with the usual
+ordinary/ordinary or ordinary/reset moves. On a split opposite side use its reset
+vertex, accessible to all labels. This accounts for \(\gg_D k^{-3}\) per
+ordinary-axis crossing and \(\gg_D k^{-4}\) per sheet crossing. The enlarged one-step
+box has the needed edge lower bounds, and multiplicity is bounded by the fixed graph
+degrees. The identical rectangular isoperimetric estimate and small choice of
+\(\epsilon\) give every cut with at most half the physical box on either side.
+
+For the majority-source complement on the outer pair use the usual source rectangle
+and its translate by the label-1 shift \((0,1,0)\) as target rectangle. Label 1
+connects each source to all vertices at the corresponding target, including \(J\).
+Both rectangles contain the exceptional types by choosing the fixed sidelengths with
+a margin of two. The edge directions, isoperimetry and compact lower bounds are
+unchanged by the translation. On the central pair the usual same-index label 0
+connects every source split vertex to all target split vertices at that index. Thus
+for either pair the complement neighborhood of a majority source has physical support
+in less than half the target rectangle, yielding the remaining Hall inequalities.
+All physical box types and their neighbors have strictly positive shares. Exterior
+cuts with empty box support follow from pointwise delivery. This includes boundary
+types with zero ordinary or restricted demand on the face \(b_0+b_3=n\).
+
+\paragraph{Widths and equality.}
+
+Put \(p_i=4^{-n}|A_{s+i}|\) and \(p_*=\max_i p_i\). Inflate phases 0 and 3 by uniform
+factors \(c_i=p_*/p_i=1+o(1/k)\ge1\). Inflate each of phases 1 and 2 only on its core
+\(r\le k\) to the same total \(p_*\). As in
+Theorem~\ref{thm:d3-exact-central-triples}, their core densities
+increase relatively by \(o(1/k)\). The forward outer allocation spends \(M\) within
+the endpoint supply, and the reverse outer drift absorbs the uniform endpoint
+factors. The core perturbations add at most \(o(M/k)\) to the inner delivery
+shortfalls within the exceptional box and none outside. Removing a reserved edge
+reduces the corresponding delivery and demand by identical amounts. The two central kernels spend
+baseline \(M\) and need only cover the increased inner demands within this box. Hence
+all three networks have exact feasible transports with the same two prescribed inner
+laws. Gluing gives a four-clique measure of mass \(p_*\) with every word marginal at
+least \(4^{-n}\). This proves the upper bound \(4^np_*\). The strict Fourier second
+difference \eqref{eq:d3-peak-curvature} at both interior phases makes the four
+widths strictly concave. If the two endpoints tie, an interior width exceeds them.
+Thus at least one endpoint is strictly smaller, and a maximum family omits every
+strictly smaller uniformly
+inflated endpoint. Theorem~\ref{thm:d3-exact-central-triples} classifies equality on
+the remaining consecutive triple. Each individual phase of maximum size attains the
+bound. If both inner widths are largest, their masses need no increase and both
+endpoint increases are uniform. Dividing the four-clique measure by its total gives
+exactly the coupling of the four uniform laws.
+\end{proof}
