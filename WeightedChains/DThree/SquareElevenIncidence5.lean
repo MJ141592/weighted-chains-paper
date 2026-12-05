@@ -1,0 +1,66 @@
+import WeightedChains.DThree.SquareElevenLinkSlices
+
+/-! Incidence checks for first digit counts 68 through 121. -/
+namespace WeightedChains.DThree.SquareElevenLinkSlices
+
+set_option maxRecDepth 1000000
+set_option maxHeartbeats 0
+set_option exponentiation.threshold 10000000
+set_option Elab.async false
+
+verifyElevenLinksAt 68
+verifyElevenLinksAt 69
+verifyElevenLinksAt 70
+verifyElevenLinksAt 71
+verifyElevenLinksAt 72
+verifyElevenLinksAt 73
+verifyElevenLinksAt 74
+verifyElevenLinksAt 75
+verifyElevenLinksAt 76
+verifyElevenLinksAt 77
+verifyElevenLinksAt 78
+verifyElevenLinksAt 79
+verifyElevenLinksAt 80
+verifyElevenLinksAt 81
+verifyElevenLinksAt 82
+verifyElevenLinksAt 83
+verifyElevenLinksAt 84
+verifyElevenLinksAt 85
+verifyElevenLinksAt 86
+verifyElevenLinksAt 87
+verifyElevenLinksAt 88
+verifyElevenLinksAt 89
+verifyElevenLinksAt 90
+verifyElevenLinksAt 91
+verifyElevenLinksAt 92
+verifyElevenLinksAt 93
+verifyElevenLinksAt 94
+verifyElevenLinksAt 95
+verifyElevenLinksAt 96
+verifyElevenLinksAt 97
+verifyElevenLinksAt 98
+verifyElevenLinksAt 99
+verifyElevenLinksAt 100
+verifyElevenLinksAt 101
+verifyElevenLinksAt 102
+verifyElevenLinksAt 103
+verifyElevenLinksAt 104
+verifyElevenLinksAt 105
+verifyElevenLinksAt 106
+verifyElevenLinksAt 107
+verifyElevenLinksAt 108
+verifyElevenLinksAt 109
+verifyElevenLinksAt 110
+verifyElevenLinksAt 111
+verifyElevenLinksAt 112
+verifyElevenLinksAt 113
+verifyElevenLinksAt 114
+verifyElevenLinksAt 115
+verifyElevenLinksAt 116
+verifyElevenLinksAt 117
+verifyElevenLinksAt 118
+verifyElevenLinksAt 119
+verifyElevenLinksAt 120
+verifyElevenLinksAt 121
+
+end WeightedChains.DThree.SquareElevenLinkSlices

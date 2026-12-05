@@ -35,7 +35,7 @@ def require(condition,message):
 def counts(t):
     return t[0], t[0]+t[1], -t[3]
 
-def triple_ok(types3):
+def oriented_triple(types3):
     a,b,c=types3
     for bb,cc in product((b,b[::-1]),(c,c[::-1])):
         if a==bb or a==cc or bb==cc:continue
@@ -44,10 +44,10 @@ def triple_ok(types3):
         path=sorted((a,bb,cc),key=rank)
         x,y,z=map(counts,path)
         if all(i>=j>=k for i,j,k in zip(x,y,z)):
-            return True
-    return False
+            return path
+    return None
 
-def complete(centers,deficits):
+def complete(centers,deficits,receive=None):
     left={t:i for i,t in enumerate(centers)}
     right={t[::-1]:len(left)+i for t,i in left.items()}
     source=2*len(left);sink=source+1
@@ -57,13 +57,14 @@ def complete(centers,deficits):
         adj[j].append([i,len(adj[i])-1,0])
     ll=list(deficits);rr=list(deficits)
     target=sum(deficits)
-    edges=0
+    entries=[]
     for t,i in left.items():
         for a,d in enumerate((1,1,1,K)):
             if t[a]<d:continue
             u=list(t);u[a]-=d;u[(a+1)%4]+=d
             j=right[tuple(u)]
-            add(i,j,target);ll[i]-=1;rr[j-len(left)]-=1;edges+=1
+            entries.append((t,tuple(u),i,len(adj[i])))
+            add(i,j,target);ll[i]-=1;rr[j-len(left)]-=1
     require(min(ll+rr)>=0,'insufficient central slack for a positive edge reservation')
     for i in range(len(left)):
         add(source,i,ll[i]);add(len(left)+i,sink,rr[i])
@@ -95,9 +96,13 @@ def complete(centers,deficits):
             v=send(source,target-value)
             if v==0:break
             value+=v
-    return edges
+    if receive is not None:
+        for t,u,i,slot in entries:
+            j,rev,_=adj[i][slot]
+            receive([t,u],1+adj[j][rev][2])
+    return len(entries)
 
-def verify(path):
+def verify(path,receive=None):
     with gzip.open(path,'rt') as stream:
         data=json.load(stream)
     D=data['denominator'];nums=data['face']
@@ -124,21 +129,31 @@ def verify(path):
     for i,l,h,v in data['triples']:
         require(all(type(q)==int and 0<=q<len(ts) for q in (i,l,h)),'invalid triple index')
         require(type(v)==int and v>0,'invalid triple price')
-        require(rank(ts[i])%M not in (C,C+1) and triple_ok((ts[i],ts[l],ts[h])),'invalid triple')
+        triple=oriented_triple((ts[i],ts[l],ts[h]))
+        require(rank(ts[i])%M not in (C,C+1) and triple,'invalid triple')
         delta=2*common*v
         for u in (i,l,h):mass[u]+=delta
+        if receive is not None:
+            receive(triple,delta)
+            receive([t[::-1] for t in triple],delta)
     for zi,moves,v in data['paths']:
         require(type(v)==int and v>0,'invalid path price')
         require(type(zi)==int and 0<=zi<len(zlist),'invalid exterior orbit')
         require(len(moves)==M-1 and all(s in '012' for s in moves),'invalid trace length or moves')
         u=[K,0,0,0];z=zlist[zi]
         delta=2*common*v
+        row=[]
         for s in ['']+list(moves):
             if s:
                 a=int(s)
                 require(u[a]>0,'trace increases a missing digit')
                 u[a]-=1;u[a+1]+=1
-            mass[ids[tuple(zj+uj for zj,uj in zip(z,u))]]+=delta
+            t=tuple(zj+uj for zj,uj in zip(z,u))
+            mass[ids[t]]+=delta
+            row.append(t)
+        if receive is not None:
+            receive(row,delta)
+            receive([t[::-1] for t in row],delta)
     centers=[];deficits=[];worst=(None,None);bad=0
     for i,t in enumerate(ts):
         threshold=scale*mult(t)
@@ -151,7 +166,8 @@ def verify(path):
     print('least outside excess',worst[0]/worst[1],'failed outside',bad,flush=True)
     require(bad==0,'outside prices fail strict coverage')
     require(min(deficits)>0,'overpriced central orbit')
-    e=complete(centers,deficits)
+    e=complete(centers,deficits,receive)
+    require(rank(centers[0])%M==C,'incorrect reference phase')
     print('Verified',2*len(ts),'labelled word types;',len(centers)*2,'central types and',e,'positive central orbit edges.',flush=True)
 
 if __name__=='__main__':

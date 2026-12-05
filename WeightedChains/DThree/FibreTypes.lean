@@ -320,6 +320,37 @@ private theorem price_sum {n k : ℕ} (w : Counts → ℝ) (x : Word n) :
         (fun i ↦ w (typeOf x-onSet x i) / size k (typeRank (onSet x i)))).symm
     _ = _ := sum_by_type x (fun u ↦ w (typeOf x-u) / size k (typeRank u))
 
+private theorem sum_typePrice {n k : ℕ} (w : Counts → ℝ) (B : Finset (Word n)) :
+    ∑ x ∈ B, typePrice k w (typeOf x) =
+      ∑ i : Choices n k, ∑ x ∈ B, FibrePrices.price (blocks i) (fun y ↦ w (typeOf y)) x := by
+  simp_rw [← price_sum]
+  rw [sum_comm]
+
+private theorem faceCost {n k : ℕ} (w : Counts → ℝ) :
+    (∑ _i : Choices n k, ∑ y : Word (n-k), w (typeOf y)) =
+      n.choose k * ∑ y : Word (n-k), w (typeOf y) := by
+  simp [Choices, card_powersetCard]
+
+/-- The total price charged to a separated labelled family is bounded by the
+cost of the normalized-chain measures on its coordinate faces. -/
+theorem typePrice_le_cost {n k : ℕ} (w : Counts → ℝ) (nonneg : ∀ t, 0 ≤ w t)
+    (B : Finset (Word n)) (sep : KSeparated (B : Set (Word n)) k) :
+    ∑ x ∈ B, typePrice k w (typeOf x) ≤ n.choose k * ∑ y : Word (n-k), w (typeOf y) := by
+  rw [sum_typePrice, ← faceCost]
+  exact sum_le_sum fun i _ ↦ FibrePrices.upper (blocks i) _ (fun y ↦ nonneg _) B sep
+
+/-- Every phase exhausts each face measure, so its charge is the exact cost. -/
+theorem typePrice_family_cost {n k : ℕ} (w : Counts → ℝ) (r : Phase k) :
+    ∑ x ∈ family n k r, typePrice k w (typeOf x) =
+      n.choose k * ∑ y : Word (n-k), w (typeOf y) := by
+  rw [sum_typePrice, ← faceCost]
+  exact sum_congr rfl fun i _ ↦ FibrePrices.exact_on_residue (blocks i) _ r
+
+theorem typePrice_le_family {n k : ℕ} (w : Counts → ℝ) (nonneg : ∀ t, 0 ≤ w t) (r : Phase k)
+    (B : Finset (Word n)) (sep : KSeparated (B : Set (Word n)) k) :
+    ∑ x ∈ B, typePrice k w (typeOf x) ≤ ∑ x ∈ family n k r, typePrice k w (typeOf x) :=
+  (typePrice_le_cost w nonneg B sep).trans_eq (typePrice_family_cost w r).symm
+
 /-- Every subset of coordinates supplies its LYM inequality. Once the four
 digit-count rows meet these price comparisons, the selected residue is the
 unique maximum among all separated families. -/
