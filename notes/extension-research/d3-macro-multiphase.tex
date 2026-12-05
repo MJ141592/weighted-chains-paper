@@ -1,0 +1,190 @@
+\subsection{An exact bound with one central residue and arbitrary distant residues}
+\label{sec:d3-macro-multiphase}
+
+Write \(m=3k+1\), \(q=m/3\), \(A_s=\{x:\sum_i x_i\equiv s\pmod m\}\)
+and \(\theta_s=(s-3n/2)/q\pmod3\). Distances on the phase circle
+are taken modulo three.
+
+\begin{theorem}\label{thm:d3-macro-multiphase}
+For every compact interval \(I\subset(0,\infty)\) and
+\(0<\delta\le3/2\) there are \(\eta,\sigma>0\) and \(k_0\) with the
+following property. Suppose \(k\ge k_0\), \(n/k^2\in I\), and
+\(\operatorname{dist}(\theta_v,0)\le\eta\). Let \(F\) be any set
+of residues satisfying \(\operatorname{dist}(\theta_s,0)\ge\delta\)
+for every \(s\in F\). Every labelled \(k\)-separated family \(B\) satisfies
+\[
+ |A_v\setminus B|\ \ge\ (1+\sigma)\sum_{s\in F}|B\cap A_s|.
+\]
+In particular \(A_v\) is the unique maximum on
+\(A_v\cup\bigcup_{s\in F}A_s\). The set \(F\) may contain all residues
+at the stated distance, with adjacent residues among them.
+\end{theorem}
+
+\paragraph{A short interval around the Gaussian sheet change.}
+It suffices first to work along sequences with \(\theta_v\to0\).
+Use \(a=n/q^2\) and the Gaussian coupling from
+Section~\ref{sec:unrestricted-phase-rigidity}. All constants below
+are uniform over a compact enlargement of \(I\).
+At phase \(\theta\) the sheet density at \(x=\theta+3j\), in the
+two free scaled counts, is at least
+\[
+ \frac{f_a}{G_a(0)}
+ \left[1+\lambda\left(\frac{G_a(0)}{G_a(\theta)}-1\right)\right].
+\]
+At every far phase the bracket exceeds \(1+\gamma\) for some
+\(\gamma=\gamma_{I,\delta}>0\), by the first nonzero Fourier
+harmonic. At the anchor the density is also bounded \emph{above} by
+\((1+o(1))f_a/G_a(0)\), uniformly in the free counts and the sheet.
+For the conditional law the ratio to \(f_a/G_a(0)\) is
+\(G_a(0)/G_a(\theta_v)\). For the filled law in
+Section~\ref{sec:all-square-ratios} it is \(1+W/F_0\), where
+\(F_0=\sum_j w_j\gamma(y-m_j)/\gamma(y)\) is called \(F\) in
+that section. The two-term arithmetic-geometric mean estimate there
+gives \(F_0\ge c_I>0\) uniformly in \(y\), while \(W=O_I(\theta_v^2)\)
+near the central phase. Taking their mixture gives the asserted bound.
+
+The first uniform quantile gives a periodic value \(e(\theta)\);
+the second selects the sheet \(j\) with probabilities
+\[
+ \pi_j(b)=\frac{\exp[-(j+b)^2/(2V)]}
+                   {\sum_i\exp[-(i+b)^2/(2V)]},
+ \qquad b=(\theta-e(\theta))/3,\quad V=a/8.
+\]
+The function \(b\) is increasing,
+and over one period it increases by one. The sheet index drops once
+by one in each traversal of the circle. Let \(z\) be its drop phase.
+Delete each far site whose circle distance from \(z\) is at most
+\(w=(\log k)^{-2}\), keeping the anchor in all cases. In the
+resulting absolute rank order the span in scaled units is at most
+\(3-w\). Indeed the gap across the cut has at least \(w\) on each
+side except for a possible anchor within that gap, which can shorten
+only one side. A singleton list has zero span.
+
+We record the conditional cost of this deletion. At a tested phase,
+fix its first quantile, its sheet \(j\), and the independent Gaussian
+variable \(O\). The second uniform quantile is uniform on the interval
+\([F_{j-1}(b),F_j(b)]\), where \(F_j(b)=\sum_{i\le j}\pi_i(b)\).
+The conditional probability of a drop within \(w\) is at most
+\begin{equation}\label{eq:d3-macro-cut-loss}
+ C_I w(1+|j+b|)\exp[C_I w(1+|j+b|)].
+\end{equation}
+In fact \(b\) changes by at most \(w\) on either arc of length \(w\).
+The two possibly crossed boundaries of the quantile interval are
+\(F_{j-1}\) to the right and \(F_j\) to the left. Both their
+derivatives at \(b'\) are bounded by
+\(C_I(1+|j+b'|)\pi_j(b')\). To see this, differentiate the Gaussian
+sum, using the left tail for \(j+b'\le0\) and the complementary right
+tail for \(j+b'\ge0\). The term \(h\) steps farther into that tail, divided by
+\(\pi_j(b')\), is at most \(\exp[-h^2/(2(a/8))]\), and
+the mean of \(i+b'\) is uniformly bounded by periodicity.
+Also \(|\partial_{b'}\log\pi_j(b')|\le C_I(1+|j+b'|)\).
+Integrating the derivative bounds and dividing by \(\pi_j(b)\)
+gives \eqref{eq:d3-macro-cut-loss}. Since
+\(j+b=(x-e(\theta))/3=A(x)\), the deletion probability is \(o(1)\)
+uniformly when all scaled counts are \(O(\log k)\). The raw count
+and sheet determine \(e,O,j\), so this estimate holds pointwise in
+the marginal density.
+
+The velocity estimates in Section~\ref{sec:unrestricted-phase-rigidity}
+allow \(-1/2+c_I\le e'\le1/10\), decreasing the fixed mixture
+coefficient if necessary. Thus the three upper-tail speeds
+\(A',A'+e',A'\) and the difference \(A'-|e'|\) are at least some
+\(c'_I>0\). Across a scaled interval of length \(s\le3\),
+periodicity of \(e\) and \(A(x+3)=A(x)+1\) give
+\[
+   \|T(x+s)-T(x)\|_1/2
+      =\Delta A+|\Delta e|\le1-c'_I(3-s)
+\]
+by integration over the complementary interval. On every retained
+list this gives a distance budget of \(q(1-c'_Iw)\).
+For an anchor and a far site both circular arcs have length at least
+\(\delta/2\) eventually. Their three upper-tail differences are
+therefore at least \(c'_I\delta q/2\), and their distance budget is
+at most \(q(1-c'_I\delta/2)\).
+
+\paragraph{Pointwise marginals on a growing set of types.}
+Put \(r(t)=\max_i|t_i-n/4|\), \(M(t)=4^{-n}n!/\prod_i t_i!\).
+Take \(R=C\log k\), with a fixed \(C\) chosen below. At every
+selected integer rank use the crossing-time rounding of
+Section~\ref{sec:joint-phase-gaps}. Explicitly, order the integer
+crossings of the three nondecreasing real upper tails, using a fixed
+order for ties, and record their lattice values when their sum equals
+the desired rank. The crossing time differs from that rank by at most
+three since the three real tails sum to time. Thus each rounded count
+has error bounded by an absolute constant, and the upper-tail order
+is preserved even at adjacent ranks. Translate the two free integer
+counts by a common uniform vector from
+\([-l,l]^2\cap\mathbb Z^2\), \(l=\lfloor\sqrt{k}\rfloor\), adjusting
+the remaining two coordinates to preserve rank and total size. This
+preserves all relative count vectors and upper-tail orders. Retain
+the sample only when the anchor type has \(r\le(R+2)k\). All its
+remaining types then have \(r\le(R+4)k\) and counts at least \(k\)
+for large \(k\). Conversely, every selected far type with \(r\le Rk\)
+has an anchor inside the cutoff by the uniform distance bound.
+Each surviving sample satisfies the hypotheses of \eqref{eq:d3-macro-anchor-orbits},
+after absorbing the bounded rounding errors.
+
+The inclusion probability for each far type \(t\) with \(r(t)\le Rk\)
+is at least \((1+\gamma-o(1))qM(t)/G_a(0)\). At each feasible
+anchor type the retained probability is at most
+\((1+o(1))qM(t)/G_a(0)\). Here are the estimates for the growing
+window. Before rounding the two free counts, in count units, have
+Gaussian reference sheet density \(qg_n/G_a(0)\), where
+\[
+ g_n(t)=\frac{16}{(2\pi n)^{3/2}}
+               \exp\!\left[-\frac2n\sum_i(t_i-n/4)^2\right].
+\]
+On the sheet of \(t\), a square of radius \(l-O(1)\) in the free
+counts around it can reach \(t\) after the rounding and smoothing,
+with translation probability \((2l+1)^{-2}\); conversely only
+the square of radius \(l+O(1)\) can reach it. Each area divided by
+\((2l+1)^2\) tends to one. Relative variation of \(g_n\) over either
+square is \(1+o(1)\), since its log variation is
+\(O_I(Rl/k+l^2/n)\). Stirling's formula gives \(M/g_n=1+o(1)\)
+uniformly on \(r\le(R+5)k\), the entropy Taylor error being
+\(O_I((1+R)^3/k)\). The deletion loss
+\eqref{eq:d3-macro-cut-loss} there is \(O_{I,C}(1/\log k)\).
+These estimates and the two Gaussian density bounds prove the
+claimed marginal bounds.
+
+Average \eqref{eq:d3-macro-anchor-orbits} over the retained samples.
+The marginal bounds imply, for all sufficiently large \(k\),
+\begin{equation}\label{eq:d3-macro-core}
+ \sum_{t\text{ in } A_v}M(t)(1-b(t))
+ \ \ge\ (1+\gamma/2)\sum_{s\in F}\sum_{\substack{t\text{ in }A_s\\r(t)\le Rk}}
+                         M(t)b(t).
+\end{equation}
+
+\paragraph{The other types.}
+The reverse allocation of Lemma~\ref{lem:d3-macro-radial} has arriving
+weight at least \(k^3M(t)\) on \(r(t)\ge Ck\log k\) for a sufficiently
+large \(C=C_{I,\delta}\), when its anchor rows have capacities \(M\).
+Indeed in its interior proof the log ratio is at least
+\(c_{I,\delta}r(t)/k-O_{I,\tau}(1)\) on any sequence with
+\(t_i\ge\tau n\); the coefficient of \(r(t)/k\) is independent
+of \(\tau\), and the move has fixed positive weight. In its boundary
+proof the log ratio is \(\omega(k)\) and the move price is bounded
+below by an inverse polynomial. Taking a subsequence with \(t/n\)
+convergent proves the uniform bound with any fixed
+\(C>4/c_{I,\delta}\), including gaps varying within the stated range.
+For \(F\ne\varnothing\) give each of its residues the fraction
+\(1/|F|\) of the anchor budget for this allocation. Distribute each
+type-edge weight uniformly over its labelled realizations. A sampled
+far word in \(B\) has its anchor outside \(B\), and each anchor word
+spends at most its budget. Since \(|F|\le3k\), the left-hand side of
+\eqref{eq:d3-macro-core} is at least
+\[
+       (k^2/3)\sum_{s\in F}\sum_{\substack{t\text{ in } A_s\\r(t)>Rk}}
+                           M(t)b(t).
+\]
+Take a convex combination of this inequality and
+\eqref{eq:d3-macro-core}, giving the former a sufficiently small
+fixed positive weight. Both coefficients on the right then exceed
+\(1+\sigma\) for a \(\sigma=\sigma_{I,\delta}>0\) and large \(k\).
+Multiplication by \(4^n\) proves the theorem along sequences
+\(\theta_v\to0\). If there were no suitable \(\eta,k_0\) for this
+\(\sigma\), choosing \(\eta=1/j\), \(k_0=j\) would produce a
+counterexample sequence of that form. The case \(F=\varnothing\)
+is immediate. Every whole residue is separated. Among families
+supported on \(A_v\cup\bigcup_{s\in F}A_s\), any family with
+a far word has strictly smaller cardinality than \(A_v\).

@@ -1,0 +1,196 @@
+\subsection{Exact central bands for ordered type and labelled profiles}
+\label{subsec:d3-type-order-bands}
+
+Put \(m=3k+1\), \(A_i=A_{s+i}^n\), \(H_i=|A_i|\), and let
+\(\mu_i\) be the uniform probability on \(A_i\), for \(0\le i\le D\).
+Here indices on \(A_i,H_i,\mu_i\) denote offsets from \(s\).
+Fix a compact \(I\subset(0,\infty)\). In this subsection suppose
+\(k\) is sufficiently large in terms of \(I\), \(n/k^2\in I\), and
+\([s,s+D]\subset[3n/2-\eta k,3n/2+\eta k]\), where \(\eta>0\) is
+small enough that Theorem~\ref{thm:d3-exact-two-residues} applies to
+every adjacent pair and \(D\le k\le n\).
+
+\begin{theorem}\label{thm:d3-type-order-bands}
+Let \(P\) be a partially ordered set with maps \(X_i:A_i\to P\).
+Suppose that for every conflicting pair \(u\in A_i,v\in A_l\),
+\(i<l\), one has \(X_i(u)\le X_l(v)\). For any antitone function
+\(p:P\to\{0,\ldots,D\}\), put
+\[
+ B_p=\bigcup_{i=0}^D\{u\in A_i:p(X_i(u))=i\}.
+\]
+Then \(B_p\) is \(k\)-separated and
+\[
+                 \sum_{i=0}^D\frac{|B_p\cap A_i|}{H_i}\le1.
+\]
+Equality holds exactly when \(B_p\) is a whole residue. The maximum
+cardinality is \(\max_i H_i\), attained exactly by the whole residues
+of that size. The same inequality and equality classification hold
+for every subfamily of any \(B_p\).
+\end{theorem}
+
+\begin{proof}
+An earlier and a later conflicting word have nonincreasing values
+of \(p\), so cannot both be selected. Each residue is separated.
+For a subset \(E\) of \(P\) abbreviate
+\(\mu_i(X_i^{-1}(E))\) to \(\mu_i(E)\).
+Write \(T_i=\{p\ge i\}\), \(T_0=P\), \(T_{D+1}=\varnothing\).
+The words in \(A_{i-1}\) with indices outside \(T_i\) and the words
+in \(A_i\) with indices in \(T_i\) form a separated family.
+The adjacent normalized inequality gives
+\(\mu_i(T_i)\le\mu_{i-1}(T_i)\). Thus
+\[
+ \sum_{i=0}^D \mu_i(T_i\setminus T_{i+1})
+   =1+\sum_{i=1}^D\bigl(\mu_i(T_i)-\mu_{i-1}(T_i)\bigr)\le1 .
+\]
+At equality each adjacent switch is a whole side, by the equality
+statement of Theorem~\ref{thm:d3-exact-two-residues}. Consequently
+\(\mu_{i-1}(T_i)=\mu_i(T_i)=e_i\in\{0,1\}\).
+Nesting at their shared phase gives \(e_{i+1}\le e_i\).
+With \(e_0=1,e_{D+1}=0\), the unique drop occurs from \(e_q\) to
+\(e_{q+1}\), so the selected family is \(A_q\). Constant profiles
+give every whole residue. Finally a proper subfamily has strictly
+smaller normalized mass, and cardinality is at most normalized mass
+times \(\max_i H_i\).
+\end{proof}
+
+\paragraph{The full digit type and labelled indices.}
+For a word of phase \(i\), use
+\[
+ j=(\operatorname{rank}(u)-s-i)/m,\quad q=-j,\quad
+ h=\#\{a:u_a\ge2\}+kq,\quad z=\#\{a:u_a=3\}+kq .
+\]
+Order \(X_i=(q,h,z)\) coordinatewise. If \(u,v\) conflict at
+phases \(i<l\), their sheets are equal or the later sheet is lower
+by one. On an equal sheet \(v\ge u\). On a sheet drop at most \(k\)
+digits decrease, so \(h,z\) both weakly increase. This proves the
+order hypothesis. The theorem therefore allows dependence on all
+three integer parameters of the type.
+
+For a labelled example, adjoin any collection of coordinates
+\[
+ W_{S,b}(u)=\#\{a\in S:u_a\ge b\}+\min(k,|S|)\,q,
+ \qquad S\subseteq\{1,\ldots,n\},\quad b\in\{1,2,3\}.
+\]
+Each count is nondecreasing on an ordinary rise and loses at most
+\(\min(k,|S|)\) on a sheet drop. The product order on all these
+statistics again satisfies the hypothesis. In particular individual
+labelled digit indicators may all be retained.
+
+\paragraph{Occupied columns force local order.}
+In a column \(x=(q,h,z)\) the digit counts at offset \(i\) are
+\[
+ (n-s-i+(k+1)q+h+z,\ s+i-q-2h-z,\ h-z,\ z-kq).
+\]
+The first count falls and the second rises by one with each phase.
+Two feasible phases in one column have comparable representatives
+differing on at most \(D\le k\) coordinates, by changing zeros to
+ones. Thus every separated union of full digit types selects at most
+one phase per column. Denote this partial function by \(p\) and its
+occupied domain by \(O\).
+
+If \(x,y\in O\) are successive lattice points in direction \(+h\),
+\(+z\), or \(+q\), then \(p(y)\le p(x)\). Indeed suppose
+\(d=p(y)-p(x)>0\). Along \(+h\) the upper digit-tail counts
+\((\#\{u_a\ge1\},\#\{u_a\ge2\},\#\{u_a\ge3\})\) rise by
+\((d-1,1,0)\). Along \(+z\) they rise by \((d-1,0,1)\).
+Sorting both words gives comparable representatives, and Hamming
+distance is at most the rank rise \(d\le k\). Along \(+q\) the
+change of digit counts is \((k+1-d,d-1,0,-k)\), realized by
+changing \(k\) threes to zeros and ones. Feasibility of the endpoint
+counts supplies the required digits. Each case contradicts separation.
+
+The set \(C\) of columns feasible at some phase is exactly
+\[
+ \begin{gathered}
+    kq\le z\le h\le n+kq,\\
+    h+z+(k+1)q\ge s-n,\qquad 2h+z+q\le s+D .
+ \end{gathered}
+\]
+Indeed the feasible integer phases are the interval
+\(\max(0,2h+z+q-s)\le i\le
+  \min(D,n-s+(k+1)q+h+z)\) when the last two digit counts are
+nonnegative. The comparison between the two untruncated endpoints
+gives \(h\le n+kq\). For the set \(C_*\) feasible at \emph{all}
+phases, replace \(s-n,s+D\) in the display by \(s+D-n,s\).
+
+Any comparable \(x\le y\) in \(C\) can be joined inside \(C\) by
+positive unit steps. Both aggregate inequalities hold throughout
+the order interval \([x,y]\). At the current value \(q<q_y\),
+raise first \(h\) and then \(z\) as needed to reach at least
+\(k(q+1)\), then increase \(q\). This stays below \(y\), and
+\(n+kq\ge k(q+1)\) since \(n\ge k\). On the last sheet raise \(h\)
+and then \(z\) to their final values. The same proof works for
+\(C_*\), and the path stays in any coordinate box containing its
+endpoints.
+
+It follows that a separated selector occupying every column of
+\(C\), \(C_*\), or either set intersected with a coordinate box is
+antitone on that set. Its restriction there extends to the entire
+lattice by taking at \(x\) the maximum selected phase at an occupied
+point of the set above \(x\), with empty maximum zero. Its selected
+types on that set therefore satisfy Theorem~\ref{thm:d3-type-order-bands}.
+This also applies to arbitrary partial selectors whenever their
+assigned values are antitone on their occupied domain.
+
+Full occupancy of \(C\) can impose incompatible endpoint values.
+For example, on sheet \(q=0\) set \(h_0=s-n,z_0=0\), and let
+\(z_1\in\{0,1\}\) have the parity of \(s+D\), with
+\(h_1=(s+D-z_1)/2\). In the stated central regime both columns are
+feasible and the second is above the first. The first permits only
+phase \(0\), and the second only phase \(D\). Hence for \(D>0\)
+separation precludes full occupancy of \(C\).
+
+For a separated selector occupying every column of \(C_*\), arbitrary
+selections outside \(C_*\) increase the resulting upper bound on
+normalized mass by at most
+\[
+ \frac{2}{\min_i H_i}\sum_{b=0}^{D-1}\binom nb3^{n-b}.
+\]
+Indeed every feasible type outside \(C_*\) has fewer than \(D\)
+zeros or fewer than \(D\) ones. The displayed bound is exponentially
+small in \(n\) in this regime. To see this, all \(H_i\) dominate
+the ordinary level at rank \(s+i=3n/2+O_I(\sqrt n)\), of size
+\(\gg_I4^n/\sqrt n\) by the lattice local central limit theorem.
+The binomial lower tail for \(D=O_I(\sqrt n)\) is \(e^{-\Omega(n)}\).
+
+\paragraph{An exact accounting for empty columns.}
+For an arbitrary separated union of full types put
+\(E=C\setminus O\). For \(1\le i\le D\) define
+\[
+       L_i=\{x\in O:p(x)<i\},\qquad U_i=\{x\in O:p(x)\ge i\},
+       \qquad \delta_i=1-\mu_{i-1}(L_i)-\mu_i(U_i).
+\]
+In this paragraph \(\mu_i\) denotes the law of the column at phase
+\(i\). The adjacent switch in this formula is separated. Its
+conflicting indices would coincide or differ by a positive unit
+step in \(h,z,q\), and their two occupied values would strictly
+increase. Local order excludes both possibilities. Consequently
+\(\delta_i\ge0\), with equality exactly when that switch is a
+whole side. For \(D\ge1\),
+\begin{equation}\label{eq:d3-type-order-hole-accounting}
+ \sum_{i=0}^D\frac{|B\cap A_i|}{H_i}
+       =1+\sum_{i=1}^{D-1}\mu_i(E)-\sum_{i=1}^D\delta_i .
+\end{equation}
+Indeed \(\mu_i(U_i)-\mu_{i-1}(U_i)=\mu_{i-1}(E)-\delta_i\).
+Sum the differences starting with \(\mu_0(O)\), as in the theorem.
+Thus any excess requires at least its size in normalized interior
+hole mass. If all interior laws give \(E\) zero mass then the exact
+upper bound follows. At equality all the switches are whole sides.
+The same nesting argument gives one whole residue, since each
+endpoint is used by just one switch and each interior phase is
+fully occupied. This includes \(D=1\), with an empty interior sum.
+
+More generally an occupied assignment extends antitonically if
+and only if it has no comparable pair \(x\le y\) with \(p(x)<p(y)\),
+by the maximum extension above. Every positive unit path in \(C\)
+between such a violating pair must contain an empty column.
+Nonextendible examples occur within a fixed distance of the central
+type. For even \(n\) divisible by four take \(s=3n/2\) and
+\(y=(0,n/2,n/4)\). Start with the whole phase \(0\), delete the types
+in the columns \(y,y-e_h,y-e_z,y-e_q\), and add the phase-\(1\) type
+at \(y\). Here \(e_h,e_z,e_q\) are positive unit coordinate vectors.
+These are all its possible adjacent source columns, so the family
+is separated. For \(n\) large relative to \(k\), the column
+\(y-2e_h\) still carries phase \(0\). The resulting rise from that
+column to \(y\) prevents any antitone extension. The two-residue
+theorem gives strict normalized loss for this example.

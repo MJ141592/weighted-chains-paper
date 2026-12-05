@@ -96,3 +96,46 @@ These cuts contradict the proposed reservation for every $C$.
 The existence of couplings satisfying
 \eqref{eq:d3-labelled-triangle-compatibility} without that reservation
 remains open in general.
+
+\paragraph{Exact labelled triples on finite squares.}
+There is an integer flow test for the peak-centered triple which
+leaves the incoming ordinary edge unrestricted whenever an outgoing
+reset is impossible. At the middle type $b$, reserve incoming label-2
+mass $b_3M(b)/n$ only if $b_3\ge k$. Allow incoming reset mass at
+most $b_0M(b)/n$. Use the reflected construction on the outgoing pair.
+If $b_0<k$ no reset can arrive, and if $b_3<k$ no reset can leave.
+At the other types the opposite ordinary reserve covers the reset
+cap, proving \eqref{eq:d3-labelled-triangle-compatibility}.
+
+Here is the finite network in integer units. Let $W(t)=4^nM(t)$,
+let $H_-$ count the first residue and $H_0$ the middle one. After
+the reserve the supply at $t$ is
+\[
+       W(t)\bigl(nH_0-H_-t_2\mathbf1_{t_3+1\ge k}\bigr).
+\]
+Indeed, if $b$ is obtained from $t$ by raising a two, then
+$b_3 W(b)=t_2 W(t)$. At each middle type the two target demands are
+\[
+ H_-W(b)\bigl(n-b_3\mathbf1_{b_3\ge k}-b_0\bigr),
+                  \qquad H_-W(b)b_0 .
+\]
+Ordinary increases can serve either demand, while resets can serve
+only the second. Nonnegative supplies and saturation of both
+networks produce exact couplings with the required uniform word
+marginals after the reserved edges are added back.
+
+For $n=k^2$ and middle rank $\lfloor3n/2\rfloor$, the test
+passes for every $2\le k\le18$. Thus among \emph{all labelled}
+families in these three residues the largest size is the central
+width, with equality exactly for the whole central residues.
+Indeed a triangle contributes at most one word and therefore
+bounds the sum of the three selected proportions by one. Any
+smaller-width residue must be empty at cardinality equality.
+For odd $n$ the verifier also reserves one unit on every type
+edge of the tied central pair and saturates the remaining demands.
+The resulting strictly positive coupling and labelled connectivity
+proved in Section~\ref{subsec:d3-exact-two-residues} force one whole
+side. Reflection gives the triple centered at $\lceil3n/2\rceil$
+as well. The standard-library command
+\texttt{python3 d3\_labelled\_three\_phase.py --squares 2 18}
+replays the integer checks.

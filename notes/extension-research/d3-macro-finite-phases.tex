@@ -1,0 +1,204 @@
+\subsection{Several macroscopically separated residues}
+\label{sec:d3-macro-finite-phases}
+
+Put \(m=3k+1\), \(q=m/3\), \(A_s=\{x:\sum_i x_i\equiv s\pmod m\}\)
+and \(\theta_s=(s-3n/2)/q\pmod3\). Distances are taken on the circle
+of length three.
+
+\begin{theorem}\label{thm:d3-macro-finite-phases}
+For every compact interval \(I\subset(0,\infty)\) and each
+\(0<\delta\le3/2\) there are \(\eta,\sigma>0\) and \(k_0\) with the
+following property. Suppose \(n/k^2\in I\), \(k\ge k_0\),
+\(\operatorname{dist}(\theta_v,0)\le\eta\), and the phases in a set
+\(\{v\}\cup F\) of distinct residues are pairwise at circle distance
+at least \(\delta\). Then every labelled \(k\)-separated family \(B\)
+satisfies
+\[
+        |A_v\setminus B|\ge (1+\sigma)\sum_{s\in F}|B\cap A_s|.
+\]
+Consequently the unique maximum on these residues is \(A_v\).
+This includes any fixed number of distinct limiting phase positions,
+one at zero, at every positive limiting value of \(n/k^2\).
+\end{theorem}
+
+\paragraph{An estimate inside a common coordinate set.}
+Let \(t^0,t^1,\ldots,t^p\) be feasible digit types of distinct ranks.
+Write \(d(t,u)=\|t-u\|_1/2\), and let \(b(t)\) be the fraction of
+the words of type \(t\) belonging to \(B\). Suppose all three upper
+digit tails are nondecreasing in rank. Assume \(p\le 3k\),
+\(\min_{i,j}t^j_i\ge k\), and, for constants \(c,c_0>0\),
+\[
+ \max_{i,j}d(t^i,t^j)\le k-ck/(\log k)^2.
+ \tag{*}
+\]
+Also assume for each \(j\ne0\) that \(d(t^0,t^j)\le(1-c_0)k\)
+and that each of the three upper digit tails differs between these
+two types by at least \(c_0k\). We claim that uniformly in these lists,
+\begin{equation}\label{eq:d3-macro-anchor-orbits}
+ \sum_{j=1}^p b(t^j)\le(1+o(1))(1-b(t^0)).
+\end{equation}
+
+Prescribe common exterior multiplicities \(u_i=\min_jt^j_i-k\).
+The number \(N=n-\sum_i u_i\) of remaining positions is between
+\(4k\) and \(8k\), since each count changes by at most \(k\) between
+any two types. Each remaining type \(t^j-u\) has at least \(k\)
+copies of every digit. Fix the exterior positions and their letters.
+Write \(h\) for the fraction missing from \(B\) in the remaining
+anchor type \(t^0-u\), and \(p_j\) for the fraction belonging to
+\(B\) in \(t^j-u\). All rank orders, tail differences and type
+distances persist on these \(N\) positions. The orbit estimate
+\eqref{eq:orbit-list} and \textup{(*)} give
+\[
+       \sum_{j=1}^p p_j\le h+Ck^2\exp[-c_1 k/(\log k)^4]
+\]
+with \(c_1>0\) depending only on \(c\). Thus the sum is at most
+\((1+o(1))h\) if \(h\ge\exp[-c_1k/(2(\log k)^4)]\).
+
+For smaller \(h\), fix a far type and write \(p=p_j\). Erase
+\(l=\lfloor\min(c_0,1)k/4\rfloor\) uniformly chosen positions of a
+uniform word of this type in the \(N\) positions. All completions
+of the resulting partial word in its type have a common anchor
+neighbour. Indeed, when the far type lies below the anchor, put
+threes on all erased anchor positions. Outside these positions the
+upper-tail differences can shrink by at most \(l\), so the required
+anchor counts still dominate the retained word in upper-tail order.
+Cancel the common digit counts there and match the residual lists
+in increasing order. This gives an ordered pair with at most
+\(d(t^0,t^j)+l\) differing positions outside the erased set, by the
+triangle inequality for half the \(\ell^1\) distance. Including that
+set gives at most \(d(t^0,t^j)+2l\le k\) differences against every
+completion. When the far type lies above the anchor, put zeros on
+the erased positions and reverse the order. All prescribed anchor
+counts exist because its four multiplicities are at least \(k\).
+Choose uniformly among the common anchor neighbours. Permutation
+invariance makes the resulting anchor uniform on its type. Hence
+\(h\) is at least the probability that the partial word has a
+completion in \(B\), in particular \(h\ge p\).
+
+We bound this last probability from below for \(p>0\).
+Let \(U\) be uniform on the far type, \(P\) its law conditional
+on \(B\), and \(Q\) the product law of the same digit frequencies.
+If \(D\) denotes relative entropy, the multinomial type estimate gives
+\[
+       D(P\Vert Q)=\log(1/p)+D(U\Vert Q)
+                      \le\log(1/p)+4\log(N+1).
+\]
+Indeed the type of its own empirical frequencies is a mode of the
+multinomial law, and there are at most \((N+1)^4\) types.
+For a uniform set \(J\) of \(N-l\) retained positions, use a subscript
+\(J\) to denote the joint law of \(J\) and the retained word.
+The entropy chain rule gives
+\(\mathbb E_J H(P|_J)\ge(1-l/N)H(P)\), by revealing the coordinates
+in order and conditioning on the full earlier prefix in each summand.
+Product reference probabilities then give
+\(D(P_J\Vert Q_J)\le(1-l/N)D(P\Vert Q)\).
+The log density of \(U_J\) relative to \(Q_J\) depends only on the
+retained digit counts. Under a uniform choice of \(J\) these have
+the same hypergeometric law for every full word of the given type.
+Its expectation under \(P_J\) therefore equals
+\(D(U_J\Vert Q_J)\ge0\). Consequently
+\[
+ D(P_J\Vert U_J)\le(1-l/N)D(P\Vert Q),\qquad
+ h\ \ge\ (N+1)^{-4}p^{1-l/N}.
+\]
+For the last inequality, \(P_J\) is supported on the event of a
+completion in \(B\), whose \(U_J\)-probability is at least
+\(\exp[-D(P_J\Vert U_J)]\). In the present range of \(h\),
+\(0<p\le h<\exp[-c_1k/(2(\log k)^4)]\) and \(l/N\) is bounded
+below. Thus \(h/p>3k\) for large \(k\), uniformly in the type.
+The bound for \(p=0\) is immediate. Summing the \(p_j\)'s gives
+at most \(h\) in this range. Finally permute the common exterior and
+the remaining positions uniformly. Each type marginal is uniform
+under this averaging, proving \eqref{eq:d3-macro-anchor-orbits}.
+
+\paragraph{The Gaussian types on the specified residues.}
+It suffices to prove the estimate along sequences with \(\theta_v\to0\),
+with a positive \(\sigma\) uniform in \(I,\delta\). There are at
+most \(1+3/\delta\) tested residues. Use the Gaussian coupling of
+Section~\ref{sec:unrestricted-phase-rigidity} with \(a=n/q^2\).
+Let \(x=\theta+3j\) be the selected absolute sheet,
+\(E=e(\theta)\), \(A=(x-E)/3\), and use the same independent \(O\)
+at every phase. The free count variables at a fixed rank are
+\((T_2,T_3)\). The far marginal densities in this chart are at least
+\((1+\gamma)f_a/G_a(0)\), for a \(\gamma>0\) uniform in \(I,\delta\).
+Indeed their normalized multiplier is
+\(1+\lambda(G_a(0)/G_a(\theta_s)-1)\) and
+\(\operatorname{dist}(\theta_s,0)\ge\delta/2\) eventually.
+The first Fourier harmonic bounds the excess away from zero.
+At the anchor and on each fixed compact the marginal density is at
+most \((1+o(1))f_a/G_a(0)\). Both the filled and the conditional
+Gaussian laws coincide at phase zero, and their formulas are smooth
+there on their respective compact parameter ranges.
+
+Every first quantile satisfies \(-1/2+c_I\le e'\le1/10\), by the velocity
+bounds in Section~\ref{sec:unrestricted-phase-rigidity}, taking a
+smaller fixed mixture coefficient when necessary. Thus the upper digit
+tails have speeds \(A',A'+e',A'\) bounded below by \(c'_I>0\), and
+\(A'-|e'|\ge c'_I\). The sheet quantile has one drop of one on the
+circle. The selected absolute ranks of each pair are separated by a
+scaled interval of length \(u\) with \(\delta\le u\le3-\delta\).
+Their upper-tail differences are at least \(c'_I\delta\) in scaled
+units. On the complementary interval, integrate
+\(|e'|\le A'-c'_I\) and use \(A(x+3)=A(x)+1\), \(e(x+3)=e(x)\).
+This bounds their half-\(\ell^1\) distance by
+\[
+       \Delta A+|\Delta e|\le1-c'_I(3-u)\le1-c'_I\delta .
+\]
+
+Round both free counts to nearest integers in physical count units,
+determining the other two by the prescribed rank and total size.
+The rounding changes every count by an absolute bounded amount.
+The tail orders and fixed fractional distance margins above therefore
+hold for the resulting integer types at large \(k\).
+Write \(r(t)=\max_i|t_i-n/4|\), \(M(t)=4^{-n}n!/\prod_i t_i!\).
+Keep the sample if its rounded anchor has \(r\le(R+2)k\), where
+\(R\) is fixed below. All listed types are then feasible, have counts
+at least \(k\), and satisfy the hypotheses of
+\eqref{eq:d3-macro-anchor-orbits}. Every rounded far type with
+\(r\le Rk\) has a retained anchor by the distance bound.
+
+On each fixed compact a rounded free-count cell has scaled area
+\(q^{-2}\). At its center the reference density is
+\(f_a=q^3(1+o_R(1))M(t)\) by uniform local Stirling approximation;
+its relative variation on the cell is \(1+o_R(1)\). Thus, in the
+retained sample, each far type \(t\) with \(r\le Rk\) occurs with
+probability at least \((1+\gamma-o_R(1))qM(t)/G_a(0)\);
+each anchor type occurs with probability at most
+\((1+o_R(1))qM(t)/G_a(0)\). Integrating
+\eqref{eq:d3-macro-anchor-orbits} gives, for sufficiently large \(k\),
+\begin{equation}\label{eq:d3-fixed-macro-core}
+ \sum_{t\text{ in }A_v}M(t)(1-b(t))
+ \ \ge\ (1+\gamma/2)
+     \sum_{s\in F}\sum_{\substack{t\text{ in }A_s\\r(t)\le Rk}}M(t)b(t).
+\end{equation}
+
+\paragraph{The tails and exact cardinality.}
+Choose \(\varepsilon>0\) sufficiently small that
+\((1-\varepsilon)(1+\gamma/2)>1+\gamma/4\). In
+Lemma~\ref{lem:d3-macro-radial} take a price
+\(L>(1+3/\delta)(1+\gamma/4)/\varepsilon\) and take \(R\) to be
+its radius, uniformly for the gaps in the present theorem. For each
+far residue the lemma supplies an allocation with anchor type row
+budgets \(M\), along feasible word edges, with arrival at each type
+\(t\) of that residue at least \(L M(t)\) for \(r(t)>Rk\).
+When \(F\ne\varnothing\), divide the anchor budget equally among
+the \(|F|\) allocations. Distribute every type-edge weight uniformly
+among all labelled pairs realizing the edge. This makes both word
+marginals uniform within each incident type; every anchor word spends
+at most \(4^{-n}\). Every allocated edge from a far word in \(B\)
+lands at an anchor outside \(B\). Hence the left-hand side of
+\eqref{eq:d3-fixed-macro-core} is also at least
+\[
+      (L/|F|)\sum_{s\in F}\sum_{\substack{t\text{ in }A_s\\r(t)>Rk}}M(t)b(t).
+\]
+Give this inequality weight \(\varepsilon\) and
+\eqref{eq:d3-fixed-macro-core} weight \(1-\varepsilon\), then multiply
+by \(4^n\). This proves the assertion with \(\sigma=\gamma/4\) on the
+specified sequences, uniformly in all possible \(F\).
+If no \(\eta,k_0\) worked, choosing \(\eta=1/j\), \(k_0=j\) would
+produce a counterexample sequence with \(\theta_v\to0\).
+The case of empty \(F\) is immediate.
+The residue \(A_v\) is separated. Among families supported on
+\(A_v\cup\bigcup_{s\in F}A_s\), every family with a far word has
+strictly smaller cardinality. Equality for a subset of \(A_v\)
+requires all of \(A_v\).
