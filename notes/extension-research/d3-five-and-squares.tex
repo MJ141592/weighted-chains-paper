@@ -28,11 +28,13 @@ of coordinate swaps and concentration on the Boolean cube give the
 estimate for arbitrary labelled families. At the square scale, a family
 with cardinality $(1+o(1))H(n,k)$ places all but a vanishing fraction
 of its members within $o(k)$ rank residues of the center. For
-arbitrary families supported on two adjacent residues sufficiently
-near the center, we prove an exact bound and classify equality at
-all sufficiently large separations in this regime.
+arbitrary families supported on any two residues in a sufficiently
+small central interval of length proportional to $k$,
+Theorem~\ref{thm:d3-variable-gap-exact} gives the exact maximum and
+the equality cases for all sufficiently large separations in this regime.
 We also prove exact cardinality and uniqueness at separation five in
-every dimension, throughout $k\le n\le\max(2k+8,12k/5)$ for $k\ge2$, and at
+every dimension, throughout $k\le n\le\max(2k+8,12k/5)$ for $k\ge2$
+(Theorem~\ref{thm:twelve-fifths}), and at
 $(n,k)=(121,11)$ and $(144,12)$. The finite equality
 $\alpha(n,k)=H(n,k)$ for all $n,k$ remains open.
 \end{abstract}
@@ -155,6 +157,8 @@ identifies the two possible residues.
 \input{d3-adjacent-bit-transport.tex}
 \input{d3-first-order-two-residues.tex}
 \input{d3-exact-two-residues.tex}
+\input{d3-variable-gap-exact.tex}
+\input{d3-multiphase-first-order.tex}
 \input{d3-three-phase-grid.tex}
 \input{d3-square-eleven.tex}
 \input{d3-square-twelve.tex}
@@ -223,7 +227,10 @@ The twelfth square has its own exact verifier,
 The Lean module \texttt{WeightedChains.DThree.OrbitList} proves the
 discrete collision bound used in the unrestricted asymptotic argument.
 The Gaussian transport, lattice estimates and passage to the limit
-are proved in the manuscript.
+are proved in the manuscript. The module \texttt{MonotoneTransfers}
+checks separation for every monotone transfer profile, and
+\texttt{TriangleCoupling} proves the normalized inequality for a
+three-residue table with the prescribed marginals.
 \begin{thebibliography}{9}
 \bibitem{djk} Y.~Dillies, M.~Johnson and A.~Kowalska,
 \emph{A Generalisation of Sperner's Theorem Using Weighted Chains},

@@ -1,0 +1,156 @@
+\paragraph{An allocation on the full type simplex.}
+Let \(\Delta_i=d(e_{i+1}-e_i)\) for \(0\le i<3\), and write
+\(\Delta_3=(k-d+1,d-1,0,-k)\) for the reset that lowers \(k\) threes.
+Abbreviate \(R_{\Delta_i}\) to \(R_i\). We construct a reverse allocation
+\(p\) on these four moves. There are \(R_0\ge1\), \(\beta>0\) and
+\(\delta_0>0\), depending only on the limit \(a\), such that for
+\(r(t)\ge R_0k\) and \(0\le\delta\le\delta_0\),
+\begin{equation}\label{eq:d3-vg-drift}
+ S_\delta(t):=L_p(t)-\delta p_3(t+\Delta_3)R_3(t)
+      \ \ge\ 1+\beta\min\{d\,r(t)/n,1\}.
+\end{equation}
+An absent edge contributes zero throughout. As in the proof of
+Theorem~\ref{thm:d3-exact-two-residues}, take cyclic digit indices and put
+\[
+ \begin{split}
+ \ell_i&=\log\max(t_i+1,\tau n)-\log\max(t_{i+1}+1,\tau n),\\
+ \Lambda&=\max_i|\ell_i|,\qquad
+ \Lambda_*=\max\{\Lambda,k/n\},\qquad u_i=1+\ell_i/(4\Lambda_*),\\
+ Z&=u_0+u_1+u_2+(d/k)u_3,\qquad
+ p_i=u_i/Z\quad(i<3),\qquad p_3=(d/k)u_3/Z .
+ \end{split}
+\]
+These formulas specify nominal probabilities at any type. At a target
+discard each choice with an infeasible predecessor, retaining the stated
+probability on each feasible edge. For \(d\le k\), the ordinary nominal
+probabilities are at least \(3/20\), and the reset probability is
+between absolute positive constants times \(d/k\), independently of
+\(\tau\).
+
+Choose \(\delta_0\le1/2\) and \(\beta\le1\). It suffices to consider
+\(S_\delta(t)\le2\). The individual nonnegative terms then imply
+\(R_i\le C\) for \(i<3\) and \(R_3\le Ck/d\), including missing edges
+with ratio zero. For \(t_i\ge d\) the falling factorials give
+\[
+ R_i=\frac{(t_i)_{\underline d}}{(t_{i+1}+d)_{\underline d}}
+       \ge \left(\frac{t_i-d+1}{t_{i+1}+d}\right)^d .
+\]
+Thus \(t_i\le C_1(t_{i+1}+d)\), which also holds if \(t_i<d\).
+In particular, \(t_1+d\le C_2(t_3+d)\). Write \(b=k-d+1\).
+If \(t_3\ge2k\), then
+\[
+ R_3=\frac{(t_3)_{\underline k}}
+          {(t_0+b)_{\underline b}(t_1+d-1)_{\underline{d-1}}}
+ \ \ge\ \left(\frac{t_3}{2(t_0+k)}\right)^b(4C_2)^{-(d-1)} .
+\]
+Here each numerator factor is at least \(t_3/2\) and
+\(t_1+d\le2C_2t_3\). Since eventually \(b\ge k/2\), both
+\((Ck/d)^{1/b}\) and \((4C_2)^{(d-1)/b}\) are bounded. This gives
+\(t_3\le C_3(t_0+k)\), also valid when \(t_3<2k\).
+All four cyclic inequalities now have the form
+\(t_i\le C_4(t_{i+1}+k)\). Following at most three edges from a largest
+count to a smallest gives \(n/4\le C_5(\min_i t_i+k)\).
+As \(k=o(n)\), every count is at least \(c_0n\) for an absolute
+\(c_0>0\). Fix \(0<\tau<c_0/4\). All four moves are feasible here,
+and the truncation is inactive at \(t\) and at each neighbor.
+
+On this region \(\Lambda\asymp r/n\). Indeed the extreme counts differ
+by at least \(r\), and some cyclic edge has count difference at least
+\(r/3\). The lower bound on all counts gives the other inequality.
+Taking \(R_0\) sufficiently large ensures \(\Lambda_*=\Lambda\) for
+\(r\ge R_0k\). Comparing each factor of the ratios with its count plus
+one gives
+\[
+  \log R_i=d\ell_i+O(d^2/n)\quad(i<3),\qquad
+  \log R_3=k\ell_3+(d-1)\ell_0+O(k^2/n).
+\]
+For the reset the \(k\) falling factors come from \(t_3\), while \(b\)
+and \(d-1\) rising factors come from \(t_0,t_1\), respectively.
+A displacement of size \(s'\le k\) in the maximum norm changes
+\(\ell\) by \(O(s'/n)\) and \(\ell/\Lambda_*\) by
+\(O(s'/(n\Lambda_*(t)))\) in that norm. For the second bound, use
+the fact that \(\Lambda_*\) changes by at most the norm of the change
+in \(\ell\) and that \(|\ell_i|\le\Lambda_*\) at both endpoints.
+Consequently \(|p_i(t+\Delta_i)-p_i(t)|\le C d/r\) for every \(i\).
+The reset has displacement \(k\) and a factor \(d/k\) in its probability.
+The cyclic sum \(\sum_i\ell_i=0\) yields
+\[
+  \sum_{i<3}p_i(t)d\ell_i+p_3(t)k\ell_3
+       =\frac{d}{4Z\Lambda}\sum_i\ell_i^2\ge c_1d\Lambda .
+\]
+
+Apply \(R_i\ge1+\log R_i\) to the discounted arrival \(S_\delta\).
+In its undiscounted affine lower bound the constant terms sum to
+\(1+O(d/r)\). Replacing the neighboring probabilities in the displayed
+linear terms by those at \(t\) costs \(O((d+k)\Lambda d/r)=O(dk/n)\).
+The factorial errors cost \(O(d^2/n+(d/k)k^2/n)=O(dk/n)\), and the
+additional \((d-1)\ell_0\) costs \(O((d/k)d\Lambda)\).
+The reset discount in the affine bound costs at most
+\(C\delta(d/k+d\Lambda+dk/n)\). Hence
+\[
+ S_\delta(t)\ge 1+c_1d\Lambda
+ -C\bigl(d/r+dk/n+(d/k)d\Lambda+
+                     \delta(d/k+d\Lambda+dk/n)\bigr).
+\]
+Choose \(\delta_0\) small and use \(d/k\to0\) to absorb the terms
+proportional to \(d\Lambda\). Dividing the other errors by \(dr/n\)
+gives \(O(n/r^2+k/r+n/(kr))\), which can be made uniformly small
+on \(r\ge R_0k\) by increasing \(R_0=R_0(a)\).
+This proves \eqref{eq:d3-vg-drift} on the whole simplex.
+For \(r(t)\le R_0k\) the ordinary ratios are \(1+O_{a,R_0}(d/k)\)
+by the same factorial expansion. Each ordinary probability changes by
+\(O(d/k)\) across its edge since \(\Lambda_*\ge k/n\), and at \(t\)
+the three nominal probabilities sum to \(1-O(d/k)\). Dropping the
+reset gives \(L_p(t)\ge1-C_{a,R_0}d/k\) in this region.
+
+\paragraph{Combining the two allocations.}
+Fix \(0<\epsilon<1\) and choose \(\lambda\in(0,1/4)\) below,
+independently of \(\epsilon\). Put
+\[
+    x(t)=\min\{1,\epsilon\exp(\lambda(\rho(t)-R_0-2)_+)\},
+    \qquad P(b)=(1-x(b))q(b)+x(b)p(b).
+\]
+The local allocation \(q\) is needed only on the fixed compact of
+radius \(K=R_0+5+\lambda^{-1}\log(1/\epsilon)\), and may be set to
+zero outside it. When \(\rho(t)\le R_0\) every neighbor has
+\(x=\epsilon\). The central estimate for \(p\), the local estimate
+\eqref{eq:d3-vg-local} and the normalization \eqref{eq:d3-vg-normalization}
+give
+\begin{equation}\label{eq:d3-vg-central}
+ cL_P(t)\ge 1-\bigl(C_{a,R_0}\epsilon+o_K(1)\bigr)d/k
+                       \qquad(r(t)\le R_0k).
+\end{equation}
+
+Suppose \(\rho(t)\ge R_0\) and some neighbor has \(x<1\).
+Then \(t\) and all its neighbors have radius at most \(K\).
+The function \(\log x\) is \(\lambda\)-Lipschitz in \(\rho\).
+An ordinary move changes each count by at most \(d\), and a reset by
+at most \(k\). The respective changes in \(x\) are therefore at most
+\(2\lambda x(t)d/k\) and \(2\lambda x(t)\). The sum of arriving
+ordinary terms \(p_iR_i\) is bounded by an absolute constant for
+large \(k\), since each of the three ratios tends uniformly to one on
+the fixed compact. The ordinary sum for \(q\) is at most \(2\) by
+\eqref{eq:d3-vg-local} and nonnegativity. Thus replacing the mixing
+weight at the neighbors by \(x(t)\) in all ordinary terms costs at
+most \(C\lambda x(t)d/k\). For the resets, the change in the \(p\)
+contribution is covered by the discount \(\delta=2\lambda\) in
+\eqref{eq:d3-vg-drift}. By \eqref{eq:d3-vg-reset-flux} the change
+in the \(q\) contribution is at most
+\(2\lambda x(t)(d/k)\bigl(C_a(1+\rho)+o_K(1)\bigr)\).
+Since \(dr/n=O_K(d/k)=o(1)\), this gives, for \(2\lambda\le\delta_0\),
+\[
+ L_P(t)\ge 1+x(t)\bigl[\beta dr/n-C_a\lambda(1+\rho)d/k\bigr]-o_K(d/k).
+\]
+The constant \(C_a\) is independent of \(K\). Since \(n/k^2\to a\)
+and \(\rho\ge R_0\ge1\), we may fix \(\lambda\) so the bracket is at
+least \(\beta dr/(2n)\) throughout this region. Now \(x\ge\epsilon\)
+and \(dr/n\) is at least a fixed positive multiple of \(d/k\).
+This absorbs both the compact error and \(c-1=o(d/k)\).
+When all neighbors have \(x=1\) we have \(L_P=L_p\), and the margin
+in \eqref{eq:d3-vg-drift} is again at least a fixed positive multiple
+of \(d/k\) on \(\rho\ge R_0\). Hence for all sufficiently large \(k\),
+\begin{equation}\label{eq:d3-vg-outside}
+                          cL_P(t)>1\qquad(r(t)\ge R_0k).
+\end{equation}
+Digit reflection gives the same construction in the other orientation,
+with first phase \(3n-s-d=3n/2+o(k)\) and normalization \(c^{-1}\).

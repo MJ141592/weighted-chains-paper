@@ -1,0 +1,412 @@
+\subsection{Exact matching across a variable gap between central residues}
+\label{subsec:d3-variable-gap-exact}
+
+Put \(m=3k+1\) and let \(A_u\) consist of the words in
+\(\{0,1,2,3\}^n\) whose digit sum is congruent to \(u\) modulo \(m\).
+Write \(H_u=|A_u|\). Join two words in opposite residues when they are
+comparable in the coordinatewise order and differ in at most \(k\)
+coordinates.
+
+\begin{theorem}\label{thm:d3-variable-gap-exact}
+For every compact \(I\subset(0,\infty)\) there are
+\(\eta_I\in(0,1)\) and \(k_I\) such that, if
+\[
+       k\ge k_I,\qquad n/k^2\in I,\qquad
+       |s-3n/2|\le\eta_I k,\qquad 1\le d\le\eta_I k ,
+\]
+the uniform laws on \(A_s\) and \(A_{s+d}\) admit a coupling giving
+positive mass to every edge of their graph. Every \(k\)-separated
+family \(B\subseteq A_s\cup A_{s+d}\) satisfies
+\[
+        \frac{|B\cap A_s|}{H_s}+
+        \frac{|B\cap A_{s+d}|}{H_{s+d}}\le 1 .
+\]
+Equality holds precisely for the two whole residues. The maximum
+cardinality is \(\max(H_s,H_{s+d})\), attained precisely by the whole
+residues of that size, and an ordinary matching saturates the smaller
+residue.
+\end{theorem}
+
+\begin{proof}
+We prove the result along every sequence with
+\[
+ k\longrightarrow\infty,\qquad n/k^2\longrightarrow a\in(0,\infty),
+ \qquad s-3n/2=o(k),\qquad 1\le d=o(k).
+\]
+If the theorem failed for \(I\), taking \(\eta_I=1/l\) and \(k_I=l\)
+for successive integers \(l\ge2\) would give counterexamples with a
+subsequence of this form.
+
+\paragraph{Type weights and feasible moves.}
+For a vector of digit counts \(t=(t_0,t_1,t_2,t_3)\) put
+\[
+ M(t)=4^{-n}\frac{n!}{\prod_i t_i!},\qquad
+ r(t)=\max_i|t_i-n/4|,\qquad \rho(t)=r(t)/k .
+\]
+Give source types weight \(\mu(t)=M(t)\) and target types weight
+\(\nu(t)=cM(t)\), where \(c=H_s/H_{s+d}\) equalizes the totals. Then
+\begin{equation}\label{eq:d3-vg-normalization}
+                         c=1+o(d/k).
+\end{equation}
+Indeed the roots-of-unity sum for \(4^{-n}H_s\) has terms
+\[
+ \frac1m e^{2\pi i j(3n/2-s)/m}
+       \bigl(\cos(\pi j/m)\cos(2\pi j/m)\bigr)^n,
+                 \qquad -m/2< j\le m/2 .
+\]
+Summing after multiplication by \(k\) gives
+\[
+        k\,4^{-n}H_s\longrightarrow
+                 \frac13\sum_{j\in\mathbb Z}e^{-5\pi^2aj^2/18}>0 .
+\]
+For the difference \((k^2/d)4^{-n}(H_{s+d}-H_s)\), the factor outside the cosines
+tends to \(-2\pi i j/9\) at each fixed \(j\). The limiting sum
+vanishes by oddness. In both limits dominated convergence follows
+from the first cosine and
+\(|e^{-2\pi i jd/m}-1|\le 2\pi |j|d/m\), which give the summable
+majorant \(C_a(1+|j|)e^{-c_a j^2}\).
+
+Use chart coordinates \((j,h,z)\) on the residue \(A_u\), where
+\[
+       j=\frac{\sum_i i t_i-u}{m},\qquad
+       h=t_2+t_3-kj,\qquad z=t_3-kj.
+\]
+The inverse chart is
+\begin{equation}\label{eq:d3-vg-chart}
+ t_u(j,h,z)=
+ (n-u-(k+1)j+h+z,\ u+j-2h-z,\ h-z,\ z+kj).
+\end{equation}
+Let \(e_0,\ldots,e_3\) be the coordinate vectors and
+\(E_i=e_{i+1}-e_i\). For each nonnegative integer triple
+\(\alpha\) with \(\alpha_0+\alpha_1+\alpha_2=d\), the ordinary move
+\(\Delta(\alpha)=\sum_{i=0}^2\alpha_i E_i\) raises \(\alpha_i\)
+distinct digits from \(i\) to \(i+1\). Its index displacement is
+\((0,\alpha_1,\alpha_2)\). We also use the two moves
+\[
+ \begin{array}{c|c|c}
+   &\text{count displacement}&\text{index displacement}\\ \hline
+ D &(k-d+1,d-1,0,-k)         &(-1,0,0)\\
+ D'&(k,0,-(d-1),-(k-d+1))   &(-1,0,d-1).
+ \end{array}
+\]
+The first lowers \(d-1\) threes to ones and \(k-d+1\) threes to
+zeros. The second lowers \(d-1\) twos and \(k-d+1\) threes to zeros.
+Each lowers the rank by \(m-d\) using \(k\) coordinates. We call these
+two moves resets. Digit reflection \(i\mapsto3-i\), followed by
+interchanging source and target, exchanges the resets and exchanges
+\(\alpha_0,\alpha_2\). If \(d=1\) the two reset labels describe the
+same edge, and their allocations add.
+
+A reverse allocation \(P\) assigns to each target type \(b\) a total
+fraction at most one on its feasible predecessors. For each move label
+\(\Delta\) write \(R_\Delta(t)=M(t+\Delta)/M(t)\) when the prescribed
+move exists, and put \(R_\Delta(t)=0\) otherwise. In units of
+\(\mu(t)\) the mass arriving at \(t\) is \(cL_P(t)\), where
+\[
+                 L_P(t)=\sum_\Delta P_\Delta(t+\Delta)R_\Delta(t).
+\]
+Only feasible terms enter the sum. The type graph itself contains
+every type pair realized by a labelled edge.
+
+\paragraph{A local allocation with jumps of all lengths up to \(d\).}
+First construct a forward allocation from phase \(u\) to phase \(u+d\)
+for any \(u-3n/2=o(k)\). With
+\(\theta=(u-3n/2)/k,\ y=(h-n/2)/k,\ \ell=(z-n/4)/k\), put
+\[
+ \begin{split}
+  T&=(-\theta-j+y+\ell,\ \theta-2y-\ell,\ y-\ell,\ \ell+j),\\
+  g_j(\theta,y,\ell)&=\frac{16}{(2\pi a)^{3/2}}
+                \exp\!\left(-\frac2a\sum_i T_i^2\right).
+ \end{split}
+\]
+The exact centered counts divided by \(k\) are
+\(T+(-j/k,j/k,0,0)\). In what follows \(g_j\) without a phase
+argument is evaluated at zero. The Gaussian sheet identity
+\eqref{eq:d3-first-order-sheet-flux} gives smooth functions
+\(v,w,Q_j\) satisfying
+\[
+ \partial_\theta g_j+\partial_y(vg_j)+\partial_\ell(wg_j)
+      =Q_{j+1}-Q_j,\qquad v>0,\quad 1-v-w=w>0,\quad Q_j>0 .
+\]
+More explicitly, at \(\xi=-y/2\) let
+\[
+ \pi_j(\xi)=\frac{e^{-(j+\xi)^2/(2A)}}
+                  {\sum_i e^{-(i+\xi)^2/(2A)}},\qquad
+ A=a/8,\qquad F_j(\xi)=\sum_{i\le j}\pi_i(\xi).
+\]
+Then \(g_j=(\sum_i g_i)\pi_j\) and
+\(Q_j=(\sum_i g_i)wF'_{j-1}\).
+
+Set \(a_0=1-v-w,\ a_1=v,\ a_2=w\) and \(\sigma=a_0a_1a_2\).
+On triples \(\alpha\) of sum \(d\) let \(U_d\) choose uniformly
+one of the three sides \(\{\alpha_i=0\}\) and then one of that
+side's \(d+1\) lattice points uniformly. Symmetry gives
+\(\mathbb E_{U_d}\alpha_i=d/3\). Assign the pure moves
+\(\Delta=dE_i\) masses \(a_i-\sigma/3\) and give \(U_d\) total
+mass \(\sigma\). This law has total mass one and
+\(\mathbb E\alpha_i=d a_i\). Remove \((d/k)Q_j/g_j\) from the
+pure \(i=0\) mass and give half to each reset. On every fixed
+compact in \((j,y,\ell)\), all required moves exist for large \(k\).
+There \(a_i-\sigma/3\ge 2a_i/3\) and \(Q_j/g_j\) is bounded above
+and bounded away from zero. The allocation thus gives each pure move
+a fraction at least \(c_K\), each side point at least \(c_K/d\),
+and each reset at least \(c_Kd/k\), for some \(c_K>0\) depending
+only on the compact and \(a\). At rows where the displayed rule is
+infeasible one may take the zero allocation.
+
+Here are the discrete first differences for this law. Write
+\(M_u(j,h,z)=M(t_u(j,h,z))\). Uniformly on fixed compacts,
+Stirling's formula gives \(k^3 M_u-g_j\to0\). For integer
+\(\delta\) with coordinate sum zero and \(\|\delta\|_\infty\le 3d\),
+the factorial ratios there give
+\begin{equation}\label{eq:d3-vg-difference}
+ \frac{k}{d}\log\frac{M(t+\delta)}{M(t)}
+    =-\frac{4k}{n}\sum_i\frac{\delta_i}{d}(t_i-n/4)
+                           +O_K((d+1)/k).
+\end{equation}
+In each factorial increment, replacing each logarithm by
+\(\log(t_i)\) costs \(O((d^2+d)/n)\) in total. Expanding
+\(\log(t_i)\) around \(n/4\) costs another \(O_K(dk^2/n^2)\),
+and the constant terms cancel. This proves the displayed error
+uniformly in \(\delta\). Since the unscaled logarithm is \(O_K(d/k)\),
+exponentiation gives the same first-order formula for the ratio
+minus one.
+
+For a smooth coefficient \(B\) in the four-component mixture
+\((a_0-\sigma/3,a_1-\sigma/3,a_2-\sigma/3,\sigma)\), let
+\(H(j,h,z)=B(y,\ell)M_u(j,h,z)\). Uniformly over the triples in
+the support of its jump law, \eqref{eq:d3-vg-difference} and Taylor's
+formula give
+\[
+ \frac{k^4}{d}\bigl(H(j,h,z)-H(j,h-\alpha_1,z-\alpha_2)\bigr)
+ =
+ \left(\frac{\alpha_1}{d}\partial_y+
+       \frac{\alpha_2}{d}\partial_\ell\right)(B g_j)+o_K(1).
+\]
+Indeed the count displacement for the spatial increment is
+\(\alpha_1(1,-2,1,0)+\alpha_2(1,-1,-1,1)\), and these two vectors
+are \(\partial_y T,\partial_\ell T\). The same argument for the
+count displacement \(dE_0=d\,\partial_\theta T\) gives
+\((k^4/d)(M_{u+d}-M_u)=\partial_\theta g_j+o_K(1)\)
+at fixed indices. The four jump laws have coefficients independent
+of the sampled triple, so averaging the spatial differences and
+using their combined means gives
+\(\partial_y(vg_j)+\partial_\ell(wg_j)+o_K(1)\).
+
+Put \(I_j=(Q_j/g_j)M_u\) at the current indices, and let \(N\)
+denote the arrival array. The remaining terms in \(M_{u+d}-N\)
+are
+\[
+ \frac{d}{k}\left(I_j(h,z)-\tfrac12 I_{j+1}(h,z)
+                          -\tfrac12 I_{j+1}(h,z-d+1)\right).
+\]
+After multiplication by \(k^4/d\) they converge uniformly on
+compacts to \(Q_j-Q_{j+1}\), since \((d-1)/k\to0\).
+The sheet identity now gives \(M_{u+d}-N=o_K(d/k^4)\).
+
+Apply this construction at \(u=3n-s-d\). Reflecting the digits
+turns it into a reverse allocation \(q\) on our original graph.
+Every fixed box \(\rho\le K\) and its neighbors meet boundedly many
+sheets in a fixed compact, by \eqref{eq:d3-vg-chart}, and \(k^3M\)
+has a positive lower bound there. Consequently
+\begin{equation}\label{eq:d3-vg-local}
+                   L_q(t)=1+o_K(d/k)\qquad(\rho(t)\le K).
+\end{equation}
+Under reflection the pure moves, the triangle sides and the pair of
+resets are each invariant as a set. Thus \(q\) has the same lower
+bounds \(c_K,c_K/d,c_Kd/k\) on the respective moves.
+
+There is a constant \(C_a\), independent of the compact, such that
+\begin{equation}\label{eq:d3-vg-reset-flux}
+ \frac{k}{d}\sum_{\Delta\,\mathrm{reset}}q_\Delta(t+\Delta)R_\Delta(t)
+          \le C_a(1+\rho(t))+o_K(1)\qquad(\rho(t)\le K).
+\end{equation}
+In the reflected chart the left side converges locally uniformly
+to \(Q_{j+1}/g_j=wF'_j/\pi_j\) at the receiving point.
+To bound this ratio, let \(X=J+\xi\) under the law \(\pi(\xi)\).
+Its expectation is bounded uniformly by periodicity. Differentiating,
+\[
+ A F_j'=-\sum_{i\le j}(i+\xi-\mathbb E X)\pi_i
+       = \sum_{i>j}(i+\xi-\mathbb E X)\pi_i .
+\]
+When \(j+\xi\le0\), use the first sum and
+\(\pi_{j-b}/\pi_j\le e^{-b^2/(2A)}\) for \(b\ge0\).
+When \(j+\xi\ge0\), the second sum has the same bound starting
+at \(\pi_{j+1}\le\pi_j\). Hence
+\(F_j'/\pi_j\le C_a(1+|j+\xi|)\) throughout. At zero phase
+\(j+\xi=(T_3-T_0)/2\) and \(w\le1\). The exact scaled counts
+differ by \(o_K(1)\) from their values at zero phase, proving
+\eqref{eq:d3-vg-reset-flux}.
+
+\input{d3-variable-gap-tail.tex}
+
+\paragraph{Expansion within a central rectangle.}
+Take the same rectangle \(D_k\) of integer indices on both
+sides, centered at \((0,\lfloor n/2\rfloor,\lfloor n/4\rfloor)\)
+with half-lengths \(J,\lfloor Lk\rfloor,\lfloor Lk\rfloor\).
+Choose fixed \(J,L\ge1\) large enough to contain all types with
+\(r\le R_0 k\) on either side. Their rank differs from \(3n/2\)
+by at most \(6R_0k\), which bounds \(j\), and then the defining
+formulas bound \(h,z\). Conversely, by \eqref{eq:d3-vg-chart} the
+rectangle and all its ordinary and reset neighbors are feasible
+types in a fixed scaled compact for large \(k\). Their weights on
+either side are between \(c_D/k^3\) and \(C_D/k^3\).
+Once \(D_k\) is chosen, take \(\epsilon\) sufficiently small that
+\(x\le1/2\) throughout this compact. There \(P\) retains at least
+one half of the \(q\) allocation. The pure moves, the ordinary
+triangle sides, and both resets therefore have probability at least
+\(c_D,c_D/d,c_Dd/k\), respectively, with \(c_D\) independent of
+\(\epsilon\). These bounds also hold for the allocation from the
+opposite side after reflection. Indeed \(r\) is invariant and
+reflection exchanges the two resets and permutes the ordinary moves.
+
+For a set \(S\) of source types let \(N(S)\) be its full target
+neighborhood and \(T=S\cap D_k\). Since the allocated fraction at
+each target is at most one,
+\begin{equation}\label{eq:d3-vg-cut}
+ \mu(S)-\nu(N(S))\le
+ \sum_{t\in S}\mu(t)(1-cL_P(t))-
+ \sum_{\substack{b\in N(S)\\t\notin S}}\nu(b)P(b,t).
+\end{equation}
+Here \(P(b,t)\) includes every allocation with these endpoints.
+By \eqref{eq:d3-vg-central} and \eqref{eq:d3-vg-outside} the first
+sum is at most \((C_D'\epsilon+o_K(1))d|T|/k^4\).
+
+For \(i=h,z\), let \(B_i\) be the number of unordered pairs across
+\(T,D_k\setminus T\) on the same \(i\)-line whose distance is
+between 1 and \(d\). Let \(B_j\) count the pairs across this cut at
+distance one on a \(j\)-line. A pair separated by \(u\) in \(h\) or
+\(z\) has a common target at the indices of its higher endpoint.
+The edge from the higher endpoint is the fixed-index pure move.
+From the lower endpoint take the triangle-side move with
+\((\alpha_1,\alpha_2)=(u,0)\) or \((0,u)\). The common target
+belongs to \(N(S)\), so its allocation to the endpoint outside \(S\)
+occurs in the second sum of \eqref{eq:d3-vg-cut}. A nonzero jump
+so charged determines its pair and has weight at least \(c_D/(dk^3)\).
+A fixed-index edge has weight at least \(c_D/k^3\) and receives at
+most \(2d\) such charges.
+
+For two endpoints on consecutive \(j\)-sheets at the same \(h,z\),
+the common target has the indices of the lower sheet, reached by the
+fixed-index move from that sheet and by \(D\) from the upper one.
+Each outgoing allocation from this target to an endpoint has weight
+at least \(c_Dd/k^4\), and an edge receives at most two sheet charges.
+Using half the weight of each edge for the long directions and half
+for the sheet direction, we obtain
+\begin{equation}\label{eq:d3-vg-crossings}
+ \sum_{\substack{b\in N(S)\\t\notin S}}\nu(b)P(b,t)
+  \ \ge\ \frac{b_D}{k^3}
+          \left(\frac{B_h+B_z}{d}+\frac{d}{k}B_j\right).
+\end{equation}
+
+For a line of \(N\ge d\) lattice points, let \(X,Y\) be independent
+uniform points and let \(f\) be the indicator of any subset. Then
+\begin{equation}\label{eq:d3-vg-interval}
+ \mathbb E|f(X)-f(Y)|
+ \ \le\ \frac{C}{d^2}
+       \sum_{\substack{1\le x<y\le N\\y-x\le d}}|f(x)-f(y)|.
+\end{equation}
+To prove this, put \(b=\lfloor(d+1)/2\rfloor\) and divide the line
+into \(\lceil N/b\rceil\) consecutive blocks of sizes differing by at
+most one. Each size is between \(d/6\) and \(b\). Indeed the mean
+size is at least \(b/2\), so the minimum is at least \(b/3\) for
+\(b\ge2\), and the assertion also holds for \(b=1\).
+Points in the same or successive blocks are at distance at most
+\(2b-1\le d\). Condition on the blocks of \(X,Y\). If these coincide,
+join the two points directly. Otherwise choose an independent uniform
+point from each intervening block and join the successive points.
+Each block boundary is traversed at most once. The probability of any
+specified unordered pair appearing in this path is at most
+\(2(6/d)^2\), since every selected endpoint is uniform on its block.
+The triangle inequality along the path and averaging prove
+\eqref{eq:d3-vg-interval}.
+
+Join two independent uniform points of \(D_k\) by changing their
+three coordinates in order. Apply \eqref{eq:d3-vg-interval} along
+each long direction. On a \(j\)-line use the consecutive path, which
+crosses each of its boundary edges at most once. If \(V=|D_k|\),
+the product measure gives
+\[
+ \frac{2|T|(V-|T|)}{V}
+   \le C_D\left(\frac{k}{d^2}(B_h+B_z)+B_j\right).
+\]
+In fact \(V\) times the uniform average over lines contributes their
+length, which is \(O(k)\) in each long direction and \(O(1)\) in
+the sheet direction. Thus for \(|T|\le V/2\) the parentheses in
+\eqref{eq:d3-vg-crossings} are at least \(c_D(d/k)|T|\).
+For \(0<|T|\le V/2\), choose \(\epsilon\) small enough that this
+bound in \eqref{eq:d3-vg-crossings} exceeds the first sum in
+\eqref{eq:d3-vg-cut}, and then take \(k\) large for that fixed
+\(\epsilon\). This proves \(\mu(S)<\nu(N(S))\) simultaneously for
+all such cuts. If \(T\) is empty and \(S\) is nonempty, the strict
+inequality follows from \eqref{eq:d3-vg-outside}.
+
+The same minority inequality holds on the target side of the
+\emph{same} rectangle. Apply the reverse allocation constructed for
+the reflected phases \(3n-s-d,\ 3n-s\), multiplying both measures
+by \(c\) to recover \(\nu,\mu\) in that order. The original box
+contains all exceptional target types, and its image under reflection
+lies in a fixed scaled compact since \(r\) is invariant. In original
+indices two target points on an \(h\)- or \(z\)-line at distance
+\(u\le d\) have a common source at the indices of the lower endpoint.
+Two consecutive target sheets have a common source at the indices of
+the higher sheet. These are the same physical edges charged above
+with the two sides interchanged. The two reflected resets ensure
+the requisite lower bound on \(D\) in both orientations. Thus the
+crossing and interval bounds apply in the original rectangle, with
+\(\epsilon\) small enough for both directions.
+
+If \(|S\cap D_k|>V/2\), let \(U\) consist of the target types outside
+\(N(S)\). It occupies less than half of the box because every
+same-index pair there is an edge. Its source
+neighborhood is disjoint from \(S\). If \(U\ne\varnothing\), the
+target minority inequality gives \(\nu(U)<\mu(N(U))\le\mu(S^c)\).
+If \(U\) is empty and \(S\) is proper, positivity of all vertex weights
+gives \(\mu(S)<\nu(N(S))\) directly. Each target has a neighbor by
+the target minority inequality for a singleton. We have proved
+strict weighted Hall for every nonempty proper set of source types,
+and equality for their whole set.
+
+\paragraph{Lifting to words and the equality cases.}
+Reserve the same sufficiently small positive mass on every edge of
+the full finite type graph. After subtracting these amounts at both
+ends, all vertex weights are positive and all the finitely many
+strict Hall inequalities persist. The total weights still agree.
+The finite max-flow theorem completes the reservations to a flow with
+the prescribed marginals. For each type edge, distribute its mass
+uniformly over all labelled word pairs realizing that edge.
+Coordinate permutations act transitively on each endpoint type,
+so its two marginals are uniform within their types. Dividing by the
+common total mass gives the asserted full-support coupling.
+
+The type graph is connected. Every component has equal total source
+and target weight by the flow. More than one component would give
+a nonempty proper set of source types attaining equality in Hall.
+To lift connectedness, take the source type at the center of \(D_k\).
+All its counts are at least \(d\) for large \(k\).
+Suppose two words of this type differ by swapping an \(i\) and an
+\(i+1\). In each word raise the lower of the two swapped digits and
+raise the same \(d-1\) further occurrences of \(i\). This gives a
+common target by a pure ordinary move from each word.
+Temporarily distinguish the \(n\) digit occurrences. The graph on
+these tokens joining any two of consecutive values is connected,
+since all four counts are positive. Its edge transpositions generate
+all permutations of the tokens, so these swaps connect the entire
+central type. The labelled component containing this type is then
+invariant under coordinate permutations. For any neighboring type,
+a realizing edge puts one of its words in that component, and
+permutation invariance puts all of them there. Connectedness of
+the type graph propagates this conclusion to every labelled word.
+
+At most one endpoint of a coupled pair belongs to a \(k\)-separated
+family, giving the normalized inequality. Equality and full support
+force exactly one endpoint of every edge to belong to the family.
+On a connected bipartite graph this selects exactly one whole side.
+Each residue is \(k\)-separated since a comparable pair differing
+in at most \(k\) places has rank difference at most \(3k<m\).
+The cardinality bound and its equality cases follow by multiplying
+the two normalized terms by their respective side sizes. Finally,
+scaling the coupling by the size of the smaller side gives a
+fractional matching saturating it. Bipartite matching integrality
+gives an ordinary matching of the same size.
+\end{proof}

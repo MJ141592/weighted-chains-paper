@@ -1,0 +1,124 @@
+\subsection{First-order matching throughout a central band}
+\label{sec:d3-multiphase-first-order}
+
+\begin{theorem}\label{thm:d3-multiphase-first-order}
+Suppose \(k\to\infty\), \(n/k^2\to a\in(0,\infty)\),
+\(s-3n/2=o(k)\), and \(1\le D=o(k)\). Write \(\mu_d\) for the
+uniform law on \(A_{s+d}^n\), \(0\le d\le D\). There are two measures
+on labelled cliques visiting every one of these residues. One has mass
+\(1+o(D/k)\) and each marginal dominates \(\mu_d\). The other has mass
+\(1-o(D/k)\) and each marginal is dominated by \(\mu_d\).
+In particular every \(k\)-separated family \(B\) satisfies
+\[
+       \sum_{d=0}^D\frac{|B\cap A_{s+d}^n|}{H_{s+d}}\le 1+o(D/k).
+\]
+For every nonempty \(I\subseteq\{0,\ldots,D\}\), the largest separated
+family on \(\bigcup_{d\in I}A_{s+d}^n\) therefore has size
+\(\max_{d\in I}H_{s+d}+o(D4^n/k^2)\), uniformly in \(I\).
+\end{theorem}
+
+\begin{proof}
+Use the indices \(x=(j,h,z)\), type masses \(M_b(x)\), coordinates
+\((y,\ell)\), and fluxes \(v,w,Q_j,g_j\) of
+Section~\ref{sec:d3-first-order-two-residues}. Set
+\(p_d=H_{s+d}/4^n\). Fix one of the smooth cutoffs \(\chi_j\) of
+radius \(R\) used there and write \(q_j=\chi_jQ_j/g_j\), with the
+Gaussian densities evaluated at phase zero. Start with mass \(M_s(x)\)
+at each type. Assign the fractions
+\[
+           1-\chi_j(v+w)-(D/k)q_j,\qquad \chi_jv,\qquad \chi_jw
+\]
+to paths of \(D\) successive increments \(0\to1\), \(1\to2\), and
+\(2\to3\), respectively, on distinct coordinates. The first fraction
+is at least \(1/5\) eventually for fixed \(R\), since \(1-v-w\ge3/10\).
+For each \(1\le b\le D\) assign a further fraction \(q_j/k\) to the
+following path. Choose \(b-1\) twos and \(k-b+1\) threes. Raise the
+chosen twos one at a time, reset all \(k\) chosen digits to zero at
+step \(b\), then raise \(D-b\) distinct chosen zeros to ones. All
+post-reset words are below all pre-reset words, and only the \(k\)
+chosen positions vary. The two sides are chains, so the entire path is
+a clique. The ordinary paths are also cliques since \(D\le k\).
+A common uniform coordinate permutation on each path makes every
+visited word uniform in its type. On the cutoff support every digit
+count is \(n/4+O_R(k)\). Elsewhere only the \(0\to1\) path is used.
+Omit it if the source has fewer than \(D\) zeros, of total mass
+\(O(e^{-cn})\) by a binomial tail.
+
+\paragraph{The simultaneous marginal error.}
+Let \(N_d(x)\) be the type mass arriving at step \(d\). Temporarily
+restore the omitted paths on their formal indices, writing
+\(\widetilde N_d\) for the resulting array. Their contribution at every
+step is the same array in \(x\). Let \(N_d^*\) be the untrimmed
+single-gap arrival array for gap \(d\) with the same cutoff, as in
+Section~\ref{sec:d3-first-order-two-residues}. Put \(W_j=q_jM_s\).
+At step \(d<b\) the path resetting at \(b\) has index \((j,h,z+d)\).
+At \(d\ge b\) it has index \((j-1,h,z+b-1)\), since the \(k\) high
+digits disappear and \(b-1\) threes were created before the reset.
+Subtracting the single-gap arrival gives
+\[
+\begin{split}
+ \widetilde N_d-N_d^*
+  ={}&\frac{D-d}{k}\big[W_j(h,z-d)-W_j(h,z)\big]\\
+   &+\frac1k\sum_{b=1}^d
+             \big[W_{j+1}(h,z-b+1)-W_{j+1}(h,z)\big].
+\end{split}
+\]
+All nonzero terms lie in a fixed enlarged compact set of \((j,y,\ell)\).
+There \(W_j=O_R(k^{-3})\) and its unit \(z\)-differences are
+\(O_R(k^{-4})\), by the factorial ratios for \(M_s\) and smoothness
+of \(q_j\). Thus this discrepancy is \(O_R(Dd/k^5)\) at each index.
+
+For \(1\le d\le D\), the arrays \(k^4(M_{s+d}-N_d^*)/d\) converge on
+compact sets to the same cutoff residual \(E_j(y,\ell)\), denoted
+\(D_j\) in Section~\ref{sec:d3-first-order-two-residues}. The convergence
+is uniform in \(d\), since the factorial difference estimates there
+apply along every sequence \(1\le d\le D=o(k)\). Outside a fixed
+enlarged compact set the only term is \(M_{s+d}-M_s\), bounded after
+this scaling by \(C(1+|j|+|y|+|\ell|)e^{-c(j^2+y^2+\ell^2)}\).
+Consequently the maximum over \(d\) can be taken \emph{before} summing
+the indices. Riemann summation on the \(1/k\)-mesh in \(y,\ell\) gives
+\[
+ \limsup_{k\to\infty}\frac{k^2}{D}\sum_x
+       \max_{0\le d\le D}|M_{s+d}(x)-N_d(x)|
+ \le \sum_j\int_{\mathbb R^2}|E_j(y,\ell)|\,dy\,d\ell .
+\]
+Indeed on compact sets each scaled absolute residual with denominator
+\(D\) is at most \((d/D)(|E_j|+o_R(1))\). The omitted paths cost
+\(O(e^{-cn})\) also in this maximum. The right side tends to zero with
+\(R\to\infty\) by the sheet flux equation~\eqref{eq:d3-first-order-sheet-flux}
+and the cutoff estimate in the same section.
+
+The bare first-difference estimate also gives
+\(\max_{1\le d\le D} k^2|p_d-p_0|/d=o(1)\) by integration, since
+\(G_a'(0)=0\). Moreover \(p_0\sim G_a(0)/k\), and summing the Gaussian
+bound for the bare differences gives \(\sum_x\max_d M_{s+d}(x)=O(1/k)\).
+Thus replacing \(M_{s+d}\) by \(T_d=(p_0/p_d)M_{s+d}\) changes the
+summed maximum by \(o(D/k^2)\). Each \(T_d\) has mass \(p_0\).
+
+\paragraph{Correcting all residues at once.}
+At each fixed index \(x\), increasing \(d\) by one changes the count
+vector by \((-1,1,0,0)\). Its valid times form an interval. Starting
+with its earliest type and raising distinct zeros gives a chain
+through every valid type in that column. It changes at most \(D\le k\)
+positions. In any \(k\)-coordinate face containing these changes,
+extend it to a maximal chain. Its \(3k+1\) consecutive ranks visit
+every residue, including any times missing in the column.
+For each column with positive deficit add the uniform permutation
+orbit of this chain with mass \(\max_d(T_d(x)-N_d(x))_+\).
+This covers every deficit at that column at once and makes each
+labelled marginal dominate the target. Its total added mass is bounded
+by the summed maximum above.
+
+For the reverse inequality, remove \(\max_d(N_d(x)-T_d(x))_+\) from
+the \(0\to1\) path starting at \(x\). This path visits the same index
+at every step. Inside the fixed enlarged compact set the amount
+required is \(O_R(D/k^4)=o_R(M_s(x))\), whereas the available mass is
+at least \(M_s(x)/5\). Outside that set all arrivals are from this
+single path, so the removal is feasible there as well. It enforces
+all upper capacities with the same bound on the total loss. Let the
+cutoff grow sufficiently slowly with \(k\) and divide both clique
+measures by \(p_0\). This gives the claimed masses and marginals.
+Each clique meets \(B\) at most once, proving the normalized inequality.
+Finally \(H_{s+d}=O(4^n/k)\) uniformly in \(d\), and a largest
+participating residue is itself separated.
+\end{proof}
