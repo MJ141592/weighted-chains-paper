@@ -1,0 +1,417 @@
+\subsection{Exact matching for arbitrary families on two adjacent residues}
+\label{subsec:d3-exact-two-residues}
+
+Write \(A_s=\{x\in\{0,1,2,3\}^n:\sum_i x_i\equiv s\bmod (3k+1)\}\)
+and \(H_s=|A_s|\). Join comparable words in opposite residues when
+they differ in at most \(k\) coordinates.
+
+\begin{theorem}\label{thm:d3-exact-two-residues}
+For every compact \(I\subset(0,\infty)\) there are \(\eta_I>0\) and
+\(k_I\) such that, whenever \(k\ge k_I\), \(n/k^2\in I\) and
+\(|s-3n/2|\le\eta_I k\), the uniform laws on \(A_s,A_{s+1}\)
+admit a coupling giving positive mass to every edge of this graph.
+In particular, every \(k\)-separated family \(B\subseteq A_s\cup A_{s+1}\)
+satisfies
+\[
+    \frac{|B\cap A_s|}{H_s}+\frac{|B\cap A_{s+1}|}{H_{s+1}}\le1 .
+\]
+Equality holds precisely for \(B=A_s\) and \(B=A_{s+1}\).
+The largest families are exactly the individual residues of size
+\(\max(H_s,H_{s+1})\), and the smaller side has a matching into the larger.
+\end{theorem}
+
+\begin{proof}
+It suffices to prove the assertions along every sequence with \(k\to\infty\),
+\(n/k^2\to a>0\) and \(s-3n/2=o(k)\). Failure on a compact \(I\)
+would give counterexamples with \(k\ge l\), \(|s-3n/2|\le k/l\), and
+a subsequence on which \(n/k^2\) converges in \(I\).
+
+For a digit type \(t=(t_0,t_1,t_2,t_3)\), put
+\[
+    M(t)=4^{-n}\frac{n!}{\prod_i t_i!},\qquad
+    r(t)=\max_i|t_i-n/4|,\qquad \rho(t)=r(t)/k.
+\]
+Give the source types weight \(\mu=M\) and the target types weight
+\(\nu=cM\), where \(c=H_s/H_{s+1}\), so the two totals agree. Here
+\begin{equation}\label{eq:d3-exact-two-normalization}
+                          c=1+o(1/k).
+\end{equation}
+Indeed, with \(m=3k+1\), the Fourier formula for \(4^{-n}H_s\) has
+summands
+\[
+  \frac1m e^{2\pi i j(3n/2-s)/m}
+       \bigl(\cos(\pi j/m)\cos(2\pi j/m)\bigr)^n,\qquad -m/2<j\le m/2 .
+\]
+After multiplication by \(k\) they converge in sum to
+\(\frac13\sum_j e^{-5\pi^2aj^2/18}>0\). For
+\(k^2 4^{-n}(H_{s+1}-H_s)\) the limiting summand is odd in \(j\).
+The absolute summands in both limits are bounded by
+\(C_a(1+|j|)e^{-c_a j^2}\), using the first cosine and
+\(|e^{-2\pi i j/m}-1|\le 2\pi|j|/m\).
+
+The possible displacements from a source type to a target type are
+\[
+ d_i=e_{i+1}-e_i\quad(0\le i<3),\qquad d_3=k(e_0-e_3).
+\]
+The possible rank changes are \(1,-3k\). The former raises one digit,
+and the latter changes \(k\) threes to zeros. The mass ratios
+\(R_i(t)=M(t+d_i)/M(t)\), with value zero on missing edges, are
+\[
+       R_i(t)=\frac{t_i}{t_{i+1}+1}\quad(i<3),\qquad
+       R_3(t)=\binom{t_3}{k}\bigg/\binom{t_0+k}{k}.
+\]
+A reverse allocation \(P\) sends a fraction \(P_i(b)\) of target
+\(b\)'s mass to \(b-d_i\), with total fraction at most one. Its
+arrival at source \(t\) in units of \(\mu(t)\) is \(cL_P(t)\), where
+\[
+                         L_P(t)=\sum_i P_i(t+d_i)R_i(t).
+\]
+We omit zero-ratio terms throughout.
+
+\paragraph{An allocation outside a central box.}
+There are \(R_0\ge1\), \(\beta>0\), \(\delta_0>0\) and a reverse
+allocation \(p\) such that, for \(r(t)\ge R_0k\) and \(0\le\delta\le\delta_0\),
+\begin{equation}\label{eq:d3-exact-two-drift}
+       L_p(t)-\delta p_3(t+d_3)R_3(t)\ \ge\ 1+\beta r(t)/n .
+\end{equation}
+To construct it use cyclic indices and put
+\[
+ \begin{split}
+ \ell_i(t)&=\log\max(t_i+1,\tau n)-\log\max(t_{i+1}+1,\tau n),\\
+ D&=\max_i|\ell_i|,\qquad D_*=\max(D,k/n),\qquad
+ u_i=1+\ell_i/(4D_*),\\
+ Z&=u_0+u_1+u_2+u_3/k,\qquad
+ p_i=u_i/Z\ (i<3),\qquad p_3=u_3/(kZ),
+ \end{split}
+\]
+where \(\tau=1/(32\cdot14^3)\). Discard choices with infeasible
+predecessors. Before discarding, \(p_i\ge3/20\) on ordinary moves and
+\(p_3\ge3/(20k)\).
+
+Take \(\beta\le1,\ \delta_0\le1/2\). When the left side
+of \eqref{eq:d3-exact-two-drift} exceeds 2 the claim holds. Otherwise
+the individual nonnegative terms give \(R_i\le14\) for \(i<3\)
+and \(R_3\le27k\), including absent edges. Thus
+\(t_i\le14(t_{i+1}+1)\) for \(i<3\). Also \(t_3\le2t_0+3k\),
+since for \(t_3\ge k\)
+\[
+       R_3\ge \left(\frac{t_3-k+1}{t_0+k}\right)^k,\qquad
+       (27k)^{1/k}\le2
+\]
+eventually. Following \(t_i\le14(t_{i+1}+k)\) from the largest
+count to the smallest takes at most three steps. Hence
+\[
+       n/4\le14^3\min_i t_i+(14+14^2+14^3)k .
+\]
+Every count is at least \(4\tau n\) for large \(k\). All four moves
+exist, and the lower truncations of the logarithms are inactive at
+\(t\) and its neighbors.
+
+In this range \(D\asymp r/n\). Indeed, the largest and smallest
+counts differ by at least \(r\), so some consecutive gap is at least
+\(r/3\). The factorial ratios give
+\[
+        \log R_i=\ell_i+O(1/n)\quad(i<3),\qquad
+        \log R_3=k\ell_3+O(k^2/n).
+\]
+For the second estimate, compare each of the \(k\) numerator and
+denominator factors with \(t_3+1,t_0+1\), respectively. A change
+of size \(s'\le k\) in the counts changes each \(\ell_i\) by
+\(O(s'/n)\) and each \(\ell_i/D_*\) by \(O(s'/(nD_*))\). The last
+bound follows by subtracting the two normalized vectors and using
+\(|\ell_i|\le D_*\) at both points. Taking \(R_0\) sufficiently large
+makes \(D_*=D\) at the source. Then for each \(i\)
+\[
+      |p_i(t+d_i)-p_i(t)|\le C/r .
+\]
+For the fourth move the displacement has size \(k\) and its
+probability has the factor \(1/k\). The identity \(\sum_i\ell_i=0\)
+gives the positive term
+\[
+ \sum_{i<3}p_i(t)\ell_i(t)+kp_3(t)\ell_3(t)
+      =\frac{\sum_i\ell_i^2}{4ZD}\ge c_1D .
+\]
+Use \(R_i\ge1+\log R_i\) in the discounted arrival. The undiscounted
+constant terms sum to \(1+O(1/r)\). Replacing the neighboring probabilities
+in the linear terms by those at \(t\) costs \(O((1+k)D/r)=O(k/n)\).
+The factorial corrections cost \(O(k/n)\), and the discount costs at
+most \(C\delta(D+1/k+k/n)\) in this affine lower bound. Consequently
+the discounted arrival is at least
+\[
+    1+c_1D-C\delta D-C(1/r+k/n+1/k).
+\]
+First choose \(\delta_0>0\) small. Relative to \(r/n\), the last three
+errors are \(O(n/r^2+k/r+n/(kr))\). For \(n/k^2\to a\) we can
+make their sum as small as required by increasing \(R_0=R_0(a)\).
+This proves \eqref{eq:d3-exact-two-drift}, including at the boundary
+of the type simplex. In the central region \(r\le R_0k\) we also have
+\begin{equation}\label{eq:d3-exact-two-central-p}
+                         L_p(t)\ge1-C_{R_0}/k .
+\end{equation}
+Here the ordinary ratios are \(1+O_{R_0}(1/k)\), and their probabilities
+change by \(O(1/k)\) in a unit move because \(D_*\ge k/n\).
+At \(t\) the ordinary probabilities sum to \(1-O(1/k)\).
+
+\paragraph{A local allocation on digit types.}
+We give the Gaussian first differences needed to combine
+\eqref{eq:d3-exact-two-drift} with an allocation having arbitrarily
+small central error. For a phase \(u\) introduce integer coordinates
+\[
+ j=\frac{\sum_i i t_i-u}{m},\qquad h=t_2+t_3-kj,\qquad z=t_3-kj,
+\]
+and set \(\theta=(u-3n/2)/k,\ y=(h-n/2)/k,\ l=(z-n/4)/k\).
+On a fixed compact in \((j,y,l)\) the scaled centered counts equal
+\[
+ T=(-\theta-j+y+l,\ \theta-2y-l,\ y-l,\ l+j)
+\]
+up to \((-j/k,j/k,0,0)\). Put
+\[
+     g_j(\theta,y,l)=\frac{16}{(2\pi a)^{3/2}}
+                  \exp\!\left(-\frac2a\sum_i T_i^2\right).
+\]
+Stirling's formula gives \(k^3M\to g_j(0,y,l)\) uniformly on each such
+compact for \(\theta=o(1)\). For any fixed integer displacement \(d\)
+with \(\sum_i d_i=0\), expansion of the factorial ratios gives,
+uniformly there,
+\begin{equation}\label{eq:d3-exact-two-difference}
+    k\log\frac{M(t+d)}{M(t)}
+       =-\frac{4k}{n}\sum_i d_i(t_i-n/4)+O_a((1+\|T\|_\infty^2)/k).
+\end{equation}
+In particular the rescaled first differences in the \(\theta,y,l\)
+directions converge to the corresponding derivatives of \(g_j\).
+
+Use the quantile construction in Section~\ref{sec:all-square-ratios}.
+Its Gaussian coordinates are \(e=(3y-\theta)/2,\ O=y+2l-\theta\), with
+conditional sheet weights
+\[
+      \pi_j(\xi)=
+          \frac{\exp(-(j+\xi)^2/(2\sigma^2))}
+               {\sum_i\exp(-(i+\xi)^2/(2\sigma^2))},\qquad
+          \xi=(\theta-e)/3,\qquad \sigma^2=a/8 .
+\]
+Write \(\dot e\) for the phase velocity at zero of the quantile
+passing through \(e=3y/2\). Along this quantile \(O\) is fixed and the
+velocities in \(y,l,\xi\) are \(v,w,w\), respectively, with
+\[
+               v=(1+2\dot e)/3,\qquad w=(1-\dot e)/3,\qquad
+               1-v-w=w.
+\]
+The bounds \(-1/2<\dot e\le1/10\) and smoothness give positive
+lower bounds for all three ordinary fractions on every compact.
+With \(F_{j-1}(\xi)=\sum_{i<j}\pi_i(\xi)\), define
+\[
+      Q_j=\left(\sum_i g_i(0,y,l)\right) w F_{j-1}'(-y/2)>0 .
+\]
+The derivative is positive since it equals
+\(-\operatorname{Cov}(\mathbf1_{\{J<j\}},J)/\sigma^2\) for the law
+\(\pi\). The quantile law times \(G_a(0)\) has the same density and
+first phase derivative at zero as the original sheet law \(g_j\).
+For the normalized Gaussian this follows from \(G_a'(0)=0\).
+For the completed density in the small-\(a\) construction, the
+added term is proportional to \(Z_0-Z_\theta\), which vanishes to
+second order there. Differentiating the mass of the sheets \(i<j\)
+along the \(y,l\) velocities gives the incoming flux \(Q_j\).
+Subtracting consecutive such equations yields, at \(\theta=0\),
+\begin{equation}\label{eq:d3-exact-two-continuity}
+    \partial_\theta g_j+\partial_y(vg_j)+\partial_l(wg_j)
+                               =Q_{j+1}-Q_j .
+\end{equation}
+
+In a phase-\(u\) to phase-\(u+1\) allocation the four targets of
+\((j,h,z)\) have, respectively, the same indices, \(h+1\), \(z+1\),
+and \(j-1\), with the other indices fixed. Assign the respective fractions
+\[
+      1-v-w-Q_j/(kg_j),\qquad v,\qquad w,\qquad Q_j/(kg_j),
+\]
+where \(g_j=g_j(0,y,l)\). On any prescribed compact and its one-step
+neighbors these are probabilities on feasible moves for all large
+\(k\). If \(N\) is the arrival mass from \(M\), taking the difference
+between the target mass and \(N\), then multiplying by \(k^4\),
+gives the uniform compact limit
+\[
+    \partial_\theta g_j+\partial_y(vg_j)+\partial_l(wg_j)
+                                +Q_j-Q_{j+1}=0 .
+\]
+Indeed the \(h\)-difference is
+\(vM(j,h,z)-v(y-1/k)M(j,h-1,z)\) with the first velocity at \(y\),
+and the \(z\)-difference follows the same formula with \(w\).
+Use \eqref{eq:d3-exact-two-difference} for these two differences and
+the phase difference, and the zeroth-order limit for the flux terms.
+
+Apply this forward construction after reflecting digits \(i\mapsto3-i\).
+Its first phase is \(u=3n-s-1\), corresponding to the original target.
+It therefore gives a reverse allocation \(q\) on any fixed compact,
+and \(k^3M\) has a positive lower bound there. For every fixed \(K\),
+\begin{equation}\label{eq:d3-exact-two-local-q}
+              L_q(t)=1+o_K(1/k)\qquad(\rho(t)\le K).
+\end{equation}
+All three ordinary probabilities have positive lower bounds on this
+compact. The reset probability has a positive lower bound times \(1/k\).
+We also need an upper bound whose coefficient is independent of \(K\),
+\begin{equation}\label{eq:d3-exact-two-reset}
+    k q_3(t+d_3)R_3(t)\le C_a(1+\rho(t))+o_K(1)
+                                 \qquad(\rho(t)\le K).
+\end{equation}
+Indeed
+\[
+  F_{j-1}'(\xi)\le
+    C_a(1+|j+\xi|)\min(\pi_{j-1}(\xi),\pi_j(\xi)).
+\]
+The derivative of an atom is
+\(-[i+\xi-\mathbb E(J+\xi)]\pi_i/\sigma^2\), with a uniformly
+bounded mean by periodicity. For \(j+\xi\ge1\) use the complementary
+tail \(i\ge j\), in which
+\(\pi_{j+d}/\pi_j\le e^{-d^2/(2\sigma^2)}\) for \(d\ge0\) and
+\(\pi_j\le\pi_{j-1}\). For \(j+\xi\le0\) use \(i\le j-1\)
+and the reflected estimate. Translation and continuity cover
+\(0\le j+\xi\le1\). For a reset starting on reflected sheet \(j\),
+the two endpoints have the same \(y,l\), and their masses have ratio
+tending to \(g_j/g_{j-1}\) in the direction defining \(R_3\).
+Thus the incoming scaled reset has compact limit \(Q_j/g_{j-1}\).
+The bound for \(F_{j-1}'\) controls it since \(w\) is bounded and
+\(g_i=(\sum_b g_b)\pi_i\). At its receiving sheet \(j-1\) one has
+\(j-1+\xi=(T_3-T_0)/2\) at phase zero. This gives
+\eqref{eq:d3-exact-two-reset}.
+
+\paragraph{Combining the allocations.}
+Fix \(0<\epsilon<1\). Choose \(\lambda\in(0,1/4)\) below, using
+only \(a\) and the constants of \eqref{eq:d3-exact-two-drift}.
+At every type set
+\[
+ x(t)=\min\{1,\epsilon\exp(\lambda(\rho(t)-R_0-2)_+)\}.
+\]
+At a target \(b\) use \(P=(1-x(b))q+x(b)p\). Only a fixed compact
+of radius \(K=R_0+5+\lambda^{-1}\log(1/\epsilon)\) is needed for
+\(q\). In the \(\rho\le R_0\) region every neighbor has \(x=\epsilon\).
+By \eqref{eq:d3-exact-two-normalization},
+\eqref{eq:d3-exact-two-central-p} and \eqref{eq:d3-exact-two-local-q},
+\begin{equation}\label{eq:d3-exact-two-central}
+            cL_P(t)\ge1-(C_{R_0}\epsilon+o_K(1))/k .
+\end{equation}
+For \(\rho\ge R_0\) where some neighbor has \(x<1\), we have
+\(\rho\le K-1\). The function \(\log x\) is \(\lambda\)-Lipschitz
+in \(\rho\). Moving from \(t\) to \(t+d_i\) changes \(x\) by at most
+\(2\lambda x(t)/k\) on an ordinary move, and by \(2\lambda x(t)\)
+on a reset. All ordinary ratios are at most 2 on this compact for
+large \(k\). In comparing \(L_P(t)\) with the mixture of \(L_q,L_p\)
+taken at \(x(t)\), the three ordinary terms therefore cost at most
+\(12\lambda x(t)/k\). The reset costs at most
+\[
+       2\lambda x(t)\bigl(p_3(t+d_3)+q_3(t+d_3)\bigr)R_3(t).
+\]
+Use the discount \(\delta=2\lambda\) in \eqref{eq:d3-exact-two-drift}
+and use \eqref{eq:d3-exact-two-reset} for the other term. This gives
+\[
+ L_P(t)\ge1+x(t)\left(\beta r(t)/n-
+                     C_a\lambda(1+\rho(t))/k\right)-o_K(1/k).
+\]
+Choose \(2\lambda\le\delta_0\) small enough that the bracket is
+at least \(\beta r(t)/(2n)\) for \(\rho\ge R_0\). This choice is
+independent of \(K,\epsilon\). Since \(x\ge\epsilon\), this margin
+absorbs the compact error and \(c-1=o(1/k)\) for sufficiently large
+\(k\). If all neighbors have \(x=1\), use
+\eqref{eq:d3-exact-two-drift} directly. In particular,
+\begin{equation}\label{eq:d3-exact-two-outside}
+                            cL_P(t)>1\qquad (r(t)\ge R_0 k).
+\end{equation}
+
+\paragraph{The weighted Hall inequalities.}
+Let \(D_k\) be the same rectangle of indices \((j,h,z)\) on each
+side, centered at \((0,\lfloor n/2\rfloor,\lfloor n/4\rfloor)\),
+of integer half-lengths \(J,\lfloor Lk\rfloor,\lfloor Lk\rfloor\).
+Choose fixed \(J,L\ge1\) so that every type with \(r\le R_0 k\) on
+either side lies in the rectangle. Its rank differs from \(3n/2\) by
+at most \(6R_0k\), which bounds \(j\), and the definitions then bound
+\(|h-n/2|/k,|z-n/4|/k\). Conversely the whole rectangle and its one-step
+neighbors consist of feasible types in a fixed compact. Their masses
+are between \(c_D/k^3\) and \(C_D/k^3\). On this rectangle both
+components of \(P\), whenever used, give all ordinary edges
+probability at least \(c_D\) and all reset edges at least \(c_D/k\).
+These lower bounds and the box are independent of \(\epsilon\).
+
+For a source subset \(S\) of types write \(N(S)\) for its target
+neighborhood and \(T=S\cap D_k\). Substochasticity at the targets gives
+\[
+ \mu(S)-\nu(N(S))
+ \le \sum_{t\in S}\mu(t)(1-cL_P(t))
+       -\sum_{b\in N(S),\,t\notin S}\nu(b)P(b,t).
+\]
+By \eqref{eq:d3-exact-two-central} and \eqref{eq:d3-exact-two-outside}
+the first sum is at most \((C_D'\epsilon+o_K(1))|T|/k^4\).
+Each neighboring pair across the boundary of \(T\) within the rectangle
+has a common target with the indices of one member of the pair. That
+target belongs to \(N(S)\). Its allocation to the outside member
+is at least \(c_D'/k^3\) for a pair separated in \(h\) or \(z\), and
+at least \(c_D'/k^4\) for a pair separated in \(j\). Each such directed
+allocation is counted at most six times, the number of grid neighbors
+of its outside endpoint. Writing \(\partial_i T\) for the crossing
+edges of the rectangle in direction \(i\), the second sum is at least
+\[
+    \frac{c_D''}{k^3}
+        \bigl(|\partial_hT|+|\partial_zT|+k^{-1}|\partial_jT|\bigr).
+\]
+When \(0<|T|\le |D_k|/2\), the quantity in parentheses is at least
+\(b_D|T|/k\). To see this, join each ordered pair of box points by
+changing coordinates in a fixed order. Any edge in direction \(i\)
+lies on at most \(|D_k|s_i\) paths, where \(s_i\) is the number of
+points along that side. All \(|T|(|D_k|-|T|)\) paths from \(T\) to
+its complement cross a boundary edge. Divide by \(|D_k|k\) and use
+\(s_h,s_z=O(k)\), \(s_j=O(1)\). Taking \(\epsilon\) small in terms
+of the box constants now gives \(\mu(S)<\nu(N(S))\) for all such
+cuts simultaneously for large \(k\). When \(T\) is empty and \(S\)
+is nonempty, \eqref{eq:d3-exact-two-outside} gives strictness directly.
+
+The same proof applies to target subsets after reflecting the digits
+and multiplying both measures by \(c\) to restore their original
+units. We can test the minority condition on the same original
+rectangle. Reflection sends \((j,h,z)\) of phase \(u\) to
+\((-j,n-h,n-u-j+h+z)\) of phase \(3n-u\), hence all its types and
+neighbors lie in a fixed compact in reflected coordinates. The
+rectangle contains all exceptional target types because \(r\) is
+reflection invariant. In the original coordinates target pairs
+separated by one grid edge have a common source at the indices
+of one endpoint, with the same ordinary or reset lower bound.
+Thus the target-side minority proof uses this very rectangle, with
+\(\epsilon\) chosen small enough for both orientations.
+
+If \(|S\cap D_k|>|D_k|/2\), then
+\(U=\{\text{target types}\}\setminus N(S)\) occupies less than half
+the target rectangle because the same-index edge exists throughout
+the box. Its source neighborhood lies in the complement of \(S\).
+For \(U\ne\varnothing\), the target-side minority inequality and
+equal total masses give \(\mu(S)<\nu(N(S))\). For \(U=\varnothing\)
+the inequality is strict whenever \(S\) is proper. Every target
+has a predecessor, by lowering a positive digit or, at the all-zero
+word, by taking a predecessor with \(k\) threes. We have proved
+strict weighted Hall for every nonempty proper subset of source types.
+
+\paragraph{Lifting and equality.}
+On this finite type graph, reserve a positive mass \(\varepsilon\)
+on every edge. For sufficiently small \(\varepsilon\) all residual
+vertex masses are positive and the finitely many strict Hall
+inequalities persist. The empty and whole sets retain equality.
+The finite max-flow theorem completes these edge reservations to a
+coupling after division by the common total mass. For each type edge
+choose uniformly among its labelled witnesses. Coordinate permutations
+are transitive on each endpoint type, so both marginals are uniform
+on their types and every labelled edge receives positive mass.
+
+A coupled pair contains at most one member of a separated family.
+This gives the normalized inequality. In case of equality every edge
+has exactly one endpoint in \(B\). The labelled graph is connected.
+In fact, on a pair of ordinary consecutive levels \(d,d+1\), transfer
+one unit from an excess coordinate to a deficient coordinate of a
+rank-\(d\) word. The original and new words have a common upper
+neighbor of rank \(d+1\). Such transfers connect the lower level,
+and every upper word has a lower neighbor. A lone level at either
+extreme consists of a single word. Consecutive nonempty level pairs
+are joined by a reset. If the later lower rank is \(d\), feasibility
+of the two pairs gives \(3k\le d\le3n\). Place \(k\) threes in a word
+and choose the remaining digits to sum to \(d-3k\). Resetting the
+threes reaches rank \(d-3k\), the preceding upper rank. Connectedness
+forces \(B\) to be one entire side. Both sides attain normalized
+equality. The cardinality and its equality cases follow. Finally,
+scaling the coupling by the smaller side's size gives a fractional
+matching saturating that side. Bipartite matching integrality gives
+the asserted ordinary matching.
+\end{proof}

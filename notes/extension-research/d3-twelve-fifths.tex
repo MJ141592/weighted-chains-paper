@@ -1,0 +1,204 @@
+\section{A refined endpoint comparison through twelve fifths}
+
+\label{sec:twelve-fifths}
+
+\begin{theorem}\label{thm:twelve-fifths}
+For all $k\ge2$ and $k\le n\le\max(2k+8,12k/5)$ the only maximum
+$k$-separated families in $\{0,1,2,3\}^n$ are the central rank residues
+$A_{c_n}^n,A_{h_n}^n$.
+\end{theorem}
+
+Induct on the dimension at fixed separation, starting with
+Theorem~\ref{thm:seventh-eighth}. Write $n=2k+b\le12k/5$, $h=\lfloor(b-1)/2\rfloor$,
+let $e$ be the largest even integer at most $k$, let $v\le k$ be
+the largest integer of the parity of $n$, and put $\ell=(n-e-v)/2$.
+Only the dimensions beyond the eighth diagonal and $7k/3$ require a
+new argument. We use the saved-face expansion, its two-sets toll, the
+two-block middle deficit and the equality argument from the seven-thirds
+section. The upper bound $n<4k$ continues to imply that at most one
+extra rank lies at either end of a short walk.
+
+Reflection exchanges the central residues and preserves separation and
+cardinality, so the reflected family is also competitive. In that
+family let $x$ be the reflection of a potential low endpoint on a
+strip attaining its central-window maximum. Write $(A,B,C)$ for its
+numbers of zeros, ones and threes. With row index $r=3f+u$,
+$u\in\{0,1,2\}$, strip parameters $j,t$ and column $y$, the endpoint
+bound and counts of the seventh and eighth diagonals give
+\[
+ y\le h-j-t-f,\qquad
+ (A,B,C)=(t+f,y+{\bf1}_{u=2},t+j-f-{\bf1}_{u>0}).
+\]
+In particular
+\[
+ A+B\le h,\qquad C\le h,\qquad S:=A+B+C\le2h,\qquad
+ |D|\le h,\quad D:=2A+B-C.
+\]
+For the upper bound on $D$, substitution gives
+$D\le h-2j+2f+{\bf1}_{u=2}+{\bf1}_{u>0}$, and $u>0$ implies $f+1\le j$.
+The same inequality $f+1\le j$ gives $A+B\le h$ when $u=2$.
+The lower bound follows from $C\le h$.
+
+\paragraph{A cap-sensitive witness.}
+Require that all $S$ exceptional digits survive the $\ell$ random
+ordered $(1,2)$-faces, an event of probability
+$\binom{e+v}S/\binom nS$. There is at least one fixed one since $\ell\ge1$, and each
+such coordinate is strictly below its original two at $x$. Thus the
+dominated words below, including the raised odd-block neighbors, are
+distinct from $x$.
+Conditionally, the surviving slots are split uniformly into blocks of
+sizes $e,v$. If $(a,b',c)$ exceptions belong to the first block,
+let $(a',b'',c')=(A-a,B-b',C-c)$. For a block of size $m$ and
+within-block counts $(a_0,a_1,a_3)$, put
+\[
+ F=m-a_0-a_1,\qquad R=\lceil m/2\rceil-2a_0-a_1+a_3.
+\]
+Retain each zero and one. Every other cap digit is either two or three,
+so it permits losses zero, one and two from its own value. Middle words
+with loss $R$ and exactly $i$ strict free coordinates consequently
+number at least $N(F,R,i)=\binom Fi\binom i{R-i}$. The total Hamming
+cost of a middle pair is $\ell+i+j$. If the second block is odd,
+each of its $j$ strict coordinates can be raised by one and still gives
+a dominated word within that cost. Thus the seven-thirds middle-edge
+bound multiplies the word count by $\rho_v(j)=3j/(8v)$ for odd $v$
+and by one otherwise. Multiplying by $G_eG_v/(W_eW_v)$ gives the
+deficit lower bound. The conditional probability of this allocation is
+\[
+ \frac{\binom Aa\binom B{b'}\binom Cc
+ \binom{e+v-S}{e-a-b'-c}}{\binom{e+v}e}.
+\]
+These formulas give the finite cap-by-cap comparison. It suffices
+to take $b_*$ largest in each parity with $b_*\le\lfloor2k/5\rfloor$.
+Every smaller $b$ of that parity has a subset of the endpoint types,
+smaller $\ell$ and a smaller denominator $\binom nS$. The uniform
+block split probabilities stay the same. The sum of the unsplit-walk
+tolls for smaller $b$ is a subsum of the one for $b_*$.
+
+\paragraph{A uniform split and the moderate range.}
+Write $N=e+v$ and $O=N-S$. Split each of the four counts $A,B,C,O$
+as evenly as possible between the two blocks. The floor and ceiling
+choices can produce block size $e$, since $|e-v|\le1$. Such a split
+has conditional probability at least $J(h)^3$, where
+$J(s)=2^{-s}\binom s{\lfloor s/2\rfloor}$ is nonincreasing. Indeed
+one prescribed balanced split has probability
+$J(A)J(B)J(C)J(O)/J(N)$, and $O\le N$. In either block
+\[
+ F\ge F_m=m-\lceil h/2\rceil-1,
+ \qquad |R-\lceil m/2\rceil|\le\lceil h/2\rceil+2.
+\]
+The rounding error $|2a_0+a_1-a_3-D/2|$ is at most $1+1/2+1/2=2$ in absolute value.
+For a block allowance $p$ and parity $\epsilon$, let $L,H$ be the
+smallest and largest integers of that parity in the displayed $R$
+interval. For $0\le w\le\min(L,2p-H)$ of parity $\epsilon$, require
+exactly $w$ losses of one. The number with rank loss $R$ is at least
+\[
+ \binom{F_m}w\min\bigg\{
+ \binom{F_m-w}{(L-w)/2},\binom{F_m-w}{(H-w)/2}\bigg\}.
+\]
+This uses unimodality in the required number $(R-w)/2$ of losses of two.
+There are at most $p$ changes. In the odd second block the number of
+strict coordinates is at least $(L+w)/2$. Sum over $w$ and take the
+smaller bound over the two parities. Use block allowances
+$\lfloor(k-\ell)/2\rfloor,\lceil(k-\ell)/2\rceil$. Multiply the
+two block results by the balanced-split bound, the gap and edge factors,
+and $\binom N{2h}/\binom n{2h}$, a lower bound on all-exceptions survival.
+
+Here and below the summed two-set toll is at most
+\[
+      \tfrac52\binom{n-1}{h-1}\binom{n-1}h.
+\]
+Indeed $h_q/(q-h_q)\le1/11$ for $q\le n\le12k/5$. Therefore
+$S(q-1,r)\le(11/10)\binom{q-1}r$ and
+$S(q-1,r-1)\le S(q-1,r)/11$ for $r\le h_q$. Each decrease in
+dimension by two decreases both terminal radii by one. The resulting
+sum has geometric factor at most $121/120$ and
+$2(11/10)^2(121/120)<5/2$.
+
+\paragraph{A single profile for large separations.}
+For $k\ge 500$, in a balanced block prescribe the largest integer $w$
+of the parity of $R$ that is at most $k/5-8$ losses of one. Then
+$k/5-10<w\le k/5-8$. Each block has $F\ge9k/10-2$ eligible slots
+since $a_0+a_1\le h/2+1$, and
+$2k/5-5/2\le R\le3k/5+5/2$. Put $z=(R-w)/2$. Then
+\[
+ k/10+11/4\le z<k/5+25/4,\qquad w+z\le2k/5-11/4.
+\]
+In particular $\ell+\sum(w+z)\le k$, since $\ell\le k/5+1$.
+Every odd second block offers at least $k/4$ possible middle edges,
+so $\rho_v(w+z)\ge3/32$ in both parities. Set
+\[
+ F_0=\lfloor9k/10\rfloor-2,\quad w_0=\lfloor k/5\rfloor-10,
+ \quad z_0=\lfloor k/10\rfloor,
+ \quad M_k=\binom{F_0}{w_0}\binom{F_0-w_0}{z_0}.
+\]
+Using $F_0$ eligible slots, $z\mapsto\binom{F_0-w}z$ is increasing
+through all the required $z$ since $2z\le F_0-w$. After reducing $z$
+to $z_0$, the coefficient is increasing in $w$ up to $w$ because
+$2w\le F_0-z_0$. Hence each block supplies at least $M_k$ words.
+The clean uniform expected deficit lower bound is
+\[
+ \frac{3}{32}\,\frac{G_eG_v}{W_eW_v}\,
+ \frac{\binom{e+v}{2h}}{\binom n{2h}}J(h)^3 M_k^2.
+\]
+The exact verifier \texttt{d3\_twelve\_fifths.py} uses the single-profile
+bound for $1701\le k<4000$ with $G_m/W_m\ge1/(4k^5)$. For $k\le1700$
+it uses the moderate-range comparison on integer boxes of endpoint counts.
+Specifically, for lower and upper limits on each of $A,B,C$, take the
+largest potentially allowed $S$ and $A+B$ and the smallest and largest
+potentially allowed $D$, using also $A+B,C,|D|\le h$. These extrema
+bound the survival probability, the minimum free-block size, and the
+interval of possible losses. For the balanced-split probability use
+the product of $J$ at the three upper limits. Whenever this comparison
+is insufficient, bisect the longest side of the box. At singleton boxes
+discard tuples absent from the exact endpoint formula. For each remaining
+tuple, sum the displayed hypergeometric witness over allocations of each
+exception count from one below its half rounded down to one above its
+half rounded up, intersected with the feasible range. First compare to
+the two-set toll bound, then to the exact walk toll if necessary.
+The verifier proves the terminal comparison for both required parities
+in all $3353$ moderate cases and $4598$ single-profile cases.
+
+\paragraph{The infinite comparison.}
+The sequential survival probability for $S\le2k/5$ exceptions is at
+least $(4/5)^{2k/5}/5$. The smallest conditional factor is at least
+$(8k/5-1)/(2k+1)\ge(4/5)(1-2/k)$, using $e+v\ge2k-2$, $n\le12k/5$
+and $S\le2k/5$. Bernoulli gives $(1-2/k)^{2k/5}\ge1/5$.
+Also $J(h)\ge1/(h+1)$. Write
+\[
+ H=\tfrac1{10}\log\frac{9^9}{2^2 6^6},\quad
+ A_0=\tfrac15\log11+\tfrac{12}5\log(12/11),\quad B_0=10\cdot6^{11}.
+\]
+The multinomial $M_k$ has counts at least
+$k(1/10,1/5,3/5)-(1,11,0)$ coordinatewise, because
+$F_0-w_0-z_0\ge3k/5+7$. The function
+$L(x)=(\sum x)\log(\sum x)-\sum_i x_i\log x_i$ is coordinatewise
+nondecreasing. Along the segment up to $k(1/10,1/5,3/5)$, its first
+two partials are at most $\log10,\log6$ for $k\ge500$. This yields
+$L\ge kH-\log B_0$. The two successive binomial-mode lower bounds
+imply $M_k\ge e^{kH}/[B_0(k+1)^2]$.
+The earlier two-set toll bound $2(h+1)S(n,h)^2\le k e^{2kA_0}$ follows
+by substituting $1/11$ in the binomial generating function.
+Combining the gap bound $G_m/W_m\ge1/(4k^5)$ with these estimates, the
+ratio of the deficit lower bound to the total toll is at least
+\[
+ \frac{3\Lambda^k}{2560 B_0^2(k+1)^{18}},\qquad
+ \Lambda=e^{2H-2A_0}(4/5)^{2/5} > 17/16.
+\]
+The last inequality is the integer comparison obtained using
+$\Lambda^{10}=(9^9/(2^2 6^6))^2(4/5)^4 11^{44}/12^{48}$.
+At $k=4000$, $(17/16)^{4000}>10^{100}$ by $17^{40}>10\cdot16^{40}$,
+while $(2560/3)B_0^2(4001)^{18}<10^{91}$ by integer multiplication.
+The successive ratio is at least $(17/16)(1-18/(k+2))>1$ thereafter.
+This proves the analytic terminal comparison for every $k\ge4000$.
+
+\input{d3-twelve-fifths-strips.tex}
+
+\paragraph{Completing the induction.}
+In a competitive family, the terminal comparison rules out every
+endpoint outside an optimal middle window. The strip comparison pays
+for the full outside weight of every suboptimal window. Thus both saved
+faces have zero deficit. By induction each such face is a central
+residue. The compatibility of these residues and the argument identifying
+the whole family in Section~\ref{sec:seven-thirds} apply: here
+$2k<n<4k$, $n<c_n\le h_n<2n$ and $(h_n-n)/2<k$, and every new case
+has $n\ge 50$. This proves Theorem~\ref{thm:twelve-fifths}.

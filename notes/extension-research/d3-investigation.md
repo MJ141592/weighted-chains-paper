@@ -17,6 +17,12 @@ A^- = \{x: |x|\equiv \lfloor 3n/2\rfloor\pmod m\},\qquad
 A^+ = \{x: |x|\equiv \lceil 3n/2\rceil\pmod m\}.
 \]
 
+For arbitrary labelled families the conjecture now holds asymptotically, uniformly in \(2\le k\le n\). The ratio of the true maximum to the central residue size tends to one as \(n\to\infty\). Exact cardinality and uniqueness hold throughout \(k\le n\le\max(2k+8,12k/5)\), at every dimension for \(k\le5\), and at both \((121,11)\) and \((144,12)\). At positive square-scale ratios the manuscript also proves exact normalized matching for two adjacent central residues for all sufficiently large \(k\). The unrestricted exact conjecture over all finite parameters remains open. [Manuscript](../../output/pdf/d3-five-and-squares.pdf)
+
+Lean proves the full unrestricted extremal theorem at \((121,11)\), including both equality cases. The common-permutation collision estimate for arbitrary labelled lists is also formalized. The general Gaussian limit and the \(12k/5\) argument are manuscript proofs. [Exact Lean theorem](../../WeightedChains/DThree/SquareEleven.lean) · [Lean list bound](../../WeightedChains/DThree/OrbitList.lean)
+
+## Earlier bounds and constructions
+
 The central residues are exactly the largest families for every `2 ≤ k ≤ n ≤ 2k+5`. A uniform extension proves the same for `2 ≤ k ≤ n ≤ 2.01k`, improving the earlier asymptotic range `n−2k ≤ n/10000` with no threshold beyond `k ≥ 2`. At separation five the exact fibre covers also give every dimension through 37. The proofs apply to arbitrary labelled families. The fifth diagonal combines an analytic argument with exact rational checks. Lean verifies the grid deficit and its average, the terminal witness counts, and the reduction of both extremal conclusions to short-strip inequalities. The end-to-end extremal proofs are in the manuscript. [Proof](../../output/pdf/d3-fifth-diagonal.pdf) · [Exact verifier](d3_fifth_diagonal.py) · [Lean grid bound](../../WeightedChains/DThree/FifthDiagonal.lean) · [Lean reduction](../../WeightedChains/DThree/DiagonalStrips.lean)
 
 For `k ≥ 2` and `n ≥ 40000k`, any separated family distinct from a prescribed rank residue and at least as large must insert at least `2^(n/20000000000)` new words. This applies also on the critical squares for `k ≥ 40000`. The inequality leaves open the possibility of a larger family making a sufficiently large exchange. [Lean theorem](../../WeightedChains/DThree/ExponentialExchange.lean) · [Counting and entropy proof](d3-exchange-entropy.tex)

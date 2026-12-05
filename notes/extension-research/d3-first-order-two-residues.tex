@@ -1,0 +1,210 @@
+\subsection{First-order matching between two central residues}
+\label{sec:d3-first-order-two-residues}
+
+Write \(H_b=|A_b^n|\), where \(A_b^n\) is the rank residue \(b\)
+modulo \(3k+1\). Join two words in different residues when they are
+comparable and differ on at most \(k\) coordinates.
+
+\begin{theorem}\label{thm:d3-first-order-two-residues}
+Suppose that \(k\to\infty\), \(n/k^2\to a\in(0,\infty)\),
+\(s-3n/2=o(k)\), and \(1\le d=o(k)\). There is a matching between
+\(A_s^n\) and \(A_{s+d}^n\) that leaves \(o(d4^n/k^2)\) words
+unmatched in each residue. Consequently the largest \(k\)-separated
+family supported on these two residues has size
+\[
+                    \max(H_s,H_{s+d})+o(d4^n/k^2).
+\]
+\end{theorem}
+
+\begin{proof}
+Put \(m=3k+1\). On the sheet of rank \(s+mj\), use the two integers
+\(h=\#\{i:x_i\ge2\}-kj\) and \(z=\#\{i:x_i=3\}-kj\). The four
+digit counts, in order, are
+\[
+ t_s(j,h,z)=
+ \bigl(n-s-(k+1)j+h+z,\ s+j-2h-z,\ h-z,\ z+kj\bigr).
+\]
+Write \(p_n(t)=4^{-n}n!/\prod_i t_i!\) for a nonnegative count vector
+of sum \(n\), and extend it by zero. Set \(M_s(j,h,z)=p_n(t_s(j,h,z))\).
+From a source indexed by \((j,h,z)\) we use four target indices in
+residue \(s+d\). Keeping the index fixed, increasing \(h\) by \(d\),
+or increasing \(z\) by \(d\) amounts to changing \(d\) digits
+\(0\to1\), \(1\to2\), or \(2\to3\), respectively. The fourth
+target is \((j-1,h,z)\). It changes \(d-1\) threes to ones and
+\(k-d+1\) threes to zeros. Each move gives an edge whenever the
+source contains the required digits, since eventually \(d\le k\).
+
+\paragraph{The Gaussian flux.}
+Use the variables \(\theta=(s-3n/2)/k\), \(y=(h-n/2)/k\),
+and \(\ell=(z-n/4)/k\). The limiting scaled counts and their
+sheet density are
+\[
+\begin{split}
+ T&=(-\theta-j+y+\ell,\ \theta-2y-\ell,\ y-\ell,\ \ell+j),\\
+ g_j(\theta,y,\ell)&=\frac{16}{(2\pi a)^{3/2}}
+                 \exp\!\left(-\frac2a\sum_{i=0}^3 T_i^2\right).
+\end{split}
+\]
+The exact vector \((t_s-(n/4)\mathbf1)/k\) differs from \(T\) by
+\((-j/k,j/k,0,0)\). The change from \((y,\ell)\) to the two free
+counts \((T_2,T_3)\) has determinant one. Thus
+\(\sum_j\int g_j(\theta,y,\ell)\,dy\,d\ell=G_a(\theta)\) in the
+notation of Section~\ref{sec:all-square-ratios}.
+
+In the independent Gaussian coordinates of that section,
+\[
+       e=(3y-\theta)/2,\qquad O=y+2\ell-\theta,\qquad
+       A=j+t,\qquad t=(\theta-e)/3 .
+\]
+The Jacobian from \((y,\ell)\) to \((e,O)\) is \(3\).
+Use the smooth phase-dependent probability density for \(e\) constructed
+there, and follow a fixed quantile while holding \(O\) constant.
+Multiply the resulting sheet densities by \(G_a(0)\), writing them
+as \(\widehat g_j\) in \(dy\,d\ell\). They dominate \(g_j\) at
+every phase. At zero the two total masses agree, so continuity
+gives \(\widehat g_j=g_j\) pointwise there. The differentiable
+nonnegative difference has a minimum at zero for each \(j,y,\ell\),
+and hence the two phase derivatives also agree there.
+
+Let \(\dot e\) be the phase derivative at zero of the quantile
+passing through \(e=3y/2\). The velocities of \(y,\ell,t\) are,
+respectively,
+\[
+      v(y)=\frac{1+2\dot e}{3},\qquad
+      w(y)=\frac{1-\dot e}{3},\qquad w(y).
+\]
+The quantile bound \(-1/2<\dot e\le1/10\) gives \(v>0\) and
+\(1-v-w=w\ge3/10\). These velocities are smooth on compact sets.
+Given \(e,O\), the sheet \(J\) has probabilities proportional to
+\(\gamma_{a/8}(j+t)\) on the integers. Let \(F_j(t)=\Pr_t(J\le j)\).
+Differentiating the normalized weights gives
+\[
+ F_j'(t)=-\frac{\operatorname{Cov}_t(\mathbf1_{\{J\le j\}},J)}{a/8}>0,
+ \qquad
+ \sum_j F_{j-1}'(t)=\frac{\operatorname{Var}_t(J)}{a/8}.
+\]
+The sum identity follows by differentiating the two tail sums for
+\(\mathbb E_t J\). Gaussian decay justifies the differentiation, and
+the variance is continuous and periodic in \(t\).
+
+Put \(P=\sum_i g_i(0,y,\ell)\) and
+\(Q_j=P w(y)F_{j-1}'(-y/2)\). Then \(Q_j\) is the mass crossing
+from sheet \(j\) to sheet \(j-1\) per unit phase. In particular,
+\(\sum_j\int Q_j\,dy\,d\ell<\infty\). At phase zero we have
+\begin{equation}\label{eq:d3-first-order-sheet-flux}
+ \partial_\theta g_j+\partial_y(vg_j)+\partial_\ell(wg_j)
+                          =Q_{j+1}-Q_j .
+\end{equation}
+Indeed the marginal \(\sum_i\widehat g_i\) is carried by the
+quantile paths in the \((y,\ell)\) plane, so it satisfies the
+continuity equation with their velocities. Its conditional sheet
+weight is \(F_j(t)-F_{j-1}(t)\), whose derivative along a path
+is \(w(F_j'-F_{j-1}')\) at zero. The product rule yields
+\eqref{eq:d3-first-order-sheet-flux} for \(\widehat g_j\), and the
+equalities of densities and derivatives at zero give it for \(g_j\).
+
+\paragraph{Transport on the lattice.}
+Fix cutoffs \(0\le\chi_j(y,\ell)\le1\), smooth and compactly
+supported in the plane and zero except on finitely many sheets.
+In the rest of the proof a density \(g_j\) without phase argument
+is evaluated at zero. For the moves increasing \(h\), increasing
+\(z\), decreasing \(j\), and keeping the index fixed, respectively,
+use the fractions
+\[
+ \chi_jv,\qquad \chi_jw,\qquad
+ \frac{d}{k}\chi_j\frac{Q_j}{g_j},\qquad
+ 1-\chi_j(v+w)-\frac{d}{k}\chi_j\frac{Q_j}{g_j}.
+\]
+For fixed cutoffs and large \(k\) the fractions are nonnegative,
+since \(Q_j/g_j\) is bounded on their support and \(1-v-w\ge3/10\).
+There every count is \(n/4+O(k)\), so all four edges exist.
+Elsewhere only the fixed-index move is used. It can fail when
+\(t_0<d\), whose total uniform-word probability is \(O(e^{-c n})\)
+by the binomial tail for the number of zeros.
+
+Provisionally allow the fixed-index move at every source and denote
+the arrival array by \(N\) on all integer indices. Write
+\(U_j=\chi_jvM_s\), \(V_j=\chi_jwM_s\) and
+\(I_j=(d/k)\chi_j(Q_j/g_j)M_s\). At \((j,h,z)\),
+\[
+\begin{split}
+ M_{s+d}-N={}&M_{s+d}-M_s
+      +U_j(h,z)-U_j(h-d,z)\\
+      &+V_j(h,z)-V_j(h,z-d)+I_j(h,z)-I_{j+1}(h,z).
+\end{split}
+\]
+After multiplication by \(k^4/d\) the right-hand side converges
+uniformly on compact sets of \((j,y,\ell)\) to
+\[
+ D_j=\partial_\theta g_j+\partial_y(\chi_jvg_j)
+          +\partial_\ell(\chi_jwg_j)+\chi_jQ_j-\chi_{j+1}Q_{j+1}.
+\]
+To see the difference estimate, Stirling's formula first gives
+\(k^3M_s\to g_j\) locally uniformly. For each fixed integer vector
+\(b\) of sum zero, the factorial ratios on the same compact sets give
+\[
+ \frac{k}{d}\log\frac{p_n(t+db)}{p_n(t)}
+      =-\frac{4k}{n}\sum_i b_i(t_i-n/4)
+                        + O\!\left(\frac{d+1}{k}\right).
+\]
+Indeed every factorial increment is a sum of logarithms with
+arguments \(n/4+O(k+d)\). Expanding around \(n/4\) cancels the
+constant terms, and the displacement within each increment costs
+\(O(d^2/n)\) before multiplication by \(k/d\).
+Since \(d/k\to0\), exponentiating yields the Gaussian directional
+derivative for each of the phase, height and \(z\) differences.
+The smooth factors in \(U_j,V_j\) obey the ordinary product rule.
+
+Only the bare difference \(M_{s+d}-M_s\) requires a tail estimate.
+For the coordinate vectors \(\mathbf e_i\), including indices at the
+boundary of the count simplex, we have
+\[
+ p_n(t-\mathbf e_0+\mathbf e_1)-p_n(t)
+ =\frac{4(t_0-t_1-1)}{n+1}\,p_{n+1}(t+\mathbf e_1).
+\]
+Also \(p_n(t)\le Cn^{-3/2}
+\exp(-c\sum_i(t_i-n/4)^2/n)\). To obtain this bound, divide the
+sample into two halves. At least one half has count deviation at
+least half that of \(t\). Sum its probabilities using a binomial
+tail and bound the other half by its largest atom, \(O(n^{-3/2})\)
+by Stirling's formula. Telescoping the identity over the \(d\) unit
+phase steps gives, with constants independent of the indices,
+\[
+ \frac{k^4}{d}|M_{s+d}-M_s|
+ \le C(1+|j|+|y|+|\ell|)\exp[-c(j^2+y^2+\ell^2)] .
+\]
+Here the linear chart from \((j,y,\ell)\) to the scaled counts has
+a uniformly bounded inverse on its image, and the intermediate
+phases \(\theta+i/k\) stay bounded. Riemann summation on the
+\(1/k\)-mesh in each of \(y,\ell\) now gives
+\[
+ \lim_{k\to\infty}\frac{k^2}{d}\|M_{s+d}-N\|_1
+                      =\sum_j\int_{\mathbb R^2}|D_j|\,dy\,d\ell .
+\]
+
+Choose cutoffs equal to one on boxes of radius \(R\), supported in
+boxes of radius \(2R\), with planar gradients \(O(1/R)\).
+By \eqref{eq:d3-first-order-sheet-flux},
+\[
+ D_j=(1-\chi_j)\partial_\theta g_j
+     +(v\partial_y\chi_j+w\partial_\ell\chi_j)g_j
+     +(\chi_j-\chi_{j+1})Q_{j+1}.
+\]
+The sum of its absolute integrals tends to zero as \(R\to\infty\).
+The first two terms have Gaussian tails, and the last follows by
+dominated convergence from \(\sum_j\int Q_j<\infty\).
+
+Delete the infeasible fixed-index moves, of total mass \(O(e^{-cn})\),
+and trim incoming mass at every target to its capacity \(M_{s+d}\).
+The unused mass on either side is at most
+\(\|M_{s+d}-N\|_1+O(e^{-cn})\). Every remaining type edge lifts
+to labelled words by applying a uniform coordinate permutation to
+one realizing pair. This gives uniform marginals within each endpoint
+type. Multiplying by \(4^n\) gives a fractional matching with unit
+vertex capacities. The bipartite matching theorem supplies an ordinary
+matching of at least this size. First taking a limit superior in \(k\)
+and then sending \(R\) to infinity gives the asserted unmatched count
+on each side. Each residue is itself \(k\)-separated. By K\H{o}nig's
+theorem the maximum separated family on their union has size
+\(H_s+H_{s+d}\) minus the maximum matching size, proving the claim.
+\end{proof}

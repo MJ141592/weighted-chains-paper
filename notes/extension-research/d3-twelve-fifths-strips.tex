@@ -1,0 +1,29 @@
+\paragraph{The strip comparison up to $12k/5$.}
+Use the notation of Section~\ref{sec:seven-thirds}. For $n=2k+b$,
+$9\le b\le\lfloor2k/5\rfloor$ and $b>k/3$, every short strip
+whose selections inside the middle window have suboptimal weight
+loses more there than the entire available weight outside the window.
+
+Indeed, \texttt{d3\_twelve\_fifths\_strips.py} checks all $670866$
+strip comparisons at $k\le183$ directly. For $184\le k\le599$ it
+checks the two uniform binomial bounds of Section~\ref{sec:seven-thirds}
+with $H_0=\lfloor(\lfloor2k/5\rfloor-1)/2\rfloor$ and
+$2k-1\le N\le\lfloor12k/5\rfloor$, giving $65811$ comparisons.
+For $k\ge600$, put
+\[
+ q=\lfloor N/2\rfloor,\quad i=q-\lceil 3k/10\rceil-3,\qquad
+ z=\lfloor(N-k+H_0+4)/2\rfloor .
+\]
+The gap lower bound is at least $\binom Ni/(N+1)$ because
+$\lceil(3H_0+1)/2\rceil+2\le\lceil3k/10\rceil+3$.
+The outside sum is at most $6(N+1)\binom Nz$. We have
+$i-z\ge k/10-7$. For every $z<t\le i$,
+\[
+ \binom Nt\big/\binom N{t-1}=(N-t+1)/t
+ \ge (N/2+3k/10)/(N/2-3k/10)\ge5/3 .
+\]
+Consequently it suffices that $(8/5)^{k/10-7}>6(12k/5+1)^2$.
+At $k=600$ this follows already from $(8/5)^5>10$.
+Each increase of $k$ by ten multiplies the left side by $8/5$,
+and the logarithmic derivative of the left side exceeds that of
+the right side throughout $k\ge600$.

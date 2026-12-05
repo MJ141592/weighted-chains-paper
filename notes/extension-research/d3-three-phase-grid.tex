@@ -1,0 +1,49 @@
+\subsection{An exact test for three consecutive bit-count residues}
+
+Let $\mu_-,\mu_0,\mu_+$ denote the normalized bit-count laws on
+residues $s-1,s,s+1$. Write $H_r=|A_r^n|$ as above. A joint law
+with these marginals and with all three pairs in conflict implies
+\[
+  \sum_{r=s-1}^{s+1}\frac{|B\cap A_r^n|}{H_r}\le1
+\]
+for every separated union of bit-count cells in these phases:
+each joint draw contributes at most one selected cell.
+Write $L=(0,1)$, $H=(1,-1)$ and $R=(-k,-k)$ for the adjacent
+displacements of the two bit counts. For $k\ge2$ the two-step
+sequences giving triangles are $LL,LH,HL,HH,LR,RL$. For the four
+sequences without $R$, add the ordinary digit increments. With one
+$R$, the opposite endpoint is at displacement $(-k,1-k)$ precisely
+when the other step is $L$. It is realized by lowering $k-1$ digits
+from three to zero and one digit from two to zero or three to one,
+as applicable to the marginal counts. The bit-count conflict criterion
+gives the same check and excludes $HR,RH,RR$.
+
+In any two proposed adjacent couplings let $R^-,L^-$ and $R^+,L^+$
+denote incoming and outgoing masses by edge label at a fixed middle
+cell of mass $w$. Those couplings glue to a triangle law if and only
+if $R^-\le L^+$ and $R^+\le L^-$ at every middle cell. Assign each
+wrapped mass to the opposite low step. The four remaining ordinary
+pairs are all feasible. A sufficient condition is $L^-+L^+\ge w$,
+in which case every incoming or outgoing step other than $L$ can be
+matched to an opposite $L$.
+
+For the middle cell $(u,v)$ reserve $wv/n$ on its incoming $L$ edge
+and $w(1-v/n)$ on its outgoing $L$ edge. Each adjacent pair now has
+a residual finite bipartite network using $L,H,R$. If both residual
+supplies and demands are nonnegative and both networks saturate, the
+reserved steps give the sufficient condition. More generally one may
+replace $v/n$ by $v/n+\beta v(n-v)/(n(n-1))$. The verifier uses
+$\beta=0$ at a middle phase of largest size, and
+$\beta=(H_s/H_{s-1}-H_s/H_{s+1})/2$ otherwise. It scales all masses
+by a common denominator and checks nonnegativity, equality of total
+supply and demand, and saturation using integer capacities.
+
+The script \texttt{d3\_three\_phase\_grid.py} verifies that both
+residual networks saturate at $n=k^2$ for every $2\le k\le30$ when
+$s=\lfloor3n/2\rfloor$. Reflection also covers $s=\lceil3n/2\rceil$.
+For $4\le k\le20$ the same checks pass at all three choices
+$s=\lfloor3n/2\rfloor-1,\lfloor3n/2\rfloor,\lfloor3n/2\rfloor+1$.
+The two replays use \texttt{--squares 2 30} and
+\texttt{--squares 4 20 --radius 1}. In each of these cases the
+largest participating residue attains the cardinality bound for
+separated unions of bit-count cells.

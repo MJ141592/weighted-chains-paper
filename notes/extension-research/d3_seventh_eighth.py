@@ -7,7 +7,6 @@ import gzip
 import json
 from pathlib import Path
 
-from d3_first_diagonal import verify as verify_fibre
 from d3_seven_thirds import central_widths, exact_strip, exact_walk_toll
 from d3_sixth_diagonal import terminal_gain
 
@@ -28,6 +27,8 @@ def endpoint_types(b):
 
 
 def main():
+    from d3_first_diagonal import verify as verify_fibre
+
     with gzip.open(Path(__file__).with_name('d3-seventh-eighth-bases.json.gz'), 'rt') as stream:
         bases = json.load(stream)
     widths = central_widths(23)

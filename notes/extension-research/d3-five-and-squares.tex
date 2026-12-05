@@ -27,9 +27,12 @@ estimate for two words under a common random permutation. Two rounds
 of coordinate swaps and concentration on the Boolean cube give the
 estimate for arbitrary labelled families. At the square scale, a family
 with cardinality $(1+o(1))H(n,k)$ places all but a vanishing fraction
-of its members within $o(k)$ rank residues of the center.
+of its members within $o(k)$ rank residues of the center. For
+arbitrary families supported on two adjacent residues sufficiently
+near the center, we prove an exact bound and classify equality at
+all sufficiently large separations in this regime.
 We also prove exact cardinality and uniqueness at separation five in
-every dimension, throughout $k\le n\le\max(2k+8,7k/3)$ for $k\ge2$, and at
+every dimension, throughout $k\le n\le\max(2k+8,12k/5)$ for $k\ge2$, and at
 $(n,k)=(121,11)$ and $(144,12)$. The finite equality
 $\alpha(n,k)=H(n,k)$ for all $n,k$ remains open.
 \end{abstract}
@@ -141,6 +144,7 @@ identifies the two possible residues.
 \input{d3-seven-thirds.tex}
 \input{d3-sixth-diagonal.tex}
 \input{d3-seventh-eighth.tex}
+\input{d3-twelve-fifths.tex}
 \input{d3-gaussian-types.tex}
 \input{d3-growing-labelled-types.tex}
 \input{d3-gaussian-all-ratios.tex}
@@ -149,6 +153,9 @@ identifies the two possible residues.
 \input{d3-phase-rigidity.tex}
 \input{d3-monotone-phase-transfers.tex}
 \input{d3-adjacent-bit-transport.tex}
+\input{d3-first-order-two-residues.tex}
+\input{d3-exact-two-residues.tex}
+\input{d3-three-phase-grid.tex}
 \input{d3-square-eleven.tex}
 \input{d3-square-twelve.tex}
 \input{d3-bit-grid-121.tex}
@@ -203,7 +210,8 @@ exact verifiers in the research-notes directory.
 \begin{center}\small\ttfamily
 d3\_five\_blocks.py\qquad d3\_five\_stability.py\\
 d3\_nine\_quarters.py\qquad d3\_seven\_thirds.py\\
-d3\_sixth\_diagonal.py\qquad d3\_seventh\_eighth.py
+d3\_sixth\_diagonal.py\qquad d3\_seventh\_eighth.py\\
+d3\_twelve\_fifths.py\qquad d3\_twelve\_fifths\_strips.py
 \end{center}
 For the unrestricted eleventh square, run
 \texttt{lake build WeightedChains.DThree.SquareEleven} at the repository
