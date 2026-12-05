@@ -1,0 +1,446 @@
+\subsection{Exact matching on three consecutive residues at a central peak}
+\label{subsec:d3-exact-peak-triple}
+
+Write \(A_u\) for the rank residue \(u\bmod(3k+1)\) and \(H_u=|A_u|\).
+A conflict triangle consists of one word in each of three residues,
+with every pair comparable and differing in at most \(k\) coordinates.
+
+\begin{theorem}\label{thm:d3-exact-peak-triple}
+For every compact \(I\subset(0,\infty)\) there are \(\eta_I>0\) and
+\(k_I\) with the following property. Suppose \(k\ge k_I\),
+\(n/k^2\in I\), \(|u-3n/2|\le\eta_I k\), and
+\(H_u\ge\max(H_{u-1},H_{u+1})\). The uniform laws of the three
+residues \(A_{u-1},A_u,A_{u+1}\) admit a coupling on conflict triangles.
+In particular, every \(k\)-separated subfamily of their union satisfies
+\[
+       \sum_{h=-1}^1\frac{|B\cap A_{u+h}|}{H_{u+h}}\le1.
+\]
+The maximum cardinality is \(H_u\). Its equality cases are exactly the
+individual residues among the three of that size. The hypotheses on
+\(u\) hold for \(u=\lfloor3n/2\rfloor,\lceil3n/2\rceil\).
+\end{theorem}
+
+\begin{proof}
+We prove the sequential version with \(k\to\infty\), \(n/k^2\to a>0\)
+and \(u-3n/2=o(k)\). The compact formulation follows by taking a
+convergent subsequence of counterexamples with \(k\ge l\) and
+\(|u-3n/2|\le k/l\). Put \(M(t)=4^{-n}n!/\prod_i t_i!\) for digit
+type \(t\). In the argument for the first two phases, source type \(t\)
+has mass \(cM(t)\), where \(c=H_u/H_{u-1}\ge1\), and middle type \(b\)
+has mass \(M(b)\). By \eqref{eq:d3-exact-two-normalization},
+\(c=1+o(1/k)\). Write \(d_i=e_{i+1}-e_i\) for \(0\le i<3\) and
+\(d_R=k(e_0-e_3)\). These are the only possible adjacent displacements.
+
+\paragraph{Compatible middle edges.}
+In the first transport require incoming label \(2\) at \(b\) to carry
+at least \(L(b)\) and the incoming reset to carry at most \(U(b)\), where
+\[
+ L(b)=\mathbf1_{\{b_3\ge k\}}(b_3/n)M(b),\qquad
+ U(b)=(b_0/n)M(b).
+\]
+Reflecting digits gives the outgoing transport with its reflected
+requirements. An incoming reset ends at a type with \(b_0\ge k\)
+and can therefore be paired with an outgoing \(0\)-increment. An
+outgoing reset starts at \(b_3\ge k\) and can be paired with an incoming
+\(2\)-increment. After these two disjoint assignments all remaining
+incoming and outgoing masses are ordinary, so any coupling of them works.
+For a reset and an increment choose the coordinate of the increment
+among the \(k\) reset coordinates. The two outer words are then
+comparable and differ in \(k\) coordinates. Two ordinary steps give
+comparable endpoints differing in at most two. A uniform common
+coordinate permutation of each witnessing triple makes its three
+marginals uniform on their types. It remains to construct the first
+reserved transport, since \(H_u\ge H_{u+1}\) allows the same argument
+on reflection.
+
+Remove the required mass along every label-\(2\) edge. The residual
+source and target masses are
+\[
+ A(t)=\bigl(c-\mathbf1_{\{t_3+1\ge k\}}t_2/n\bigr)M(t),
+ \qquad B(b)=M(b)-L(b).
+\]
+Indeed \(b_3 M(b)=t_2 M(t)\) on this edge. The totals agree,
+\(A\ge0\), and \(0\le U\le B\). Split \(b\) into two vertices with
+demands \(B(b)-U(b)\) and \(U(b)\), called its ordinary and reset
+vertices, respectively. Omit zero demands. Every ordinary predecessor
+reaches both vertices and a reset predecessor reaches only the reset
+vertex. A transport on this bipartite graph gives the required
+transport upon restoring the removed edges.
+
+\paragraph{A forward allocation in the tails.}
+We may use just \(M(t)\) at each source since \(c\ge1\). Put
+\(\gamma=1/32\), \(\theta=(1-1/k)/3\), and
+\(g(t)=\mathbf1_{\{t_3\le k-2\}}\). Define
+\[
+ v(t)=g(t)\gamma\frac{t_2(t_1+t_2-1)_+}{n^2},\qquad
+ w(t)=g(t)\frac{\gamma}{2}
+                   \frac{t_1(t_1-1)_+(t_1-2)_+}{n^3}.
+\]
+On the three ordinary edges use the fractions
+\[
+ \frac{t_0+\theta t_3}{n}+w+v/2,\qquad
+ \frac{t_1+\theta t_3}{n}-w+v/2,\qquad
+ \frac{t_2+\theta t_3}{n}-v ,
+\]
+discarding infeasible moves.
+On a feasible reset to \(b\), send the smaller of
+\((t_3/(kn))M(t)\) and \(U(b)\). These choices use at most the source
+mass, are nonnegative, and satisfy both edge constraints. In particular
+\(g(t)=0\) on each reserved edge.
+
+Let \(r_i=b_{i+1}/(b_i+1)\) be the predecessor-to-target mass ratios
+for ordinary moves. Missing predecessors contribute zero. The
+coordinate fractions \(t_i/n\) alone deliver \(1-b_0/n\) in units
+of \(M(b)\). Subtracting \(w\) on label 1 loses
+\[
+  g(b)\frac{\gamma}{2}\frac{b_2 b_1(b_1-1)_+}{n^3}.
+\]
+Adding \(v/2\) on label 0 restores at least this much, since it gives
+\[
+  g(b)\frac{\gamma}{2}
+       \frac{b_2(b_1+b_2-2)_+}{n^2}\frac{b_1}{b_0+1},
+\]
+and a positive loss requires \(b_2\ge1\), \(b_1>0\), \(b_0+1\le n\).
+Subtracting \(v\) on label 2 loses at most
+\(\gamma(b_3/n)(b_1+b_2)/n\), which is covered by
+\(\gamma(b_3/n)(r_0+r_1)\) from the ordinary surpluses.
+Consequently the ordinary arrival exceeds or equals \(1-b_0/n\)
+plus
+\begin{equation}\label{eq:d3-peak-ordinary-surplus}
+  (\theta-\gamma)(b_3/n)(r_0+r_1)+w(b-d_0)r_0
+                              +\tfrac12v(b-d_1)r_1 .
+\end{equation}
+
+A saturated reset cap thus gives full delivery, including when
+\(U(b)=0\). If the cap is unsaturated, then uniformly
+\begin{equation}\label{eq:d3-peak-unsaturated}
+                  b_0\le(1+o(1))b_3+O(k).
+\end{equation}
+For \(b_0<k\) this is immediate. Otherwise the uncapped reset divided
+by its cap equals
+\[
+        \frac1k\frac{\binom{b_0-1}{k-1}}{\binom{b_3+k-1}{k-1}} .
+\]
+The ratio of binomials is at least
+\(((b_0-k+1)/(b_3+k-1))^{k-1}\), giving the assertion.
+
+Put \(r(b)=\max_i|b_i-n/4|\). For any fixed \(\delta>0\) every
+target with \(r(b)\ge\delta n\) receives its full mass for large
+\(k\). Otherwise take a deficient sequence and pass to a limit
+\(x_i=\lim b_i/n\). The cap is unsaturated. If \(x_3>0\), then
+\(x_0\le x_3\) and both \(w,v\) vanish at all predecessors. The
+ordinary surplus over \(1-b_0/n\) is exactly
+\[
+      \theta\bigl\{(b_3/n)(r_0+r_1)+((b_3-1)/n)r_2\bigr\}.
+\]
+If some \(x_i=0\) with \(i<3\), take the last such index to see
+that its ratio diverges. Otherwise the arithmetic--geometric mean
+inequality gives a limiting surplus of at least
+\(x_3(x_3/x_0)^{1/3}\ge x_0\). Equality throughout requires
+\(x_0=x_3\) and three equal ratios, hence the uniform vector,
+which is excluded.
+
+If \(x_3=0\), \eqref{eq:d3-peak-unsaturated} gives \(x_0=0\).
+Then \(\max(r_0,r_1)\to\infty\) because \(x_1+x_2=1\).
+Along a subsequence with \(b_3\ge k-1\) we have \(b_0=O(b_3)\),
+so the first term of \eqref{eq:d3-peak-ordinary-surplus} suffices.
+Along a subsequence with \(b_3\le k-2\), \(g=1\) at the first two
+predecessors when feasible. If \(x_1>0\), \(w(b-d_0)\) has positive
+limit and \(r_0\to\infty\). If \(x_1=0\), \(v(b-d_1)\) has positive
+limit and \(r_1\to\infty\). Each contradicts deficient delivery.
+The proof also gives a uniform positive margin on any compact set
+of limiting proportions in the positive orthant excluding the
+uniform vector. For saturated caps use the first term of
+\eqref{eq:d3-peak-ordinary-surplus}, and for unsaturated caps use
+the strict limiting surplus.
+
+\paragraph{The reverse allocation.}
+We use the logarithmic tail kernel and the local Gaussian kernel of
+Section~\ref{subsec:d3-exact-two-residues}. In the tail kernel replace the
+coefficient \(1/4\) of \(\ell_i/D_*\) by a small fixed \(\xi>0\).
+The proof of \eqref{eq:d3-exact-two-drift} still applies. Its positive
+linear term is now \(\xi\sum_i\ell_i^2/(ZD)\), and one takes a smaller
+discount and a larger fixed tail radius. The untruncated ordinary
+fractions \(p_i\) are \(1/3+O(\xi+1/k)\) and \(p_R\asymp1/k\).
+Before discarding infeasible moves at \(b\), replace them by
+\[
+ h_R=\min(p_R,b_0/n),\qquad h_2=\max(p_2,b_3/n),\qquad
+ h_i=(1-h_R-h_2)\frac{p_i}{p_0+p_1}\quad(i=0,1).
+\]
+These are nonnegative since \(h_R\le p_R,\ h_R\le b_0/n\) and
+\(b_0+b_3\le n\). They obey both constraints after infeasible
+predecessors are discarded.
+
+We check the discounted drift of \eqref{eq:d3-exact-two-drift} for
+\(h\). In this paragraph the ratios are
+\(R_i(t)=M(t+d_i)/M(t)\). If the discounted arrival is at most
+two, a feasible reset neighbor has \(b_0\ge k\), hence
+\(h_R\gg_a1/k\) and \(R_R(t)=O_a(k)\) for discounts at most \(1/2\).
+The inequality
+\[
+ R_R(t)\ \ge\ \bigl((t_3-k+1)/(t_0+k)\bigr)^k\qquad(t_3\ge k)
+\]
+implies \(t_3\le(1+o(1))t_0+O(k)\), also when \(t_3<k\).
+Thus \(t_3/n\le1/2+o(1)\). All feasible ordinary fractions at
+ordinary neighbors are now bounded below by an absolute constant,
+uniformly for small \(\xi\). The arrival bound gives
+\(t_i\le C(t_{i+1}+1)\) for \(0\le i<3\). These three inequalities
+and \(t_3\le2t_0+O(k)\) bound every count below by \(\tau n\)
+for large \(k\), with fixed \(\tau>0\) independent of small \(\xi\).
+The reset cap is therefore inactive at all relevant neighbors.
+
+When no ordinary reserve changes a probability at an ordinary
+neighbor, the logarithmic drift applies unchanged. Otherwise put
+\(x_i=t_i/n\). We have \(x_3\ge1/3-O(\xi+1/k)\) and
+\(x_0\ge x_3-o(1)\). At all ordinary neighbors \(h_2=x_3+O(\xi+1/k)\)
+and \(h_0,h_1=(1-x_3)/2+O(\xi+1/k)\). The ordinary arrival is
+\[
+  F(x)+O_\tau(\xi+1/k),\qquad
+  F(x)=\frac{1-x_3}{2}
+              \left(\frac{x_0}{x_1}+\frac{x_1}{x_2}\right)+x_2 .
+\]
+On the compact set \(x_i\ge\tau,\ x_0\ge x_3\ge1/3\) one has
+\(F>1\). Indeed its first term is at least
+\((1-x_3)\sqrt{x_0/x_2}\). The function \(f(v)=v(1-v)^2\)
+increases on \([0,1/3]\), \(x_2<1-2x_3\le1/3\), and
+\[
+                 f(x_3)-f(1-2x_3)=x_3(1-3x_3)^2 .
+\]
+It follows that \(x_2(1-x_2)^2<x_0(1-x_3)^2\), proving the claim.
+By compactness, first taking \(\xi>0\) sufficiently small and then
+\(k\) large gives a fixed positive margin in this case even if the
+reset is omitted. Arrivals above two already meet the required
+bound. This proves \eqref{eq:d3-exact-two-drift} for \(h\) for
+some positive drift and discount constants and a fixed radius \(R_0\).
+Take \(\xi\) small enough also that every raw ordinary \(p_i\)
+exceeds \(0.31\) for all large \(k\).
+
+On every fixed scaled compact \(r\le Kk\), the changes from \(p\) to
+\(h\) are inactive for large \(k\). The Gaussian reverse kernel of
+\eqref{eq:d3-exact-two-local-q} already satisfies both constraints.
+Its reset probability is \(O_K(1/k)\) and its original label-\(2\)
+probability is at least \(3/10-O_K(1/k)\), from
+\((1-\dot e)/3\ge3/10\). Write \(\rho=r/k\).
+Mix the Gaussian kernel with \(h\) using the logarithmic interpolation
+in the proof of \eqref{eq:d3-exact-two-outside}. More explicitly the
+weight on \(h\) is
+\(\min(1,\epsilon\exp(\lambda(\rho-R_0-2)_+))\), with \(\lambda>0\)
+chosen using the drift and discount constants before \(\epsilon\).
+An ordinary step changes this weight by at most \(2\lambda/k\)
+times its value and a reset by at most \(2\lambda\) times its value.
+The discounted drift and \eqref{eq:d3-exact-two-reset} therefore
+give the same outer margin, at least
+\(\epsilon\beta r/(2n)-o_\epsilon(1/k)\) on the fixed scaled
+transition region, for some \(\beta>0\). The Gaussian estimate and
+the unchanged central bound \eqref{eq:d3-exact-two-central-p} give
+arrival at least \(1-(C\epsilon+o_\epsilon(1))/k\) for \(r\le R_0k\).
+Since \(c-1=o(1/k)\), the resulting reverse allocation delivers at
+least \(cM(t)\) for \(r(t)>R_0k\), and its deficit against \(cM(t)\)
+is at most \((C\epsilon+o_\epsilon(1))M(t)/k\) inside. The radius
+and \(C\) are independent of \(\epsilon\).
+
+\paragraph{Joining the forward allocations.}
+Reflect the original two-residue construction to obtain a forward
+Gaussian--logarithmic allocation \(P\), using the same small \(\xi\)
+in its logarithmic kernel. The preceding interpolation estimates
+before applying any normalization give arrival at least \(M(b)\)
+outside \(r(b)\le R_0k\), on enlarging \(R_0\) by a fixed amount if
+necessary, and the same inner error in units of \(M(b)\). In the
+Gaussian kernel the original label \(2\) has fraction
+\((1-\dot e)/3\ge3/10\). For either direction, label \(2\)
+therefore exceeds \(0.29\) throughout each fixed scaled compact for
+large \(k\). All ordinary labels have positive lower bounds and the
+reset probability is bounded above and below by positive multiples
+of \(1/k\) on such a compact, uniformly in the mixing weight.
+
+Set \(\delta=1/1000\). Use \(P\) only for \(r(t)\le3\delta n\)
+and clip each reset at \(U(b)\). Label \(2\) there already exceeds
+\(t_2/n\). The clip is inactive on each fixed scaled compact because
+the raw reset arrival at \(b\) is \(O_K(M(b)/k)\) and \(b_0/n\to1/4\).
+Elsewhere in \(r(b)\le5\delta n/2\), whenever the clip is active, it
+delivers \(b_0/n>0.24\) in units of \(M(b)\). Each ordinary fraction
+exceeds \(0.31\) and each ordinary mass ratio is at least
+\((1/4-3\delta)/(1/4+3\delta+1/n)\), so the ordinary arrival exceeds
+\(0.8\). Indeed, a neighbor using a Gaussian component would place
+\(b\) in a fixed scaled compact, where the clip is inactive. This
+preserves the inner and outer estimates. On the annulus
+\(\delta n/2\le r(b)\le5\delta n/2\) it gives a fixed positive
+margin, since the unclipped case there uses the logarithmic drift.
+
+At a source mix the clipped \(P\) with the explicit tail allocation,
+using a Lipschitz weight on \(P\) that equals one for \(r(t)/n\le\delta\)
+and zero for \(r(t)/n\ge2\delta\). In the annulus both allocations
+have a fixed positive margin. Replacing the different source weights
+in the arrival by the weight at its target costs \(O(k/n)\). Indeed
+the ordinary ratios are bounded there, each capped reset contributes
+at most \(M(b)\), and the changes in \(r/n\) are at most \(k/n\).
+Thus the mixed forward allocation meets its cap and reserve, covers
+each target outside \(r(b)\le R_0k\), and has shortfall at most
+\((C\epsilon+o_\epsilon(1))M(b)/k\) inside.
+
+\paragraph{The two minority cuts.}
+Remove the required \(L(b)\) on label 2 from each of the forward and
+reverse allocations. Their delivery errors against the residual
+demands are unchanged, because delivery and demand decrease by the
+same amount along the same edge. To put each allocation on the split
+graph, let \(R(b)\le U(b)\) be its actual reset mass at \(b\). Assign
+the reset to the reset vertex and divide each ordinary edge in the
+proportions
+\[
+                  (B(b)-U(b)):(U(b)-R(b)).
+\]
+For a reverse allocation its ordinary total at \(b\) is at most
+\(B(b)-R(b)\), so each split vertex uses at most its supply. For
+a forward allocation the same split covers each demand whenever the
+ordinary arrival is at least \(B(b)-R(b)\). A deficiency in either
+split vertex is at most the original positive deficiency at \(b\).
+If \(B=U=R\), the reset covers the entire demand and ordinary mass
+can be discarded in the forward allocation. The reverse allocation
+in this case has no ordinary mass.
+
+Take the common rectangle \(D_k\) in the \((j,h,z)\) indices of
+Section~\ref{subsec:d3-exact-two-residues}, large enough to contain
+all types with \(r\le R_0k\) on both sides. Its sidelengths are
+\(O(1),O(k),O(k)\). Its fixed size parameters are chosen before
+\(\epsilon\). All its neighboring types lie in fixed scaled compacts
+in either orientation, with \(M\asymp_D k^{-3}\). Here
+\(B/M\to3/4\), \(U/M\to1/4\) and \(R/M=O_D(1/k)\).
+Thus each share of an ordinary edge has a positive lower bound
+times that edge's total. Before subtraction the reverse label-2
+fraction exceeds \(0.29\). Its forward fraction does also, and the
+adjacent mass ratio tends to one, so the residual label-2 flow is
+\(\gg_D k^{-3}\) in both directions. All other ordinary flows
+are \(\gg_D k^{-3}\), and reset flows are \(\gg_D k^{-4}\), in both
+allocations. These lower bounds are independent of \(\epsilon\).
+
+For a set \(S\) of source types, write \(V=S\cap D_k\).
+Its demand minus the total mass of its neighboring split vertices
+is at most the sum of its delivery shortfalls in the reverse
+allocation, minus the flow from those neighbors to types outside
+\(S\). The first term is bounded by
+\((C_D\epsilon+o_\epsilon(1))|V|/k^4\).
+Two neighboring box indices separated by a unit step have a
+common adjacent middle type in the box. Indeed the three ordinary
+steps keep the indices fixed, raise \(h\), or raise \(z\), and the
+reset lowers \(j\). The reset vertex of this common type is
+accessible along each physical edge. For any such pair straddling
+\(V\), it therefore contributes exterior flow \(\gg_D k^{-3}\)
+for a step in \(h,z\) and \(\gg_D k^{-4}\) for a step in \(j\).
+Each flow is used a bounded number of times by bounded box degree.
+
+For a set \(Y\) of split vertices on the other side, now let \(V\)
+be the box indices with at least one vertex in \(Y\). Use the forward
+allocation. Demand minus total neighborhood supply has the same
+shortfall bound up to a factor of two, minus the flow from its
+neighborhood to split vertices outside \(Y\). On a boundary pair
+of \(V\) whose inside type has both vertices selected, use the common
+source of the two types, obtaining the same directional bounds.
+If the inside type has only one vertex selected, its same-index
+ordinary source reaches the selected vertex and sends
+\(\gg_D k^{-3}\) to the unselected one. This supplies the required
+bound for that pair, again with bounded multiplicity.
+
+In both directions the exterior flow thus bounds below a positive
+constant times
+\[
+  k^{-3}\bigl(|\partial_h V|+|\partial_z V|+k^{-1}|\partial_j V|\bigr).
+\]
+The box inequality in the proof of Theorem~\ref{thm:d3-exact-two-residues}
+therefore gives exterior flow \(\gg_D |V|/k^4\) when
+\(0<|V|\le|D_k|/2\).
+Choose \(\epsilon\) sufficiently small in terms of \(D_k\)'s fixed
+size parameters, then take \(k\) large. This proves both Hall
+inequalities for these minorities. When \(V\) is empty the pointwise
+outer delivery gives the inequality directly. Finally, if a source
+set occupies more than half the box, the complement of its
+neighborhood has split vertices on fewer than half the box indices,
+because each same-index ordinary source reaches both vertices.
+Applying the target inequality to this complement and using equal
+total masses proves every remaining source cut. Finite max-flow
+gives the required reserved transport.
+
+\paragraph{Cardinality and equality.}
+Dividing the triangle measure by \(4^{-n}H_u\) gives the coupling of
+uniform laws. Every sampled triangle meets a separated family at most
+once. This proves the normalized inequality, hence
+the upper bound \(H_u\), attained by \(A_u\). The Fourier formula
+used in \eqref{eq:d3-exact-two-normalization} also gives
+\begin{equation}\label{eq:d3-peak-curvature}
+ k^3 4^{-n}(H_{u-1}-2H_u+H_{u+1})
+ \ \longrightarrow\
+ -\frac{4\pi^2}{27}\sum_{j\in\mathbb Z}
+                     j^2\exp(-5\pi^2aj^2/18)<0 .
+\end{equation}
+Indeed each centered Fourier term acquires the factor
+\(2(\cos(2\pi j/(3k+1))-1)\). After scaling the absolute summands
+are bounded by \(C_a j^2e^{-c_a j^2}\). Thus at least one endpoint
+is strictly smaller than \(H_u\). A family attaining \(H_u\)
+must omit that endpoint, and Theorem~\ref{thm:d3-exact-two-residues}
+gives exactly the claimed equality cases on the remaining adjacent
+pair. Reflection gives equal widths at ranks equidistant from
+\(3n/2\). Combined with \eqref{eq:d3-peak-curvature} this proves
+the middle-peak hypothesis at its floor and ceiling.
+\end{proof}
+
+\begin{theorem}\label{thm:d3-exact-central-triples}
+For every compact \(I\subset(0,\infty)\) there are \(\eta_I>0\)
+and \(k_I\) such that, whenever \(k\ge k_I\), \(n/k^2\in I\) and
+\(|u-3n/2|\le\eta_I k\), the largest \(k\)-separated families on
+\(A_{u-1}\cup A_u\cup A_{u+1}\) are precisely the individual residues
+of size \(\max_{h=-1,0,1} H_{u+h}\).
+\end{theorem}
+
+\begin{proof}
+Again argue along \(n/k^2\to a>0,\ u-3n/2=o(k)\).
+Put \(p_i=4^{-n}H_{u+i}\) and \(p_*=\max_{i=-1,0,1}p_i\).
+Inflate the type mass at each endpoint to \(c_iM(t)\), where
+\(c_i=p_*/p_i\ge1\) and \(c_i=1+o(1/k)\) by
+\eqref{eq:d3-exact-two-normalization}. In the middle residue put
+\[
+ Q=\{b:r(b)\le k\},\qquad
+ M'(b)=\Bigl(1+
+       \frac{p_*-p_0}{\sum_{v\in Q}M(v)}\mathbf1_{\{b\in Q\}}\Bigr)M(b).
+\]
+The sum in the denominator is \(\gg_a 1/k\). For instance, take
+sheet \(j=0\) and \(|h-n/2|,|z-n/4|\le k/10\) in the type
+coordinates of Section~\ref{subsec:d3-exact-two-residues}. There
+are \(\gg k^2\) feasible types of mass \(\gg_a k^{-3}\) there,
+and their centered counts place them in \(Q\) for large \(k\).
+Since \(p_i\asymp_a1/k\) and \(c_0=p_*/p_0=1+o(1/k)\), this increases
+the middle density by a relative \(o(1/k)\) only on \(Q\).
+All three masses now have total \(p_*\).
+
+Run the preceding two transport constructions with the same
+baseline \(L,U\), and replace \(B\) by \(M'-L\) in the split graph.
+In each orientation the endpoint has supply \(c_iM\), just as in the
+preceding proof. The forward allocation still uses at most \(M\).
+Its demand increases only within \(Q\), by \(o(M/k)\) there.
+The reverse allocation can spend just \(M\) at its middle types and
+its outer margin already covers \(c_iM\) since \(c_i-1=o(1/k)\).
+Interior errors are again \((C\epsilon+o_\epsilon(1))M/k\).
+The common rectangle contains \(Q\) on enlarging \(R_0\ge1\) if
+necessary. Its split proportions and all positive flow lower bounds
+are unchanged up to \(o(1)\) relative errors. Thus precisely the same
+minority cuts give both reserved transports. Reflection acts on the
+same prescribed middle mass \(M'\) for the second transport.
+
+The resulting triangle measure has total \(p_*\) and each labelled
+marginal gives every word mass at least \(4^{-n}\). A separated
+family meets each triangle at most once, so it has at most \(4^np_*\)
+members. By \eqref{eq:d3-peak-curvature} at least one endpoint has
+\(p_i<p_*\). Every word in that endpoint has strictly greater
+marginal mass than \(4^{-n}\). Consequently a family attaining the
+bound omits the whole endpoint. Theorem~\ref{thm:d3-exact-two-residues}
+on the remaining adjacent pair gives the stated equality cases,
+and each indicated residue attains the bound.
+\end{proof}
+
+All prescribed masses and capacities in these finite networks are
+rational. Clearing denominators lets one use integer flows, and the
+coordinate-permutation lift also preserves rationality. In Lean,
+\texttt{TriangleCoupling.normalized\_of\_word\_table} gives the
+normalized inequality from an exact uniform table.
+\texttt{TriangleCover.word\_card\_and\_exclusion} gives cardinality
+and exclusion of the strictly covered endpoint from a dominating
+table. The construction of the tables for all sufficiently large
+parameters is proved above.

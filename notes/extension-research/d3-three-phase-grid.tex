@@ -125,7 +125,7 @@ networks produce exact couplings with the required uniform word
 marginals after the reserved edges are added back.
 
 For $n=k^2$ and middle rank $\lfloor3n/2\rfloor$, the test
-passes for every $2\le k\le18$. Thus among \emph{all labelled}
+passes for every $2\le k\le19$. Thus among \emph{all labelled}
 families in these three residues the largest size is the central
 width, with equality exactly for the whole central residues.
 Indeed a triangle contributes at most one word and therefore
@@ -137,5 +137,18 @@ The resulting strictly positive coupling and labelled connectivity
 proved in Section~\ref{subsec:d3-exact-two-residues} force one whole
 side. Reflection gives the triple centered at $\lceil3n/2\rceil$
 as well. The standard-library command
-\texttt{python3 d3\_labelled\_three\_phase.py --squares 2 18}
+\texttt{python3 d3\_labelled\_three\_phase.py --squares 2 19}
 replays the integer checks.
+
+\paragraph{Why overlapping triple couplings require an additional condition.}
+Consider four consecutive residues and the following three successive
+steps on labelled words. Raise a zero to one, raise a two to three,
+then reset $k$ threes to zero, including the newly raised three.
+The first three words form a conflict triangle. The last three also
+form a conflict triangle, since the second increase uses one of the
+reset coordinates. Between the first and fourth words the original
+zero has become one and the original two has become zero. These words
+are incomparable. This happens whenever the initial word has a zero,
+a two and at least $k-1$ threes, including at central digit counts on
+large squares. Thus even agreement on the shared pair of two triangle
+laws can allow a four-word path that fails the clique condition.

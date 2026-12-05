@@ -1,0 +1,340 @@
+\subsection{Two central residues and all distant residues}
+\label{sec:d3-paired-anchor}
+
+Put \(m=3k+1,\ q=m/3\), and write \(A_u\) for rank residue \(u\)
+and \(H_u=|A_u|\). Let \(d_u\) be the distance of \((u-3n/2)/q\)
+from \(3\mathbb Z\).
+
+\begin{theorem}\label{thm:d3-paired-anchor}
+For every compact interval \(I\subset(0,\infty)\) and
+\(0<\delta\le 3/2\), there are \(\eta,\sigma>0\) and \(k_0\) such
+that the following holds for \(k\ge k_0,\ n/k^2\in I\). Suppose
+\(|v-3n/2|\le\eta k\) and \(1\le d\le\eta k/\log k\). Every
+labelled \(k\)-separated family \(B\) satisfies
+\[
+ H_v\left(1-\frac{|B\cap A_v|}{H_v}
+           -\frac{|B\cap A_{v+d}|}{H_{v+d}}\right)
+       \ \ge\ (1+\sigma)\sum_{u:\,d_u\ge\delta}|B\cap A_u|.
+\]
+On the union of \(A_v,A_{v+d}\) and any subset of the distant residues,
+the maximum is \(\max(H_v,H_{v+d})\). Its only extremizers are the
+whole central residues of that size.
+\end{theorem}
+
+In particular, if \(n=k^2\) and \(k\) is odd and sufficiently large,
+the two tied residues \(v=\lfloor3n/2\rfloor\) and \(v+1\) are the
+only extremizers on their union with all residues at distance at least
+\(\delta\). We prove the theorem along sequences with
+\[
+ k\longrightarrow\infty,\qquad n/k^2\longrightarrow a\in I,\qquad
+ v-3n/2=o(k),\qquad d\log k/k\longrightarrow0 .
+\]
+Write \(M(t)=4^{-n}n!/\prod_i t_i!\),
+\(r(t)=\max_i|t_i-n/4|\), \(p=H_v/4^n\), and \(c=H_v/H_{v+d}\).
+The source type masses \(\mu=M\) in \(A_v\) and target type masses
+\(\nu=cM\) in \(A_{v+d}\) both sum to \(p\). A feasible type edge
+has a comparable labelled witness at Hamming distance at most \(k\).
+Its rank change from source to target is \(d\) on an ordinary edge
+and \(-(m-d)\) on a reset edge.
+
+\begin{lemma}\label{lem:d3-paired-capacities}
+Fix \(L>0\) and \(0<\zeta<1/2\). For all sufficiently large \(k\)
+there is a coupling \(W\) of \(\mu,\nu\) on feasible type edges
+with \(W(t,b)\ge k^{-6}\min(\mu(t),\nu(b))\) on every edge.
+At each vertex with \(r\le Lk\log k\), all incident reset edges
+together carry at most \(\zeta\) times its mass.
+\end{lemma}
+
+\begin{proof}
+Reserve the claimed lower bound on each edge. Every vertex has at most
+\((2k+1)^3\) neighbors since three counts and the total specify a
+type. The residual marginals \(\mu',\nu'\) thus differ relatively
+from \(\mu,\nu\) by \(O(k^{-3})\) and have equal totals. Allow
+unlimited residual capacity on all ordinary edges. For resets keep
+only the two templates of Section~\ref{subsec:d3-variable-gap-exact},
+\[
+ D=(k-d+1,d-1,0,-k),\qquad D'=(k,0,-(d-1),-(k-d+1)).
+\]
+Give each distinct such edge capacity
+\((\zeta/4)\min(\mu'(t),\nu'(b))\) if either endpoint is in the
+specified window and unlimited capacity elsewhere. The two templates
+coincide for \(d=1\). A flow filling the residual marginals gives the
+lemma, including all reservations.
+
+Let \(P(b,t)\) be the reverse test allocation in
+Section~\ref{subsec:d3-variable-gap-exact} with mixing parameter
+\(\epsilon\). Use physical edge weights \(\nu'(b)P(b,t)\), reduced
+to their capacities wherever necessary, and call the result \(J(b,t)\).
+On every fixed scaled compact the reset probabilities are \(O(d/k)\)
+and their endpoint mass ratios are bounded above and below. Thus
+capacities are inactive there. At every site with \(r\le R_0 k\) the
+relative shortage is at most \((C\epsilon+o_K(1))d/k\) by
+\eqref{eq:d3-vg-central}, where \(K\) is the fixed compact for the
+local allocation after choosing \(\epsilon\). The relative arrival
+before reduction to capacities changes by a factor \(1+O(k^{-3})\)
+when the two marginals are perturbed. The exterior excess
+\(\gg_{\epsilon,a}d/k\) in the proof of \eqref{eq:d3-vg-outside}
+therefore persists wherever no capacity binds.
+
+Outside the compact for the local allocation and its one-step
+neighbors, all rows use the tail allocation of \eqref{eq:d3-vg-drift}.
+If a reset is reduced there, its receiver has
+\(r\le (L\log k+1)k\). All counts exceed \(n/5\) in this window.
+The factorial ratios of the three ordinary moves \(d(e_{i+1}-e_i)\)
+have logarithms \(O_{I,L}(d\log k/k+d^2/n)=o(1)\).
+Each ordinary probability at its neighboring row differs from its
+nominal value at the receiver by \(O_I(d/k)\). Indeed the vector of
+log count ratios in that allocation changes by \(O_I(d/n)\), and
+its normalizing denominator \(\Lambda_*\) is at least \(k/n\).
+The three nominal probabilities sum to \(1-O(d/k)\), so the ordinary
+moves alone deliver at least \(1-o(1)\) of the required mass. The
+reset spends \(O(d/k)<\zeta/4\) of the sending mass. A binding cap
+must therefore equal \(\zeta/4\) times the receiving mass, leaving
+a fixed positive excess. Reflection exchanges the reset templates
+and preserves all capacities, giving the same estimates in the
+opposite orientation.
+
+Write \(C(t,b)\) for residual capacity. Consider a finite cut with
+source subset \(S\) and target subset \(V\) on its source side.
+All ordinary neighbors of \(S\) lie in \(V\), and its margin satisfies
+\begin{align*}
+ \nu'(V)+C(S,V^c)-\mu'(S)\ \ge{}&
+ \sum_{t\in S}\left(\sum_b J(b,t)-\mu'(t)\right)\\
+ &+\sum_{b\in V,\,t\notin S}J(b,t)
+ +\sum_{b\notin V,\,t\in S}\big(C(t,b)-J(b,t)\big).
+\end{align*}
+The edge sums use the residual graph. Put \(T=S\cap D_k\) in the
+common \((j,h,z)\)-rectangle of
+Section~\ref{subsec:d3-variable-gap-exact}. The first sum is at least
+\(-(C_D\epsilon+o_K(1))d|T|/k^4\). For an \(h\)- or \(z\)-line
+crossing of length \(1,\ldots,d\), both edges to the common target
+used in \eqref{eq:d3-vg-crossings} are ordinary. That target lies in
+\(V\), so the second sum pays the original charge. A crossing between
+consecutive sheets uses one ordinary edge and one reset to its common
+target. If the target is in \(V\), the second sum again pays the
+original charge. Otherwise the inside source uses the reset. Its
+capacity is at least \(c_{D,\zeta} k^{-3}\) and it carries only
+\(O_D(d/k^4)\). The unused capacity in the third sum pays the
+sheet charge of order \(d/k^4\). Such a reset receives at most two sheet
+charges. All long-direction multiplicities are those of
+\eqref{eq:d3-vg-crossings}.
+
+It follows from \eqref{eq:d3-vg-crossings} and
+\eqref{eq:d3-vg-interval} that the last two sums cover
+\(\gg_D d|T|/k^4\) whenever \(0<|T|\le |D_k|/2\). The positive
+constant can be fixed before \(\epsilon\), by taking \(\epsilon\)
+small enough that the original local allocation retains half its
+weight throughout the rectangle. Decreasing it further absorbs the
+shortage. If \(T\) is empty, the exterior estimate suffices. Reflection
+gives the target-side minority bound on the same original rectangle
+as in Section~\ref{subsec:d3-variable-gap-exact}. If \(T\) occupies
+more than half, \(V^c\) occupies less than half on the target side
+because of the same-index ordinary edges. In the other orientation
+the complementary cut has the same margin, since totals agree. Every
+cut is nonnegative, and finite max-flow fills both marginals.
+\end{proof}
+
+\paragraph{The missing fraction on a near edge.}
+Let \(b(t)\) be the fraction of type \(t\) in \(B\). For a feasible
+near edge \(e=(t_0,t_1)\) put \(h_e=1-b(t_0)-b(t_1)\).
+A common uniform permutation of a witnessing pair gives \(h_e\ge0\),
+since a separated family meets that pair at most once. For the exact
+coupling,
+\begin{equation}\label{eq:d3-paired-hole}
+ \sum_e W(e)h_e=p-4^{-n}|B\cap A_v|-c\,4^{-n}|B\cap A_{v+d}|.
+\end{equation}
+
+Take a retained list from Section~\ref{sec:d3-macro-multiphase}
+with anchor \(t_0\) and distant types \(t^j\). Append an ordinary
+neighbor \(t_1\) of \(t_0\), of absolute rank
+\(\operatorname{rank}(t_0)+d\), with all counts at least \(k\).
+Each tail difference and type distance against a distant type changes
+by at most \(d=o(k)\), while the distances between distant sites keep
+their original upper bound \(k-\Omega(k/(\log k)^2)\).
+Thus the enlarged list is ordered in all three upper tails. Each
+distant site retains a fixed positive proportional tail difference
+and distance slack against both near endpoints. We claim
+\begin{equation}\label{eq:d3-paired-orbits}
+                       \sum_j b(t^j)\le(1+o(1))h_e .
+\end{equation}
+
+Use common exterior multiplicities \(u_i=\min_t t_i-k\), taking the
+minimum over the enlarged list. The \(N\) remaining positions have
+\(4k\le N\le8k\), and each remaining type has at least \(k\) copies
+of each digit. The two internal near types have an ordered witness at
+distance at most \(d\), by cancelling common counts and matching
+sorted residual lists in order. On fixing the exterior, write \(h\)
+for the missing fraction on this edge and \(p_j\) for the internal
+distant fractions. The orbit estimate \eqref{eq:orbit-list} on
+the enlarged list gives
+\[
+          \sum_jp_j\le h+O(k^2)\exp(-c_1k/(\log k)^4).
+\]
+For small \(h\) erase \(\ell=\lfloor c_0k/8\rfloor\) uniformly chosen
+internal positions of a uniform distant word, where \(c_0>0\) is
+below all the proportional far-to-near margins. If its rank is below
+the pair, construct a common lower anchor against every completion as
+in the proof of \eqref{eq:d3-macro-anchor-orbits}. Put threes on the
+erased positions, cancel common multiplicities outside, and match the
+sorted residual lists. Every completion is below this anchor at
+distance at most its original type distance plus \(2\ell\). Realize
+the upper near type by increasing at most \(d\) positions in this
+anchor. Indeed a coordinate permutation takes the lower endpoint of
+an internal witness to the prescribed one. The extra distance fits
+the proportional slack for large \(k\). For a distant word above
+both, start with the upper anchor using zeros on the erased positions
+and then lower to the first near type.
+
+Choose uniformly among the common ordered near pairs so obtained.
+Uniform sampling of the distant word and erasure set makes the joint
+output permutation invariant, hence uniform in both endpoint types.
+If the partial word has a completion in \(B\), both endpoints miss
+\(B\). Thus \(h\) dominates the completion probability. In particular
+\(p_j\le h\), and the entropy estimate in the proof of
+\eqref{eq:d3-macro-anchor-orbits} gives
+\(h\ge(N+1)^{-4}p_j^{1-\ell/N}\). If
+\(h<\exp(-c_1k/(2(\log k)^4))\), then for each \(p_j>0\) we have
+\(h/p_j>3k+1\) eventually, since \(\ell/N\) is bounded below.
+This covers all the distant sites. For larger \(h\) the additive
+orbit error is \(o(h)\). Averaging over a uniform permutation of the
+common exterior and remaining positions proves \eqref{eq:d3-paired-orbits}.
+
+\paragraph{The distant types in the Gaussian window.}
+Take \(R=C\log k\), where \(C\) will be specified below. Use the
+Gaussian list of Section~\ref{sec:d3-macro-multiphase} with \(v\)
+as the protected site and every residue at distance at least
+\(\delta\) as a distant site. Retain the sample under its usual
+condition \(r(t_0)\le(R+2)k\). The retained probability at each
+anchor type is at most \((1+o(1))M(t_0)/p\). At every distant
+\(t\) with \(r(t)\le Rk\) its selection probability is at least
+\((1+\gamma-o(1))M(t)/p\), with \(\gamma=\gamma_{I,\delta}>0\).
+These are the pointwise bounds preceding \eqref{eq:d3-macro-core},
+using \(p=(1+o(1))G_{n/q^2}(0)/q\).
+
+Conditionally on \(t_0\), draw \(t_1\) from \(W(t_0,t_1)/\mu(t_0)\)
+independently of the other sites, keeping only ordinary choices.
+Lemma~\ref{lem:d3-paired-capacities} with \(L=C+3\) keeps a fraction
+at least \(1-\zeta\) at every possible \(t_0\). The new endpoint has
+all counts at least \(k\). On averaging \eqref{eq:d3-paired-orbits},
+the right side is at most \((1+o(1))\sum_e W(e)h_e/p\), since
+\(h_e\ge0\). Every tested distant type retains at least \(1-\zeta\)
+of its previous selection probability. Choosing \(\zeta\) small in
+terms of \(\gamma\) gives
+\begin{equation}\label{eq:d3-paired-core}
+ \sum_e W(e)h_e\ge(1+\gamma/2)
+       \sum_{u:\,d_u\ge\delta}\ \sum_{\substack{t\in A_u\\r(t)\le Rk}}
+                   M(t)b(t).
+\end{equation}
+
+\paragraph{Triangles for the other distant types.}
+For every fixed \(P>0\) there is \(C=C_{I,\delta,P}\) such that
+each \(t\in A_u\) with \(d_u\ge\delta,\ r(t)\ge Ck\log k\) occurs
+in a labelled triangle with near types \(b_0\in A_v,\ b_1\in A_{v+d}\)
+satisfying
+\begin{equation}\label{eq:d3-paired-tail-ratio}
+                 M(b_0),M(b_1)\ge k^P M(t).
+\end{equation}
+Consider outward rank changes \(h_+=[v+d-u]_m\) upwards to \(A_{v+d}\)
+and \(h_-=[u-v]_m\) downwards to \(A_v\), taking positive
+representatives. Both lengths lie in \([\kappa k,(3-\kappa)k]\)
+for fixed \(\kappa=\kappa_\delta>0\) and \(h_++h_-=m+d\), since
+adding \(d=o(k)\) to \([v-u]_m\) causes no wrap. Pass to a subsequence
+on which \(t/n\to p^*\) and \(h_\pm/k\to\alpha_\pm\).
+
+Suppose all four limiting frequencies are positive. Let \(g\) be the
+vector of \(-\log(t_i/n)\) with its mean subtracted. The six
+distinguished moves in the proof of Lemma~\ref{lem:d3-macro-radial}
+apply with the two outward lengths above. They use at most \(k\)
+positions, and a favorable displacement \(\Delta\) satisfies
+\[
+            \langle g,\Delta\rangle\ge(c_\kappa k-O(1))\|g\|_2 .
+\]
+Indeed the three directions
+\((1-\kappa/16)(e_3-e_0)/3+(\kappa/16)(e_{i+1}-e_i)\) span the
+count hyperplane, and both signs are available with the respective
+lengths and bounded rounding error. From the resulting outer word
+return \(d\) rank units toward the distant word on changed positions,
+never passing their original digits. This reaches the other near
+residue since \(h_\pm>d\). All three words are ordered and differ
+only on the original at most \(k\) positions. The return changes
+the displacement by Euclidean norm at most \(2d=o(k)\). For both
+near endpoints the factorial estimate of the lemma now gives
+\[
+ \log\frac{M(b_i)}{M(t)}
+ \ge (c_\kappa k-O(1)-2d)\|g\|_2-O_{I,p^*}(1)
+ \ge c_{I,\delta}\,r(t)/k-O_{I,p^*}(1),
+\]
+using \(\|g\|_2\ge r(t)/(\sqrt2 n)\).
+The positive coefficient is independent of \(p^*\), so take
+\(C>(P+1)/c_{I,\delta}\).
+
+For a boundary limit put \(J_0=\{i:p_i^*>0\}\). The maximum lengths
+in the two directions from donors in \(J_0\) are
+\(C_+=3-\min J_0,\ C_-=\max J_0\). A direction is available when
+a donor can reach a digit outside \(J_0\). An initial or final segment
+has an available direction of capacity three. If both directions are
+available and \(|J_0|>1\), their capacities sum to more than
+\(\alpha_++\alpha_-=3\). Hence some available direction has
+\(C_\pm>\alpha_\pm\), except possibly when \(J_0=\{i\}\) and both
+individual equalities hold. In a direction with strict excess,
+make \(\lfloor\xi k\rfloor\) transfers from a donor to an exterior
+digit \(j\), taking \(\xi>0\) sufficiently small. Fill the remainder
+using maximum-length transfers from an appropriate donor and at most
+one shorter move, as in Lemma~\ref{lem:d3-macro-radial}. The strict
+excess leaves the number of changed positions at most \(k\).
+Returning \(d=o(k)\) units on these positions preserves a gain of
+\(\Omega(k)\) at \(j\), and all decreasing counts at both endpoints
+still belong to \(J_0\).
+
+In the exceptional singleton case, \(i\in\{1,2\}\). If
+\(h_\pm\le C_\pm k\) for some sign, apply maximum moves in that
+direction and at most one shorter move, then return \(d\) units.
+The relevant exterior endpoint still gains \(\Omega(k)\) at both
+anchors. Otherwise write
+\[
+ h_+=(3-i)k+\alpha,\qquad h_-=ik+\beta,\qquad
+ \alpha,\beta\ge1,\qquad\alpha+\beta=d+1 .
+\]
+Choose \(k\) coordinates of the distant word having digit \(i\).
+For the word in \(A_v\) assign them all threes except \(d-\alpha\)
+twos. For the word in \(A_{v+d}\) assign them all zeros except
+\(\alpha-1\) ones. Their upward and downward rank differences from
+the distant word are \(h_+-d\) and \(h_--d\), respectively.
+The three words are ordered on the same \(k\) positions. Their near
+edge is a reset, and at each anchor an exterior digit gains \(k-o(k)\).
+For \(d=1\) these are the all-three and all-zero assignments.
+
+For either endpoint in every boundary case all donors are in \(J_0\)
+and some exterior digit \(j\) gains at least \(c'k\). The factorial
+comparison in Lemma~\ref{lem:d3-macro-radial} therefore gives
+\[
+    \log(M(b_i)/M(t))\ge c'k\log(n/(t_j+k))-O_{p^*}(k)=\omega(k).
+\]
+Every subsequence has one of the preceding cases. This proves
+\eqref{eq:d3-paired-tail-ratio}.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:d3-paired-anchor}]
+Take \(P=12\) and assign each distant type with \(r(t)>Rk\) a
+witnessing edge \(e(t)\) from \eqref{eq:d3-paired-tail-ratio}.
+A common uniform permutation of the triangle gives \(b(t)\le h_{e(t)}\).
+At most \((2k+1)^3\) distant types over all residues can charge one
+near edge, since each count differs from its specified first endpoint by
+at most \(k\), and the sum is fixed. Lemma~\ref{lem:d3-paired-capacities}
+and \(c\to1\) give \(W(e(t))\ge \tfrac12 k^{12-6}M(t)\). Thus
+\[
+ \sum_e W(e)h_e\ge c_1k^3
+     \sum_{u:\,d_u\ge\delta}\ \sum_{\substack{t\in A_u\\r(t)>Rk}}
+                  M(t)b(t).
+\]
+Give this inequality a sufficiently small fixed positive weight and
+\eqref{eq:d3-paired-core} the remaining weight. Both coefficients
+on the respective sums exceed \(1+\gamma/4\) for all large \(k\).
+Apply \eqref{eq:d3-paired-hole} and multiply by \(4^n\).
+If no \(\eta,k_0\) worked with \(\sigma=\gamma/4\), choosing
+\(\eta=1/l,\ k_0=l\) would give a violating sequence of the form
+considered above. Finally multiply the theorem's inequality by
+\(\max(H_v,H_{v+d})/H_v\). Every family on the stated support with a
+distant member lies strictly below the larger near size. When all
+members belong to the two near residues,
+Theorem~\ref{thm:d3-variable-gap-exact} gives the equality cases.
+\end{proof}
