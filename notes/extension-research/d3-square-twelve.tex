@@ -1,0 +1,107 @@
+\section{The unrestricted square at separation twelve}
+\label{sec:unrestricted-square-twelve}
+
+Let $A_j$ denote the words in $\{0,1,2,3\}^{144}$ whose coordinate
+sum is $j$ modulo $37$. If $B$ is any labelled family in which distinct
+comparable members differ on more than twelve coordinates, then
+\[
+ |B| + \frac{|B\setminus A_{31}|}{100000} \le |A_{31}|.
+\]
+In particular the unique maximum is $A_{31}$, of cardinality
+\[
+ \scriptstyle
+ 15426475200410630959477038251337949781034297371970171451396163469667194659347016869168.
+\]
+The residue $31$ contains the middle rank $216$. Any comparable
+distinct words in a single residue differ in rank by at least $37$,
+whereas increasing at most twelve coordinates gains at most $36$.
+Thus $A_{31}$ attains the bound.
+
+\paragraph{Clique measure.}
+A chain contained in a face with twelve active coordinates is a clique
+in the conflict graph. Every saturated full chain in such a face
+has $37$ consecutive ranks and meets $A_{31}$ once. We also use
+two-word cliques with a single central endpoint. All clique measures
+below are invariant under coordinate permutations and digit reflection
+$x_i\mapsto 3-x_i$. Reflection fixes the central residue because
+$432-31\equiv31\pmod{37}$.
+
+Write $r(t)=\sum_{i=0}^3 i t_i$, $N(t)=|t|!/\prod_i t_i!$ and
+$\bar t=(t_3,t_2,t_1,t_0)$ for a count vector $t$.
+Its reflection orbit of labelled words has size
+$H(t)=(1+\mathbf{1}_{t\ne\bar t})N(t)$. The representative of an
+orbit is the lexicographically smaller of $t$ and $\bar t$.
+Write $[s]$ for the residue in $\{0,\ldots,36\}$, set
+$w_j=[q^j](1+q+q^2+q^3)^{12}$ and put $D=10^8$.
+
+For each exterior type $z$ of size $132$ the archive assigns an
+integer $p_z=p_{\bar z}\ge0$. In each face of exterior type $z$, give
+the full chains total price
+\[
+ \frac{p_z w_{[31-r(z)]}}{D\binom{144}{12}}.
+\]
+Use the normalized matching law for a product of chains, with uniform
+word marginal on each local rank. For a fixed word of type $t$, there
+are $\prod_i\binom{t_i}{u_i}$ choices of active positions of type $u$.
+The identity
+\[
+ N(t)\frac{\prod_i\binom{t_i}{u_i}}{\binom{144}{12}}
+      =N(t-u)N(u)
+\]
+shows that the total price received across the labelled reflection
+orbit of $t$ equals
+\[
+ \frac{1+\mathbf{1}_{t\ne\bar t}}{D}
+ \sum_{\substack{z+u=t\\ |u|=12}}
+ N(z)p_z w_{[31-r(z)]}\,\frac{N(u)}{w_{r(u)}}.
+\]
+The two orientations of a reflected type give equal sums since
+$w_j=w_{36-j}$.
+
+Each explicit clique receives its specified total price averaged under
+a uniformly random coordinate permutation and an independent fair
+digit reflection. A listed pair of representatives $t,u$ has $t$
+outside $A_{31}$ and $u$ inside. Its integer $p$ gives total price
+$p\min(H(t),H(u))/D$. The verifier tries the two orientations of $u$.
+It checks that $\sum_i\min(t_i,u_i)\ge132$ and that the first three
+prefix sums of $t-u$ are either all nonnegative or all nonpositive.
+Choose $132$ common fixed digits. Subtracting them preserves the
+prefix comparisons, so the sorted multisets on the remaining twelve
+positions give coordinatewise comparable words. This realizes the
+listed pair as a labelled clique.
+
+A listed full path specifies an exterior $z$ and $36$ single-digit
+increments among twelve active positions initially all equal to zero.
+At each step the verifier checks that a digit of the required value is
+available. The path price is $pH(c)/D$, where $c$ is the type at local
+rank $[31-r(z)]$. For either explicit kind, the price received in a
+reflection orbit equals the total path or pair price times the number
+of its vertices in that orbit.
+
+\paragraph{Exact replay.}
+The common integer scale is $D\operatorname{lcm}(w_0,\ldots,w_{36})$.
+The verifier evaluates the face-incidence sum by polynomial
+multiplication. It packs the third count coordinate in integer digits
+whose base exceeds the product of the sums of the two coefficient
+arrays. This bounds every product coefficient and prevents carries.
+It adds the explicit clique incidences and checks the displayed
+bound on each of the $259{,}369$ reflection orbits, covering all
+$518{,}665$ word types. In each of the $7{,}045$ central orbits the
+per-word incidence is at most one. Outside it is at least
+$1+1/100000$. Add central singleton cliques to fill the remaining
+central price at each word. Since every paid clique meets $A_{31}$
+once, the total price equals $|A_{31}|$. Each clique meets $B$ at
+most once, proving the asserted inequality.
+
+\paragraph{Certificate manifest.}
+Run \texttt{python3 d3-square-twelve.py} with
+\texttt{d3-square-144.json.gz} beside the verifier.
+The archive contains $200{,}031$ positive exterior multipliers,
+$141{,}643$ pairs and $16{,}801$ full paths. It has $2{,}028{,}808$
+bytes and SHA-256 digest
+\[
+ \begin{gathered}
+ \texttt{2b8f226a220f6e199437912ea46c3d79}\\
+ \texttt{ce64b9bac8372dfc4430c745502a5bfd}.
+ \end{gathered}
+\]

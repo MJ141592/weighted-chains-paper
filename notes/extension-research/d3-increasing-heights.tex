@@ -280,6 +280,21 @@ $j$ disjoint pairs of consecutive positions in cyclic order. Each
 pair is an ordinary edge or a reset edge, so at most one endpoint is
 selected. The labelled cycle criterion gives the assertion.
 
+In fact $m+1$ is the least period that works for every such family.
+For a pair of phases $s,s+1$, write $\rho(x)-s=mj+d$,
+$0\le d<m$. Starting with $(m+1)j+d$, subtract one if either
+$d=0$ and $x$ is absent, or $d=1$ and $x$ is present.
+The resulting function has zero fibre precisely the given family.
+Each lifted arc increases the function. At the transition from $d=0$
+to $d=1$, equality would put both endpoints in the family. At the
+wrap, the increment in the quotient $j$ provides an extra unit.
+This argument applies at every period $q\ge m+1$ upon replacing
+$m+1$ by $q$ in the formula. For the converse, on a full $k$-face
+chain all $m$ residues of a period-$m$ height must occur. The empty
+family therefore requires a larger period, and periods below $m$
+cannot accommodate the chain. The formula and sharpness are verified
+in \texttt{WeightedChains.DThree.AdjacentHeights}.
+
 For every circular gap $2\le g\le\lfloor m/2\rfloor$, already in
 dimension $2k$ there is a $k$-separated union of three whole digit
 types supported on two residues at gap $g$ which cannot be contained
@@ -326,7 +341,7 @@ shift modulo $m$.
 Taking $n=k^2$, the strict test succeeds for each $6\le k\le14$.
 Thus the only maximum increasing-height fibres on these nine squares,
 over all integer periods, are the central rank residues. The same
-holds for $n\le64$, $k\ge6$ and $9k<4n$, a total of 601 pairs.
+holds for $n\le80$, $k\ge6$ and $9k<4n$, a total of 1,028 pairs.
 In particular the unrestricted choice of labelled words from any two
 adjacent residues is covered by these bounds.
 
@@ -354,3 +369,33 @@ the required upper bound on that subsequence, including its bound
 for arbitrary labelled two-residue supports. The central residue
 gives the lower bound in both cases. Applying this argument to a
 sequence of maximizing parameters proves uniformity.
+
+\paragraph{Exact tests for arbitrary pairs of residues.}
+For any two distinct phases, type rounding reduces the optimum to
+a bipartite graph on their digit types. Join two types precisely
+when their upper tails are ordered in either direction and half
+the $\ell^1$ distance of their digit counts is at most $k$.
+The comparable-representative construction in the Gaussian section
+proves the edge criterion for all finite parameters.
+Vertex weights are the multinomial orbit cardinalities.
+A source arc of each left vertex weight, a terminal arc of each
+right vertex weight, and conflict arcs of capacity exceeding their sum
+compute the minimum vertex cover. Subtracting its weight from the
+sum of all vertex weights gives the largest separated family on the pair.
+
+For every $18\le n\le40$ and $6\le k\le(n-6)/2$ the maximum on
+each of the $65{,}874$ pairs of phases tested is at most $H(n,k)$.
+Whenever equality occurs the only labelled maximizers are the
+central phases available on that pair. To check equality, the program
+uses the source and sink reachability sets in the residual graph.
+They determine whether a different maximizing type family exists.
+When both central phases occur, the verifier checks that the interior
+of the residual network is strongly connected. The only type optima
+are then the two whole sides. In a labelled optimum, type threshold
+rounding must attain equality at every threshold of positive mass.
+This forces the occupation fractions to be constant on each side and
+to sum to one across every central type edge. Averaging over coordinate
+permutations now shows that every labelled central edge has exactly
+one selected endpoint. The connectivity argument for consecutive
+central phases above gives a whole side. The independent C++ program
+\texttt{d3\_two\_phase\_flow.cpp} checks these conditions with integers.

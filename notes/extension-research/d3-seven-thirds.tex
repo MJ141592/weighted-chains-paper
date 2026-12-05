@@ -1,0 +1,325 @@
+\section{An exact interval through seven thirds of the separation}
+\label{sec:seven-thirds}
+
+Let $Q=\{0,1,2,3\}$ with its coordinatewise order on $Q^n$.
+Write $c_m=\lfloor3m/2\rfloor$, $h_m=\lceil3m/2\rceil$ and
+\[
+ A_r^m=\left\{x\in Q^m:\sum_i x_i\equiv r\pmod{3k+1}\right\}.
+\]
+
+\begin{theorem}\label{thm:seven-thirds}
+For $k\ge2$ and $k\le n\le7k/3$, the only largest families in $Q^n$
+in which distinct comparable words differ in more than $k$ positions
+are $A_{c_n}^n$ and $A_{h_n}^n$. These coincide when $n$ is even.
+\end{theorem}
+
+Each residue is $k$-separated because increasing at most $k$ positions
+adds at most $3k$ to the rank. Reflection interchanges the two central
+residues. We use the random-face expansion, the two-block matching
+bound and the equality argument of Section~\ref{sec:nine-quarters}
+(\texttt{d3-nine-quarters.tex}). We give the estimates extending their
+range. Induct on $n$ with $k$ fixed. The fifth-diagonal theorem and its
+earlier diagonals cover $k\le n\le 2k+5$~\cite[Section 1]{fifth}.
+The theorem of Section~\ref{sec:nine-quarters} also covers $n\le9k/4$.
+Write $n=2k+b$ with $6\le b\le\lfloor k/3\rfloor$, so $k\ge18$, and
+put $h=\lfloor(b-1)/2\rfloor$.
+
+\paragraph{Two sets encode the error on the faces.}
+For $F\subset Q^q$ write $\delta(F)=|A_{c_q}^q|-|F|$. A random
+$D$-face fixes a uniform ordered pair of distinct positions to $0,3$.
+An $E$-face fixes it to $1,2$. Both faces shift the rank by three.
+The seeded expansion of \cite[Section 2, proof of the random-face
+lemma]{fifth}, as used in the paragraph \emph{Counting the deficit on
+the faces} of Section~\ref{sec:nine-quarters}, gives
+\[
+ \delta(F)\ge \mathbb E\delta(F|_D)+\mathbb E\delta(F|_E)-R_q.
+\]
+Here we may bound $R_q$ by the total excess over the middle rank of the
+local central residues of all unsplit short walks. Full walks are paid.
+In a short walk, the sets $P,D'$ of rise and fall positions have sizes
+$a,t$, respectively. Its full path uses $j=a-t$ coordinates, its
+binary factor has $s=q-j-2t$ coordinates, and $t$ outer pairs are
+fixed. The rank polynomial up to a shift is
+$(1+\cdots+z^{3j})(1+z)^s$, of span $T=s+3j$ and local period
+$K=k+2j+1$. With $h_q=\lfloor(q-2k-1)/2\rfloor$, the larger endpoint
+depth of an extra rank is
+\[
+              \lceil T/2\rceil-K=h_q-a.
+\]
+There is at most one extra rank at each end since
+$T/2\le7k/6+j<2K-1$. For a specified endpoint, let $Z$ be the set of
+binary positions changed from that endpoint. The vertex on the full
+path is determined by the depth and $|Z|$. The two sets
+\[
+                         X=P\cup Z,\qquad Y=D'\cup Z
+\]
+recover $Z=X\cap Y$, $P=X\setminus Y$ and $D'=Y\setminus X$.
+We have $|Y|\le|X|\le h_q$. The first step is a rise, so
+$1\in X\setminus Y$. Writing $S(m,r)=\sum_{i=0}^r\binom mi$, with an
+empty sum equal to zero, gives
+$R_q\le2S(q-1,h_q-1)S(q-1,h_q)$. In particular $R_q=0$ when
+$q\le2k+2$.
+
+Take a competitive family $F$, meaning $|F|\ge|A_{c_n}^n|$. Let $e$
+be the largest even integer at most $k$, and $v$ the largest integer
+at most $k$ of the parity of $n$. Take $\ell=(n-e-v)/2$ successive
+random $E$-faces on fresh positions, ending at $F_{e+v}$. Each
+discarded $D$-face has nonnegative deficit by induction. Hence
+\begin{equation}
+ \mathbb E\delta(F_{e+v})\le U(k,n)=
+ 2\!\sum_{\substack{2k+2<q\le n\\q\equiv n\pmod2}}
+ S(q-1,h_q-1)S(q-1,h_q)
+ \le 2(h+1)S(n,h)^2 .
+ \label{eq:st-budget}
+\end{equation}
+
+\paragraph{Splitting the marked positions.}
+Suppose $x\in F$ has at most $h$ digits below two and at most $h$
+digits above two. Mark $u\ge h$ positions including all digits below
+two. After taking the faces, split the remaining positions uniformly
+into blocks of sizes $e,v$. For $u_1+u_2=u$, the probability that
+all marks survive, with $u_1,u_2$ in the respective blocks, is
+$\binom e{u_1}\binom v{u_2}/\binom nu$.
+On this event set each marked digit to zero. In a block of size $m$
+with $u'$ marks, the loss required from the ordinary twos to reach
+rank $c_m$ is $R(m,u')=\lceil m/2\rceil-2u'$. Changing $i$ ordinary
+positions therefore gives
+\[
+ C(m,u',i)=\binom{m-u'}i\binom{i}{R(m,u')-i}
+\]
+choices, since $R(m,u')-i$ of them must become zeros and the rest
+ones. Out-of-range binomial coefficients are zero. With costs $i,j$
+in the two blocks, the resulting word lies below $x$ and differs in
+at most $\ell+2u+i+j$ positions. This counts the fixed ones, the at
+most $h\le u$ original threes, the $u$ marks and the ordinary changes.
+Every fixed one is strictly below its original digit, and $\ell\ge1$.
+If $v$ is odd, raising any one of the $j$ changed ordinary positions
+by one also gives a word strictly below $x$ within this distance.
+Consequently all the specified lower words and their indicated upper
+neighbors are absent when $\ell+2u+i+j\le k$.
+
+Let $W_m=[z^{c_m}](1+z+z^2+z^3)^m$ and
+$G_m=W_m-[z^{c_m-1}](1+z+z^2+z^3)^m$. The two-block matching
+argument in the paragraph \emph{A two-block lower bound} of
+Section~\ref{sec:nine-quarters} now gives
+\begin{align}
+ \mathbb E\delta(F_{e+v})\ \ge\ V(k,n;u_1,u_2)
+ ={}&\frac{\binom e{u_1}\binom v{u_2}}{\binom nu}
+ \frac{G_eG_v}{W_eW_v}
+ \sum_{\ell+2u+i+j\le k} C(e,u_1,i)C(v,u_2,j)\rho_v(j),
+ \label{eq:st-witness}\\
+ \rho_v(j)={}&
+ \begin{cases}1&v\text{ even},\\3j/(8v)&v\text{ odd}.\end{cases}
+ \notag
+\end{align}
+Indeed, the selected cells on two independent rank-uniform chains
+form a partial matching since $e,v\le k$. The maximum weighted score
+is $W_{e+v}$, the central residue size in this dimension. A middle row
+missing all middle columns loses at least $G_eG_v$ by the threshold
+count for matchings. In the even block the chain visits each middle
+word with probability $1/W_e$. For odd $v$, the middle transition
+used in that paragraph visits each specified edge with probability at
+least $3/(8vW_v)$. Different specified edges are disjoint chain
+events, as are different middle vertices in an even block.
+
+\paragraph{Finite terminal comparisons.}
+For $18\le k<1000$, use each parity's largest admissible $b_*$ with
+$6\le b_*\le\lfloor k/3\rfloor$. Set $n_*=2k+b_*$,
+$u=\lfloor(b_*-1)/2\rfloor$, $u_1=\lfloor u/2\rfloor$ and $u_2=u-u_1$.
+For smaller $b$ of that parity the same marks suffice, both blocks
+are the same size, fewer pairs need fixing and $\binom nu$ decreases.
+Thus $V(k,n;u_1,u_2)\ge V(k,n_*;u_1,u_2)$. The budget in
+\eqref{eq:st-budget} sums over a subset of the dimensions for $n_*$.
+
+For eleven terminal comparisons we use the exact sum of the extra
+local rank sizes in the unsplit walks. Start with multiplicity one
+at $(j,t)=(0,0)$. In each step a rise sends $(j,t)$ to $(j+1,t)$.
+When $j>0$ a stay keeps $(j,t)$ and a fall sends it to $(j-1,t+1)$.
+Keep $j+t\le u$, since walks with more rises never have an excess
+in the relevant dimensions. At each dimension $q$ in
+\eqref{eq:st-budget}, let $B_{j,t}(\alpha)=
+\sum_{z=\max(0,\alpha-3j)}^{\min(s,\alpha)}\binom sz$ and add
+with the resulting multiplicity
+\[
+ B_{j,t}(\lfloor T/2\rfloor-K)+B_{j,t}(\lceil T/2\rceil-K).
+\]
+Every term is nonnegative, so this budget at $n_*$ again covers all
+smaller $b$ of the same parity. The verifier \texttt{d3\_seven\_thirds.py}
+performs all $1961$ comparisons in integer arithmetic. The exact walks
+are used at
+\[
+ \begin{gathered}
+ (k,b_*)=(21,7),(22,7),(27,9),(28,9),(33,11),(34,11),\\
+ \hfill(39,13),(40,13),(45,15),(51,17),(57,19).
+ \end{gathered}
+\]
+The smallest ratio of the lower bound to its budget is
+\[
+ \frac{1840174584532697506910637899925}
+      {1762035280588025246921975872768}>1
+ \qquad\text{at }(k,b_*)=(23,7).
+\]
+
+\paragraph{The terminal comparison for $k\ge1000$.}
+Set $u=\lfloor k/6\rfloor$, $u_1=\lfloor u/2\rfloor$,
+$u_2=\lceil u/2\rceil$, and take $i=j=s_0=\lfloor(k-2)/4\rfloor$.
+We have $u\ge h$, $\ell\le k/6+1$, $2u\le k/3$ and
+$2s_0\le k/2-1$, so these costs are admissible. Substituting $z=1/13$
+in $S(n,r)\le z^{-r}(1+z)^n$ gives
+\[
+ S(n,h),\ \binom nu\ \le e^{Ak},\qquad
+ A=\tfrac16\log 13+\tfrac73\log(14/13),\qquad U(k,n)\le k e^{2Ak}.
+\]
+In either block the product $\binom m{u'}C(m,u',s_0)$ is the
+multinomial coefficient with counts
+\[
+ c=(u',R(m,u')-s_0,2s_0-R(m,u'),m-u'-s_0).
+\]
+Let $p=(1/12,1/12,1/6,2/3)$ and $d'=(1,1,6,1)$. The bounds
+$k/12-1\le u'\le k/12+1/2$, $k/4-3/2\le s_0\le k/4-1/2$ and
+$k-1\le m\le k$ imply $k/3-3/2\le R(m,u')\le k/3+5/2$.
+It follows that $c\ge kp-d'$ componentwise. For a positive vector $y$
+write $L(y)=(\sum_i y_i)\log(\sum_i y_i)-\sum_i y_i\log y_i$.
+Its partial derivatives $\log((\sum_i y_i)/y_j)$ are nonnegative.
+On the segment from $kp-d'$ to $kp$ they are at most
+$\log13,\log13,\log7,\log2$ in the four coordinates. Indeed, the sum
+is at most $k$ and the respective coordinates are at least
+$k/13,k/13,k/7,k/2$. Thus
+\[
+ L(c)\ge kH-\log B,\qquad
+ H=L(p)=\tfrac16\log(729/2),\qquad B=2\cdot13^2\cdot7^6 .
+\]
+At its own empirical frequency a binomial count is a mode, so its
+probability is at least the reciprocal of the number of possible
+counts. Three successive binomial choices therefore give
+$\binom m{u'}C(m,u',s_0)\ge(k+1)^{-3}\exp L(c)$.
+
+We use $G_m/W_m\ge1/(4k^5)$ for $m=e,v$ from the middle-gap
+estimates in Section~\ref{sec:nine-quarters}, paragraph \emph{A
+two-block lower bound}. For odd $m=2r+1$ the proof of the middle-edge
+loss lemma in \emph{Near half the dimension in the four-letter cube}
+gives $G_m/W_m\ge1/(4r^2(3r+1)^3)$, and
+$r^2(3r+1)^3\le 27m^5/32$. In even dimension the convolution
+argument in \emph{A range of linearly many diagonals} gives
+$G_m/W_m\ge(2m)^{-3}$. Since $s_0\ge k/5$, $\rho_v(s_0)\ge3/40$.
+Using this one term of \eqref{eq:st-witness} yields
+\[
+ \frac{V}{U}\ge \frac{3\Lambda^k}{640B^2(k+1)^{17}},
+ \qquad \Lambda=e^{2H-3A},\qquad
+ \Lambda^6=\frac{729^2\,13^{39}}{4\,14^{42}}>(20/17)^6 .
+\]
+The final inequality is an integer comparison. At $k=1000$,
+$(20/17)^{1000}>5^{100}>10^{69}$ since $20^{10}>5\cdot17^{10}$,
+while $(640/3)B^2<4\cdot10^{17}$ and $1001^{17}<2\cdot10^{51}$.
+The successive quotient of $(20/17)^k/(k+1)^{17}$ is at least
+$(20/17)(1-17/(k+2))>1$ by Bernoulli's inequality. Hence $V>U$.
+Together with the finite comparisons this excludes $x$ for every
+$k$ in the induction. Reflection also excludes every word with at
+most $h$ digits on either side of one.
+
+\paragraph{The loss at the last selected column weight.}
+Return to the seeded expansion in ambient dimension $n$. As in
+\emph{Closing the path strips} of Section~\ref{sec:nine-quarters}, a
+short leaf that can have an excess satisfies $1\le j+t\le h$.
+Its full path has row indices $0,\ldots,d$ with $d=3j$. Its binary
+factor of span $s=n-j-2t$ has column weights
+\[
+ w_y=[z^y](1+\cdots+z^p)(1+z)^N,\qquad
+ p\in\{0,2\},\qquad N=s-p .
+\]
+Here $p=2$ is the seed path $11,12,22$. Each step on a saturated
+binary chain changes one new coordinate. Sample a rank-uniform chain
+in this factor. Its expected selected weight is the cardinality of the
+family in the leaf. There is at most one selection per column. In
+the window of $L=k-j+1$ columns starting at
+$\lfloor(s+1-L)/2\rfloor$, selected rows must strictly decrease,
+since a comparable pair there differs on at most $j+L-1=k$ coordinates.
+There can be at most $r=d+1$ selected columns in the window. Their
+maximum possible weight $W_d^*$ is the sum of the $r$ highest column
+weights, equal to the middle-rank size of the leaf by convolution.
+
+The weights increase strictly through $\lfloor s/2\rfloor$ and then
+reflect. Put $a=\lfloor(s-d)/2\rfloor$. The smallest of the $r$
+highest weights is $w_a$. Using a column below this weight loses at
+least $w_a-w_{a-1}$. Using fewer than $r$ columns loses at least
+$w_a$. A suboptimal choice of $r$ columns all of weight at least
+$w_a$ must have replaced a strictly heavier column by a spare column
+of weight $w_a$. Such a spare exists precisely when $s-d$ is odd,
+and a heavier column exists when $a<\lfloor s/2\rfloor$. The loss in
+that case is at least $w_{a+1}-w_a$. Thus the smallest positive loss
+is $w_a-w_{a-1}$, taking its minimum with $w_{a+1}-w_a$ when both
+conditions hold. The relevant indices have $a\ge1$.
+
+For $18\le k\le101$ the verifier checks that this loss strictly
+exceeds the sum outside the window. It includes all $6\le b\le
+\lfloor k/3\rfloor$, $1\le j+t\le\lfloor(b-1)/2\rfloor$ and both
+$p$, totaling $93870$ integer comparisons.
+
+\paragraph{Uniform control of the remaining strips.}
+Put $H_0=\lfloor(\lfloor k/3\rfloor-1)/2\rfloor$ and
+$D_0=\lceil(3H_0+1)/2\rceil+2$. Since $d\le3H_0$ and
+$2(j+t)\le b-1$, we have $2k-1\le N\le\lfloor7k/3\rfloor$.
+Every positive gap at an index $a\le y\le\lfloor s/2\rfloor$
+obeys the uniform lower bound of Section~\ref{sec:nine-quarters},
+\[
+ w_y-w_{y-1}=\binom Ny-\binom N{y-p-1}
+ \ \ge\ \frac1{N+1}\binom N{\lfloor N/2\rfloor-D_0}.
+\]
+Indeed $i=\min(y,N-y)$ satisfies $\lfloor N/2\rfloor-D_0\le i\le N/2$
+and $y-p-1<i$, so the adjacent binomial gap at $i$ suffices. Outside
+the window every contributing binomial index is at distance at least
+$(k-H_0)/2-2$ from $N/2$, allowing for the shift by $0,1,2$.
+The sum outside is consequently at most
+\[
+                  6S\bigl(N,\lfloor(N-k+H_0+4)/2\rfloor\bigr).
+\]
+For $102\le k\le999$ the verifier compares this upper bound with the
+gap lower bound for all $166280$ admissible pairs $(k,N)$.
+
+For $k\ge1000$, $D_0\le .254k$. Downward step $i$ from the center
+of the binomial row retains at least $(k-i)/(k+i)$ since $N\ge2k-1$.
+The first $\lceil D_0/2\rceil$ steps have $i\le .128k$ and each
+retains at least $.75$. Each remaining step retains at least $.59$.
+The product is at least
+$(.75\cdot .59)^{.127k}>e^{-.107k}$, where
+$1+x+x^2/2+x^3/6>400/177$ at $x=107/127$.
+The central coefficient is at least $2^N/(N+1)$, giving a gap of at
+least $2^N e^{-.107k}/(N+1)^2$. The distance $(k-H_0)/2-2$
+is at least $.414k$. Hoeffding's binomial tail bound makes the
+outside sum at most $6\,2^N e^{-.145k}$ since
+$2(.414)^2/(7/3)>.145$. At $k=1000$,
+$e^{.038k}>2^{38}>6(7k/3+1)^2$, and the ratio increases thereafter
+by logarithmic differentiation. The outside sum is strictly less
+than the gap.
+
+\paragraph{Closing the induction.}
+If the score inside the window is less than $W_d^*$, its loss exceeds
+the entire outside sum. If it equals $W_d^*$, the selected columns
+form a maximally centered consecutive interval of length $d+1$, with
+rows $d,\ldots,0$. Its first index satisfies
+$A\le\lceil(s-d)/2\rceil=k+\lceil b/2\rceil-2j-t$.
+A selection at $y<A$ is comparable with the selection in row $d$ at
+$A$, forcing $A-y+j>k$. Thus $y\le h-j-t$. Its word has at most
+$j+t$ digits below one and at most $j+t+y$ digits above one, accounting
+for the full coordinates, outer pairs and binary increases. The endpoint
+exclusion forbids this word. Reflection forbids a selection after the
+last central column. Every strip is therefore paid by its middle rank.
+
+All terms apart from the saved faces are now paid by their central
+residue, so
+\[
+ 0\ge\delta(F)\ge\mathbb E\delta(F|_D)+\mathbb E\delta(F|_E)\ge0 .
+\]
+Each labelled saved face attains equality and is a central residue by
+induction. Disjoint pairs have compatible phases since their common
+fixed rank six extends to rank $c_n$. A pair disjoint from the union
+links intersecting assignments. Hence all words containing a pair of
+digits summing to three agree with one central residue. The middle-gap
+and full-middle rigidity argument in \emph{The first four diagonals},
+subsection \emph{Equality} (\texttt{d3-deep-faces.tex}), as applied at
+the end of Section~\ref{sec:nine-quarters}, identifies the whole
+family. Its hypotheses hold here. We have $2k<n\le7k/3<4k$,
+$n<c_n\le h_n<2n$, and $(h_n-n)/2<k$. At a middle rank $r$ a word
+in $\{0,2\}^n$ has $r/2$ twos, and a word in $\{1,3\}^n$ has
+$(3n-r)/2$ ones, both at least three since $n\ge42$.
+This proves Theorem~\ref{thm:seven-thirds}.

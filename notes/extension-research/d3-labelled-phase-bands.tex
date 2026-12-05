@@ -1,0 +1,187 @@
+\subsection{Several rank residues with unrestricted labels}
+\label{sec:joint-phase-gaps}
+
+Let $m=3k+1$, $K=m/3$, and let $A_s$ consist of the words of rank
+$s\bmod m$. Measure the position of this residue by
+$\theta_s=(s-3n/2)/K\bmod3$. Suppose $k\to\infty$ and
+$n/k^2\to a\in(0,\infty)$. Suppose the prescribed residues form
+clusters in disjoint arcs of length $o(1)$ about finitely many
+distinct limiting positions. Each cluster may contain any number
+of residues. A single limiting position has complementary gap three.
+
+\begin{theorem}\label{thm:labelled-phase-gaps}
+If all consecutive circular gaps between the distinct limiting
+positions are at least $1/2$, every $k$-separated labelled family
+$B$ on the prescribed residues $S$ satisfies
+\begin{equation}\label{eq:labelled-phase-lubell}
+ \sum_{s\in S}\frac{|B\cap A_s|}{|A_s|}\le 1+o(1).
+\end{equation}
+Its maximum size is consequently $(1+o(1))\max_{s\in S}|A_s|$.
+This includes six equally spaced residues rounded to integers, and
+even six bands of width $o(k)$ about those residues.
+The estimate is uniform over placements with minimum integer gap at
+least $(1/2-\varepsilon_k)k$ for each specified $\varepsilon_k\to0$.
+
+For every $a>0$, if there are at most two distinct limiting positions,
+then $|B|\le(1+o(1))H(n,k)$. For $a\ge3/5$ these placements also
+satisfy \eqref{eq:labelled-phase-lubell}.
+Finally, there is $d(a)=O(ae^{-\pi^2a/4})$ as $a\to\infty$ such
+that \eqref{eq:labelled-phase-lubell} holds whenever all the distinct
+limiting gaps exceed $d(a)$ and $a$ is sufficiently large.
+Thus every fixed number of equally spaced residues satisfies the
+normalized inequality at all sufficiently large fixed ratios.
+\end{theorem}
+
+\paragraph{From a finite set of Gaussian sheets to labelled words.}
+Use $T=(O/2-A,-O/2-E,-O/2+E,O/2+A)$, $x=3A+E$ and the density
+$f_a(x,b,d)$ in the chart $(x,b,d)=(x,T_2,T_3)$ from the Gaussian
+type calculation. On phase $\theta_s$, choosing $x=\theta_s+3j$
+gives the exact absolute integer rank $3n/2+Kx$, since $3K=m$.
+Suppose a coupling at these phases has marginal sheet densities at
+least $(1-o(1))f_a(x,b,d)/D_s$ uniformly on every fixed compact set,
+where $D_s$ equals $G_a(\theta_s)$ or $G_a(0)$. Our constructions
+give each sample a real path with nondecreasing upper tails at
+increasing absolute ranks, with tail speeds in $[0,1]$ and sum one.
+Write $u_i(r)=n/4+KT_i((r-3n/2)/K)$ for its counts. The minimum
+number of active coordinates required by the sampled histograms in
+real counts is
+\[
+ L_*=n-\sum_{i=0}^3\min_r u_i(r).
+\]
+For constant $O$ and increasing $A$ it equals
+$K(\max A-\min A+\max E-\min E)$, with extrema over the samples.
+
+For the integer transfer, round the three tails at their successive
+integer crossings, breaking ties in a fixed order. At integer rank
+$r$ the corresponding time lies in $[r,r+3]$, as the tails sum to
+time and their three errors at the crossing lie in $[-1,0]$.
+Every rounded tail is within three of its value at $r$, hence every
+digit count is within six. Add the same independent uniform integer
+translation in $(t_2,t_3)\in\mathbb Z^2$ from
+$[-\ell,\ell]^2$, $\ell=\lfloor\sqrt K\rfloor$, at all ranks,
+adjusting the other counts to preserve size and rank. This translation
+preserves tail order and the sum of digitwise minima. Keep the
+feasible types. If $L_*\le k-24$, their minima sum to at least
+$n-k$. Take $n-k$ fixed exterior digits within these minima, subtract
+them from each type, and sort each remaining list of $k$ digits.
+The tail order makes these sorted lists coordinatewise nondecreasing.
+A common uniform coordinate permutation produces a labelled clique
+and is uniform within each retained type at its rank.
+
+For a target type $t$ in a fixed compact set of scaled counts, the
+pre-rounded free counts in the square of radius $\ell-6$ about
+$(t_2,t_3)$ have a unique translation to $t$ within the smoothing box.
+The area of this square divided by
+$K^2(2\ell+1)^2$ is $(1-o(1))/K^2$. Smoothness of $f_a$,
+$n/K^2\to a$, and uniform Stirling approximation on compacts give
+\[
+ \Pr(t\text{ is retained at its phase})
+   \ge(1-o(1))\frac K{D_s}\frac{n!}{4^n\prod_i t_i!}.
+\]
+This counts feasible targets even on samples whose $L_*$ is too
+large. In both constructions below the selected integer ranks span at
+most $m-1=3k$. On a sample with large $L_*$ partition these ranks
+into at most three intervals of span at most $k$. In each interval
+sorting the entire digit lists gives comparable words, and their
+rank difference bounds their Hamming distance. Apply a common
+uniform permutation in each interval. Thus these samples contribute
+at most three hits of $B$, independently of the number of residues.
+
+The rank Fourier formula gives
+$K|A_s|/4^n=G_a(\theta_s)+o(1)$ uniformly in $s$.
+The contribution of $B$ outside $\max_i|t_i-n/4|\le CK$ is at
+most $O(e^{-c_a C^2}/k)$ in uniform-word probability. Indeed, split
+the positions into two halves. A deviating count forces a half to
+deviate by $CK/2$, which costs $O(e^{-c_a C^2})$ by Hoeffding.
+Fixing that half leaves a separated family on the other $d$ positions.
+Its density is at most $1/(k+1)+2\max_r2^{-d}\binom dr=O(1/k)$
+by the Boolean-chain bound in the growing-block argument.
+Summing the coverage bound and then taking $C\to\infty$ proves
+\begin{equation}\label{eq:phase-transfer}
+ \sum_{s\in S}\frac K{D_s}\frac{|B\cap A_s|}{4^n}
+ \le 1+o(1)\qquad
+ \text{if }\Pr(L_*>k-24)=o(1).
+\end{equation}
+
+\paragraph{Conditional Gaussian regression.}
+Choose the sheet at each phase by a common uniform quantile of the
+weights proportional to $\gamma_{5a/4}(\theta+3j)$. As $\theta$
+increases the likelihood ratio decreases in $j$, so its quantile
+$j(\theta)$ is nonincreasing and $j(\theta+3)=j(\theta)-1$.
+There is exactly one unit drop around the circle. In the increasing
+absolute order of the selected ranks, the missing arc between the
+last and first samples is the circular gap containing that drop.
+Clusters converging to the same position can be put in disjoint arcs
+of total length $o(1)$. The probability of a drop inside one of these
+arcs is $o(1)$. Indeed it equals the decrease in the mean of $j$
+between the two endpoints, since the possible decrease is zero or one.
+The Gaussian series makes that mean continuously differentiable with
+bounded periodic derivative.
+
+Write $g_k$ for the shortest gap from the last point of a cluster
+to the first point of the next (cyclically), in scaled rank units,
+including the complementary gap for a single cluster. Except on the
+discarded cuts the span of the absolute ranks is at most $K(3-g_k)$.
+The hypothesis gives $g_k\ge1/2-o(1)$. Set
+\[
+ h_k=\min\left(\frac25,\frac{k-25}{K(3-g_k)}\right),
+ \qquad \beta_k=\frac{3h_k-1}{2},
+\]
+using $h_k=2/5$ at zero span. Thus $\beta_k=1/10+o(1)$ and is
+eventually positive. Sample $Z\sim N(0,9a/80)$ and
+$O\sim N(0,a/4)$ independently of one another and of the sheets.
+At every absolute rank take $E(x)=Z+\beta_k x$ and
+$A(x)=(x-E(x))/3$. The exact conditional Gaussian law has
+$\beta=1/10$, since $\operatorname{Var}(E)=a/8$,
+$\operatorname{Cov}(E,x)=a/8$ and $\operatorname{Var}(x)=5a/4$.
+The change in the conditional mean is $o(1)$ uniformly on bounded
+sheets, so the density is $(1+o(1))f_a/G_a(\theta_s)$ on compacts.
+Both $A$ and $E$ increase, with $(A+E)'=h_k$. The three upper-tail
+speeds are $A',A'+E',A'$ and are positive. On every retained cut,
+$L_*\le h_kK(3-g_k)\le k-25$. Formula~\eqref{eq:phase-transfer}
+gives \eqref{eq:labelled-phase-lubell}. A largest prescribed
+residue attains the matching size. Uniformity follows by passing
+to convergent subsequences of the phase positions.
+
+\paragraph{Two limiting positions and large ratios.}
+Use the quantile path from Section~\ref{sec:all-square-ratios}
+with the fixed parameter $a$. The phase coordinate $E=e(\theta)$
+is three-periodic, $A(x)=(x-e(x))/3$ satisfies $A'>|e'|$,
+and $O$ is constant. Conditional on the quantile of $e$, the sheet
+weights are proportional to $\gamma_{a/8}(j+(\theta-e(\theta))/3)$.
+The scalar shift has bounded speed. The mean-sheet argument above
+therefore discards the cuts inside shrinking clusters with probability
+$o(1)$, uniformly in the first quantile. The sheet densities dominate
+$f_a/G_a(0)$ for every $a$, and equal $f_a/G_a(\theta_s)$ for
+$a\ge3/5$.
+
+With one limiting position, the remaining span is $o(K)$. With two
+positions, each surviving cluster is within $o(1)$ of its selected
+representative in unwrapped scaled rank. The two representative ranks
+$p<q$ are separated by one of the two limiting gaps up to $o(1)$.
+On the complementary arc $[q,p+3]$,
+\[
+ |e(q)-e(p)|\le\int_q^{p+3}|e'|
+       < A(p+3)-A(q)=1-A(q)+A(p).
+\]
+For first quantiles in any compact subinterval of $(0,1)$ these
+inequalities have uniform positive slack, by continuity and the
+positive limiting complementary length. Adding the other points changes
+the ranges by $o(1)$ because $A,e$ are uniformly Lipschitz. Letting
+the compact quantile interval exhaust $(0,1)$ gives
+$\Pr(L_*>k-24)=o(1)$. This proves the two-position conclusions.
+
+For large $a$, put $v=a/8$ and $H_v(t)=\sum_j\gamma_v(j+t)$.
+Writing $B_v=\|(\log H_v)''\|_\infty/9$, the quantile covariance
+calculation for the original conditional law gives
+\[
+ |e'|\le D=\frac{v B_v}{1-v B_v}=O(ae^{-\pi^2a/4}).
+\]
+Indeed $H_v=1+2\sum_{l\ge1}e^{-2\pi^2vl^2}\cos(2\pi lt)$,
+so $B_v=O(e^{-2\pi^2v})$. A periodic function of period three with
+this derivative bound has range at most $3D/2$. The missing arc
+of length at least $g_k$ increases $A$ by at least $(1-D)g_k/3$.
+Consequently one may take $d(a)=9D/(2(1-D))$ whenever $D<1$.
+A strict gap margin gives $L_*\le k-24$ on all surviving cuts for
+large $k$. Applying \eqref{eq:phase-transfer} with the normalized
+sheet densities completes the proof.

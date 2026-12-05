@@ -15,20 +15,21 @@
 \end{center}
 
 \begin{abstract}
-For every dimension $n\ge5$, we prove that the only largest families of
-four-letter words whose distinct comparable members differ on more than five
-coordinates are the central rank residues modulo $16$. For variable
-separation $k\ge2$ we establish the same conclusion throughout
-$k\le n\le9k/4$. For each fixed limit $n/k^2\to a>0$, we obtain the sharp leading
-constant even when membership can use the full set of positions above
-a prescribed digit threshold and the digit counts in each of $o(k)$
-blocks. This gives a uniform asymptotic cardinality bound for all
-increasing-height fibres and for arbitrary labelled families supported
-on two rank residues. At $(n,k)=(121,11)$ an exact rational clique cover gives the unrestricted
-maximum and both equality cases. A separate Lean proof gives the same
-classification when membership is determined by either full binary
-digit mask and the count of the other mask.
-The general unrestricted question at variable $k$ remains open.
+Let $\alpha(n,k)$ be the maximum cardinality of a family of four-letter
+words in which distinct comparable members differ on more than $k$
+coordinates, and let $H(n,k)$ be the size of the central rank residue
+modulo $3k+1$. We prove that $\alpha(n,k)/H(n,k)$ tends to one
+uniformly in $2\le k\le n$ as $n$ tends to infinity. At every fixed
+positive limit of $n/k^2$ we give the sharp leading constant in
+Theorem~\ref{thm:unrestricted-asymptotic}.
+The proof combines a Gaussian construction on digit counts with an
+estimate for two words under a common random permutation. Two rounds
+of coordinate swaps and concentration on the Boolean cube give the
+estimate for arbitrary labelled families.
+We also prove exact cardinality and uniqueness at separation five in
+every dimension, throughout $k\le n\le7k/3$ for $k\ge2$, and at
+$(n,k)=(121,11)$ and $(144,12)$. The finite equality
+$\alpha(n,k)=H(n,k)$ for all $n,k$ remains open.
 \end{abstract}
 
 \section{Separation five in every dimension}
@@ -135,10 +136,14 @@ identifies the two possible residues.
 
 \input{d3-five-stability.tex}
 \input{d3-nine-quarters.tex}
+\input{d3-seven-thirds.tex}
 \input{d3-gaussian-types.tex}
 \input{d3-growing-labelled-types.tex}
 \input{d3-gaussian-all-ratios.tex}
+\input{d3-unrestricted-asymptotics.tex}
+\input{d3-labelled-phase-bands.tex}
 \input{d3-square-eleven.tex}
+\input{d3-square-twelve.tex}
 \input{d3-bit-grid-121.tex}
 
 \paragraph{Retaining all the labels on one bit.}
@@ -186,15 +191,17 @@ once, proving the stated bound and uniqueness.
 \input{d3-increasing-heights.tex}
 
 \section*{Verification}
-The bound for all dimensions at separation five and the $9k/4$
-interval combine mathematical arguments with exact arithmetic. Run
-\texttt{python3 -B d3\_five\_blocks.py},
-\texttt{python3 -B d3\_five\_stability.py} and
-\texttt{python3 -B d3\_nine\_quarters.py} in the research-notes
-directory. The unrestricted square verifier takes one argument.
+The bound for all dimensions at separation five and the $7k/3$
+interval combine mathematical arguments with exact arithmetic. In the
+research-notes directory run each of these scripts with Python:
+\begin{center}\small\ttfamily
+d3\_five\_blocks.py\qquad d3\_five\_stability.py\\
+d3\_nine\_quarters.py\qquad d3\_seven\_thirds.py
+\end{center}
+The unrestricted square verifier takes one argument.
 \begin{center}\small\texttt{python3 -B d3\_square\_eleven.py d3-square-121.json.gz}\end{center}
-The square theorem for families depending on a full bit
-mask has a separate kernel proof; from the repository root run
+The twelfth square has a standalone verifier, \texttt{d3-square-twelve.py}.
+For the kernel proof at the eleventh square with a full bit mask, run
 \texttt{lake build WeightedChains.DThree.BitMask121}.
 The asymptotic theorem for digit types uses the Gaussian transport
 and lattice estimates given above.

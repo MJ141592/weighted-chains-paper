@@ -1,0 +1,204 @@
+\section{The unrestricted asymptotic bound}
+\label{sec:unrestricted-asymptotic}
+
+Write $\alpha(n,k)$ for the largest cardinality of a $k$-separated
+family in $\{0,1,2,3\}^n$. Let $H(n,k)$ be the cardinality of the
+rank residue $\lfloor 3n/2\rfloor$ modulo $3k+1$.
+
+\begin{theorem}
+\label{thm:unrestricted-asymptotic}
+If $k\to\infty$ and $n/k^2\to a\in(0,\infty)$, then
+\[
+ \lim\frac{k\alpha(n,k)}{4^n}
+ =\lim\frac{kH(n,k)}{4^n}
+ =G_a(0)
+ =\frac13\sum_{j\in\mathbb Z}\exp(-5\pi^2aj^2/18).
+\]
+Over the full range of separations one has
+\[
+ \lim_{n\to\infty}\ \max_{2\le k\le n}
+       \frac{\alpha(n,k)}{H(n,k)}=1 .
+\]
+\end{theorem}
+
+The discrete estimate below applies in every dimension. For a word
+$x$, write $t(x)=(t_0(x),\ldots,t_3(x))$ for its digit counts. Two
+words $x<y$ may have Hamming distance much larger than
+$d=\|t(x)-t(y)\|_1/2$. When $d\le(1-\delta)k$, we will bound the
+probability that a common uniform permutation of their coordinates
+places both words in a separated family.
+
+\begin{lemma}[Separated antipodal sets in a binary cube]
+\label{lem:orbit-antipodes}
+Let $D\subseteq\{0,1\}^m$, with $m\ge1$, and write $\bar D$ for
+the set obtained by flipping all bits in every member. If the Hamming
+distance between $D$ and $\bar D$ is greater than $s\ge0$, then
+\[
+ 2^{-m}|D|\le\exp[-s^2/(2m)] .
+\]
+\end{lemma}
+
+\begin{proof}
+We may take $D$ nonempty. For a uniform binary vector $X$, put
+$W=\operatorname{dist}(X,D)$ and $\mu=\mathbb EW$. Flipping a bit
+changes $W$ by at most one. The two conditional expectations after
+revealing the next bit differ by at most one, by coupling their
+remaining bits identically. The corresponding martingale increment
+therefore takes equiprobably the values $\pm b$ with $b\le1/2$.
+Its conditional exponential moment at $\lambda\in\mathbb R$ is at
+most $\cosh(\lambda/2)\le\exp(\lambda^2/8)$. Multiplying these bounds
+by iterated conditioning and optimizing the exponential Markov bound
+at $|\lambda|=4u/m$ shows that each tail at deviation $u\ge0$ has
+probability at most $\exp(-2u^2/m)$.
+
+If $\mu\ge s/2$, the event $X\in D$ lies in the lower tail at
+deviation $s/2$. If $\mu<s/2$, the event $X\in\bar D$ lies in the
+upper tail at the same deviation. Both events have probability
+$2^{-m}|D|$, which gives the claim.
+\end{proof}
+
+\begin{lemma}[A bound for two labelled words]
+\label{lem:labelled-orbit-bound}
+Let $B$ be $k$-separated, let $x<y$ coordinatewise, and suppose
+$d=\|t(x)-t(y)\|_1/2\le(1-\delta)k$ for some $0<\delta<1$.
+If $\pi$ is uniform on $S_n$, then
+\[
+ \Pr(\pi x\in B,\ \pi y\in B)
+   \le 2\exp(-\delta^2 k/8).
+\]
+\end{lemma}
+
+\begin{proof}
+Each coordinate with $x_j<y_j$ supplies an edge $x_j\to y_j$ on
+the ordered digit set. Retain its coordinate index on the edge.
+At each digit pair distinct incoming edges with distinct outgoing
+edges, continuing until one of the two lists is exhausted. Each
+edge has at most one predecessor and one successor. All edges point
+upwards, so the pairings partition the edges into strictly increasing
+paths of length at most three. There are exactly $d$ paths. Indeed,
+at every digit $i$ the excess of outgoing over incoming edges is
+$t_i(x)-t_i(y)$, and its positive part counts the paths starting
+there. The sum of the positive parts is $d$.
+
+For a path $v_0<\cdots<v_l$, denote its successive coordinate slots by
+$j_1,\ldots,j_l$. Initially the lower labels there are
+$v_0,\ldots,v_{l-1}$ and the upper labels are $v_1,\ldots,v_l$.
+For each internal vertex $v_s$ introduce the transposition
+$(j_s\,j_{s+1})$ of the upper labels. Perform any chosen subset of
+these transpositions in decreasing order of the internal digit,
+first digit $2$ and then digit $1$. Within either round the
+transpositions are disjoint, since a path uses each digit at most once.
+When the transposition at $v_s$ is reached, slot $j_s$ still has
+upper label $v_s$ and slot $j_{s+1}$ has upper label strictly larger
+than $v_s$. The swap makes the latter slot constant and leaves the
+former increasing. Thus every resulting pair is coordinatewise
+ordered, and each performed swap reduces its Hamming distance by
+exactly one. Performing all swaps leaves one changing slot per path.
+Write $m_i$ for the number of transpositions in the round for digit
+$i$. Since each path uses a digit at most once, $m_i\le d\le k$.
+
+The disjoint transpositions in round $i$ generate a subgroup $L_i$
+isomorphic to $\{0,1\}^{m_i}$. A binary mask $u$ specifies an
+involution $\tau_i(u)$ by multiplying the transpositions it selects.
+Let $s=\delta k/2$. A mask has at most $s$ omissions when its
+Hamming distance from the all-ones mask is at most $s$. Put
+\[
+ A=\{\pi\in S_n:\ \pi x\in B,\ \pi y\in B\}.
+\]
+For $i\in\{1,2\}$ let $D_i$ consist of those $\pi\in A$ for which
+no mask $u$ with at most $s$ omissions has $\pi\tau_i(u)\in A$.
+We claim $A=D_1\cup D_2$. Indeed, if a permutation in $A$ had
+witnesses $u$ in round $1$ and $v$ in round $2$, then $B$ would
+contain both $\pi\tau_1(u)x$ and $\pi\tau_2(v)y$. Applying the
+inverse of $\pi\tau_1(u)$ reduces their comparison to that between
+$x$ and $\tau_1(u)\tau_2(v)y$. The latter word results from acting on
+$y$ first at digit $2$ and then at digit $1$. By the path construction
+the pair is ordered and has Hamming distance at most $d+2s\le k$.
+The ranks of $x$ and $y$ differ, so this would contradict separation.
+
+On a coset $\sigma L_i$, identify $\sigma\tau_i(w)$ with its mask
+$w$. If $w$ represents a member of $D_i$, every mask within distance
+$s$ of its bitwise complement represents a point outside $A$.
+Indeed, its relative mask from $w$ has at most $s$ omissions. Hence
+the masks of $D_i$ in this coset are at distance greater than $s$ from
+their antipodal set. For $m_i>0$, Lemma~\ref{lem:orbit-antipodes}
+bounds their fraction by
+\[
+  \exp[-s^2/(2m_i)]\le\exp(-\delta^2 k/8).
+\]
+If $m_i=0$, the empty mask witnesses membership in $A$ for every
+$\pi\in A$, so $D_i$ is empty. Averaging over the cosets, then
+summing the two bounds using $A=D_1\cup D_2$, proves the lemma.
+\end{proof}
+
+For a feasible type $t$, write $T(t)$ for its orbit and
+$b(t)=|B\cap T(t)|/|T(t)|$. Suppose $t^1,\ldots,t^h$ have distinct
+ranks and their three upper digit tails are nondecreasing in this
+order. Sort the digits of each type in increasing order in the same
+coordinate list, obtaining $x^1<\cdots<x^h$. Indeed, for each
+threshold the positions meeting it form nested suffixes. If every
+pair of types has half-$\ell^1$ distance at most $(1-\delta)k$,
+Lemma~\ref{lem:labelled-orbit-bound} gives
+\begin{equation}\label{eq:orbit-list}
+ \sum_{i=1}^h b(t^i)
+ \le 1+2\binom h2\exp(-\delta^2 k/8).
+\end{equation}
+To see this, count $Z=\sum_i\mathbf1_B(\pi x^i)$ using one common
+uniform $\pi$. Every labelled marginal is uniform on its orbit.
+Take expectations in $Z\le1+\binom Z2$ and expand the pair term.
+
+\begin{proof}[Proof of Theorem~\ref{thm:unrestricted-asymptotic}]
+Fix $0<\varepsilon<1$ and put $K=\lfloor(1-\varepsilon)k\rfloor$,
+$a_K=n/K^2$. Use the integer type construction of
+Section~\ref{sec:all-square-ratios} at scale $K$. Its estimate
+\textup{(F)} applies with auxiliary separation $K+30$, so that
+$K/(K+30)\to1$ and $a_K\to a/(1-\varepsilon)^2>0$. In detail, the
+construction supplies a random list $\mathcal C$ of at most $3K$
+feasible types of distinct ranks. Its upper tails are ordered in
+rank, and all pairwise half-$\ell^1$ distances are at most $K+18$.
+For each feasible type its inclusion probability satisfies
+\[
+ \Pr(t\in\mathcal C)\ge(1-o(1))\frac{K}{G_{a_K}(0)}g_n(t),
+ \qquad
+ g_n(t)=\frac{16}{(2\pi n)^{3/2}}
+       \exp\!\left(-\frac2n\sum_{i=0}^3(t_i-n/4)^2\right),
+\]
+with uniform error. For large $k$ we have
+$K+18\le(1-\varepsilon/2)k$. Conditional on $\mathcal C$,
+\eqref{eq:orbit-list} bounds the sum of the occupancy fractions.
+Thus, uniformly over all labelled $k$-separated $B$,
+\[
+ \sum_t \Pr(t\in\mathcal C)b(t)
+ \le 1+2\binom{3K}{2}\exp(-\varepsilon^2k/32)
+ =1+o(1).
+\]
+
+Let $P_n(t)=n!/(4^n\prod_i t_i!)$ be the type law of a uniform word.
+On $\max_i|t_i-n/4|\le 2\sqrt{n\log k}$, Stirling's formula gives
+$P_n(t)=(1+o(1))g_n(t)$ uniformly. The entropy expansion about
+$(1/4,\ldots,1/4)$ has error $O((\log k)^{3/2}/\sqrt n)$ in its
+exponent, and the relative error from its prefactor is $o(1)$.
+The complementary types have total probability at most $8k^{-8}$
+by the binomial Hoeffding bound. Since $0\le b(t)\le1$ and
+$|B|/4^n=\sum_tP_n(t)b(t)$, the inclusion estimate yields
+\[
+ \limsup\frac{k\alpha(n,k)}{4^n}
+ \le \frac{G_{a/(1-\varepsilon)^2}(0)}{1-\varepsilon}.
+\]
+The series defining $G_a(0)$ is locally uniformly convergent for
+$a>0$. Letting $\varepsilon\downarrow0$ gives the upper bound
+$G_a(0)$. The central rank residue is $k$-separated, and its rank
+Fourier estimate in Theorem~\ref{thm:all-square-ratios} gives
+$kH(n,k)/4^n\to G_a(0)>0$. This proves the first assertion and
+$\alpha(n,k)/H(n,k)\to1$ at every fixed positive square-scale ratio.
+
+For the uniform assertion, the two extreme regimes
+$k/\sqrt n\to0$ and $k/\sqrt n\to\infty$ already give
+$\alpha(n,k)/H(n,k)\to1$ by the uniform corollary of~\cite{blocks}.
+For any sequence $n\to\infty$ choose a separation maximizing the
+ratio at each $n$. From every subsequence one can extract a further
+subsequence along which $k/\sqrt n$ has an extended real limit. At
+a finite positive limit the first assertion applies, and at the
+two endpoints the cited result applies. Hence the maximum tends to
+one.
+\end{proof}
