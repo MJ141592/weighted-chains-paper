@@ -132,6 +132,10 @@ import WeightedChains.DThree.FiveStabilityLines
 import WeightedChains.DThree.FiveStabilityLocal
 import WeightedChains.DThree.FiveStabilityNormalized
 import WeightedChains.DThree.AdjacentHeights
+import WeightedChains.DThree.CubeConcentration
+import WeightedChains.DThree.AntipodalConcentration
+import WeightedChains.DThree.OrbitConcentration
+import WeightedChains.DThree.TwoPhaseRounding
 import WeightedChains.DThree.SquareElevenEdges
 import WeightedChains.DThree.BitCountConflict
 import WeightedChains.DThree.BitGrid121
