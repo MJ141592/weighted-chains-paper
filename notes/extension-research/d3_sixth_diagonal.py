@@ -18,7 +18,7 @@ from d3_seven_thirds import central_widths, exact_strip, exact_walk_toll
 
 
 DATA = Path(__file__).with_name('d3-sixth-bases.json.gz')
-LAST_SIX = 64
+LAST_SIX = 72
 
 
 def read_bases():

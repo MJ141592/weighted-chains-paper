@@ -1,0 +1,379 @@
+\subsection{Exact extremizers on at most two rank residues}
+\label{subsec:d3-all-pairs-exact}
+
+Put \(m=3k+1\), \(q=m/3\), and let \(A_s\) consist of the words in
+\(\{0,1,2,3\}^n\) whose digit sum is congruent to \(s\pmod m\).
+Write \(H_s=|A_s|\), \(c=\lfloor3n/2\rfloor\),
+\(h=\lceil3n/2\rceil\), and \(H=H_c=H_h\). The phase of a
+residue and its distance from the central phase are
+\[
+   \theta_s=(s-3n/2)/q\pmod3,\qquad
+   d_s=\operatorname{dist}(\theta_s,3\mathbb Z).
+\]
+
+\begin{theorem}\label{thm:d3-all-pairs-exact}
+For every compact interval \(I\subset(0,\infty)\) there is \(k_I\)
+such that, whenever \(k\ge k_I\) and \(n/k^2\in I\), every
+\(k\)-separated family supported on at most two rank residues modulo
+\(3k+1\) has at most \(H\) members. Equality holds precisely for
+\(A_c\) and \(A_h\).
+\end{theorem}
+
+Between distinct residues join comparable words at Hamming distance
+at most \(k\), and write \(N_v(S)\) for the neighbors in \(A_v\) of
+\(S\subseteq A_u\). When one phase is close to the center and the
+other is bounded away, the gain in the neighborhood is uniform.
+
+\begin{theorem}\label{thm:d3-macro-gap-expansion}
+For every compact interval \(I\subset(0,\infty)\) and every
+\(0<\delta\le3/2\) there are \(\eta,\sigma>0\) and \(k_0\) such
+that, for \(k\ge k_0\), \(n/k^2\in I\), \(d_v\le\eta\), and
+\(d_u\ge\delta\),
+\[
+                  |N_v(S)|\ge(1+\sigma)|S|
+                  \qquad(S\subseteq A_u).
+\]
+The largest \(k\)-separated family in \(A_u\cup A_v\) is uniquely
+\(A_v\).
+\end{theorem}
+
+For a type \(t=(t_0,t_1,t_2,t_3)\) write
+\[
+ M(t)=4^{-n}\frac{n!}{\prod_i t_i!},\qquad
+ r(t)=\max_i|t_i-n/4|,\qquad \rho(t)=r(t)/k .
+\]
+A reverse allocation \(P(b,t)\ge0\) distributes a fraction of the mass
+at a type \(b\) of \(A_v\) to neighboring types \(t\) of \(A_u\),
+with \(\sum_tP(b,t)\le1\). In units of \(M(t)\) the arrival is
+\[
+                      L_P(t)=\sum_b P(b,t)M(b)/M(t).
+\]
+Let \(h_+\in\{1,\ldots,m-1\}\) represent \(v-u\pmod m\), and put
+\(h_-=m-h_+\). An edge from \(A_u\) to \(A_v\) raises the rank by
+\(h_+\) or lowers it by \(h_-\).
+
+\begin{lemma}\label{lem:d3-macro-radial}
+Fix a compact interval \(I\subset(0,\infty)\) and \(0<\kappa<1\).
+Whenever \(n/k^2\in I\) and
+\(\kappa k\le h_+,h_-\le(3-\kappa)k\), there is a reverse
+allocation \(P\) such that, for every \(B>0\), there are
+\(R,k_0\) depending only on \(I,\kappa,B\) for which
+\[
+                 L_P(t)\ge B\qquad(k\ge k_0,\ \rho(t)\ge R).
+\]
+\end{lemma}
+
+\begin{proof}
+A label in direction \(s\in\{+1,-1\}\) prescribes the
+multiplicities of the six possible transfers between unequal digits
+in that direction. Its total number of transfers is at most \(k\)
+and their lengths sum to \(h_s\). There are at most \(2(k+1)^6\)
+labels. At every \(b\) give each label weight \(1/[4(k+1)^6]\)
+if the reverse transfers can be made on distinct positions.
+Whenever a forward label can be applied at \(t\), its reverse can
+be applied at the resulting \(b\).
+
+Give an additional weight \(1/12\) to each of six labels, subject to
+the same feasibility condition. For each \(s\) and \(i=0,1,2\), put
+\(\epsilon=\kappa/16\), \(J=\lfloor(1-\epsilon)h_s/3\rfloor\).
+Use \(J\) transfers between \(0\) and \(3\) and \(h_s-3J\)
+between \(i\) and \(i+1\), in direction \(s\). For large \(k\)
+the number used is at most
+\[
+ J+h_s-3J\le (1+2\epsilon)h_s/3+2
+      \le (1+\kappa/8)(3-\kappa)k/3+2<k .
+\]
+At smaller \(k\) discard any label exceeding the budget. Weights
+with the same endpoints add, and the total at each \(b\) is at most
+one.
+
+It suffices to show \(L_P(t)\to\infty\) on every sequence with
+\(k\to\infty\) and \(r(t)/k\to\infty\). Indeed, failure of
+the asserted bound for some \(B\) would give a counterexample for
+each choice \(R=k_0\to\infty\). Pass to a subsequence with
+\(t/n\to p\) and \(h_s/k\to\alpha_s\). We have
+\(\kappa\le\alpha_s\le3-\kappa\) and \(\alpha_++\alpha_-=3\).
+
+First suppose that all \(p_i>0\), so that \(t_i\ge\tau n\) for
+some \(\tau>0\) eventually. All six distinguished forward labels
+are feasible. On the space of vectors of coordinate sum zero put
+\[
+ E_i=e_{i+1}-e_i,\qquad z=(e_3-e_0)/3,\qquad
+ w_i=(1-\epsilon)z+\epsilon E_i\quad(0\le i\le2).
+\]
+In the basis \(E_0,E_1,E_2\) the column matrix of the \(w_i\)
+has eigenvalues \(1,\epsilon,\epsilon\). Thus
+\(\max_i|\langle g,w_i\rangle|\ge c_\epsilon\|g\|_2\) for every
+\(g\) of coordinate sum zero, with \(c_\epsilon>0\). The actual
+displacement of label \((s,i)\) differs from \(s h_s w_i\) by a
+bounded vector, by the rounding of \(J\).
+
+Let \(g\) be \((-\log(t_i/n))_i\) with its average subtracted.
+Two digit frequencies differ by at least \(r(t)/n\), since they
+average to \(1/4\). Their logarithms differ by at least as much, so
+\(\|g\|_2\ge r(t)/(\sqrt2 n)\). Choose \(i\) maximizing
+\(|\langle g,w_i\rangle|\) and use its favorable sign. The
+resulting displacement \(D\) satisfies
+\[
+              \langle g,D\rangle
+              \ge (\kappa k c_\epsilon-C)\|g\|_2 .
+\]
+In the factorial ratio for \(M(t+D)/M(t)\), replacing every
+logarithm of a factor at digit \(i\) by \(\log t_i\) costs
+\(O_\tau((k^2+k)/n)\) in total. Since \(\sum_iD_i=0\),
+\[
+     \log\frac{M(t+D)}{M(t)}
+        =\langle g,D\rangle+O_{I,\tau}(1)
+        \ge c_{I,\kappa}\frac{r(t)}k-O_{I,\tau}(1)\longrightarrow\infty .
+\]
+This label has weight at least \(1/12\).
+
+Now let \(F=\{i:p_i>0\}\) be a proper subset of the digits. We
+construct a label whose donors all lie in \(F\) and which adds at
+least a fixed positive multiple of \(k\) to one digit outside \(F\).
+The maximum lengths available from a donor in each direction are
+\(C_+=3-\min F\) and \(C_-=\max F\). Call a direction available
+if some transfer in it goes from \(F\) to its complement. If the
+upward direction is unavailable, \(F\) is a final segment and the
+downward direction is available with \(C_-=3>\alpha_-\). An
+initial segment gives the reflected conclusion. If both directions
+are available and \(|F|>1\), then
+\[
+         C_++C_-=3+\max F-\min F>\alpha_++\alpha_-.
+\]
+If \(|F|=1\), the sums are equal. Hence, except when \(F\) is a
+singleton and both individual capacities equal their limits, there
+is an available \(s\) with \(C_s>\alpha_s\).
+
+In this direction fix a transfer \(i\to j\) of length \(a\) from
+\(F\) to its complement and a donor \(i_0\in F\) admitting a
+transfer of length \(C_s\). Choose \(\zeta>0\) sufficiently small
+that \(a\zeta<\alpha_s/2\) and
+\(\zeta+(\alpha_s-a\zeta)/C_s<1\). Use
+\(H'=\lfloor\zeta k\rfloor\) transfers \(i\to j\) and divide
+\[
+                 h_s-aH'=C_sQ+b,\qquad 0\le b<C_s .
+\]
+Use \(Q\) maximum-length transfers from \(i_0\), and one more of
+length \(b\) from \(i_0\) if \(b>0\). Every donor supplies
+\(\Omega(n)\) positions, including when \(i=i_0\), and the number
+of positions needed divided by \(k\) tends to
+\(\zeta+(\alpha_s-a\zeta)/C_s<1\). The digit \(j\) gains at least
+\(H'\).
+
+In the exceptional case \(F=\{i\}\) with \(C_s=\alpha_s\) for
+both signs, the positive lower bound on \(\alpha_s\) gives
+\(i\in\{1,2\}\). At least one sign satisfies \(h_s\le C_s k\)
+at each \(k\). Indeed, two strict violations would give
+\(h_++h_-\ge(C_++C_-)k+2=3k+2\), whereas \(h_++h_-=3k+1\).
+With this sign use \(\lfloor h_s/C_s\rfloor\) maximum-length
+transfers from \(i\), and one transfer for any positive remainder.
+This uses at most \(k\) positions and adds at least \(\kappa k/3-1\)
+to the exterior endpoint \(0\) or \(3\). Pass to a subsequence
+with fixed sign.
+
+For either construction all negative entries of \(D\) occur at
+counts \(t_i\ge c_p n\). The corresponding falling factors are
+at least \(c_p n/2\) for large \(k\). The positive entries have
+the same total, at most \(k\). All their rising factors are at
+most \(2n\), and the \(D_j\ge c k\) factors at the exterior
+digit \(j\) are at most \(t_j+k=o(n)\). Consequently
+\[
+       \log\frac{M(t+D)}{M(t)}
+            \ge D_j\log\frac{n}{t_j+k}-C_p k=\omega(k).
+\]
+The weight \(1/[4(k+1)^6]\) on this label therefore suffices.
+Every subsequence admits one of the preceding arguments, proving
+the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:d3-macro-gap-expansion}]
+Use the Gaussian construction of Sections~\ref{sec:all-square-ratios}
+and~\ref{sec:unrestricted-phase-rigidity} at the physical scale
+\(q\). Its parameter \(a=n/q^2\) ranges over a fixed compact
+interval \(I'\subset(0,\infty)\). In scaled counts
+\(T_i=(t_i-n/4)/q\), the coordinates are
+\[
+ T=(O/2-A,-O/2-E,-O/2+E,O/2+A),\qquad x=3A+E .
+\]
+Let \(f_a(x,y,z)\) be the Gaussian density in \((x,T_2,T_3)\)
+and \(G_a(\theta)=\sum_j\gamma_{5a/4}(\theta+3j)\), where
+\(\gamma_w\) denotes the density of \(N(0,w)\). The Gaussian law
+conditional on \(x\equiv\theta\pmod3\) has density
+\(f_a(\theta+3j,y,z)/G_a(\theta)\) on sheet \(j\), with respect
+to \(dy\,dz\).
+
+We give the upper and lower density estimates needed at the two
+phases. Put \(V=G_a(0)/G_a(\theta)\ge1\). Let \(p_C\) denote
+the conditional density of \(E\). For \(a\le3/5\), put \(v_0=a/8\)
+and \(g_0=\gamma_{9v_0/10}\). The filled density of
+Section~\ref{sec:all-square-ratios} is
+\[
+             p_F=V^{-1}p_C+(1-V^{-1})g_0 .
+\]
+Use \((1-\lambda)p_F+\lambda p_C\) for \(E\), with the same
+conditional sheet and \(O\) laws as before. There is a fixed
+\(\lambda>0\) on \(I'\) for which every quantile velocity lies in
+\([-1/2+c_0,1/10]\) for some \(c_0>0\). Indeed, the filled
+velocity has a uniform positive gap above \(-1/2\), the conditional
+velocity is uniformly bounded below, and \(p_C/p_F\le V\) is
+bounded. Taking \(\lambda\) sufficiently small in the
+density-weighted velocity estimate of
+Section~\ref{sec:unrestricted-phase-rigidity} preserves half that
+gap. For \(a\ge3/5\) we use \(p_C\) itself, whose quantitative
+velocity bound in Section~\ref{sec:all-square-ratios} has the same
+property.
+
+On a sheet the density of this law divided by \(f_a/G_a(0)\) is
+\[
+   1+(V-1)\bigl(\lambda+(1-\lambda)g_0(E)/p_C(E)\bigr)
+               \quad(a\le3/5),
+\]
+and the ratio for the original conditional law is \(V\). The
+ratio \(g_0/p_C\) is uniformly bounded. In fact
+\[
+  p_C(e)=\frac{\gamma_{v_0}(e)}{3G_a(\theta)}
+             \sum_{j\in\mathbb Z}\gamma_{v_0}(j+(\theta-e)/3).
+\]
+The periodic sum has a positive minimum on the compact parameter
+range, and \(g_0/\gamma_{v_0}\le\sqrt{10/9}\).
+Thus in both regimes the sheet density lies between
+\(1+\lambda(V-1)\) and \(1+C_I(V-1)\) times \(f_a/G_a(0)\).
+The first harmonic of the Poisson series gives
+\[
+ G_a(0)-G_a(\theta)\ge
+       \tfrac23 e^{-5\pi^2a/18}\bigl(1-\cos(2\pi\theta/3)\bigr).
+\]
+Choose \(0<\gamma\le1/4\) so that the density multiplier at
+\(d_u\ge\delta\) is at least \(1+4\gamma\) throughout \(I'\).
+Uniform continuity at zero then gives \(0<\eta\le\delta/2\)
+such that the multiplier at \(d_v\le\eta\) is at most \(1+\gamma\).
+
+Take the two phases using the same \(E\)-quantile, the same
+conditional sheet quantile, and the same \(O\). For phase lifts
+separated by \(h_+/q\in(0,3)\) the sheet indices differ by zero
+or minus one. Indeed \((\theta-E(\theta))/3\) increases with
+\(\theta\), so the common quantile of the sheet weights
+\(\gamma_{a/8}(j+(\theta-E(\theta))/3)\) is nonincreasing in
+\(\theta\), and its index decreases by exactly one over a period.
+The two absolute ranks therefore differ by \(+h_+\) or \(-h_-\).
+The shorter of the two arcs has length at least \(d_u-d_v\), so
+both \(h_s/q\) and \(3-h_s/q\) are at least \(\delta-\eta\).
+In particular \(\kappa k\le h_s\le(3-\kappa)k\) for both signs
+and large \(k\), with \(\kappa=\delta/4\).
+
+Extend the quantile \(E(x)\) periodically along the rank line and put
+\(A(x)=(x-E(x))/3\), so \(A(x+3)=A(x)+1\). The derivatives of
+the three upper digit tails are \(A',A'+E',A'\). By the velocity
+bounds these derivatives and \(A'-|E'|\) are all at least a fixed
+\(\beta>0\). Over an interval of length \(\alpha\in[0,3]\)
+write \(\Delta\) for the increment. Integrating
+\(|E'|\le A'-\beta\) on the complementary interval of length
+\(3-\alpha\) gives
+\[
+      \tfrac12\|\Delta T\|_1=\Delta A+|\Delta E|
+                   \le 1-\beta(3-\alpha).
+\]
+Thus at the two ordered absolute ranks each unscaled upper tail
+increases by at least \(\beta\min(h_+,h_-)\), and the unscaled
+half-\(\ell^1\) distance is at most
+\(q-\beta\min(h_+,h_-)\).
+
+Round each of the two free counts at each rank to its nearest
+integer, and recover the other two from the exact rank and total.
+Indeed at rank \(r\) they are \(t_1=r-2t_2-3t_3\) and
+\(t_0=n-r+t_2+2t_3\). Thus the error in any count is at most
+\(5/2\). Since \(q=k+1/3\) and \(\min(h_+,h_-)\ge\kappa k\),
+all rounded pairs have ordered upper tails and half-\(\ell^1\)
+distance at most \(k\) for large \(k\), including formal pairs
+with negative counts. Whenever both types are feasible, a word
+edge realizes them. Retain their common multiplicity at each digit.
+The two residual lists, sorted in increasing order, can be matched
+coordinatewise in order by the upper-tail inequalities. Their
+supports are disjoint, and their length is the half-\(\ell^1\)
+distance.
+
+Let \(J(b,t)\) be the joint law of the rounded types, including
+formal types, with marginals \(J_v,J_u\). At each rank the cell
+of a free count pair has area \(q^{-2}\) in \((T_2,T_3)\).
+For fixed \(R\), cells centered at \(r(t)\le Rk\) and their
+absolute ranks in scaled coordinates lie in a fixed compact set.
+There \(f_a\) varies by a factor \(1+o_R(1)\) on each cell,
+uniformly in \(a\in I'\). Stirling's formula in the integer chart
+\((r,t_2,t_3)\) gives \(q^3M(t)=(1+o_R(1))f_a(x,T_2,T_3)\).
+Integrating the two density bounds on the cells yields
+\[
+ \begin{split}
+   J_v(b)&\le (1+\gamma+o_R(1))\,qM(b)/G_a(0),\\
+   J_u(t)&\ge (1+4\gamma-o_R(1))\,qM(t)/G_a(0).
+ \end{split}
+\]
+Define \(Q(b,t)=J(b,t)/J_v(b)\) on feasible edges with positive
+denominator, and zero elsewhere. Its row sums are at most one.
+If \(r(t)\le Rk\), every formal partner lies within \(k\) in
+each count by the half-\(\ell^1\) bound and the common total.
+All partners therefore have positive counts for large \(k\), and
+the upper estimate applies there with \(R+1\). It follows that
+\[
+   L_Q(t)\ge\frac{1+4\gamma-o_R(1)}{1+\gamma+o_{R+1}(1)}
+              \ge 1+\gamma
+              \qquad(r(t)\le Rk)
+\]
+for sufficiently large \(k\), uniformly over those types.
+
+Take \(B=1+\gamma\) in Lemma~\ref{lem:d3-macro-radial}, with
+radius \(R_0\). Choose \(L\) so large that
+\((1-2/L)(1+\gamma)>1+\gamma/2\). Let \(x(\rho)\) be zero up
+to \(R_0+1\), increase linearly to one at \(R_0+1+L\), and
+equal one thereafter. Use the allocation
+\[
+    (1-x(\rho(b)))Q(b,t)+x(\rho(b))P(b,t)
+\]
+at each \(b\). Along every edge \(|\rho(b)-\rho(t)|\le1\).
+For \(R_0\le\rho(t)\le R_0+2+L\) both arrival estimates apply,
+since this upper endpoint is fixed before taking \(k\) large.
+Writing \(x_t=x(\rho(t))\), the arrival at \(t\) is at least
+\[
+    (1-x_t-1/L)_+L_Q(t)+(x_t-1/L)_+L_P(t)
+         \ge(1-2/L)(1+\gamma).
+\]
+Below this range each neighbor uses \(Q\), and above it each
+neighbor uses \(P\).
+
+Distribute the allocated mass of each type edge uniformly over
+all word edges realizing it. Coordinate permutations act transitively
+on each endpoint type. Hence each word of \(A_v\) sends at most
+\(4^{-n}\) and each word of \(A_u\) receives at least
+\((1+\gamma/2)4^{-n}\). Summing the receipts of \(S\) proves
+the neighborhood bound with \(\sigma=\gamma/2\). For a
+\(k\)-separated family on the pair, its \(S\) on the \(u\) side
+excludes \(N_v(S)\) on the \(v\) side. Its cardinality is
+at most \(H_v-\sigma|S|\). Each whole residue is separated, so
+\(A_v\) alone attains \(H_v\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:d3-all-pairs-exact}]
+It suffices to classify families \(B\) of size at least \(H\).
+The strict cyclic peak comparison~\cite{eventual} gives
+\(H_s\le H\), with equality precisely at \(c,h\), for \(n\ge k\ge2\).
+This settles a single supporting residue. Suppose there are two.
+The squared phase estimate \eqref{eq:phase-second} with \(|B|\ge H\)
+shows that the smaller of their squared distances from the center
+is at most \(C_I\sqrt{\log k/k}\). Indeed it is bounded by the
+mean of \(d_s^2\) over the words of \(B\). Thus the closer
+supporting phase tends to zero uniformly in the choice of supports.
+
+Let \(\eta_0\in(0,1)\) be the constant in
+Theorem~\ref{thm:d3-variable-gap-exact} for \(I\), and set
+\(\delta=\eta_0/4\). If both phases have distance at most
+\(\delta\), lift their residues to integers \(s<s+d\) within
+\(q\delta\) of \(3n/2\). Then \(|s-3n/2|\le\eta_0k\) and
+\(1\le d\le2q\delta\le\eta_0k\). Theorem~\ref{thm:d3-variable-gap-exact}
+bounds \(|B|\) by the larger residue size, with equality only for
+a whole residue of that size. If one phase has distance greater
+than \(\delta\), the uniform bound on the closer phase puts it
+within the \(\eta\) of Theorem~\ref{thm:d3-macro-gap-expansion}
+for all sufficiently large \(k\). Only its whole residue can
+reach its size on this pair. In either case \(|B|\ge H\) forces
+\(B=A_c\) or \(B=A_h\), and both of these families attain \(H\).
+\end{proof}

@@ -47,3 +47,52 @@ The two replays use \texttt{--squares 2 30} and
 \texttt{--squares 4 20 --radius 1}. In each of these cases the
 largest participating residue attains the cardinality bound for
 separated unions of bit-count cells.
+
+\paragraph{Compatibility for labelled words.}
+At full digit type resolution let labels $i=0,1,2$ mean raising a
+single digit $i$ to $i+1$, and let $R$ mean changing $k$ threes to
+zeros. These are exactly the conflicts from one residue to the next.
+For two adjacent type couplings with a common middle marginal, write
+$f_i^-(b)$ and $f_i^+(b)$ for the incoming and outgoing mass with
+label $i$ at middle type $b$, including $i=R$. They lift together
+to a law of labelled conflict triangles if and only if
+\begin{equation}\label{eq:d3-labelled-triangle-compatibility}
+             f_R^-(b)\le f_0^+(b),\qquad
+             f_R^+(b)\le f_2^-(b)\qquad\text{for every } b.
+\end{equation}
+An ordinary step paired with a reset must use one of its $k$
+coordinates for the outer words to be comparable within distance $k$.
+It must therefore start at zero after the reset or finish at three
+before the reset. Two resets have outer rank difference $6k$.
+Conversely, pair the reset masses as indicated by
+\eqref{eq:d3-labelled-triangle-compatibility}. Match the remaining
+ordinary masses arbitrarily, since two successive increases conflict
+at distance at most two. Each paired type triple has a labelled witness
+using an appropriate reset coordinate when required.
+Applying a uniform coordinate permutation gives the uniform marginal
+within each of its three types.
+
+A boundary calculation rules out one proposed choice of reservations.
+Let the first residue be $s=3n/2$, with $n=2l(3k+1)$ and $l\ge1$.
+Put $c=H_{s+1}/H_s<1$ by the strict central peak comparison.
+In units of uniform word mass let $M(b)=4^{-n}n!/\prod_i b_i!$.
+Give each incoming type $t$ mass $cM(t)$ and each middle type $b$
+mass $M(b)$. For $C>0$ put $g(j)=j/[j+C(n-j)]$. Suppose we reserve
+at least $g(b_3)M(b)$ for incoming label 2 and at most $g(b_0)M(b)$
+for an incoming reset. The middle type $(n-1,1,0,0)$ has just one
+ordinary predecessor, of available mass $cM(b)/n$. Its remaining
+ordinary demand forces
+\[
+             \frac C{n-1+C}\le\frac cn,
+             \qquad C\le\frac{c(n-1)}{n-c}<1 .
+\]
+The first-residue type $t=(0,0,n,0)$ alone supplies label 2 to
+$(0,0,n-1,1)$, whose reserved mass is $ng(1)M(t)$. Thus
+\[
+             \frac n{1+C(n-1)}\le c,
+             \qquad C\ge\frac{n/c-1}{n-1}>1 .
+\]
+These cuts contradict the proposed reservation for every $C$.
+The existence of couplings satisfying
+\eqref{eq:d3-labelled-triangle-compatibility} without that reservation
+remains open in general.
