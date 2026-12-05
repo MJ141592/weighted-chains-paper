@@ -125,6 +125,13 @@ import WeightedChains.DThree.BlockThreshold
 import WeightedChains.DThree.AdditivePeriods
 import WeightedChains.DThree.AdditiveFibres
 import WeightedChains.DThree.BitPatternFibres
+import WeightedChains.DThree.FiveStability
+import WeightedChains.DThree.FiveStabilityBlocks
+import WeightedChains.DThree.FiveStabilityCore
+import WeightedChains.DThree.FiveStabilityLines
+import WeightedChains.DThree.FiveStabilityLocal
+import WeightedChains.DThree.FiveStabilityNormalized
+import WeightedChains.DThree.SquareElevenEdges
 import WeightedChains.DThree.BitCountConflict
 import WeightedChains.DThree.BitGrid121
 import WeightedChains.DThree.BitGridReplay
