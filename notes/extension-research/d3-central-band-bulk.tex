@@ -1,0 +1,187 @@
+\subsection{Exact coverage of central digit types throughout a rank band}
+\label{sec:d3-central-band-bulk}
+
+Let \(A_u\) be rank residue \(u\bmod(3k+1)\), let \(H_u=|A_u|\),
+and write \(r(t)=\max_i|t_i-n/4|\) for a digit type \(t\).
+
+\begin{theorem}\label{thm:d3-central-band-bulk}
+For every compact interval \(I\subset(0,\infty)\) there are
+\(b,\eta,c_I,C_I>0\) and \(k_0\) such that, whenever \(k\ge k_0\),
+\(n/k^2\in I,\ |s-3n/2|\le\eta k\) and \(1\le D\le\eta k\), every
+labelled \(k\)-separated family \(B\) satisfies
+\begin{align}
+ \sum_{j=0}^D
+ \frac{|\{x\in B\cap A_{s+j}: r(t(x))\le b n/D\}|}{H_{s+j}}
+ &\le 1, \label{eq:d3-central-band-bulk-exact}\\
+ \sum_{j=0}^D \frac{|B\cap A_{s+j}|}{H_{s+j}}
+ &\le 1+C_I\exp(-c_I n/D^2). \label{eq:d3-central-band-bulk-tail}
+\end{align}
+In particular the relative upper error in cardinality on any fixed
+central band is exponentially small in \(n\).
+\end{theorem}
+
+\begin{proof}
+First work along a sequence with \(k\to\infty,\ n/k^2\to a\in I\),
+\(s-3n/2=o(k)\) and \(D=o(k)\). Write
+\(M(t)=4^{-n}n!/\prod_i t_i!\) and \(p_u=4^{-n}H_u\).
+Uniformly across the band, \(kp_u\to G_a(0)>0\) and the adjacent
+ratios are \(1+o(1/k)\) by \eqref{eq:d3-exact-two-normalization}.
+Indeed a failing sequence of individual steps would itself have
+starting phase within \(o(k)\) of \(3n/2\). The same argument applies
+to the fixed-compact estimates for adjacent steps below.
+
+\paragraph{Reserving ordinary edges and bounding resets.}
+There are constants \(\lambda,\rho>0\), with \(\alpha=\lambda/16\),
+such that at every step \(u\to u+1\) the uniform type marginals have
+an exact conflict-edge coupling \(W_u\) with the following properties.
+Every ordinary edge from \(t\) with \(r(t)\le n/100\) receives at
+least \(\lambda M(t)/p_u\). If either endpoint of a reset \((t,b')\)
+lies in \(r\le\rho n/D\), then
+\begin{equation}\label{eq:d3-central-band-reset-cap}
+          W_u(t,b')\le \frac{\alpha}{D}
+              \min\!\left(\frac{M(t)}{p_u},\frac{M(b')}{p_{u+1}}\right).
+\end{equation}
+An ordinary step changes a digit \(i\) to \(i+1\), and a reset
+changes \(k\) threes to zeros.
+
+Use unnormalized marginals \(\mu=M,\ \nu=(p_u/p_{u+1})M\).
+Take the two substochastic test allocations of
+Section~\ref{subsec:d3-exact-two-residues}, one in each direction.
+In the rectangle of its Hall proof they assign positive fixed
+fractions to all ordinary edges and a positive fixed multiple of
+\(1/k\) to each reset. Fix its mixing parameter \(\epsilon\) after
+the rectangle, small enough for the rectangular bound below, whose
+constant is independent of \(\epsilon\). Its local
+allocation is then used in a fixed scaled compact. On that compact
+every ordinary fraction is bounded below in either orientation.
+Outside it each feasible ordinary fraction of the logarithmic kernel
+is at least \(3/20\). Thus, on every ordinary edge from
+\(r(t)\le n/100\), the two physical test flows are each at least a
+fixed fraction of the smaller of \(\mu(t),\nu(b')\).
+Also \(\nu(b')/\mu(t)\ge1/2\) there for large \(k\), by the ordinary
+factorial ratios. Choose \(\lambda>0\) small enough that the common
+reservation \(2\lambda\min(\mu(t),\nu(b'))\) uses at most half of
+each test flow on every such edge. The reservation then has size
+at least \(\lambda\mu(t)\).
+
+Impose reset capacity \((\alpha/D)\min(\mu(t),\nu(b'))\) whenever
+either endpoint has \(r\le\rho n/D\), leaving all other edges
+unlimited. Clip each test flow at this capacity. On each fixed
+scaled compact its proposed reset spends \(O(1/k)=o(1/D)\) of
+either endpoint mass, so the capacity is inactive. At a clipped
+receiver outside the enlarged local compact, all nearby rows use
+the logarithmic kernel and \(r\le\rho n/D+k\).
+Take \(\rho\le1/400\), so all counts there exceed \(n/5\).
+Its three ordinary ratios differ from one by \(O((r+1)/n)\).
+Each ordinary sending probability differs from its nominal value
+at the receiver by \(O(1/k)\), by the logarithmic cutoff
+\(D_*\ge k/n\). Their nominal sum is \(1-O(1/k)\). Including the
+adjacent normalization, ordinary moves alone thus deliver at least
+\(1-C_a(\rho/D+1/k)\) times the receiving mass, in either orientation.
+Choose \(\rho\) with \(C_a\rho\le\alpha/4\). The proposed reset
+sends \(O(1/k)<\alpha/D\) of its row. A binding cap therefore
+delivers \(\alpha/D\) of the receiver, more than the ordinary
+shortage for large \(k\).
+
+Subtract the common ordinary reservations from both marginals and
+both clipped test flows. Each physical arrival discrepancy is
+unchanged by this subtraction. The two residual marginals have
+equal totals. On the fixed rectangle all ordinary test flows retain
+at least half of their original values. To check a finite cut,
+use the cut calculation in the proof of
+Lemma~\ref{lem:d3-paired-capacities}, now with the adjacent
+rectangle. Each ordinary crossing still pays at least half its
+original charge. A consecutive-sheet crossing whose common target
+lies in the cut pays at least half as well. If that target is outside
+the cut, the inside source reaches it by a reset. Its capacity is
+\(\gg_a\alpha k^{-3}/D\) and its actual flow is \(O_a(k^{-4})\) in
+the rectangle. Since \(D=o(k)\), the unused capacity pays the sheet
+charge of order \(k^{-4}\). Each such edge is charged at most twice.
+Using the original bounded multiplicities gives a leakage of at
+least \(c_D|T|/k^4\) for a box minority \(T\), with fixed
+\(c_D>0\) independent of \(\epsilon,\lambda,\rho\) and band length.
+This absorbs \eqref{eq:d3-exact-two-central} for the chosen
+\(\epsilon\). The reflected minority
+bound handles complementary cuts by the same-index ordinary edges.
+Thus max-flow fills the residual marginals. Restoring reservations
+and dividing by \(p_u\) gives the asserted \(W_u\).
+
+\paragraph{Extending each selected reset to the whole band.}
+Number the steps \(1,\ldots,D\). At step \(i\), mark every reset
+edge satisfying the window condition of
+\eqref{eq:d3-central-band-reset-cap}. Give its entire mass to a
+type path with that reset at step \(i\), using ordinary label \(2\)
+at every preceding step and ordinary label \(0\) thereafter.
+The path has a labelled clique witness. Choose the \(k\) reset
+coordinates in its prescribed source. Use \(i-1\) of their threes
+for the preceding rises from two to three, on distinct positions.
+After the reset raise \(D-i\) of its zeros to ones, also on distinct
+positions. This is possible since \(D\le k\). On the active
+coordinates all pre-reset values are at least two and all post-reset
+values at most one. Within either part the words are ordered, and
+every pair differs only on these \(k\) positions.
+
+All ordinary source types \(x\) used by such a path have
+\(r(x)\le\rho n/D+k+D\le n/100\). Fix an ordinary edge at time
+\(j\) and another time \(i\) for its proposed reset. If \(i>j\),
+successive label-\(2\) steps from the specified edge determine the
+reset source \(y\) uniquely. If \(i<j\), reversing the subsequent
+label-\(0\) steps determines the reset target \(y\) uniquely.
+In either case \(y\) differs from \(x\) by at most \(D\) ordinary
+steps, all counts exceeding \(n/5\). The factorial ratios give
+\[
+ \left|\log\frac{M(y)}{M(x)}\right|
+ \le C D\,\frac{r(x)+D+1}{n}
+ \le C\big(\rho+D(k+2D+1)/n\big).
+\]
+After a further decrease of \(\rho\), the normalized mass of \(y\)
+is at most twice that of \(x\) for large \(k\), since \(D=o(k)\)
+and the ratios of all \(p_u\) in the band tend uniformly to one.
+By \eqref{eq:d3-central-band-reset-cap} the demand from time \(i\)
+is at most \(2\alpha/D\) times the normalized mass at \(x\).
+The combined demand from all \(i\ne j\) fits the ordinary
+reservation, since \(2\alpha<\lambda\). Each marked reset spends
+exactly its available mass.
+
+Subtract all these full paths from the consecutive couplings.
+The residual couplings are nonnegative, have equal total mass
+at every step, and retain consistent intermediate one-site
+marginals because every subtraction was a full path. Glue them
+using their conditional transitions on positive rows. A resulting
+residual path has only unmarked resets. If it meets
+\(r\le\rho n/(2D)\), any nearest reset in time would have a
+nearer endpoint at radius at most \(\rho n/(2D)+D\), through at
+most \(D\) ordinary steps. This is at most \(\rho n/D\) for large
+\(k\), since \(D^2=o(n)\), contradicting the removal of all marked
+resets. Thus a residual path meeting that region is entirely
+ordinary. It has a labelled chain witness, changing at most
+\(D\le k\) positions.
+
+Each scheduled clique and each residual path visiting that region
+therefore meets \(B\) in at most one word under a common uniform
+permutation of its witnessing words. The permutation gives each
+endpoint the uniform law on its type. A residual path outside
+the region contributes zero to the sum of occupancy fractions
+there. The two path measures together have mass one and exact
+normalized type marginals. Averaging gives
+\eqref{eq:d3-central-band-bulk-exact} with \(b=\rho/2\) along the
+sequence. If no \(b,\eta,k_0\) worked uniformly on \(I\), choosing
+\(b=\eta=1/l,\ k_0=l\) would give a violating subsequence of the
+form just treated, eventually within a fixed larger proved cutoff.
+
+\paragraph{The remaining digit types.}
+For every \(h>0\) the fraction of all words belonging to \(B\)
+with \(r>h\) is at most \(C_I k^{-1}\exp(-c h^2/n)\).
+Split the coordinates into two nearly equal halves. For at least
+one half some digit count deviates from its mean on that half by
+more than \(h/2\). Hoeffding's inequality and the union over both
+halves and four digits give probability \(O(\exp(-c h^2/n))\)
+for the deviations. For each fixed word on the deviating half the
+conditional family on the other half is \(k\)-separated and has
+density \(O_I(1/k)\) by Theorem~\ref{thm:unrestricted-asymptotic}.
+This proves the stated bound. The uniform wrapped Gaussian estimate
+in Section~\ref{sec:unrestricted-phase-rigidity} gives \(p_u\gg_I1/k\)
+for every residue. Apply the bound at \(h=b n/D\) and add
+\eqref{eq:d3-central-band-bulk-exact}, proving
+\eqref{eq:d3-central-band-bulk-tail}.
+\end{proof}
