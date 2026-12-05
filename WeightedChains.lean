@@ -137,6 +137,7 @@ import WeightedChains.DThree.AntipodalConcentration
 import WeightedChains.DThree.OrbitConcentration
 import WeightedChains.DThree.TwoPhaseRounding
 import WeightedChains.DThree.SquareElevenEdges
+import WeightedChains.DThree.TriangleCoupling
 import WeightedChains.DThree.MonotoneTransfers
 import WeightedChains.DThree.FibrePackedProfiles
 import WeightedChains.DThree.SquareEleven
