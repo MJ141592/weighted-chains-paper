@@ -1,0 +1,282 @@
+\subsection{Sharp constants at every fixed square-scale ratio}
+\label{sec:all-square-ratios}
+
+Let $H(n,k)$ be the size of the rank residue $\lfloor3n/2\rfloor$
+modulo $3k+1$ in $\{0,1,2,3\}^n$. For $a>0$ put
+\[
+ G_a(\theta)=\sum_{j\in\mathbb Z}\gamma_{5a/4}(\theta+3j),
+ \qquad
+ G_a(0)=\frac13\sum_{h\in\mathbb Z}e^{-5\pi^2ah^2/18},
+\]
+where $\gamma_v$ denotes the centered normal density of variance $v$.
+Poisson summation gives $G_a(\theta)\le G_a(0)$.
+
+\begin{theorem}
+\label{thm:all-square-ratios}
+Suppose $k\to\infty$ and $n/k^2\to a_*\in(0,\infty)$. Partition
+the coordinates into $b=o(k)$ blocks, and prescribe one digit threshold
+in $\{1,2,3\}$ in each block. Let $M(n,k)$ be the largest size of a
+$k$-separated family whose membership is determined by the digit counts
+and the set of positions meeting the threshold in every block, together
+with the individual digits on a prescribed set of $o(n)$ positions. Then
+\[
+ \frac{M(n,k)}{H(n,k)}\longrightarrow1,
+ \qquad
+ \frac{kH(n,k)}{4^n}\longrightarrow G_{a_*}(0).
+\]
+The same limits hold for the maximum over unions of full digit types.
+Every labelled $k$-separated family supported on any two rank residues
+modulo $3k+1$ has size at most $(1+o(1))H(n,k)$, uniformly in the
+choice of the two residues.
+\end{theorem}
+
+\paragraph{The required Gaussian paths.}
+Use the centered scaled digit counts
+\[
+  T=(O/2-A,-O/2-E,-O/2+E,O/2+A),
+  \qquad x=3A+E.
+\]
+For fixed $a>0$, the multinomial Gaussian has $A,E,O$ independent
+with respective variances $v=a/8$, $v$, and $2v$. In the chart
+$(x,b,d)=(3A+E,T_2,T_3)$ write $f_a$ for its joint density.
+The Gaussian on the sheets $x=\theta+3j$, divided by $G_a(0)$,
+has total mass $G_a(\theta)/G_a(0)$. We construct a probability
+coupling for all $\theta$ whose marginal measure on each sheet
+dominates $f_a(\theta+3j,b,d)\,db\,dd/G_a(0)$.
+
+Write $\phi=\gamma_v$ and $H_0(t)=\sum_j\phi(j+t)$. Under the
+Gaussian conditioned on $x\equiv\theta\pmod3$, the $E$-density is
+\[
+ p^{\rm cond}_\theta(e)=
+ \frac{\phi(e)H_0((\theta-e)/3)}{3G_a(\theta)}.
+\]
+We will choose a probability density $p_\theta$ for $E$ satisfying
+\[
+ p_\theta(e)\ge
+     \frac{G_a(\theta)}{G_a(0)}p^{\rm cond}_\theta(e),
+ \qquad -\tfrac12<e'(\theta)\le\tfrac1{10},
+ \tag{A}
+\]
+where $e(\theta)$ is its quantile at any fixed probability in $(0,1)$.
+The densities are smooth, strictly positive and $3$-periodic in phase.
+
+\paragraph{The original conditional law for $a\ge3/5$.}
+Take $p_\theta=p^{\rm cond}_\theta$. Let
+$h(e)=(\log H_0)'((\theta-e)/3)/3$ and $V=-\log p_\theta$. Then
+\[
+ V'(e)=e/v+h(e),\qquad
+ V''(e)=1/v-(\log H_0)''((\theta-e)/3)/9 .
+\]
+For a quantile $z=e(\theta)$ let $I=\mathbf1_{\{E\ge z\}}$.
+Differentiating its upper-tail probability and integrating $-p_\theta'$
+give
+\[
+ p_\theta(z)e'(\theta)=\operatorname{Cov}(I,h(E)),
+ \qquad p_\theta(z)=\operatorname{Cov}(I,V'(E)).
+\]
+All differentiations follow from Gaussian tails and the smooth periodic
+factor $H_0$. In particular
+\[
+ e'(\theta)=1-
+   \frac{\operatorname{Cov}(I,E)}{v p_\theta(z)}.                 \tag{B}
+\]
+
+Under weights proportional to $\phi(j+t)$ on $j\in\mathbb Z$,
+$(\log H_0)''(t)=-1/v+\operatorname{Var}(j)/v^2\ge-1/v$.
+For the upper bound use
+$H_0(t)=1+2\sum_{l\ge1}q^{l^2}\cos(2\pi l t)$,
+$q=e^{-2\pi^2v}$. At $v_0=3/40$ we have $q<0.229$ and
+\[
+  \sum_{l\ge1}l^2q^{l^2}
+  \le q+\frac{4q^4}{1-3q^5}<0.241.
+\]
+Indeed $l^2\ge4+5(l-2)$ and $l^2\le4\cdot3^{l-2}$ for $l\ge2$.
+For $v\ge v_0$, each $v e^{-2\pi^2 vl^2}$ decreases, and
+$H_0>1-2(0.241)=0.518$. Consequently
+\[
+ v\sup_t (\log H_0)''(t)
+ \le\frac{8\pi^2v_0(0.241)}{0.518}<2.8 .
+\]
+Thus $(1-2.8/9)/v\le V''\le 10/(9v)$. If
+$\beta\le V''\le B$, the functions $V'(e)-\beta e$ and
+$Be-V'(e)$ are nondecreasing. Taking their covariances with $I$ gives
+$\beta\operatorname{Cov}(I,E)\le p_\theta(z)
+\le B\operatorname{Cov}(I,E)$. Formula (B) yields
+\[
+  1-(1-2.8/9)^{-1}\le e'(\theta)\le1/10 ,
+\]
+which proves (A) in this range.
+
+\paragraph{Completing the phase measure for $0<a\le3/5$.}
+Put $Y=E/\sqrt v$, $L=3/(10\sqrt v)$, $q=L^2=18/(25a)$,
+$r=\theta/3$ and $m_j=L(j+r)$. Define
+\[
+ w_j=e^{-5m_j^2},\qquad Z_\theta=\sum_j w_j,\qquad
+ W=Z_0-Z_\theta\ge0,\qquad \gamma=\gamma_{9/10}.
+\]
+In fact $G_a(\theta)=Z_\theta/\sqrt{20\pi v}$, and on the sheet
+$x=\theta+3j$ the conditional $Y$-density is $\gamma(y-m_j)$ by
+Gaussian regression. Choose the following density for $Y$ and use the
+corresponding density for $E$:
+\[
+   \frac1{Z_0}\left(\sum_j w_j\gamma(y-m_j)+W\gamma(y)\right).
+                                                               \tag{C}
+\]
+Its first term already supplies the lower bound in (A). The second
+term makes its integral one with a denominator independent of phase.
+
+For $y=e(\theta)/\sqrt v$ put
+\[
+ F=\sum_jw_j\frac{\gamma(y-m_j)}{\gamma(y)},\qquad
+ R=\sum_jw_jm_j^2\int_0^1\frac{\gamma(y-tm_j)}{\gamma(y)}\,dt.
+\]
+Writing $\Phi$ for the distribution function of $\gamma$, differentiate
+$\sum_j w_j\Phi(y-m_j)+W\Phi(y)$ along a fixed quantile.
+Use $\sqrt v\,m_j'=1/10$, $\sqrt v\,w_j'=-m_j w_j$, and
+$\Phi(y)-\Phi(y-m_j)=m_j\int_0^1\gamma(y-tm_j)\,dt$. This gives
+\[
+      e'(\theta)=\frac{F/10-R}{F+W}.                          \tag{D}
+\]
+The series and their derivatives converge locally uniformly. Formula
+(D) gives $e'\le1/10$. We prove the lower bound next.
+
+For one mean $m=m_j$ put $c=5/9$ and
+$d=\log(\gamma(y-m)/\gamma(y))=2cym-cm^2$. Then
+\[
+ h(t)=\log\frac{\gamma(y-tm)}{\gamma(y)}
+      =td+cm^2t(1-t).
+\]
+If $d\ge(2+c)m^2$, then $h'\ge2m^2$ on $[0,1]$ and
+$2m^2\int_0^1e^{h(t)}\,dt\le e^d-1$.
+If $d<(2+c)m^2$, increasing $d$ to $d_*=(2+c)m^2$ increases the
+integral. At $d_*$ the log integrand is at most
+$d_*-2m^2(1-t)$, again by its derivative. The contribution to $2R$
+in the second case is at most
+\[
+ B(m)=e^{-22m^2/9}(1-e^{-2m^2}).
+\]
+Since $w_j+B(m_j)\le e^{-22m_j^2/9}$, summing the two cases gives
+\[
+  2R\le F+S(q,r)-Z_\theta,\qquad
+  S(q,r)=\sum_{j\in\mathbb Z} e^{-(22/9)q(j+r)^2}.           \tag{E}
+\]
+
+\paragraph{A scalar estimate for the shifted Gaussian sum.}
+By translations and simultaneous reflection of $r,y$, take
+$0\le r\le1/2$. Write $u=1-r$. The two terms of $F$ with means
+$Lr$ and $-Lu$ have exponents $2cym-(50/9)m^2$. Weighted
+arithmetic-geometric mean with weights $u,r$ cancels the linear term,
+giving
+\[
+  F\ge\exp[-u\log u-r\log r-(50/9)qru]
+    \ge\exp[-((50/9)q-8/3)ru].
+\]
+The endpoint follows by continuity. For the last bound use
+$-\log x\ge2(1-x)/(1+x)$ for $0<x\le1$ and
+$1/(1+r)+1/(1+u)\ge4/3$. Define
+\[
+ D=S(q,r)-1,\qquad E_0=\tfrac15\exp[-((50/9)q-8/3)ru].
+\]
+We claim $D<E_0$ for $q\ge6/5$. Put $A_0=22/9$. Every term in $S$
+except $j=0$ has $|j+r|\ge u$, so, with differentiation in $q$,
+\[
+ D'\le-A_0 u^2D-A_0\bigl[u^2-(u^2-r^2)e^{-A_0qr^2}\bigr]
+    \le-A_0u^2D-A_0r^2 .
+\]
+At any point with $D=E_0$, we have $E_0\le1/5$, whence
+\[
+ (D-E_0)'\le
+ -E_0\bigl[A_0u^2+5A_0r^2-(50/9)ru\bigr]<0 .
+\]
+The bracket equals $(182r^2-94r+22)/9$, a positive quadratic.
+
+At $q=6/5$ Poisson summation gives
+\[
+ S=\sqrt{15\pi/44}\left(1+
+  2\sum_{l\ge1}Q^{l^2}\cos(2\pi lr)\right),\qquad
+ Q=e^{-15\pi^2/44}<0.035,\quad \sqrt{15\pi/44}<1.035 .
+\]
+The tail $\sum_{l\ge2}Q^{l^2}$ is at most $Q^4/(1-Q^5)$. On
+$0\le r\le1/6$ this gives $S<1.108<1+e^{-5/9}/5\le1+E_0$.
+On $1/6\le r\le1/2$ use $\cos(2\pi r)\le1/2$ to obtain
+$S<1.072<1+1/(5e)\le1+E_0$. This proves the initial inequality.
+The derivative at any first contact is negative, hence $D<E_0$ for
+all $q\ge6/5$. In particular $S<1+F/5\le Z_0+F/5$. By (E),
+$2R<(6/5)F+W$. Substitution in (D) completes the proof of (A).
+
+\paragraph{From the sheets to integer cliques.}
+Sample the quantile of $p_\theta$ with one common uniform variable at
+all phases. Given $e=e(\theta)$, sample $j$ using a second common
+uniform quantile of the weights $\phi(j+(\theta-e)/3)$. Use one
+independent $O\sim N(0,2v)$ at all phases. These last two choices are
+exactly the conditional Gaussian laws given $E$ and the phase. Thus
+the first inequality in (A) gives the asserted sheetwise domination.
+The variable $(\theta-e(\theta))/3$ increases, so the likelihood ratio
+of the sheet weights at a later phase decreases with $j$. The common
+quantile $j(\theta)$ is nonincreasing, and periodicity of $e$ gives
+$j(\theta+3)=j(\theta)-1$.
+
+On the unwrapped rank line put $E(x)=e(x)$ and $A(x)=(x-e(x))/3$.
+The velocity range (A) gives $A'>|E'|$. The three upper digit tails
+have positive derivatives $A',A'+E',A'$ summing to one. On an interval
+$[s,t]$ of length at most three, integrating $|E'|<A'$ on this interval
+and on its complement in $[s,s+3]$ gives
+\[
+  |E(t)-E(s)|\le\min\{A(t)-A(s),1-A(t)+A(s)\}.
+\]
+Here $A(s+3)=A(s)+1$ and $E(s+3)=E(s)$. Hence
+$\|T(t)-T(s)\|_1/2=A(t)-A(s)+|E(t)-E(s)|\le1$.
+
+At dimension $N$ take a positive integer $K$ with $K/k\to1$ and
+use $a=N/K^2$. Sampling the $3K$ lattice phases and using
+$j(\theta+3)=j(\theta)-1$ gives a segment of $3K$ consecutive
+absolute ranks, as in the one-block rounding construction. Its
+ordered integer tails and pairwise half-$\ell^1$ distances at most
+$K+18$ follow from the same crossing-time rounding and common
+rank-preserving translation. In unscaled free counts the sheet density
+at rank $r$ dominates $K g_N(t)/G_a(0)$, where
+\[
+ g_N(t)=\frac{16}{(2\pi N)^{3/2}}
+          \exp\left[-\frac2N\sum_{i=0}^3(t_i-N/4)^2\right].
+\]
+Indeed $f_a=K^3g_N$, and the two free coordinates scale area by
+$K^{-2}$. For $\ell=\lfloor\sqrt K\rfloor$ average this bound
+on the centered square of radius $\ell-6$ in the free counts.
+Jensen's inequality cancels the linear part of the Gaussian log
+density, and the quadratic part costs $O(\ell^2/N)$. Each rounded
+point on this square translates to the target with probability
+$(2\ell+1)^{-2}$. Consequently every feasible aggregate type satisfies
+\[
+  \Pr(t\text{ is selected})\ge (1-o(1))\frac{K}{G_a(0)}g_N(t).
+                                                               \tag{F}
+\]
+The error is uniform in $t$ when $N/K^2\to a_*>0$.
+
+For a single block take $K=k-30$. Uniform Stirling approximation to
+the type probabilities holds on
+$\max_i|t_i-N/4|\le C\sqrt{N\log k}$ with fixed $C=2$, and Hoeffding's
+inequality bounds the complementary mass by $8k^{-8}$. Summing (F)
+over the selected types gives the one-block assertion. For $b=o(k)$
+use the block reduction and allocation above. Fixing the observed
+digits and blocks of remaining size at most $k$ removes $o(n)$
+coordinates. The remaining dimension $N$ satisfies $N/k^2\to a_*$.
+For $m\le2b$ split parts take $K=k-6m-30$. The allocation uses
+only the tail ordering, distance bound $K+18$, and (F). Its product
+Gaussian masses and Stirling estimates therefore apply. Each of the
+two groups used to control exceptional block types now has a dimension
+$d$ satisfying $d/k^2\to a_*/2$. Its Boolean-chain density bound
+$1/(k+1)+2\max_r2^{-d}\binom dr=O(1/k)$ gives the same
+$o(1/k)$ contribution from those exceptional types. Averaging over
+fixed digits and the Boolean chains representing the threshold sets
+proves the upper bound.
+
+Finally the rank Fourier formula for modulus $3k+1$ has summands
+converging to $e^{-5\pi^2a_*h^2/18}$, dominated by $e^{-c_*h^2}$
+for some $c_*>0$ since $n/k^2\to a_*>0$. This proves the asserted
+limit for $H(n,k)$. The central rank residue belongs to every stated
+block class and attains this asymptotic bound.
+On two residues a random uniform threshold on the type occupancies
+of the first residue, with its complementary strict threshold on
+the second, produces a separated union of full types with the same
+expected size. The one-block upper bound thus also holds for the
+labelled two-residue families.

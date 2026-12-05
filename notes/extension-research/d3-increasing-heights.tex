@@ -1,0 +1,356 @@
+\section{Increasing heights and a circulation on digit types}
+
+Let $1\le k\le n$, put $m=3k+1$, and write $P=\{0,1,2,3\}^n$.
+An integer height of period $q$ increases strictly on every upward
+unit edge and has span at most $q-1$ on each $k$-coordinate face.
+Equivalently it has the form $f(x)=\rho(x)+u(x)$, where $\rho$ is
+ordinary rank, $u$ is isotone and its span on each such face is at
+most $q-m$. Every such height has $q\ge m$. A residue fibre consists
+of the words with $f(x)\equiv a\pmod q$. Subtracting $a$ allows us
+to take $a=0$. Write $H_{\mathrm{ht}}(n,k)$ for the largest fibre cardinality over
+all periods and all such heights.
+
+\paragraph{Symmetry at a prescribed period.}
+Fix $f$ and $q$. For $1\le j\le n!$, let $f_j(x)$ be the $j$th
+smallest entry of the multiset $\{f(\sigma x):\sigma\in S_n\}$.
+Each $f_j$ depends only on the four digit counts. Order statistics
+preserve a coordinatewise inequality and commute with adding a
+constant to every entry. Apply this to $f(\sigma y)\ge f(\sigma x)+1$
+on an upward unit edge and to $f(\sigma t)\le f(\sigma b)+q-1$
+at the top and bottom of any $k$-face. Thus each $f_j$ is admissible
+at the original $q$. Each word sees the same multiset of scores after
+sorting, so
+\[
+ \frac{1}{n!}\sum_j |\{x:f_j(x)\equiv a\pmod q\}|
+   = |\{x:f(x)\equiv a\pmod q\}|.
+\]
+Some permutation-invariant height therefore has at least the given
+fibre size at the same modulus.
+
+For a single prescribed $q$ the type-height optimum is itself a
+maximum-weight closure problem. Add a multiple of $q$ to put the
+bottom height in $[0,q-1]$. Raising at most $k$ coordinates at a
+time gives the uniform height bound $L=(q-1)(1+\lceil n/k\rceil)$.
+Use one threshold node $(t,j)$ for the assertion $f(t)\ge j$,
+$1\le j\le L$, with thresholds $j\le0$ permanently true and $j>L$
+permanently false. Use implications $(t,j)\Rightarrow(t,j-1)$ and
+$(x,j)\Rightarrow(y,j+1-qc_e)$ on every type arc $x\to y$ defined
+below, including the always-true threshold $j=0$. Forbid the bottom
+threshold $q$. The modular payoff at type $t$ is
+\[
+ N_t\left(1+\sum_{j=1}^L
+    ({\bf1}_{j\equiv0\ (q)}-{\bf1}_{j\equiv1\ (q)})
+        {\bf1}_{f(t)\ge j}\right).
+\]
+The closed subsets satisfying the forced nodes are exactly the feasible
+heights encoded by their thresholds. Source arcs for positive node
+weights, sink arcs for their negative magnitudes and unlimited
+implication arcs give the usual minimum-cut solution.
+
+\paragraph{The finite graph.}
+Its vertices are $t=(t_0,t_1,t_2,t_3)\in\mathbb N^4$ with
+$\sum_i t_i=n$. Define
+\[
+ N_t=\frac{n!}{\prod_i t_i!},\qquad r(t)=t_1+2t_2+3t_3.
+\]
+An ordinary arc moves one digit $j$ to $j+1$ for $0\le j<3$.
+A reset arc moves $k$ digits from $3$ to $0$. Each arc is used only
+when all resulting counts are nonnegative. Write $c_e=0$ on an
+ordinary arc and $c_e=1$ on a reset. Its endpoints $x,y$ satisfy
+$r(y)-r(x)=1-mc_e$. Every closed walk of positive length $jm$ has
+exactly $j$ resets. Each vertex is on a closed walk with one reset.
+Indeed one may choose any $k$ coordinates in a labelled word of that
+type and follow a full saturated path through the word in that face,
+then reset at the top.
+
+\paragraph{Exact optimization.}
+The following pair of linear programs have the common value $H_{\mathrm{ht}}(n,k)$:
+\begin{align*}
+ &\min \sum_e c_e X_e,\qquad X_e\ge0,\qquad
+   \sum_{e:\,e\to t}X_e=\sum_{e:\,t\to e}X_e\ge N_t
+       \quad\hbox{for each }t,\\
+ &\max \sum_t N_t z_t,\qquad z_t\ge0,\qquad
+   p_y-p_x+c_e\ge z_y \quad\hbox{for each arc }e:x\to y.
+\end{align*}
+The first program is a minimum-cost circulation on
+$\binom{n+3}{3}$ types. One can take its optimal flows integral.
+The second has an optimal integral solution with $z_t\in\{0,1\}$.
+The $z_t=1$ types of any such solution are exactly the zero fibre of
+a permutation-invariant admissible height, at every sufficiently
+large integer period.
+
+To see that every labelled fibre satisfies the upper bound, let
+$p(x)=\lfloor f(x)/q\rfloor$ and $z(x)={\bf1}_{f(x)\equiv0\ (q)}$.
+Along any labelled ordinary or reset arc $x\to y$, one has
+$f(y)-f(x)+q c_e\ge1$. Dividing by $q$ and taking integer parts
+gives $p(y)-p(x)+c_e\ge0$, and gives at least one when $z(y)=1$.
+For each type arc take any fixed labelled representatives of its two
+endpoints realizing that arc. Apply a uniformly random coordinate
+permutation simultaneously to these representatives. Each marginal
+is uniform on its own type, so their type averages $\bar p,\bar z$
+satisfy the second program, and $\sum_t N_t\bar z_t$ is the labelled
+fibre size. In particular, summing the type inequalities around any
+closed walk bounds the sum of its $\bar z_t$ values, counting visits
+with multiplicity, by its number of resets. A single traversal of a
+closed type walk can end at a permutation of its initial word. The
+averaging argument applies to such walks as well.
+
+Multiplying the inequalities of the second program by the flows of
+the first gives weak duality by conservation. For equality and
+integrality split each vertex $t$ into $t^-\to t^+$, with cost zero
+and lower flow bound $N_t$. Put the original arcs from $x^+$ to
+$y^-$ with cost $c_e$ and lower bound zero. A feasible integral
+circulation exists by summing sufficiently many copies of the
+one-reset walks through the vertices. The node--arc incidence
+matrix is totally unimodular. Subtracting the integral lower bounds
+therefore gives an integral minimum-cost solution. In its residual
+network every forward arc is available and arcs above their lower
+bounds may also be traversed backwards with negated cost. A
+negative-cost residual cycle would improve the solution. Add a
+source with zero-cost arcs to every vertex and take $\phi$ to be
+the negatives of the integer shortest-path distances. Then
+$c_e+\phi_{\rm head}-\phi_{\rm tail}\ge0$ on every forward arc,
+with equality whenever its flow exceeds its lower bound. Let
+$p_t=\phi_{t^+}$ and $z_t=\phi_{t^+}-\phi_{t^-}$. The split arcs
+give $z_t\ge0$, and the other arcs give the stated type inequalities.
+Summing reduced cost times flow yields exactly $\sum_tN_t z_t$,
+since a positive reduced cost forces equality at the lower bound.
+This equals the optimum cost by flow conservation. Summing the type
+inequalities on a one-reset walk through $t$ gives $z_t\le1$.
+
+It remains to realize an integral dual solution. For an arc put
+$b_e=p_y-p_x+c_e\ge z_y$. Arcs with $b_e=0$ form an acyclic graph.
+Indeed the sum of $b_e$ around each closed walk is its positive
+number of resets. No such arc enters a marked vertex, meaning one
+with $z_y=1$. Give every marked vertex the value $d_t=0$.
+Give all other vertices distinct positive integers at most
+$\binom{n+3}{3}$ in topological order of the zero arcs. Then
+$d_y>d_x$ on every zero arc. For any integer
+$Q>\binom{n+3}{3}$, set
+\[
+ f_Q(x)=Qp_{t(x)}+d_{t(x)}.
+\]
+Its lifted increment on an arc is $Qb_e+d_y-d_x>0$. Ordinary arcs
+certify strict increase, and reset arcs certify span at most $Q-1$
+from bottom to top on every full $k$-face. Monotonicity gives this
+bound on the entire face. Its zero fibre consists exactly of the
+marked types. This completes the proof of the optimization formula.
+
+There is also a linear bound on the period sufficient for realization.
+Normalize $p$ to vanish at the all-zero type. It is increasing weakly
+on ordinary arcs. The reset constraints imply that its span in each
+$k$-coordinate face is at most one. Partition the $n$ coordinates
+into $\lceil n/k\rceil$ batches of at most $k$ to get
+$0\le p_t\le D=\lceil n/k\rceil$. The last shorter batch lies in a
+full $k$-face. Now put $d_t=0$ on marks and
+$d_t=1+mD+r(t)-mp_t$ elsewhere. These latter values are in
+$[1,1+mD+3n]$. On a zero arc between two unmarked vertices,
+$r(t)-mp_t$ increases by precisely one, and a zero arc out of a
+mark also increases $d_t$. The preceding construction thus works
+for every $Q\ge 2+3n+m\lceil n/k\rceil$ as well.
+
+The cycle condition also characterizes an individual labelled family
+$B\subseteq P$. It is a residue fibre at some period if and only if
+every closed labelled walk with $j$ resets visits $B$ at most $j$
+times, counting targets of arcs with multiplicity. The forward
+implication follows by summing the integer-part inequalities.
+Conversely give each labelled arc $x\to y$ weight
+${\bf1}_B(y)-c_e$. If every closed walk has weight at most zero,
+the maximum weight of a walk ending at a given $y$ is finite. Indeed
+one may delete any repeated-vertex segment without decreasing the
+weight. Allowing a walk of length zero everywhere gives integral
+potentials $p_y$ with $p_y-p_x+c_e\ge{\bf1}_B(y)$. The secondary
+height construction just proved, applied to the labelled graph,
+realizes exactly $B$. Its linear sufficient period bound still
+applies. In particular the cycle inequalities involve more than
+pairwise separation. For example, the four constant words on
+$k+1$ fixed active coordinates, with a common exterior, are
+$k$-separated but cannot all be in such a fibre when $k\ge2$.
+Along their increasing chain the height gains at least $3q$.
+The two extreme words can instead be joined in two upward batches
+of at most $k$ coordinates, gaining at most $2(q-1)$.
+
+\paragraph{Testing a central candidate.}
+Let $s=\lfloor3n/2\rfloor\bmod m$ and
+$C=\sum_{r(t)\equiv s\ (m)}N_t$. The ordinary rank height of period
+$m$ gives $H_{\mathrm{ht}}(n,k)\ge C$. In any circulation the total throughput
+of each phase is the same, since every arc advances the phase by
+one. It equals the reset cost, by summing
+$r(y)-r(x)=1-mc_e$ against the conserved flow. Consequently a
+solution of cost $C$ has throughput exactly $N_t$ at every type in
+phase $s$. Split that phase into initial and terminal copies, and
+prescribe supply and demand $N_t$ respectively. The remaining arcs
+run forward through $m$ successive phase transitions, and every
+intermediate type requires throughput at least $N_t$. A feasible
+flow in this acyclic network glues to a cost-$C$ circulation, and
+any cost-$C$ circulation cuts open to such a flow. Thus one exact
+network-flow feasibility test decides whether \emph{any} increasing
+height at \emph{any} period can beat the central candidate for a
+given $(n,k)$.
+
+Here is the corresponding minimum-cut witness. In the original split
+graph impose lower bound $N_t$ on every split arc and upper bound
+$N_t$ on the central split arcs. After subtracting the lower bounds,
+retain all transitions $x^+\to y^-$ and all noncentral split arcs
+$t^-\to t^+$ with unlimited capacity. Add arcs from the source to
+each $t^+$ and from each $t^-$ to the sink, both of capacity $N_t$.
+Saturating the source arcs supplies exactly the residual imbalances,
+so it is equivalent to the preceding test. Finite capacity
+$1+\sum_t N_t$ can replace unlimited capacity.
+
+Given a minimum cut, let $S$ consist of the types whose $t^+$ is
+on the source side and $T$ the types whose $t^-$ is on that side.
+No unlimited arc crosses the cut, because the cut isolating the
+source costs $\sum_tN_t$. Thus ${\bf1}_S(x)\le {\bf1}_T(y)$ for
+each transition, and ${\bf1}_T(t)\le {\bf1}_S(t)$ away from the
+central phase. At a central type the latter inequality reverses.
+Indeed its one-reset walk traverses all $m$ phases once, giving a
+path along unlimited arcs from $t^+$ back to $t^-$ using only
+noncentral split arcs. Write $b_t={\bf1}_{r(t)\equiv s\ (m)}$.
+Then
+\[
+ z_t=b_t+{\bf1}_S(t)-{\bf1}_T(t),\qquad
+ p_t=\left\lfloor\frac{r(t)-s}{m}\right\rfloor+{\bf1}_S(t)
+\]
+is a binary feasible marking with an integral potential. In fact
+the floor term has lifted increment $b_y$ on $x\to y$, and the
+remaining dual inequality is ${\bf1}_S(x)\le {\bf1}_T(y)$.
+The gain of this marking over $C$ is
+$\sum_tN_t({\bf1}_S(t)-{\bf1}_T(t))$, exactly the shortfall of the
+cut capacity below $\sum_tN_t$. Every failed test therefore yields
+a larger admissible fibre without an additional optimization.
+
+\paragraph{A single period suffices to detect a strict gain.}
+If any admissible fibre at any period exceeds the central candidate,
+one already does so at $Q=2m=6k+2$ and at every larger period.
+Use the preceding binary cut witness and put
+$d(t)=(r(t)-s)\bmod m\in\{0,\ldots,m-1\}$. Assign a secondary
+value $a_t=0$ on the marks. At an unmarked type put $a_t=d(t)$ in
+$S$ and $a_t=m+d(t)$ outside $S$. The unmarked values are between
+one and $2m-1$, since a central type in $S$ is also in $T$ and
+is marked. For a zero arc $p_y-p_x+c_e=0$ entering a noncentral
+type, the endpoint is unmarked, the two $S$ indicators agree, and
+$d(y)=d(x)+1$. Thus $a_y>a_x$, including when $x$ is marked.
+A zero arc into a central type has $x\in S$, $y\notin S$ and
+$y\in T$, so $y$ is unmarked and $a_y=m>a_x$. Therefore
+$f_Q(x)=Qp_{t(x)}+a_{t(x)}$ increases strictly on each lifted arc
+whenever $Q\ge2m$, and its zero fibre is the cut marking. This
+assertion concerns detection of a strict gain over the candidate.
+The earlier realization bound also covers a globally optimal marking.
+
+\paragraph{A strict certificate.}
+Suppose a cost-$C$ circulation has throughput strictly greater than
+$N_t$ outside the lower and upper central phases. Equality for a
+labelled height fibre forces every word of that fibre into their
+union, since equality in the flow bound requires
+$\sum_t(\sum_{e:\,e\to t}X_e-N_t)\bar z_t=0$. For even $n$ this
+already determines the fibre. For odd $n$, suppose in addition that
+each arc from the lower central phase to the upper carries positive
+flow. Both phases have total size $C$ by digit reflection. Thus the
+throughput at each of their types is exactly $N_t$. Distribute each
+arc's flow uniformly on all its labelled realizations. Every endpoint
+within a given type receives the same marginal by permutations, so
+the two central phases have a fractional matching with all marginals
+one, positive on every ordinary or reset edge between them. Each
+edge contributes at most one selected endpoint by separation.
+If the fibre has size $C$, every such edge has exactly one selected
+endpoint.
+
+This bipartite graph is connected. The adjacent absolute layers of
+ranks $r,r+1$ with $r$ in the lower phase are connected through
+common upper neighbors realizing each unit transfer within rank $r$.
+Every word in rank $r+1$ has a predecessor in rank $r$. Two successive
+pairs are linked by a reset from rank $r+m$ to $r+1$. Such a reset
+exists whenever those layers occur, by fixing $k$ threes and taking
+an exterior of rank $r+1$. An unpaired bottom or top layer can occur
+only when the lower phase is $m-1$ and the upper phase is zero.
+They too are linked to the adjacent pair by a reset. Connectivity
+forces the selected endpoints to be
+one whole bipartition class. Hence only the two central residue
+families attain equality under this strict certificate.
+\section{Which pairs of rank residues force a height representation?}
+
+Let $m=3k+1$. A family is $k$-separated if any two distinct
+comparable words in it differ in more than $k$ coordinates. Every
+$k$-separated labelled family supported on two consecutive rank
+residues modulo $m$ is exactly a fibre of an admissible height.
+Indeed, every closed walk with $j$ resets advances through the $m$
+residues $j$ times. Its visits to the two consecutive residues form
+$j$ disjoint pairs of consecutive positions in cyclic order. Each
+pair is an ordinary edge or a reset edge, so at most one endpoint is
+selected. The labelled cycle criterion gives the assertion.
+
+For every circular gap $2\le g\le\lfloor m/2\rfloor$, already in
+dimension $2k$ there is a $k$-separated union of three whole digit
+types supported on two residues at gap $g$ which cannot be contained
+in an admissible height fibre. In each case a closed labelled walk
+visits all three types using just two resets. Write $a^b$ for $b$
+copies of digit $a$ and select the complete orbits of $x,y,z$ below.
+
+For $2\le g\le k$, start with $x=(3^k,1^k)$. Reset the first
+block of $k$ coordinates and raise $g-1$ distinct coordinates in
+the second block once, reaching
+\[
+ y=(0^k,2^{g-1},1^{k-g+1}).
+\]
+Raise all coordinates to reach $z=2^{2k}$. Raise the second block
+to threes, reset it, and then raise the two blocks to $(3^k,1^k)$.
+The ranks of $x,z$ are both $4k$, and $y$ lies $g$ steps from $x$.
+Distinct words of the same rank are incomparable. Words of types
+$x,y$ can agree in at most $k-g+1$ positions, and words of types
+$y,z$ can agree in at most $g-1$ positions. Both bounds are less
+than $k$, giving separation.
+
+For $k+1\le g\le\lfloor m/2\rfloor$, take $x=0^{2k}$ and choose
+$g$ active coordinates. Put ones on them in $y$. In $z$ put threes
+on $m-2g$ of them and twos on the remaining $3g-m$, leaving every
+other coordinate zero. The multiplicities are nonnegative and sum to
+$g$. The ranks are $0,g,m$. Each nonzero type has support $g$, and
+each word of type $y$ has $g$ ones while $z$ has none. Thus all pairs
+from distinct types have Hamming distance at least $g>k$. Follow an
+ordinary increasing path through $x,y,z$ to $3^{2k}$ and reset two
+disjoint blocks of $k$ coordinates to return to $x$.
+
+Appending a common fixed word to $x,y,z$ and to their closed walk
+preserves these examples even after taking complete digit types in
+the larger dimension. Indeed the minimum Hamming distance between
+types $t,u$ on $n$ coordinates is $n-\sum_i\min(t_i,u_i)$, which
+is unchanged by adding the same digit counts to both. Equal ranks
+also stay equal. An exterior of $k$ coordinates can have any rank
+from zero to $3k$. Consequently, in every dimension $n\ge3k$,
+each prescribed pair of nonconsecutive residues admits such a
+counterexample, since the exterior rank can implement any common
+shift modulo $m$.
+
+\paragraph{Finite exact results.}
+Taking $n=k^2$, the strict test succeeds for each $6\le k\le14$.
+Thus the only maximum increasing-height fibres on these nine squares,
+over all integer periods, are the central rank residues. The same
+holds for $n\le64$, $k\ge6$ and $9k<4n$, a total of 601 pairs.
+In particular the unrestricted choice of labelled words from any two
+adjacent residues is covered by these bounds.
+
+The source \texttt{d3\_height\_flow.cpp} constructs the split network,
+computes an integer flow, and checks all arc lower bounds, vertex
+balances and the total reset cost. Compile with a C++17 compiler
+and the GMP C++ library, then pass $n$, $k$ and \texttt{--strict}
+as command-line arguments. The numerical output reports an integer
+flow deficit. Zero certifies the strict criterion above.
+
+\paragraph{Uniform asymptotic optimality for heights and for two residues.}
+For every $n$, take the maximum over $2\le k\le n$ of the ratio of
+the best increasing-height fibre to the central residue size $H(n,k)$.
+This maximum tends to one as $n\to\infty$. The same statement holds
+for the largest separated family supported on an arbitrary pair of
+residues, optimizing over the choice of the pair as well.
+
+Indeed, consider any sequence of parameters. After passing to a
+subsequence, $n/k^2$ has a limit in $[0,\infty]$. At either endpoint
+the unrestricted asymptotic bound of \cite{blocks} already gives
+ratio one. At every interior limit $k\to\infty$. The fixed-period
+sorting argument above puts a maximum height fibre among unions of
+full digit types. Theorem~\ref{thm:all-square-ratios} thus supplies
+the required upper bound on that subsequence, including its bound
+for arbitrary labelled two-residue supports. The central residue
+gives the lower bound in both cases. Applying this argument to a
+sequence of maximizing parameters proves uniformity.

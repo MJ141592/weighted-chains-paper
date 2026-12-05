@@ -1,0 +1,252 @@
+\section{A growing number of labelled blocks at the square scale}
+
+Let $k\to\infty$, $n/k^2\to1$, and partition $[n]$ into $b=o(k)$
+blocks of arbitrary sizes. In each block prescribe one threshold
+$h_j\in\{1,2,3\}$. A family may use all four digit counts in every block,
+the entire set of coordinates above or at its prescribed threshold in
+every block, and the individual digits on a specified set of $o(n)$
+coordinates. The largest $k$-separated family in this class has size
+$(1+o(1))H(n,k)$, where $H(n,k)$ is the size of the rank residue
+$\lfloor3n/2\rfloor$ modulo $3k+1$. Here separation means that distinct
+coordinatewise comparable words differ in more than $k$ coordinates.
+
+\paragraph{Reduction to block counts.}
+Fix all individually observed digits. Also fix the remaining coordinates
+of each block whose remaining size is at most $k$. This fixes at most
+$bk+o(n)=o(n)$ positions. Split each remaining block into two parts of
+sizes differing by at most one, and keep its threshold in both parts.
+Membership in the old class can be recovered from the data in the
+parts. Write $N$ for the remaining dimension, $m$ for the number of
+parts, $N_j$ for their sizes, and $\lambda_j=N_j/N$. Thus
+\[
+ N/k^2\longrightarrow1,\quad m\le2b=o(k),\quad
+ \min_j N_j\ge k/2,\quad \sum_j1/N_j=o(1).
+\]
+Selecting one part from each split in a consistent order gives two
+groups of parts $I_1,I_2$, each having $N/2+O(m)$ coordinates.
+
+In every part fix a maximal Boolean chain of subsets of its coordinates.
+For each type replace its threshold mask by the unique set of the
+required size on this chain, and use the original membership rule on
+these data. The resulting union of whole types is separated. Indeed,
+if two of its types have a comparable pair at distance at most $k$,
+their two threshold masks are nested in the same order in every part.
+A single permutation in each part sends the intersection, difference,
+and common complement to those of the two prescribed masks; the
+permutations preserve comparability and distance. The resulting pair
+belongs to the original family. On independent uniform chains, the
+selected masks have exactly the conditional law of the masks of a
+uniform word given its types. Averaging proves that it is enough to
+bound unions of whole block types. This argument applies separately
+inside every conditioning above.
+
+\paragraph{The aggregate clique.}
+For any size $s$ let
+\[
+ g_s(q)=\frac{16}{(2\pi s)^{3/2}}
+ \exp\left[-\frac2s\sum_{i=0}^3(q_i-s/4)^2\right],\qquad
+ P_s(q)=\frac{s!}{4^s\prod_{i=0}^3q_i!}.
+\]
+The first is the Gaussian density in any of the unimodular charts given
+by the last three digit counts, the three upper tails, or rank and
+counts of digits two and three. The second is the exact point mass of
+a feasible integer type. Take $K=k-6m-30$ and $a=N/K^2$. The
+one-block Gaussian coupling of the preceding digit-type theorem
+supplies a random collection of aggregate integer types $q$ at
+different ranks. Along increasing rank their three upper tails are
+nondecreasing, and any two satisfy
+$\tfrac12\|q'-q\|_1\le K+18$. Its point coverage has the following
+version uniform over \emph{all} feasible $q$:
+\[
+ \Pr(q\text{ is selected})\ \ge\
+ (1-o(1))\frac{K}{G_a(0)}g_N(q),\qquad
+ G_a(0)=\frac13\sum_{v\in\mathbb Z}e^{-5\pi^2av^2/18}.
+ \tag{1}
+\]
+To see the uniformity, use the independent common rank-preserving
+translation in the one-block proof, of free-count radius
+$L=\lfloor\sqrt K\rfloor$. On the sheet of the target rank, the real
+counts within the centered square of radius $L-6$ in $(q_2,q_3)$
+can all round and translate to the target, with conditional translation
+probability $(2L+1)^{-2}$. In unscaled free counts their sheet density
+is $K g_N/G_a(\theta)$, with $G_a(\theta)\le G_a(0)$. A uniform
+perturbation on that square is centered and has expected squared
+four-count norm $O(L^2)$. Jensen's inequality therefore bounds the
+average of $g_N$ on the square from below by
+$g_N(q)\exp(-O(L^2/N))$, independently of $q$. The remaining factor
+$[2(L-6)/(2L+1)]^2$ tends to one. Testing feasibility after translation
+retains every occurrence of a feasible target.
+
+\paragraph{Rounding a split of an integer upper tail.}
+Let $H_0=\{z\in\mathbb R^m:\sum_j z_j=0\}$ and put
+$\pi_\lambda=I-\lambda\mathbf1^{\mathsf T}$. For a fixed $v\in H_0$
+follow the straight line $v+\lambda t$ through the unit cubes
+$y+[-1/2,1/2]^m$ centered at $y\in\mathbb Z^m$. As $t$ increases,
+each new cube center increases one coordinate by one and its sum by
+one. Resolve simultaneous crossings in a fixed coordinate order.
+This defines a coordinatewise nondecreasing integer allocation
+$y(Q)$ at every integer total $Q$. For almost all $v$ there are no
+ties. For $\sum_jy_j=Q$ the offsets giving $y(Q)=y$ form the cell
+\[
+       y-\lambda Q+V_\lambda,\qquad
+       V_\lambda=\pi_\lambda[-1/2,1/2]^m ,
+ \tag{2}
+\]
+up to its boundary. Indeed a point of the line is $y+u$ in that
+cube exactly when $v=y-\lambda Q+\pi_\lambda u$. The cells are
+translates by the rank-zero integer lattice and tile $H_0$ off
+boundaries by the single-visit property above. This lattice has
+covolume one in the chart $(v_1,\ldots,v_{m-1})$, so $V_\lambda$ has
+volume one in that chart. Equivalently, the generators of the
+projected cube in this chart are the columns of the matrix obtained
+by omitting the last row of $\pi_\lambda$. Its maximal minor omitting
+column $j$ has absolute value $\lambda_j$: the last such minor is
+$1-\sum_{j<m}\lambda_j=\lambda_m$ and the column relation has
+coefficients $\lambda_j$. Their sum is one, as in the zonotope
+volume formula. The cell is centrally symmetric and every $u\in
+V_\lambda$ satisfies $|u_j|\le(1+m\lambda_j)/2$. When all sizes
+are equal it is precisely the set
+$\{\sum_j u_j=0,\ \max_j u_j-\min_j u_j\le1\}$.
+
+\paragraph{The lifted clique and its coverage.}
+Take independent centered Gaussian digit arrays $Y_j$ with covariances
+$N_j(I-\mathbf1\mathbf1^{\mathsf T}/4)/4$, and set
+$Z_j=Y_j-\lambda_j\sum_\ell Y_\ell$. The residual array is independent
+of $\sum_jY_j$, since its cross covariance with that sum vanishes.
+For each upper-tail index $h=1,2,3$ use the residual upper-tail
+vector $v_{jh}=\sum_{i\ge h} Z_{ji}$ in (2). Sample these three
+vectors jointly once, independently of the aggregate clique. For every
+selected $q$, use its integer total $Q_h=\sum_{i\ge h}q_i$ in column
+$h$. These three allocated tails determine an integer type in each
+part. Discard all infeasible results.
+
+The allocated tails are ordered between any two ranks, simultaneously
+in every part and column. Without rounding, the change of each
+block's digit counts is $\lambda_j(q'-q)$. At each endpoint the
+rounding error in tail $(j,h)$ is at most $(1+m\lambda_j)/2$ by (2).
+Changing one tail by one changes the half-$\ell^1$ count distance by
+at most one. Hence the sum of the block half-$\ell^1$ distances is
+\[
+ \le \tfrac12\|q'-q\|_1+\sum_{j,h}(1+m\lambda_j)
+ \le K+18+6m\le k.
+\]
+Common digit masses can be kept at the same positions in each part.
+Their subtraction preserves all tail inequalities. The two residual
+sorted lists are then coordinatewise comparable and have disjoint
+digit supports. Thus the types admit comparable representatives at
+the stated total distance. Different ranks ensure they are distinct;
+a separated union of whole types meets at most one selected type.
+
+Let $t$ be any feasible target array and $q=\sum_j t_j$ its aggregate.
+The centered residual in digit counts at this target is
+$z_{ji}=t_{ji}-\lambda_j q_i$. In three tail columns its law has
+density $F$ in the first $m-1$ coordinates per column, and
+\[
+       g_N(q)F(z)=\prod_jg_{N_j}(t_j),\qquad
+       F(z)=C\exp\left[-2\sum_{j,i}z_{ji}^2/N_j\right].
+ \tag{3}
+\]
+Indeed the chart from all block tails to the aggregate tails and
+the first $m-1$ residual tail vectors has determinant of absolute
+value one. Replacing the final block by the sum is unimodular, then
+subtracting $\lambda_j$ times the aggregate is a shear. Transforming
+the three tails to three free digit counts is also unimodular.
+The identity in (3) follows either by Gaussian independence or by
+expanding the squares and using $\sum_jz_{ji}=0$.
+
+The residual offsets delivering $t$ are the translate by $z$ of
+$V_\lambda^3$ in tail coordinates. This product has volume one and
+center zero. Each digit perturbation in block $j$ is bounded in
+absolute value by $1+m\lambda_j$, since it is a difference of at
+most two tail perturbations. Consequently every point in the cell
+satisfies
+\[
+ \sum_{j,i}\delta_{ji}^2/N_j
+ \le 4\sum_j(1+m\lambda_j)^2/N_j
+ =4\left(\sum_j1/N_j+3m^2/N\right)=o(1).
+\]
+Jensen's inequality removes the linear term in $\log F(z+\delta)$
+by symmetry, uniformly in $z$. Its integral on the cell is thus
+at least $F(z)e^{-o(1)}$. Multiplying (1) by this independent
+allocation probability and using (3) gives the coverage bound
+\[
+  \Pr(t\text{ is selected})\ \ge\
+  (1-o(1))\frac K{G_a(0)}\prod_jg_{N_j}(t_j).
+  \tag{4}
+\]
+
+\paragraph{Product masses and exceptional sets.}
+For a uniform word in one block of size $s$, write $u_i=t_i-s/4$.
+On $\max_i|u_i|\le s/8$, Stirling's formula and Taylor expansion give
+\[
+ \log\frac{P_s(t)}{g_s(t)}
+ =\frac8{3s^2}\sum_i u_i^3+
+ O\left(\frac1s+\sum_i\left(\frac{u_i^2}{s^2}
+                           +\frac{u_i^4}{s^3}\right)\right).
+ \tag{5}
+\]
+The linear terms of the log prefactor cancel because $\sum_i u_i=0$.
+For each centered binomial count,
+$|\mathbb E u_i^3|=O(s)$, $\mathbb E u_i^4=O(s^2)$ and
+$\mathbb E u_i^6=O(s^3)$. These moment bounds follow by expanding
+sums of independent centered indicators; a term containing a
+singleton index has zero expectation. Hence the signed cubic term
+in (5) has expectation $O(1/s)$ and variance $O(1/s)$. The displayed
+nonnegative remainder bound has expectation $O(1/s)$. The probability
+that (5) is unavailable in some part is
+$O(\sum_j e^{-cN_j})=o(1)$ by the binomial Hoeffding bound.
+Independence across blocks, Chebyshev's inequality, and Markov's
+inequality now imply, separately for $\nu=1,2$,
+\[
+       \sum_{j\in I_\nu}\log\frac{P_{N_j}(t_j)}{g_{N_j}(t_j)}
+                \ \longrightarrow\ 0\qquad\text{in probability}.
+\]
+Choose $\epsilon_k\downarrow0$ so that the probability of absolute
+sum exceeding $\epsilon_k$ is $o(1)$ in each group. Call these
+exceptional events $E_1,E_2$.
+
+Here an exceptional event of probability $o(1)$ contributes only
+$o(1/k)$ to a separated family. To verify this, first consider any
+separated family on $d$ coordinates with $d/k^2\to1/2$. Write
+each digit as $2h+\ell$ and fix the high bits. Along any maximal
+Boolean chain of low-bit masks the selected ranks are at distance
+at least $k+1$. Partition integer ranks into intervals of length
+$k+1$. With $w_r=2^{-d}\binom dr$, extended by zero, the weighted
+sum on every chain is at most the sum of the interval maxima, which
+is at most
+\[
+ (\textstyle\sum_r w_r)/(k+1)+\sum_r|w_{r+1}-w_r|
+ =1/(k+1)+2\max_r w_r=O(1/k).
+\]
+Indeed a maximum exceeds the interval mean by at most the variation
+within that interval. Averaging over a uniform maximal chain and
+the high bits bounds the family density by $O(1/k)$. For an event
+$E_\nu$ depending only on group $I_\nu$, condition on all digits in
+that group and apply this bound to the opposite group. It follows
+that $\Pr(B\cap E_\nu)\le O(1/k)\Pr(E_\nu)=o(1/k)$ for every
+separated family $B$.
+
+On the simultaneous good event the true product point mass is at
+most $e^{2\epsilon_k}\prod_jg_{N_j}(t_j)$. Sum (4) over the good
+types in any separated union $B$. Its clique incidence is at most
+one, so $\Pr(B)\le(1+o(1))G_a(0)/K$ after adding the two exceptional
+contributions. This bound is independent of the fixed digits. Since
+$K/k\to1$ and $a\to1$, the one-dimensional rank Fourier formula gives
+$G_a(0)/K\sim H(n,k)/4^n$. The central residue belongs to the original
+class, which proves both bounds.
+
+\paragraph{Labelled families on two residues.}
+For any $n,k$ and any pair of distinct residues, the maximum over
+separated labelled families supported on their union equals the maximum
+over unions of whole digit types with that support. To see this, let
+$p_t$ be the selected fraction of type $t$. If types $t,u$ on opposite
+sides admit a forbidden pair, choose a uniform common coordinate
+permutation of that pair. Its two marginals are uniform within their
+types and the family includes at most one endpoint, giving
+$p_t+p_u\le1$. Choose a uniform $v\in(0,1)$. On the first side
+include every whole type with $p_t\ge v$, and on the second side every
+whole type with $p_u>1-v$. No opposite types selected this way can
+have a forbidden pair, and each individual residue is separated.
+The expected cardinality is the original cardinality. In particular
+the preceding one-block type bound proves a sharp leading constant for
+arbitrary labelled families supported on any two residues at $n/k^2\to1$.

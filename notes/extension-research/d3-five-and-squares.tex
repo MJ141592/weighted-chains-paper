@@ -3,7 +3,7 @@
 \usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
 \usepackage[margin=26mm]{geometry}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Separation five and the square scale in the four-letter cube}}
+\hypersetup{pdftitle={Central rank residues in the four-letter cube}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newcommand{\abs}[1]{\lvert#1\rvert}
@@ -11,7 +11,7 @@
 \setlength{\emergencystretch}{1.5em}
 \begin{document}
 \begin{center}
-{\LARGE\bfseries Separation five and the square scale\\[3pt]in the four-letter cube\par}
+{\LARGE\bfseries Central rank residues in the four-letter cube\par}
 \end{center}
 
 \begin{abstract}
@@ -19,11 +19,12 @@ For every dimension $n\ge5$, we prove that the only largest families of
 four-letter words whose distinct comparable members differ on more than five
 coordinates are the central rank residues modulo $16$. For variable
 separation $k\ge2$ we establish the same conclusion throughout
-$k\le n\le9k/4$. On the scale $n/k^2\to1$, we obtain the sharp leading
+$k\le n\le9k/4$. For each fixed limit $n/k^2\to a>0$, we obtain the sharp leading
 constant even when membership can use the full set of positions above
-a prescribed digit threshold and the digit counts in each of a fixed
-number of blocks. At
-$(n,k)=(121,11)$ an exact rational clique cover gives the unrestricted
+a prescribed digit threshold and the digit counts in each of $o(k)$
+blocks. This gives a uniform asymptotic cardinality bound for all
+increasing-height fibres and for arbitrary labelled families supported
+on two rank residues. At $(n,k)=(121,11)$ an exact rational clique cover gives the unrestricted
 maximum and both equality cases. A separate Lean proof gives the same
 classification when membership is determined by either full binary
 digit mask and the count of the other mask.
@@ -135,7 +136,8 @@ identifies the two possible residues.
 \input{d3-five-stability.tex}
 \input{d3-nine-quarters.tex}
 \input{d3-gaussian-types.tex}
-\input{d3-labelled-types.tex}
+\input{d3-growing-labelled-types.tex}
+\input{d3-gaussian-all-ratios.tex}
 \input{d3-square-eleven.tex}
 \input{d3-bit-grid-121.tex}
 
@@ -180,6 +182,8 @@ once, proving the stated bound and uniqueness.
 
 \input{d3-small-abelian-fibres.tex}
 \input{d3-antipodal-face-prices.tex}
+
+\input{d3-increasing-heights.tex}
 
 \section*{Verification}
 The bound for all dimensions at separation five and the $9k/4$
