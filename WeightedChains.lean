@@ -137,6 +137,13 @@ import WeightedChains.DThree.AntipodalConcentration
 import WeightedChains.DThree.OrbitConcentration
 import WeightedChains.DThree.TwoPhaseRounding
 import WeightedChains.DThree.SquareElevenEdges
+import WeightedChains.DThree.PathCounts
+import WeightedChains.DThree.PathHistogram
+import WeightedChains.DThree.PathRealization
+import WeightedChains.DThree.PathSwitching
+import WeightedChains.DThree.OrbitMasks
+import WeightedChains.DThree.LabelledOrbitBound
+import WeightedChains.DThree.OrbitList
 import WeightedChains.DThree.BitCountConflict
 import WeightedChains.DThree.BitGrid121
 import WeightedChains.DThree.BitGridReplay
