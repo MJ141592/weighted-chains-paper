@@ -1,0 +1,148 @@
+\section{The sixth diagonal and separation six}
+\label{sec:sixth-diagonal}
+
+\begin{theorem}\label{thm:sixth-diagonal}
+For every $k\ge2$ and $n=2k+6$, the unique largest $k$-separated
+family in $\{0,1,2,3\}^n$ is $A^n_{3n/2}$ modulo $3k+1$.
+Consequently the central residues are the only largest families
+throughout $k\le n\le\max(2k+6,7k/3)$.
+For separation six the central residues are the only largest families
+in every dimension $6\le n\le48$.
+\end{theorem}
+
+For $k\le5$ the all-dimensions results apply. For $k\ge18$ we have
+$2k+6\le7k/3$, so Theorem~\ref{thm:seven-thirds} applies.
+Write $w_m(r)=[z^r](1+z+z^2+z^3)^m$ and $M=3k+1$.
+
+\paragraph{Positive covers for $6\le k\le13$.}
+Let $u,t,z$ be digit count vectors of sizes $k,n,n-k$, respectively,
+and write $\rho(t)=t_1+2t_2+3t_3$. A labelled $k$-face with exterior
+type $z$ has weight $\lambda_z$ and carries a rank-uniform saturated
+chain. The integer certificates in \texttt{d3-sixth-bases.json.gz}
+reconstruct positive rational $\lambda_z$ and verify, for every $t$,
+\[
+ \sum_{u\le t,\, |u|=k}
+   \lambda_{t-u}\frac{\prod_{a=0}^3\binom{t_a}{u_a}}{w_k(\rho(u))}
+       \ge1,\qquad
+ \binom nk\sum_{|z|=n-k}\frac{(n-k)!}{\prod_{a=0}^3z_a!}\lambda_z
+       = |A^n_{\lfloor3n/2\rfloor}|.
+\]
+The first sum is the coverage of a single word of type $t$. A separated
+family meets each chain in at most one word, proving the bound.
+The verifier also checks that a rank-uniform chain law gives positive
+mass to every local path, by the positive edge-flow calculation
+of~\cite[Section 6]{fifth} and its cited first-diagonal certificate.
+Equality forces every labelled path to meet the family. Two paths
+differing only at the middle of a diamond make its two intermediate
+words agree in membership. Unit transfers of rank between two
+coordinates connect every ordinary rank. Each consecutive window of
+$M$ ranks is the rank set of a full path, so exactly one rank is
+selected in each window. Subtracting adjacent window sums forces a
+single residue. Exact convolution checks that precisely the central
+residues attain the largest residue size. For $n=2k+6$ this is the
+single residue $8\pmod M$.
+
+\paragraph{Two even blocks for $14\le k\le17$.}
+Suppose $F$ has at least the central cardinality. Set $e=2\lfloor k/2\rfloor$,
+$\ell=(n-2e)/2$, and $\delta(G)=|A^q_{\lfloor3q/2\rfloor}|-|G|$ for
+a family in dimension $q$. Take $\ell$ random faces successively by fixing
+two fresh coordinates to $1,2$, giving a family $F_{2e}$.
+The seeded expansion of Section~\ref{sec:seven-thirds} gives
+\[
+             \mathbb E\delta(F_{2e})\le B_n=2n(n+1)-4 .
+\]
+Indeed each discarded face fixing an ordered $0,3$ pair has nonnegative
+deficit by the result through $2k+5$. The only dimensions contributing
+an error are $q=n$ and $q=n-2$. At $q=n$ the two walks with one rise
+have endpoint depth one, contributing $2n$ and $2(n-2)$.
+The walks with two rises have endpoint depth zero, contributing two
+each. Their multiplicities for zero, one and two falls are
+$n-1$, $(n-2)(n+1)/2$, and $n(n-3)/2$, as in the fifth-diagonal
+walk table~\cite{fifth}. At $q=n-2$ the two walks with one rise
+contribute two each. All other walks have zero excess. This gives $B_n$.
+
+Say $x$ is near two if at most two digits are below two and at most two
+are above two. Split the remaining $2e$ positions uniformly into two
+blocks of size $e$, independently sampling a rank-uniform chain in each.
+The selected grid cells form a partial matching, since $e\le k$.
+Its weighted score with weights $w_e(i)w_e(j)$ has mean $|F_{2e}|$.
+Put $c=3e/2$, $W=w_e(c)$ and $G=W-w_e(c-1)$. Rearrangement bounds the
+score by $\sum_i w_e(i)^2=w_{2e}(3e)=|A_{3e}^{2e}|$. A grid missing
+its unique middle cell $(c,c)$ loses at least $G^2$. Indeed at each
+pair of weight thresholds a matching covers at most the smaller number
+of eligible rows or columns. The sorted matching attains all these
+bounds, while the two thresholds in $(W-G,W]$ require the middle cell.
+
+If $x\in F$ is near two, label its $r$ exceptional digits other than
+two. Assign these to the four bins of fixed ones, fixed twos and two
+free blocks, of sizes $(\ell,\ell,e,e)$. An assignment of $h_i$
+exceptions to bin $i$ occurs with probability
+$\prod_i(b_i)_{h_i}/(n)_r$, where $(b)_h$ is a falling factorial.
+Retain assignments for which the fixed word is dominated by $x$, and
+let $d$ count strict fixed coordinates. Since $\ell\ge3$, at least one
+fixed one is strictly below $x$. For a block with cap digits $U$, let
+$N_U(i)$ count words of rank $c$ below the cap with exactly $i$ strict
+positions. For block caps $U,V$, each of the
+$\sum_{d+i+j\le k}N_U(i)N_V(j)$ middle pairs is a distinct word
+strictly below $x$ within distance $k$. It is absent. Each pair occurs
+on the sampled chains with probability $W^{-2}$, and the pair events
+are disjoint. Define $V_k(x)$ by multiplying their total probability by
+$G^2$ and averaging over the assignments, counting discarded assignments
+as zero. This gives
+a lower bound on $\mathbb E\delta(F_{2e})$. The verifier counts
+$N_U(i)$ by enumerating the losses on the exceptional digits. Among
+$h$ changed ordinary twos with total loss $v$, exactly $v-h$ become zeros.
+
+The following lower bounds are the integer parts of the minima over
+all eighteen types with $t_0+t_1\le2$ and $t_3\le2$.
+\[
+\begin{array}{c|rrrr}
+ k&14&15&16&17\\ \hline
+ \lfloor\min_x V_k(x)\rfloor&
+  10058&8956&275892&248656\\
+ B_n&2376&2660&2960&3276
+\end{array}
+\]
+Thus $F$ contains no word near two. Reflection excludes the corresponding
+words near one.
+
+\paragraph{The five remaining strips.}
+The seeded expansion in dimension $n$ has five possible unpaid path
+types $(j,t)$ with $1\le j+t\le2$, where $j$ is the number of full
+coordinates and $t$ the number of fixed outer pairs.
+Write $s=n-j-2t$, $d=3j$, and $L=k-j+1$. The columns have weights
+$v_y=[z^y](1+\cdots+z^p)(1+z)^{s-p}$ for $p=0,2$. As in the last
+two paragraphs of Section~\ref{sec:seven-thirds}, the central window of
+$L$ columns selects at most $d+1$ strictly descending rows. The middle
+rank has weight the sum of the $d+1$ heaviest columns. Here $s-d$ is
+even. Put $A=(s-d)/2=k+3-2j-t$. Those columns are exactly
+$A,\ldots,s-A$. Any smaller window score loses at least $v_A-v_{A-1}$
+because it omits a column or replaces one by a lighter column.
+For both values of $p$ and each of the five strips, the verifier checks
+that this gap exceeds the total column weight outside the central window.
+If the window attains the sum, it selects the consecutive central columns
+with rows $d,\ldots,0$. A further selected column $y<A$
+would have $A-y+j>k$ by comparability with its top row at $A$.
+Hence $y\le2-j-t$. Its word has at most $j+t$ digits below one and
+at most $y+j+t$ digits above one, violating the exclusion. Reflection
+rules out a further column on the right.
+
+All shapes outside the two saved faces now cost at most their central
+score. Every saved face is optimal because both of their deficits are
+nonnegative. Their dimension $n-2$ is even, so all words containing a
+pair summing to three agree with $A^n_{3n/2}$. The middle-gap argument
+at the end of~\cite{fifth} applies since $n<4k$,
+$n<3n/2<2n$, $(3n/2-n)/2<k$, and a middle word supported on
+$\{0,2\}$ or $\{1,3\}$ has at least three copies of the distinguished
+digit. After filling the middle layer, each remaining tail has height
+$3n/2-M=8\le k$. It is an antichain and its rank sizes are strictly
+increasing towards rank eight. Thus equality requires the whole
+rank-eight layer in each reflected tail. This proves the diagonal.
+
+For $k=6$, the previous five diagonals cover $6\le n\le17$.
+The same positive-cover test checks every $18\le n\le48$, using the
+earlier square certificate at $n=36$. The program
+\texttt{d3\_sixth\_diagonal.py} replays the eight diagonal covers, four
+terminal comparisons, forty strip comparisons and the separation-six
+interval. Its fibre checks use \texttt{python-flint} for exact rational
+linear algebra.

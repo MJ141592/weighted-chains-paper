@@ -29,7 +29,7 @@ estimate for arbitrary labelled families. At the square scale, a family
 with cardinality $(1+o(1))H(n,k)$ places all but a vanishing fraction
 of its members within $o(k)$ rank residues of the center.
 We also prove exact cardinality and uniqueness at separation five in
-every dimension, throughout $k\le n\le7k/3$ for $k\ge2$, and at
+every dimension, throughout $k\le n\le\max(2k+8,7k/3)$ for $k\ge2$, and at
 $(n,k)=(121,11)$ and $(144,12)$. The finite equality
 $\alpha(n,k)=H(n,k)$ for all $n,k$ remains open.
 \end{abstract}
@@ -139,12 +139,16 @@ identifies the two possible residues.
 \input{d3-five-stability.tex}
 \input{d3-nine-quarters.tex}
 \input{d3-seven-thirds.tex}
+\input{d3-sixth-diagonal.tex}
+\input{d3-seventh-eighth.tex}
 \input{d3-gaussian-types.tex}
 \input{d3-growing-labelled-types.tex}
 \input{d3-gaussian-all-ratios.tex}
 \input{d3-unrestricted-asymptotics.tex}
 \input{d3-labelled-phase-bands.tex}
 \input{d3-phase-rigidity.tex}
+\input{d3-monotone-phase-transfers.tex}
+\input{d3-adjacent-bit-transport.tex}
 \input{d3-square-eleven.tex}
 \input{d3-square-twelve.tex}
 \input{d3-bit-grid-121.tex}
@@ -194,20 +198,24 @@ once, proving the stated bound and uniqueness.
 \input{d3-increasing-heights.tex}
 
 \section*{Verification}
-The bound for all dimensions at separation five and the $7k/3$
-interval combine mathematical arguments with exact arithmetic. In the
-research-notes directory run each of these scripts with Python:
+The separation-five proof and the finite intervals use the following
+exact verifiers in the research-notes directory.
 \begin{center}\small\ttfamily
 d3\_five\_blocks.py\qquad d3\_five\_stability.py\\
-d3\_nine\_quarters.py\qquad d3\_seven\_thirds.py
+d3\_nine\_quarters.py\qquad d3\_seven\_thirds.py\\
+d3\_sixth\_diagonal.py\qquad d3\_seventh\_eighth.py
 \end{center}
-The unrestricted square verifier takes one argument.
-\begin{center}\small\texttt{python3 -B d3\_square\_eleven.py d3-square-121.json.gz}\end{center}
-The twelfth square has a standalone verifier, \texttt{d3-square-twelve.py}.
-For the kernel proof at the eleventh square with a full bit mask, run
-\texttt{lake build WeightedChains.DThree.BitMask121}.
-The asymptotic theorem for digit types uses the Gaussian transport
-and lattice estimates given above.
+For the unrestricted eleventh square, run
+\texttt{lake build WeightedChains.DThree.SquareEleven} at the repository
+root. This checks the upper bound for every labelled family and the
+classification of both equality cases. The source
+\texttt{d3\_square\_eleven.py} also replays the original integer certificate.
+The twelfth square has its own exact verifier,
+\texttt{d3-square-twelve.py}.
+The Lean module \texttt{WeightedChains.DThree.OrbitList} proves the
+discrete collision bound used in the unrestricted asymptotic argument.
+The Gaussian transport, lattice estimates and passage to the limit
+are proved in the manuscript.
 \begin{thebibliography}{9}
 \bibitem{djk} Y.~Dillies, M.~Johnson and A.~Kowalska,
 \emph{A Generalisation of Sperner's Theorem Using Weighted Chains},

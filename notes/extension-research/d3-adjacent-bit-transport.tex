@@ -1,0 +1,227 @@
+\subsection{Normalized matching between adjacent central residues}
+\label{subsec:d3-adjacent-bit-transport}
+
+Let \(A_b^n=\{x:R(x)\equiv b\pmod {3k+1}\}\) and \(H_b=|A_b^n|\).
+Write \(x_i=2u_i+v_i\), and call \((\sum_i u_i,\sum_i v_i)\) its count
+cell. Two cells conflict if they contain distinct comparable words at
+Hamming distance at most \(k\).
+
+\begin{theorem}\label{thm:d3-adjacent-bit-transport}
+For every compact \(I\subset(0,\infty)\) there are \(\eta_I>0\) and
+\(k_I\) with the following property. If \(k\ge k_I\), \(n/k^2\in I\)
+and \(|s-3n/2|\le\eta_I k\), the count cells of uniform words in
+\(A_s^n\) and \(A_{s+1}^n\) admit a coupling supported on conflicts.
+Let \(\mathcal B\subset A_s^n\cup A_{s+1}^n\) be \(k\)-separated.
+Suppose that within each count cell membership depends only on the
+full high-bit mask or only on the full low-bit mask. The choice of
+bit may vary by cell. Then
+\[
+   \frac{|\mathcal B\cap A_s^n|}{H_s}
+   +\frac{|\mathcal B\cap A_{s+1}^n|}{H_{s+1}}\le1.
+\]
+The maximum cardinality here, and for unions of count cells, is
+\(\max(H_s,H_{s+1})\).
+\end{theorem}
+
+\begin{proof}
+It suffices to work along every sequence with \(k\to\infty\),
+\(n/k^2\to a>0\) and \(s-3n/2=o(k)\). Failure of the uniform statement
+would give counterexamples with \(k\ge l\) and \(|s-3n/2|\le k/l\)
+at step \(l\), with a subsequential ratio limit in \(I\).
+
+Put \(b(w)=\binom nw\), extended by zero, and \(m=3k+1\). Use the
+sheet and height coordinates of Section~\ref{sec:d3-monotone-phase-transfers}.
+At \((j,h)\) put \(u=h+kj\), \(v=s+(k+1)j-2h\), so
+\(2u+v=s+mj\). Set
+\[
+ A_{j,h}=b(u)b(v),\qquad W_{j,h}=b(u)b(v+1),\qquad
+ B_{j,h}=cW_{j,h},\qquad c=H_s/H_{s+1}.
+\]
+The arrays \(A,B\) have equal total \(H_s\). From \((j,h)\) the three
+possible target indices are \((j,h),(j,h+1),(j-1,h)\), with count
+changes \((0,1),(1,-1),(-k,-k)\), respectively. Indeed a conflicting
+rank difference is \(1\) or \(-3k\). The first is a unit digit
+increase, and the second changes \(k\) threes to zeros. Every listed
+move whose endpoints lie in the grid has a witness. For \((1,-1)\)
+put a low one and a high zero at the changed position, and for
+\((-k,-k)\) put \(k\) ones of both bits at the same positions.
+
+\paragraph{Allocation between heights.}
+An omitted sheet subscript denotes a sum over \(j\). Define
+\[
+ F_h=\sum_{t\le h}(A_t-B_t),\qquad
+ S_h=\sum_j\min(A_{j,h},B_{j,h+1}),\qquad
+ \gamma_h=F_h/S_h
+\]
+with \(\gamma_h=0\) when \(S_h=0\). We first show \(0\le F_h\le S_h\).
+The binomial local limit and summable bound used in
+\eqref{eq:d3-monotone-first-variation} give
+\(kH_{s+1}/4^n\to\sum_j\int_{\mathbb R}g_j(0,z)\,dz>0\).
+The same equation with all thresholds infinite gives
+\((H_{s+1}-H_s)/4^n=o(k^{-2})\), so \(c=1+o(k^{-1})\).
+If \((h-n/2)/k\to z\in\mathbb R\), the local limit gives
+\(k^2 A_h/4^n\to P(z)=\sum_j g_j(0,z)>0\), with the same limit
+for \(k^2 S_h/4^n\) by dominated convergence in the minimum.
+Use the common threshold \(h+1\) in \eqref{eq:d3-monotone-first-variation}.
+Replacing \(W\) by \(B\) costs at most \(|1-c|H_{s+1}=o(4^n/k^2)\).
+By \eqref{eq:d3-monotone-flux} the resulting limit of \(k^2F_h/4^n\)
+is \(v(z)P(z)\), where \(1/4\le v(z)\le2/5\) by
+\eqref{eq:d3-monotone-height-speed}. Thus on every fixed compact
+interval of scaled heights, eventually \(0<\gamma_h<9/20\).
+
+For \(h\le n/2-k\) the proof of \eqref{eq:d3-monotone-left-columns}
+gives \(A_h-W_h\ge d_a(A_h+W_h)/k\) for some \(d_a>0\).
+Indeed, give each sheet weight \(A_{j,h}+W_{j,h}\) and put
+\(w=v+1-(n+1)/2\). On a nonempty column
+\((A_h-W_h)/(A_h+W_h)=2\mathbb E[w]/(n+1)\) by
+\eqref{eq:d3-monotone-cell-difference}. The reference columns have
+\(\mathbb E[w/k]\ge1-o(1)\), and the transfer to the left increases
+the mean. In particular \(A_h\ge B_h\) there.
+Fix \(L>2a+10\). Choose \(C=C(a)\) so large that whenever
+\(h\le n/2-Ck+1\) and a cell or a one-step neighbour has positive
+mass,
+\[
+                          v-u=s-3h+j\ge Lk .
+\]
+Such indices satisfy \(|j|\le(a+2)k\) for large \(k\), since their
+absolute ranks lie between \(0\) and \(3n\). For \(W_{j,h}>0\),
+\begin{equation}\label{eq:d3-adjacent-bit-slack}
+ 1-\frac{A_{j,h-1}}{W_{j,h}}
+     =\frac{(n+1)(v+2-u)}{(n-u+1)(v+2)} .
+\end{equation}
+The identity includes the endpoints \(u=0\) and \(v=n-1\).
+The gap gives a lower bound of order \(1/k\) on the right. Also,
+if \(A_{j,h-1}>0\), then \(1\le u\le n+1\) and
+\(-2\le v\le n-2\), and the gap forces \(W_{j,h}>0\).
+Consequently \(A_{j,h-1}\le B_{j,h}\). For \(h\le n/2-Ck\) this
+gives \(S_h=A_h\). Summing \(A_t\ge B_t\) and
+\(A_{t-1}\le B_t\) over \(t\le h\) gives \(0\le F_h\le A_h\).
+
+Reflecting the digits gives the new first phase \(3n-s-1=3n/2+o(k)\),
+interchanges the two arrays with a factor \(1/c\), and
+sends \((j,h)\) to \((-j,n-h)\). At the reflected height \(n-h-1\),
+the two quantities \(S,F\) equal \(S_h/c,F_h/c\), respectively. For
+\(F\) this follows by summing the complementary tail, since the total
+masses agree. This gives the right-hand height bounds as well.
+
+Send \(V_{j,h}=\gamma_h\min(A_{j,h},B_{j,h+1})\) to \((j,h+1)\).
+At a fixed \(h\) the residual supplies \(P_j=A_{j,h}-V_{j,h}\)
+and demands \(Q_j=B_{j,h}-V_{j,h-1}\) have equal total, since
+\(F_h-F_{h-1}=A_h-B_h\). They admit moves \(j\mapsto j,j-1\) if
+\begin{equation}\label{eq:d3-adjacent-bit-prefix}
+ \sum_{i<j}Q_i\ \le\ \sum_{i\le j}P_i\ \le\ \sum_{i\le j}Q_i
+ \qquad\text{for every }j .
+\end{equation}
+Indeed send \(\sum_{i<j}(Q_i-P_i)\) from \(j\) to \(j-1\), and the
+remainder to \(j\). By equality of totals, it suffices that
+\(Q_j-P_j\) changes sign only from positive to negative, and
+\(Q_{j-1}-P_j\) only from negative to positive, ignoring zeros.
+We will compare ratios on shared support. The supports in \(j\) are
+intervals. Both endpoints for \(W_{j,h}\) are no larger than for
+\(A_{j,h}\), since the constraint on \(v\) changes from \([0,n]\)
+to \([-1,n-1]\) while that on \(u\) stays fixed. Both endpoints for
+\(W_{j-1,h}=b(u-k)b(v-k)\) are no smaller, since both constraints
+shift from \([0,n]\) to \([k,n+k]\). Thus the exclusive endpoints
+give the required signs whenever \(P,Q\) have the supports of \(A,W\).
+
+\paragraph{The two signs at bounded scaled heights.}
+Suppose \(|h-n/2|\le(C+1)k\). Both \(\gamma_h,\gamma_{h-1}<9/20\),
+so \(P_j/A_{j,h}\) and \(Q_j/B_{j,h}\) lie in \([11/20,1]\) on
+their supports. Also \(|u-v|=O_a(k)\) there by the sheet bound.
+The ratios in the two vertical minima, before truncation at one, are
+\[
+ \frac{B_{j,h+1}}{A_{j,h}}
+   =c\frac{(n-u)v}{(u+1)(n-v+1)},\qquad
+ \frac{A_{j,h-1}}{B_{j,h}}
+   =c^{-1}\frac{u(n-v-1)}{(n-u+1)(v+2)} .
+\]
+When \(u,v\) stay a fixed positive fraction of \(n\) from the
+endpoints, both ratios change by \(O_a(k^{-2})\) in a sheet step.
+In their logarithms pair the \(u,v\) terms of the form \(\log w\),
+and likewise the terms of the form \(\log(n-w)\). Equal increments
+of length \(k\) in two arguments \(O_a(k)\) apart give a difference
+\(O_a(k^2/n^2)\) by the second derivative, and the extra unit in
+the \(v\) increment costs \(O(1/n)\). The ratios are bounded here.
+Truncation at one and passage to \(\log(1-\gamma\min(1,\cdot))\)
+preserve the estimate. It therefore applies to both log residual
+factors, including at sheet \(j-1\) when \(n/5\le v\le4n/5\).
+
+In this middle interval \(B_{j,h}/A_{j,h}=c(n-v)/(v+1)\) has log
+decrease of order at least \(k/n\) per sheet. Thus \(Q_j/P_j\)
+decreases there. For \(v\le n/4\) the bare ratio is at least
+\(3-o(1)\), and for \(v\ge3n/4\) it is at most \(1/3+o(1)\).
+The residual factors give \(Q_j>P_j\) and \(Q_j<P_j\),
+respectively. These intervals overlap the middle by more than a
+sheet step. For the other comparison the bare ratio is
+\[
+ \frac{B_{j-1,h}}{A_{j,h}}=c f_k(u)f_k(v),\qquad
+ f_t(w)=\frac{b(w-t)}{b(w)}
+       =\prod_{i=0}^{t-1}\frac{w-i}{n-w+i+1}\quad (t\le w\le n).
+\]
+In the middle its log increases by at least \(k\log(1+k/n)\)
+per sheet, using just the \(k\) numerator factors in \(f_k(u)\).
+For \(v\le n/4\) both \(u,v\le n/3\), making the ratio exponentially
+small in \(k\) on shared support. For \(v\ge3n/4\) both are at
+least \(2n/3\), making it exponentially large. Hence
+\(Q_{j-1}/P_j\) crosses one only upwards. This proves
+\eqref{eq:d3-adjacent-bit-prefix} in the bounded range.
+
+\paragraph{The two signs in the tails.}
+On a left column \(h\le n/2-Ck\) abbreviate \(A_j=A_{j,h}\),
+\(W_j=W_{j,h}\), \(L_j=A_{j,h-1}\) and set \(\delta=(1-c)_+=o(1/k)\).
+Both vertical minima select their source. With
+\(D_j=(1-\delta)W_j-L_j\), the residuals are
+\[
+ P_j=(1-\gamma_h)A_j,\qquad
+ Q_j=\bigl(c-\gamma_{h-1}(1-\delta)\bigr)W_j+\gamma_{h-1}D_j .
+\]
+The coefficients in \(Q_j\) are nonnegative, and
+\eqref{eq:d3-adjacent-bit-slack} gives \(D_j>0\) exactly where
+\(W_j>0\). If the common residual total is positive, \(P,Q\)
+therefore have the supports of \(A,W\). The zero total requires no
+allocation. The bare ratios \(W_j/A_j\) and \(W_{j-1}/A_j\) are
+respectively decreasing and increasing on shared support by the
+formulas above. For \(D_j/A_j\), write
+\[
+ \frac{D_j}{A_j}=\frac{n+1}{v+1}\frac{n-v}{n-u+1}
+       \left(1-\frac{u}{v+2}-\delta\frac{n-u+1}{n+1}\right).
+\]
+All three factors are positive there and decrease with \(j\).
+For the second, write it as \(1-(v-u+1)/(n-u+1)\).
+For the last, the one-step increase of \(u/(v+2)\) is
+\[
+  \frac{k(v+2-u)-u}{(v+2)(v+k+3)}\ge \frac{c_a}{k^2}
+\]
+for some \(c_a>0\), since \(v-u\ge Lk\) and \(n/k^2\to a<L\).
+The opposing change \(\delta k/(n+1)\) is \(o(k^{-2})\).
+
+Finally, \eqref{eq:d3-adjacent-bit-slack} gives
+\[
+ \frac{D_{j-1}}{A_j}=
+ \frac{\binom{n+1}{u-k}}{\binom nu}
+ \frac{\binom{n+1}{v-k+1}}{\binom nv}
+ \frac{1}{n+1}
+ \left(v+1-u-\delta\frac{(n+1-u+k)(v-k+1)}{n+1}\right).
+\]
+On shared support \(k\le u,v\le n\). The two binomial ratios
+increase, since \(\binom{n+1}{w-t}/\binom nw
+=(n+1)f_t(w)/(n+1-w+t)\) for \(t=k,k-1\).
+The last factor in parentheses is positive by the gap and
+\(\delta(n+1)=o(k)\). Its one-step increase is \(1+O(k\delta)>0\),
+since the two factors of the product are at most \(n+1\) and
+change by \(-k,k+1\). The nonnegative mixture defining \(Q\) now
+gives both required signs on the whole left tail. Reflection swaps
+the residuals up to the common factor \(1/c\), since it reverses each
+vertical assignment. It also reverses the allowed horizontal edges
+under \(j\mapsto-j\). This gives the coupling on the right tail.
+
+Divide all edge masses by \(H_s\) to obtain the stated probability
+coupling. For each edge choose a witnessing pair of words and apply
+one uniform coordinate permutation to both. Conditional on the count
+cell at either endpoint, the mask of either specified bit is uniform
+among masks of its size. Thus each endpoint has the required marginal
+on the full mask and the other count. At most one of the two words
+belongs to \(\mathcal B\), proving the normalized inequality.
+Multiplication by \(\max(H_s,H_{s+1})\) bounds \(|\mathcal B|\).
+The larger entire residue attains the bound.
+\end{proof}

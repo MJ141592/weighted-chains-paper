@@ -147,6 +147,27 @@ To see this, count $Z=\sum_i\mathbf1_B(\pi x^i)$ using one common
 uniform $\pi$. Every labelled marginal is uniform on its orbit.
 Take expectations in $Z\le1+\binom Z2$ and expand the pair term.
 
+The Lean theorem \texttt{LabelledOrbitBound.card\_hits} establishes a
+polynomial version of the two-word bound for every comparable
+distinct pair and every labelled family. If $d$ is the half-$\ell^1$
+distance and $d+2(s-1)\le k$ for an integer $s\ge1$, then
+\[
+   \Pr(\pi x\in B,\ \pi y\in B)\,s^6 \le 30d^3 .
+\]
+It uses the sixth central moment of the distance to a set on a Boolean
+cube. The formal proof assigns multiplicities to the eleven strictly
+increasing digit paths with at least one edge, constructs
+a bijection from their edge slots and the stationary slots to the
+original coordinates, and checks the effect of each swap on those
+coordinates. For a comparable list of $h$ distinct words at pairwise
+distance at most $d$ in digit counts, \texttt{OrbitList.bounded\_list}
+gives a sum of occupancy fractions at most
+$1+30h(h-1)d^3/s^6$ under the same budget. At fixed fractional
+slack one has $s$ of order $k$, so even for $h=O(k)$ the error is
+$O(1/k)$. This kernel-checked estimate suffices for the limit below.
+The Gaussian transport, its discretization and the limiting argument
+are proved in the manuscript.
+
 \begin{proof}[Proof of Theorem~\ref{thm:unrestricted-asymptotic}]
 Fix $0<\varepsilon<1$ and put $K=\lfloor(1-\varepsilon)k\rfloor$,
 $a_K=n/K^2$. Use the integer type construction of

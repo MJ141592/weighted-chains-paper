@@ -1,0 +1,344 @@
+\section{Exact bounds for monotone transfers between central rank residues}
+\label{sec:d3-monotone-phase-transfers}
+
+Write $R(x)=\sum_i x_i$ and $U(x)=\#\{i:x_i\ge2\}$ for a word
+$x\in\{0,1,2,3\}^n$. Let $m=3k+1$ and let $H_b$ count the words
+with $R\equiv b\pmod m$. A family is $k$-separated if any two
+distinct comparable words differ in more than $k$ coordinates.
+
+Fix integers $s$ and $0\le D<m$. On residue $s+i$, $0\le i\le D$,
+call $j=(R-s-i)/m$ the sheet and put $h=U-kj$. Choose a function
+$p:\mathbb Z^2\to\{0,\ldots,D\}$ that is nondecreasing in $j$ and
+nonincreasing in $h$. The family $B_p$ takes precisely the words on
+residue $s+i$ with $p(j,h)=i$. Constant functions give the individual
+rank residues.
+
+Every $B_p$ is $k$-separated. Indeed, distinct comparable words within
+Hamming distance $k$ have absolute rank difference between $1$ and
+$3k=m-1$, so they lie on distinct residues. If their respective
+indices are $i<i'$, then their sheets satisfy $j'=j$ or $j'=j-1$.
+In the first case the word on $i'$ is above the word on $i$, so
+$U'\ge U$. In the second case at most $k$ coordinates change, so
+$U'\ge U-k$. Both cases give $j'\le j$ and $h'\ge h$, forcing
+$p(j',h')\le p(j,h)$.
+
+\begin{theorem}\label{thm:d3-monotone-phase-transfers}
+For every compact $I\subset(0,\infty)$ there are $\delta_I>0$ and
+$k_I$ such that if $k\ge k_I$, $n/k^2\in I$, and
+\[
+ [s,s+D]\subset [3n/2-\delta_I k,\,3n/2+\delta_I k],
+\]
+then $\displaystyle\max_p |B_p|=\max_{0\le i\le D}H_{s+i}$.
+\end{theorem}
+
+The basic comparison concerns two phases $s,s+d$ with $1\le d<m$.
+At each $(j,h)$ take phase $s+d$ when $h<T_j$ and phase $s$
+otherwise, where $(T_j)_{j\in\mathbb Z}$ is any nondecreasing
+sequence in $\mathbb Z\cup\{-\infty,+\infty\}$. Write $B_T$ for this
+family. For example, with $2E=3U-R$ one can keep $E\ge e$ at $s$ and
+take $E<e-d/2$ at $s+d$. This gives
+$T_j=\lceil(s+j+2e)/3\rceil$, since $2E=3h-b-j$ on phase $b$.
+
+\paragraph{The exact increment.}
+Writing each digit as $2u_i+v_i$ makes $U=\sum_i u_i$ and
+$V=\sum_i v_i$ independent $\operatorname{Bin}(n,1/2)$ variables
+under the uniform word law, with $R=2U+V$. Put
+$b_N(u)=2^{-N}\binom Nu$ for integers $0\le u\le N$ and zero
+otherwise. The word probability at $(j,h)$ on phase $b$ is
+\[
+  M_b(j,h)=b_n(h+kj)b_n\bigl(b+(k+1)j-2h\bigr).
+\]
+With $u=h+kj$, $v=b+(k+1)j-2h$ and $w=v+1-(n+1)/2$, the increment
+satisfies, also at the ends of the binomial support,
+\begin{equation}\label{eq:d3-monotone-cell-difference}
+ D_b(j,h):=M_{b+1}(j,h)-M_b(j,h)
+       =-\frac{4w}{n+1}\,b_n(u)b_{n+1}(v+1).
+\end{equation}
+Indeed the two terms $b_n(v+1)$ and $b_n(v)$ equal $b_{n+1}(v+1)$
+times $2(n-v)/(n+1)$ and $2(v+1)/(n+1)$, respectively. Telescoping
+at each cell gives the gain over the first phase,
+\begin{equation}\label{eq:d3-monotone-two-phase-sum}
+ \frac{|B_T|-H_s}{4^n}
+   =\sum_{b=s}^{s+d-1}\sum_{j\in\mathbb Z}\sum_{h<T_j}D_b(j,h).
+\end{equation}
+Each increment has finite support in $(j,h)$.
+
+\paragraph{The first-order cost of switching.}
+Suppose for now that $k\to\infty$, $n/k^2\to a>0$,
+$s-3n/2=o(k)$ and $1\le d=o(k)$. Pass to a subsequence on which
+$(T_j-n/2)/k\to t_j\in[-\infty,\infty]$ for every $j$. Write
+$\gamma_v$ and $\Phi_v$ for the centered Gaussian density and
+distribution function of variance $v$. For $z=(h-n/2)/k$ set
+\begin{align*}
+ g_j(\theta,z)
+   &=\gamma_{a/4}(z+j)\gamma_{a/4}(j+\theta-2z)\\
+   &=\gamma_{5a/4}(3j+\theta)
+          \gamma_{a/20}\bigl(z-j/5-2\theta/5\bigr).
+\end{align*}
+The second equality follows by completing the square. We claim that
+\begin{equation}\label{eq:d3-monotone-first-variation}
+ \frac{k^2(|B_T|-H_s)}{d4^n}
+ \ \longrightarrow\
+ L(t):=\sum_j\int_{-\infty}^{t_j}\partial_\theta g_j(0,z)\,dz .
+\end{equation}
+In fact $(u-n/2)/k=z+j$ and
+$w/k=(1+1/k)j-2z+(b-3n/2+1/2)/k$. The binomial local central
+limit theorem in \eqref{eq:d3-monotone-cell-difference} gives
+$k^3D_b(j,h)\to-4(j-2z)g_j(0,z)/a=\partial_\theta g_j(0,z)$
+uniformly on bounded sets in $(j,z)$ and over $s\le b<s+d$.
+Here and below the local limit can also be obtained by Stirling's
+formula. A bound for summation over the entire lattice is
+\[
+ b_N(v)\le C N^{-1/2}\exp[-c(v-N/2)^2/N].
+\]
+To see this, split the binomial into two independent halves.
+In at least one half the deviation from its mean is at least
+$|v-N/2|/2$. Bound that deviation by Hoeffding's inequality and the
+point probability in the other half by its largest atom, $O(N^{-1/2})$.
+The two linear forms $z+j$ and $(1+1/k)j-2z$ have a uniformly
+bounded inverse for large $k$. Consequently $|k^3D_b(j,h)|$ is
+bounded by $C(1+|j|+|z|)e^{-c(j^2+z^2)}$ with constants independent
+of $b$. On each fixed sheet the sum in $h$ has mesh $1/k$ in $z$.
+Riemann summation, the Gaussian tail bound and averaging over $b$
+give \eqref{eq:d3-monotone-first-variation}, including infinite
+thresholds. Differentiation of the second expression for $g_j$ gives
+the coefficient explicitly,
+\begin{equation}\label{eq:d3-monotone-coefficient}
+ -L(t)=\sum_j\gamma_{5a/4}(3j)
+   \left\{\frac{12j}{5a}\Phi_{a/20}(t_j-j/5)
+          +\frac25\gamma_{a/20}(t_j-j/5)\right\}.
+\end{equation}
+
+\paragraph{The sign of the first variation.}
+The Gaussian mass moves towards larger heights and smaller sheets
+at the central phase. We compute both contributions to the boundary
+of the switched region. Write $P_\theta(z)=\sum_j g_j(\theta,z)$ and
+$P=P_0$. Given $z$, the sheet law on $\mathbb Z$ has weights
+\[
+ q_j(\eta)=\frac{\exp[-4(j-\eta)^2/a]}
+                  {\sum_\ell\exp[-4(\ell-\eta)^2/a]},
+ \qquad \eta=(z-\theta)/2.
+\]
+This follows by expressing $g_j$ as a constant times
+$\exp[-(3z-\theta)^2/a-4(j-\eta)^2/a]$. Let $\mu(\eta)$ denote
+the mean of $q_j(\eta)$. Differentiation gives
+$\mu'(\eta)=8\operatorname{Var}_\eta(J)/a>0$, and reflection gives
+$\mu(l/2)=l/2$ for integers $l$. We will use the bounds
+\begin{equation}\label{eq:d3-monotone-discrete-mean}
+              0\le\mu(\eta)\le 2\eta \qquad(\eta\ge0).
+\end{equation}
+When $\eta\ge1/2$, comparison with the next half-integer gives
+$\mu(\eta)\le\lceil2\eta\rceil/2\le\eta+1/2\le2\eta$. For
+$0\le\eta\le1/2$, put $c=4/a$ and write $\mu=N/D$ with
+\[
+  D(\eta)=1+2\sum_{j\ge1}e^{-cj^2}\cosh(2cj\eta),\qquad
+  N(\eta)=2\sum_{j\ge1}j e^{-cj^2}\sinh(2cj\eta).
+\]
+Convexity of $\sinh$ on $[0,\infty)$ gives
+$N(\eta)\le2\eta N(1/2)=\eta D(1/2)$, while $D(\eta)\ge D(0)$.
+Pairing $j$ with $1-j$ gives
+$D(1/2)=2\sum_{l\ge0}e^{-cl(l+1)}\le2D(0)$, proving
+\eqref{eq:d3-monotone-discrete-mean}.
+
+The central height density $P$ is even. With a dot for the phase
+derivative at zero, differentiation of its defining series gives
+\[
+ \frac{P'(z)}{P(z)}=\frac{-20z+4\mu(z/2)}a,\qquad
+ \dot P(z)+P'(z)=-\frac{12z}{a}P(z).
+\]
+Define the velocity $v(z)$ by
+\[
+ v(z)P(z)=P(z)-\frac{12}{a}\int_z^\infty yP(y)\,dy .
+\]
+Then $\dot P+(vP)'=0$. For $z\ge0$,
+\eqref{eq:d3-monotone-discrete-mean} gives
+$16zP/a\le-P'\le20zP/a$. Integrating from $z$ to infinity bounds
+the integral in $vP$ between $aP(z)/20$ and $aP(z)/16$.
+Evenness gives the same bounds at negative $z$. In particular
+\begin{equation}\label{eq:d3-monotone-height-speed}
+                         \tfrac14\le v(z)\le\tfrac25 .
+\end{equation}
+
+Let $F_l(\eta)=\sum_{j\le l}q_j(\eta)$ and
+$\lambda_j(\eta)=-F'_{j-1}(\eta)$. Differentiating the weights yields
+\[
+ \lambda_j(\eta)=\frac8a\operatorname{Cov}_\eta
+                          (J,\mathbf1_{\{J\ge j\}})>0.
+\]
+The sign follows by taking an independent copy $J'$ and expressing
+twice the covariance as the expectation of
+$(J-J')(\mathbf1_{\{J\ge j\}}-\mathbf1_{\{J'\ge j\}})$.
+Summing this identity in $j$ gives
+$\sum_j\lambda_j(\eta)=8\operatorname{Var}_\eta(J)/a$, since the
+two indicators differ at exactly $|J-J'|$ successive integers.
+This variance is bounded as a continuous periodic function of $\eta$.
+Define the positive flow from sheet $j$ to sheet $j-1$ at height $z$ by
+\[
+  Q_j(z)=\tfrac12P(z)(1-v(z))\lambda_j(z/2).
+\]
+Indeed $g_j=P_\theta q_j((z-\theta)/2)$, and
+$q'_j=\lambda_j-\lambda_{j+1}$. The product rule and the equation
+for $P$ give $\dot g_j+(vg_j(0,\cdot))'=Q_{j+1}-Q_j$.
+Integrate on $(-\infty,t_j)$ and sum over $j$. Relabelling $j+1$
+in the entering flows gives
+\begin{equation}\label{eq:d3-monotone-flux}
+ -L(t)=\sum_j v(t_j)g_j(0,t_j)
+           +\sum_j\int_{t_{j-1}}^{t_j} Q_j(z)\,dz .
+\end{equation}
+At an infinite endpoint the first summand is zero. The boundary
+series converges since $\sup_z g_j(0,z)\le C e^{-c j^2}$, and the
+flow series is dominated by $\int\sum_j Q_j(z)\,dz<\infty$.
+Every finite threshold makes the first sum positive. A jump from
+$-\infty$ to $+\infty$ makes the second sum positive. Thus $L(t)<0$
+for every profile other than the two constant infinite sequences.
+In particular the all-switched profile shows
+$H_{s+d}-H_s=o(d4^n/k^2)$. Whenever $L(t)<0$, the loss from the
+larger pure phase is asymptotic to $-L(t)d4^n/k^2$. This includes
+the adjacent central phases for odd $n$, whose sizes agree by reflection.
+For $a=1$ and $t_j=0$ for all $j$,
+\eqref{eq:d3-monotone-coefficient} gives $-L(t)=0.2492590734\ldots$.
+
+\paragraph{Two finite inequalities in the tails.}
+The limiting cost may vanish when the thresholds leave every bounded
+height. We keep the sequence assumptions above. Put
+$\epsilon=b-3n/2+1/2=o(k)$, uniformly for $s\le b<s+d$.
+By \eqref{eq:d3-monotone-cell-difference}, the sum of $D_b$ over any
+set of cells is nonpositive as soon as the mean of $w$ under the
+weights $b_n(u)b_{n+1}((n+1)/2+w)$ on that set is nonnegative.
+A set of total weight zero has zero increment.
+
+For clarity, if $A,B$ are two nonzero sets of unnormalized weights
+on an ordered lattice and $A(x)B(y)\ge A(y)B(x)$ for $x<y$, the
+mean under $B$ is at least the mean under $A$. Multiplying their
+mean difference by the two total masses gives exactly
+$\sum_{x<y}(y-x)(A(x)B(y)-A(y)B(x))$. The binomial sequence with
+its zero extension is log-concave. In particular for integers
+$r\le s$ and $l\ge0$ we have
+$b_n(r)b_n(s-l)\ge b_n(s)b_n(r-l)$. This follows from the decreasing
+successive ratios on the support. If the right side is positive,
+both left arguments lie in the support as well.
+
+\emph{Left columns.} For all sufficiently large $k$,
+\begin{equation}\label{eq:d3-monotone-left-columns}
+          \sum_j D_b(j,h)\le0\qquad(h\le n/2-k).
+\end{equation}
+Put $x=h-n/2$, so $w=\epsilon+(k+1)j-2x$. For $x\le-k$ select
+$x_0\in(-2k-1,-k]$ with $x=x_0-l(k+1)$ and integer $l\ge0$.
+The sheet $j$ at $x_0$ and the sheet $j-2l$ at $x$ have the same
+$w$. At this $w$ the new argument of $b_n$ is the old $u$ minus
+$lm$. Since $u$ increases with $w$, the log-concavity comparison
+above increases the weighted mean of $w$ from $x_0$ to $x$, whenever
+the target column is nonempty.
+
+It suffices to check the reference columns. On a subsequence with
+$x_0/k\to\xi\in[-2,-1]$, the local limit for the two binomials
+gives limiting sheet weights proportional to
+\[
+ \gamma_{a/4}(\xi+j)\gamma_{a/4}(j-2\xi)
+       \ \propto\ \exp[-4(j-\xi/2)^2/a].
+\]
+They have positive total mass after rescaling by $k^2$, and the
+Gaussian bound above dominates the rescaled weights times $1+|j|$.
+Hence the weighted mean of $w/k$ tends to $\mu(\xi/2)-2\xi$.
+By monotonicity and half-integer symmetry of $\mu$ this is at least
+$\lfloor\xi\rfloor/2-2\xi\ge-3\xi/2-1/2\ge1$.
+Compactness gives positivity throughout the reference interval and
+proves \eqref{eq:d3-monotone-left-columns}.
+
+\emph{Upper parts of positive sheets.} For some $C=C(a)>1$ and all
+sufficiently large $k$,
+\begin{equation}\label{eq:d3-monotone-upper-sheets}
+      \sum_{h\ge T} D_b(j,h)\le0
+        \qquad(j\ge1,\quad T\le n/2-Ck).
+\end{equation}
+On sheet $j$ write $x=u-n/2$ and $t=mj+\epsilon$. Then $2x+w=t$
+and the condition $h\ge T$ is exactly
+$w\le A=t-2kj-2(T-n/2)$. Here $t\ge3k-o(k)$, and
+$A\ge Ck$ for all large $k$. We allow $T=-\infty$, giving
+$A=+\infty$. Choose $t_*\in(2k-2,2k]$ with $t-t_*\in2\mathbb Z$.
+The reference weights are
+\[
+ b_n\bigl(n/2+(t_*-w)/2\bigr)b_{n+1}\bigl((n+1)/2+w\bigr)
+       \mathbf1_{\{w\le Ck\}}
+\]
+on the lattice $w\in n+t_*+2\mathbb Z$. This is exactly the target
+lattice. To obtain the target weights, raise $t_*$ to $t$ and $Ck$
+to $A$. The first binomial argument increases by $(t-t_*)/2$ and
+decreases as $w$ increases. Log-concavity gives the ordered
+cross-product inequality for the new weights relative to the old
+ones. Raising the cutoff preserves that inequality. This direct
+comparison applies even when the target has no mass below $Ck$.
+
+Since $t_*/k\to2$, Riemann summation with mesh $2/k$ shows that the
+reference law of $w/k$ converges in mean to the distribution with
+density proportional to
+$\gamma_{a/4}((2-y)/2)\gamma_{a/4}(y)\mathbf1_{\{y\le C\}}$.
+The binomial Gaussian bound controls the first moment uniformly in
+the lattice offset. Completing the square identifies this distribution
+as $N(2/5,a/5)$ conditioned to be at most $C$. Choose $C$ so that
+its mean is positive, which is possible since the mean tends to
+$2/5$ as $C\to\infty$. Every reference mean is then positive for all
+large $k$, and the comparison proves \eqref{eq:d3-monotone-upper-sheets}
+on every nonempty target range.
+
+\paragraph{From the tail inequalities to an exact bound.}
+Suppose $(T_0-n/2)/k\to-\infty$ and fix $b$ in the telescoping sum.
+On any sheet, the sign of $D_b(j,h)$ can change only from negative
+to positive as $h$ increases, by \eqref{eq:d3-monotone-cell-difference}.
+For $j\ge1$ put $S_j(T)=\sum_{h<T}D_b(j,h)$. For $T\ge T_0$ its
+maximum occurs at $T_0$ or $+\infty$.
+By \eqref{eq:d3-monotone-upper-sheets},
+$S_j(+\infty)-S_j(T_0)\le0$. Thus replacing every $T_j$ for $j\ge1$
+by $T_0$ gives an upper bound on the gain. The resulting thresholds
+remain nondecreasing and are all at most $T_0$.
+
+Now sum by column. At $h<T_0$ the contributing sheets form an upper
+ray. As $j$ increases at fixed $h$, the sign of $D_b(j,h)$ can
+change only from positive to negative. Thus an upper ray has sum at
+most the larger of zero and the whole column sum. This is zero by
+\eqref{eq:d3-monotone-left-columns}. If $T_0=-\infty$, the replacement
+leaves every switched set empty and the same bound holds. Summing
+over $b$ gives $|B_T|\le H_s$ for all sufficiently large $k$.
+If $(T_0-n/2)/k\to+\infty$, reflect all digits by $x_i\mapsto3-x_i$.
+The new first phase is $3n-s-d$, the new sheet is $-j$, the new
+height is $n-h$, and the new thresholds are $n-T_{-j}+1$.
+The preceding bound on the reflected family gives $|B_T|\le H_{s+d}$.
+
+If there were two-phase violations in arbitrarily narrow scaled
+central bands for arbitrarily large $k$, choose a violating sequence
+with $k\to\infty$ and band half-width at most $k/l$ at step $l$.
+Compactness gives a subsequence with $n/k^2\to a\in I$ and with
+every scaled threshold convergent in $[-\infty,\infty]$. Here
+$s-3n/2=o(k)$ and $d=o(k)$. A finite $t_0$ gives $L(t)<0$ by
+\eqref{eq:d3-monotone-flux}, contradicting $|B_T|>H_s$ by
+\eqref{eq:d3-monotone-first-variation}. Either infinite value of
+$t_0$ gives a contradiction by the finite tail bounds. This proves
+$|B_T|\le\max(H_s,H_{s+d})$ throughout some fixed band of half-width
+$\delta_I k$, for all sufficiently large $k$.
+
+\paragraph{Combining any number of phases.}
+At a cell $(j,h)$ expand $M_{s+p(j,h)}-M_s$ into its successive
+increments. For $1\le i\le D$, the set $p(j,h)\ge i$ on each sheet
+has the form $h<T_{i,j}$ with $T_{i,j}$ nondecreasing in $j$.
+The two-phase comparison on $s+i-1,s+i$ bounds its total increment
+by $(H_{s+i}-H_{s+i-1})_+/4^n$. Consequently
+\[
+ |B_p|\le H_s+\sum_{i=1}^D (H_{s+i}-H_{s+i-1})_+ .
+\]
+The counts $H_b$ decrease with circular distance from $3n/2$. To
+check this, write $H^{(n)}_r$ for the count in dimension $n$.
+Convolution with the four digits gives
+$H^{(n)}_{r+1}-H^{(n)}_r=H^{(n-1)}_{r+1}-H^{(n-1)}_{r-3}$.
+One can compare two residues by their cosines about the center, which
+decrease with circular distance. For the pair $r+1,r$ about $3n/2$
+the cosine difference is
+$-2\sin(2\pi(r+1/2-3n/2)/m)\sin(\pi/m)$. For $r+1,r-3$ about
+$3(n-1)/2$ the last factor becomes $\sin(4\pi/m)$. The signs
+therefore agree for $m>4$. Starting with the point mass in dimension
+zero, the recurrence gives the required inequalities on adjacent
+residues at each dimension. Reflection gives equality of residues
+at equal distances. Taking $\delta_I<1/2$, the sequence from $H_s$
+to $H_{s+D}$ increases up to a maximum and then decreases, allowing
+ties. Its positive increments sum to $\max_{0\le i\le D}H_{s+i}-H_s$.
+A constant choice of $p$ attains that maximum, proving
+Theorem~\ref{thm:d3-monotone-phase-transfers}.
