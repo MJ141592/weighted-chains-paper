@@ -1,0 +1,282 @@
+\subsection{A polynomially shrinking gap outside a central band}
+\label{subsec:d3-shrinking-gap}
+
+Put $m=3k+1$, $q=m/3$, $d_u=\operatorname{dist}((u-3n/2)/q,3\mathbb Z)$,
+$H_u=|A_u|$, and $H_S=\max_{u\in S}H_u$.
+
+\begin{theorem}\label{thm:d3-shrinking-gap}
+Let $I\subset(0,\infty)$ be a compact interval and $0<b<1/7$. There
+are positive constants $c,\eta,k_0$ depending only on $I,b$ such
+that the following holds for $n/k^2\in I$, $k\ge k_0$,
+$1\le D$, $D^6\log k\le\eta k$, and $|s-3n/2|\le D+1$.
+Put $S=\{s,\ldots,s+D\}\bmod m$ and $\delta=k^{-b}$.
+Every labelled $k$-separated family $B$ satisfies
+\[
+ H_S-|B\cap\bigcup_{u\in S}A_u|
+   \ \ge\ (1+c\delta^2)\sum_{d_u\ge\delta}|B\cap A_u|.
+\]
+On the union of $S$ and any collection of residues at distance
+at least $\delta$, exactly the whole residues of width $H_S$ are
+maximizers. In particular any mixed challenger to the unrestricted
+central width has an occupied residue with cyclic rank distance in
+$[c'(k/\log k)^{1/6},\,q k^{-b})$ from $3n/2$ for a constant
+$c'=c'_{I,b}>0$ and all sufficiently large $k$.
+\end{theorem}
+
+\begin{proof}
+As in Corollary~\ref{cor:d3-exact-log-growing-band}, it suffices to
+work along sequences with $n/k^2\to a\in I$, $D^6\log k=o(k)$.
+Constants for the Gaussian curvature below may be chosen uniformly
+on a compact enlargement of $I$. Write $r(t)=\max_i|t_i-n/4|$,
+$M(t)=4^{-n}n!/\prod_i t_i!$, $p_i=H_{s+i}/4^n$, $p_*=H_S/4^n$.
+Use the physical marginals $\mu_i$ and serial clique construction of
+Corollary~\ref{cor:d3-exact-log-growing-band}, or its fixed-width
+proof if $D$ stays bounded. Write $L=D+1$, $P=20L+200$ and $\xi$
+for the central cutoff of that construction, with $\xi\asymp_a1/L$.
+Put
+\[
+ R=C\delta^{-1}\log k,\qquad w=\delta^3/(\log k)^2,
+ \qquad u_0=\varepsilon\delta^2/L .
+\]
+The constant $C$ will cover a fixed polynomial tail demand.
+Take $\varepsilon>0$ sufficiently small compared to the uniform
+quadratic Gaussian curvature constant. In particular,
+\[
+ R/k=o(u_0),\quad 1/k=o(u_0),\quad D=o(\delta k),
+ \quad k\delta/(L^2\log k)\longrightarrow\infty .                 \tag{1}
+\]
+
+\paragraph{A smaller local cap and two tail reservations.}
+Keep every original serial rule and decrease the allowed reset
+capacity to its minimum with $u_0\min(M(T),M(T-k(e_3-e_0)))$
+whenever either reset endpoint has $r\le(R+7)k$. The ordinary
+lower bounds, being sums of these capacities, can only decrease.
+The original test transports can be clipped to the new cap. The
+changed resets and all their ordinary neighbors are in the pure
+central zone, since $(R+10)k=o(\xi n)$. On any fixed scaled compact
+the new cap is inactive, since the test spends $O(1/k)$ of either
+endpoint there. Outside the fixed compact for the Gaussian part,
+the logarithmic kernel spends $O(1/k)$ of its row on its single
+reset. Its ordinary arrival is at least $1-O_a((R+10)/k)$ throughout
+the affected zone. This follows exactly as in the central clipping
+calculation: the three nominal ordinary probabilities sum to
+$1-O(1/k)$, the neighboring probabilities differ by $O_a(1/k)$,
+and the ordinary factorial ratios are $1+O_a((R+10)/k)$.
+A newly clipped receiver gets $u_0$ times its own mass on that
+reset, because the row spends $O(1/k)<u_0$ and so cannot set the
+binding minimum. Its relative surplus is at least $u_0/2$ by (1).
+Uniform endpoint inflation is $1+O_a(L^2/k^2)=1+o(1/k)$; at an
+interior phase inflation occurs only in the fixed central box.
+Thus the old exterior surpluses of order at least $1/k$ for the
+central test persist, including in the changed zone. The fixed
+Hall rectangle and its charges are preserved: its reset capacity
+is now $\gg_a u_0 k^{-3}\gg k^{-4}$, against flow $O_a(k^{-4})$.
+The original minority and complementary cuts again fill the marginals.
+
+The trimming assertion $(*)$ in the proof of
+Theorem~\ref{thm:d3-serial-distant} applies to the resulting tests.
+We can moreover replace its row bound by $k^{-12}M$ whenever
+$2k\sqrt{\log k}\le r\le\xi n/4$. In this region all relevant
+ordinary tests and their neighbors use only the central kernel.
+Every feasible ordinary edge has at least a constant times $M$
+above its floors, and every ordinary receiving neighbor of such a
+row has surplus $\gg_a M/k$, by the central estimates just verified.
+Trimming these rows reduces arrival by at most $O_a(k^{-12})M$
+at those neighbors, whose adjacent mass ratios are bounded. Outside
+the enlarged inner region the original bound $n^{-P-4}M$ suffices,
+using the buffered row and neighbor estimates in that theorem. The
+two losses add at the boundary; an ordinary neighbor affected by
+any larger trim is still in $r<\xi n/3$. The supports are outside
+the fixed Hall rectangle, all row trims use ordinary mass above
+the floors and both orientations are treated. Equal per-phase
+removal totals therefore give the exact residual clique measure
+by the same finite cut calculation and serial gluing.
+
+\paragraph{Quantitative diagnostic cliques.}
+For a distant type $t$ take outward lengths $h_+=[s+D-u]_m$ upwards
+and $h_-=[u-s]_m$ downwards. Their sum is $m+D$. Both are at least
+$\delta k/2$ and at most $3k-\delta k/3$ eventually, since the
+band is within $2L$ rank units of the center. A move reaching an
+outer near rank on at most $k$ positions can return $D$ units on
+its changed positions, meeting every near residue on the resulting
+chain. We require a clique whose near types $z_i$ are buffered in
+the sense of Theorem~\ref{thm:d3-serial-distant} and satisfy
+\[
+ M(z_i)\ge k^{24}M(t)\quad(r(t)>Rk),\qquad
+ M(z_i)\ge k^{3P+30}M(t)\quad(r(t)>\xi n/5).                  \tag{2}
+\]
+In the first region with $r(t)\le\xi n/5$ every near type has
+$r\le\xi n/4$. Everywhere $r(z_i)\ge r(t)-k$.
+
+Pass to a subsequence with $t/n\to p$. If $p$ has full support,
+let $g=(-\log(t_i/n))_i$ centered by subtracting its mean, so
+$\|g\|_2\ge r(t)/(\sqrt2 n)$. We can find a feasible outer move
+of displacement $J$ for which
+\[
+       \langle g,J\rangle\ge (c_1\delta k-O(1))\|g\|_2         \tag{3}
+\]
+with an absolute $c_1>0$. If the shorter arc length $h\le k$,
+orient this direction as increasing by reflecting digits if needed.
+Its three pure moves $hE_i$, $E_i=e_{i+1}-e_i$, are feasible.
+The opposite nearly pure triple move has displacement
+$-h'(e_3-e_0)/3+O(1)$ for the longer length $h'$. Use
+$\lfloor h'/3\rfloor$ triples and at most one partial transfer.
+The four vectors $E_0,E_1,E_2,-(E_0+E_1+E_2)/3$ positively span
+the count hyperplane; the maximum inner product with a unit vector
+is bounded below by an absolute positive constant by compactness.
+Since $h'\ge h\ge\delta k/2$, this proves (3). If $h>k$, both
+lengths lie in $[k,(5/2)k]$ for large $k$. The six fixed-cone moves
+of Lemma~\ref{lem:d3-macro-radial} with $\kappa=1/2$ give (3).
+Every intermediate return changes $J$ by a vector of norm at most
+$2D$. The factorial estimate of that lemma, uniformly over these
+displacements at a fixed $p$ of full support, gives
+\[
+ \log(M(z_i)/M(t))\ge c_{I}\delta r(t)/k-O_{I,p}(1).
+\]
+Here $D=o(\delta k)$ and the positive coefficient is independent
+of $p$. Choose $C$ sufficiently large for the first demand of (2).
+At $r>\xi n/5$ the lower bound is $\gg_{a}\delta k/L$, exceeding
+$(3P+30)\log k$ by (1).
+
+If $F=\{i:p_i>0\}$ is proper and $h/k$ has a positive limit, the
+boundary and exceptional full-face constructions of
+Theorem~\ref{thm:d3-serial-distant} have log gain $\omega(k)$.
+The $O(D\log n)$ cost of returning preserves both demands.
+Otherwise pass to $h/k\to0$ with fixed short direction.
+If it admits a transfer $i\to j$ from $F$ to its complement of
+length $e$, use $\lfloor h/e\rfloor$ copies and at most one
+shorter transfer from $i$ for the remainder. All donors are
+available, and at most $h\le k$ positions change. All but at most
+one of the transfers increase the same rare count, so the log
+mass gain is at least
+\[
+  \lfloor h/e\rfloor\log\frac{c_p n}{t_j+k}-O(\log(n+1))
+       =\omega(h).
+\]
+If there is no such transfer, $F$ is closed in the short direction
+and hence is a terminal or initial segment. The opposite pure
+triple move goes from an endpoint in $F$ to the other endpoint
+outside $F$. Its length $h'=m+D-h\sim3k$ gives log gain
+$\omega(k)$ using at most $k$ positions. In either case $h\ge
+\delta k/2\gg D\log n$, so the return and the demands cost less
+than the gain.
+
+For completeness, let $\Delta$ be the staggered cone parameter of
+the serial construction, $\Delta\asymp_a L^{-3}$, constant when
+$D$ is bounded. Impose the buffer by overriding the above move
+when $t_0\le3k$, $(t_3-t_0)/n\ge\Delta/16$. There are at least
+$\Delta n/16\gg k$ threes. Make $\lfloor h_-/3\rfloor$ downward
+triples and a possible partial transfer. Each triple gives a
+factor at least $c\Delta n/k$, which tends to infinity. There are
+$\gg\delta k$ triples and the return costs at most $D\log(n+1)$;
+all near types keep $\gg\delta k$ zeros. Reflect the override at
+the opposite face. If neither override applies, any near site
+with imbalance at least $\Delta/8$ has an originating imbalance
+at least $\Delta/16$ since $k/n=o(\Delta)$, and thus has at least
+$2k$ zeros. Reflection handles the negative imbalance. This proves
+the buffer and (2) for all types by the subsequence test.
+
+Give the diagnostic clique for each tail type $t$ physical weight
+$k^2M(t)$ and uniformly permute its coordinates. At most
+$(2k+1)^3$ types can charge any one near type, by the count changes.
+The contributions from $r(t)\le\xi n/5$ are $O(k^{-19})M$ and
+use only the enlarged inner reserve. Those from $r(t)>\xi n/5$
+are at most $(2k+1)^3 k^{2-3P-30}M\le n^{-P-5}M$ eventually.
+All near sites have $r\ge(R-1)k>2k\sqrt{\log k}$. Combining the
+two bounds fits the row allowances above. Complete the remaining
+marginals with the serial cliques. Write $b(t)$ for the occupancy
+in a type. For a complete near clique of types $Z=(z_0,\ldots,z_D)$
+write $h(Z)=1-\sum_i b(z_i)\ge0$, and let $K$ be its integral in
+the completed physical measure. Uniform permutations of a diagnostic
+clique give $h(Z)\ge b(t)$. Hence
+\[
+ K\ge k^2\sum_{d_u\ge\delta}\sum_{t\in A_u:\ r(t)>Rk}M(t)b(t).  \tag{4}
+\]
+
+\paragraph{The Gaussian window at shrinking separation.}
+In Section~\ref{sec:d3-macro-multiphase} use all $d_u\ge\delta$,
+protect the first near phase $s$, take its cutoff $(R+2)k$ and
+delete distant sites within $w$ of the Gaussian sheet drop. The
+Fourier curvature and Gaussian density interpolation in that section
+give a density multiplier $\ge1+c_I\delta^2$ at the distant sites.
+At the anchor the multiplier is $1+O_I((L/k)^2)=1+o(\delta^2)$.
+Formula~\eqref{eq:d3-macro-cut-loss} costs $O_I(wR e^{O_I(wR)})=
+o(\delta^2)$ on the window. For the crossing-time rounding use a
+common translation of radius $\ell=\lfloor\sqrt{k/(1+R)}\rfloor$.
+The relative area error is $O(1/\ell)$, the Gaussian log variation
+is $O_I(R\ell/k+\ell^2/n)$, and the relative Stirling error is
+$O_I((1+R)^3/k)$. Each is $o(\delta^2)$ since $b<1/7$. The
+wrapped Fourier error is $O_I(k^{-2})$ in the scaled rank density.
+Consequently every retained anchor type has probability at most
+$(1+o(\delta^2))M/p_0$, and every distant type in $r\le Rk$
+has probability at least $(1+c_I\delta^2-o(\delta^2))M/p_0$.
+
+Given that anchor, independently sample the near path from the
+completed physical measure. Discard diagnostic paths and scheduled
+resets. The conditional diagnostic fraction is $O(k^{-12})$.
+For any reset time there is at most one possible reset source
+given $z_0$, since the pre-reset ordinary changes follow the
+prescribed serial pattern. The source has $r\le (R+3)k$ and mass
+$(1+o(1))M(z_0)$ uniformly by the ordinary log change
+$O_I(DR/k+D^2/n)=o(1)$. The additional local cap thus bounds
+the total proportion discarded by $(1+o(1))D u_0+O(k^{-12})
+\le 2\varepsilon\delta^2+o(\delta^2)$, using $\mu_0\ge M$.
+The remaining near path is ordinary with length $D$.
+
+For each retained Gaussian list and near path, the orbit calculation
+and small-hole erasure of Theorem~\ref{thm:d3-serial-distant} give
+\[
+                 \sum_{t\text{ distant}}b(t)\le(1+o(\delta^2))h(Z). \tag{5}
+\]
+Indeed the Gaussian list has pairwise distance slack $\gg_I kw$.
+Near-to-distant distance slack and all three tail margins are
+$\gg_I\delta k$, by the lower bound on Gaussian tail speeds and
+integration around the complementary arc. Rounding costs $O(1)$
+and appending the near path costs at most $D=o(\delta k)$.
+On the $4k\le N\le8k$ common positions the orbit error is
+$O(k^2)\exp(-c_1 k w^2)$. For a local hole at least
+$\exp(-c_1kw^2/2)$ this is a relative $o(\delta^2)$. For a smaller
+local hole $h_*$, erase $\lfloor c_2\delta k\rfloor$ positions
+for a sufficiently small fixed $c_2>0$. The common endpoint and
+ordinary extension used there fit within the reduced margins.
+For each nonzero local distant fraction $p$ the same entropy
+estimate gives $h_*\ge p$ and
+$h_*\ge(N+1)^{-4}p^{1-\lfloor c_2\delta k\rfloor/N}$. Therefore
+$h_*/p>3k+1$ eventually since
+\[
+               k\delta w^2/\log k=k\delta^7/(\log k)^5\longrightarrow\infty .
+\]
+This proves (5) in both regimes after averaging over exteriors.
+
+Averaging (5) and using the conditional retention bound gives,
+for $\varepsilon$ sufficiently small depending only on $I$,
+\[
+             K\ge(1+c_3\delta^2)
+             \sum_{d_u\ge\delta}\sum_{t\in A_u:\ r(t)\le Rk}M(t)b(t),  \tag{6}
+\]
+since $p_*/p_0\ge1$. Give (4) weight $c_3\delta^2/4$ and (6)
+the remaining weight. The tail coefficient tends to infinity,
+and the central-window coefficient exceeds $1+c_3\delta^2/2$
+for large $k$. Since $K=p_*-\sum_i\sum\mu_i(t)b(t)$ and
+$\mu_i\ge M$, this proves the hole inequality. The previous
+central band theorem classifies equality when no distant member
+is present. For the challenger assertion take a centered band with
+half-width $\lceil 2c'(k/\log k)^{1/6}\rceil$ for $c'$ small
+enough. Its maximum is the central width and it contains every
+residue at cyclic rank distance below $c'(k/\log k)^{1/6}$.
+\end{proof}
+
+\paragraph{A logarithmic endpoint.}
+The same conclusions hold with $x=\log k$ and $\delta=(x^6/k)^{1/7}$,
+with constants depending only on $I$. Indeed $R=C(kx)^{1/7}$ and
+$w=k^{-3/7}x^{4/7}$ give $wR=C\delta^2/x$ and $k\delta w^2=x^2$.
+For $L=O((k/x)^{1/6})$ we have
+$LR/(k\delta^2)+L^2x/(k\delta)=o(1)$, which gives the cap, tail and
+return estimates in (1). Also $(\sqrt{R/k}+R^3/k)/\delta^2=o(1)$
+controls rounding and Stirling. Thus every mixed challenger has an
+occupied phase at cyclic rank distance in
+\[
+ \left[c'_I(k/\log k)^{1/6},\quad
+       (k+1/3)\big((\log k)^6/k\big)^{1/7}\right)
+\]
+from the central rank.

@@ -137,6 +137,7 @@ import WeightedChains.DThree.AntipodalConcentration
 import WeightedChains.DThree.OrbitConcentration
 import WeightedChains.DThree.TwoPhaseRounding
 import WeightedChains.DThree.SquareElevenEdges
+import WeightedChains.DThree.AdjacentSheetCut
 import WeightedChains.DThree.EndpointEntropy
 import WeightedChains.DThree.FiveResidueClock
 import WeightedChains.DThree.OrdinaryPathGluing

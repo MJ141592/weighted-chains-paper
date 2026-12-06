@@ -1,0 +1,217 @@
+\subsection{An obstruction to uniform marginals at the antipodal phases}
+
+Put $m=3k+1$, $\mu=3n/2$, and let $A_s$ consist of the words
+of rank $R\equiv s\pmod m$. Write $H_s=|A_s|$ and $\mathbb P_s$
+for the uniform law on $A_s$. For $r<t<r+m$, let
+\[
+ \Lambda(r,t)=\max_B\left(
+ \frac{|B\cap A_r|}{H_r}+\frac{|B\cap A_t|}{H_t}-1\right),
+\]
+where $B\subseteq A_r\cup A_t$ ranges over all labelled $k$-separated
+families. A full path raises all $k$ digits of a coordinate face from
+zero to three in unit steps. It represents every phase once.
+
+\begin{theorem}\label{thm:d3-antipodal-sheet-cut}
+Suppose $k\to\infty$ and $n/k^2\to a$ with $0<a\le9/25$.
+\begin{enumerate}
+\item For any integer $s$ with $(s-\mu)/k\to3/2$,
+$\Lambda(s,s+1)=\Theta_a(1/k)$. A single threshold in the number
+of high bits, adjusted by the absolute rank, realizes the lower
+bound. If $n+k$ is even, take $s=3(n+k)/2$. The two phases then have
+equal cardinalities and the threshold family exceeds each by
+$\Theta_a(H_s/k)$.
+\item There are $\delta_a,c_a>0$ such that, if $r$ is the nearest
+integer to $\mu+(3/2-\delta_a)k$ and $t=3n+m-r$, then
+$H_r=H_t$ and $\Lambda(r,t)\ge c_a$ for all sufficiently large $k$.
+Every probability measure on full paths has at least one of its
+two phase marginals at total variation distance at least $c_a/2$
+from the corresponding uniform phase law.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{The separated threshold.}
+Write $x_i=2u_i+v_i$ with bits $u_i,v_i$, and put $U=\sum u_i$,
+$V=\sum v_i$. At phase $s$ let $j=(R-s)/m$ and $h_s=U-kj$.
+For every conflicting pair $x\in A_r,y\in A_t$ with $r<t<r+m$,
+one has $h_t(y)\ge h_r(x)$. Indeed the sheet change is either
+zero or $-1$, since $|R(y)-R(x)|\le3k$. In the first case
+$y\ge x$. In the second case $U$ loses at most $k$.
+Thus, for $T=(n+k)/2$, the family
+\[
+ \{x\in A_r:h_r(x)\ge T\}\ \cup\ \{y\in A_t:h_t(y)<T\}
+\]
+is separated. Its normalized excess is
+$\mathbb P_r(h_r\ge T)-\mathbb P_t(h_t\ge T)$.
+
+\paragraph{Limit on one phase.}
+For a uniformly random word, $U,V$ are independent
+$\mathrm{Bin}(n,1/2)$. Write $A=(U-n/2)/k$, $D=(V-n/2)/k$.
+If $(s-\mu)/k\to\theta$, their joint conditional law on phase $s$
+converges, with all polynomial moments, to the two independent
+centered Gaussians of variance $a/4$ conditioned on the sheets
+$X=2A+D=\theta+3J$ ($J\in\mathbb Z$). More explicitly $X$ takes
+$x_j=\theta+3j$ with weights proportional to the centered Gaussian
+density of variance $v=5a/4$ at $x_j$. Given $X$ one has
+\begin{align*}
+ A&=2X/5+E, & D&=X/5-2E,\\
+ Z&:=A-J=\theta/3+X/15+E, & E&\sim N(0,w),\quad w=a/20 .
+\end{align*}
+Here $E$ is independent of $X$, and $(h_s-n/2)/k$ converges in
+distribution to $Z$.
+For the convergence, apply the binomial local limit theorem to
+the two factors at $(u,v)=(u,s+mj-2u)$ and sum over $u$ on each
+sheet by a Riemann sum. The bound
+$2^{-n}\binom n u\le C_a k^{-1}\exp[-c_a((u-n/2)/k)^2]$
+follows from the ratio of consecutive coefficients and the central
+binomial estimate. The product bounds the sums for the tails of
+the sheets and all polynomial moments by summable Gaussian tails.
+In particular $kH_s/4^n$ converges to
+$\sum_j\gamma_v(\theta+3j)>0$, where $\gamma_v$ is the centered
+Gaussian density of variance $v$. Completing the square in the
+product of the two Gaussian densities gives the stated conditional law.
+
+\paragraph{The adjacent excess and its upper bound.}
+Let $b(u)=\binom nu$, extended by zero. In common indices $(j,h)$
+the unnormalized cell masses at phases $s,s+1$ are
+$C=b(u)b(v_0)$ and $C'=b(u)b(v_0+1)$, where
+$u=h+kj$ and $v_0=s+(k+1)j-2h$. Let $P=C/H_s$ and
+$Q=C'/H_{s+1}$ be their probability distributions and put
+$d=H_{s+1}/H_s$. For any bounded function $f$ on the cells,
+\[
+ \mathbb E_P f-\mathbb E_Q f
+ =\frac1{H_s}\sum_{j,h}(C-C')(f-\mathbb E_Q f),
+ \qquad
+ C-C'=\frac{2v_0+1-n}{n+1}(C+C').
+\]
+The binomial identity includes both endpoints. The local limit
+gives $d\to1$ and uniform integrability of $(v_0-n/2)/k$ under
+both $P,Q$. Taking $f=\mathbf 1_{\{h\ge T\}}$ and using the continuity of
+the law of $Z$ gives
+\[
+ k(\mathbb E_P f-\mathbb E_Q f)\longrightarrow
+  L_a(\theta):=(4/a)\operatorname{Cov}_\theta(D,\mathbf 1_{\{Z\ge1/2\}}).
+\]
+The same identity uniformly bounds the difference for every
+$0\le f\le1$ by $O_a(1/k)$ at the antipodal phase. Thus the
+cell distributions have total variation distance $O_a(1/k)$.
+Couple their common mass within identical cells. Use a common uniform
+high-bit mask of size $u$ and successive low-bit masks of sizes
+$v_0,v_0+1$ in one uniform Boolean maximal chain, independently of
+that high mask. The two resulting words have the uniform marginal
+law in their respective cells and differ on one digit by one.
+They conflict. The unmatched mass on each side is $O_a(1/k)$.
+Since an independent set uses at most one endpoint of each matched
+pair, $\Lambda(s,s+1)=O_a(1/k)$ for arbitrary labelled families.
+
+\paragraph{The sign at the antipode.}
+At $\theta=3/2$ the law of $X$ is symmetric on
+$\{\pm3/2,\pm9/2,\ldots\}$. In particular $\mathbb E D=0$.
+Let $\varphi,\Phi$ denote the standard Gaussian density and
+distribution function, and put $d_x=|x|/(15\sqrt w)$.
+Conditioning on $X$ in the formulas for $D,Z$ gives
+\[
+ \frac a4 L_a(3/2)=
+ \mathbb E\left[\frac{|X|}5\int_0^{d_X}\varphi(t)\,dt
+                    -2\sqrt w\,\varphi(d_X)\right].
+\]
+For $d>0$ integrate
+$e^{(d^2-t^2)/2}\ge1+(d^2-t^2)/2+(d^2-t^2)^2/8$ to get
+\[
+ \int_0^d\varphi(t)\,dt
+   \ge d\varphi(d)(1+d^2/3+d^4/15).
+\]
+Consequently the integrand in the expectation is positive whenever
+$x^2(1+d_x^2/3+d_x^4/15)>150w=6v$.
+Here $x^2\ge9/4$, $d_x^2\ge1/(5a)$. At $a=9/25$ the lower bound
+on the left is $293/108$, greater than $27/10=6v$. For smaller
+$a$ the lower bound increases and $6v$ decreases. Hence
+$L_a(3/2)>0$. This proves the order-sharp adjacent claim. When
+$s=3(n+k)/2$, we have $2s+1=3n+m$. Digit reflection therefore
+interchanges its two phases.
+
+\paragraph{The macroscopic pair and full paths.}
+Put $p(\theta)=\Pr_\theta(Z\ge1/2)$. In the coordinates $(j,z)$
+the limiting conditional weights are proportional to
+$\gamma_{a/4}(z+j)\gamma_{a/4}(\theta+j-2z)$. Differentiating the
+normalized density gives $p'(\theta)=-L_a(\theta)$ because its
+score is $-(4/a)(D-\mathbb E_\theta D)$.
+On compact $\theta$-intervals the Gaussian tails dominate the
+derivatives. Thus $p(3/2-\delta_a)>p(3/2+\delta_a)$ for all
+sufficiently small positive $\delta_a$. Choose one such
+$\delta_a<1/2$. The threshold family on the reflected integer
+phases in part 2 has normalized excess tending to this strictly
+positive difference. Reflection ensures that their widths are equal.
+
+Every full path yields a conflicting pair on those two phases,
+so the sum of its two membership indicators for this threshold family
+is at most one. Replacing its marginals by the uniform laws increases
+this sum in expectation by at least $c_a$. Each of the two changes is
+bounded by the corresponding total variation distance, proving the
+claim.
+
+The two tested phases lie near the point opposite the central phase.
+A sharp fractional path cover for the extremal problem may place
+extra mass on words of these phases. The obstruction concerns the
+stronger prescription of uniform probability at every phase.
+
+\paragraph{The sharp defect on an entire band.}
+Let
+\[
+ E(s,D)=\max_{B}\left\{
+     \sum_{i=0}^{D}\frac{|B\cap A_{s+i}|}{H_{s+i}}-1\right\},
+\]
+where $B$ ranges over all labelled separated families. For every compact
+$I\subset(0,\infty)$, uniformly in $s$ and $1\le D\le k$ with
+$n/k^2\in I$ and $k$ sufficiently large, one has
+$E(s,D)\le C_I D/k$. Conversely, for each $0<a\le9/25$ there are
+$\epsilon_a,c_a>0$ such that, along every sequence $n/k^2\to a$,
+\[
+ E(s,D)\ge c_aD/k
+ \quad\hbox{if}\quad
+ \left|\frac{s+i-\mu}{k}-\frac32\right|\le\epsilon_a
+ \quad(0\le i\le D),\qquad 1\le D\le k .
+\]
+For $D=o(k)$ and $(s-\mu)/k\to3/2$, the explicit two-endpoint
+threshold alone has normalized excess
+$(L_a(3/2)+o(1))D/k$.
+
+Indeed let $P_i(j,h)$ be the normalized cell distribution at phase
+$s+i$ in the common indices. When $n/k^2\in I$, the binomial
+difference identity and the uniform bounds on its first moments give
+$\|P_{i+1}-P_i\|_{\rm TV}\le C_I/k$. Uniformity follows by choosing
+the initial representative $(s-\mu)/k$ in a bounded interval and
+taking convergent subsequences of the ratio and phase. For each
+$(j,h)$ give a chain mass $\max_iP_i(j,h)$. Keep one uniform
+high-bit mask of size $h+kj$ and a common uniform Boolean maximal
+chain of low-bit masks. Use its feasible levels
+$s+(k+1)j-2h+i$ for $0\le i\le D$. These words have pairwise
+Hamming distance at most $D\le k$, so their set is a conflict clique.
+Its marginals within every represented cell are uniform.
+Consequently the normalized mass of a separated family on the band is
+at most the total chain mass, which is bounded by
+\[
+ \sum_{j,h}\max_iP_i(j,h)
+ \le 1+\sum_{i=0}^{D-1}\|P_{i+1}-P_i\|_{\rm TV}
+ \le 1+C_I D/k .
+\]
+For the lower bound use the common threshold $(n+k)/2$ on the two
+endpoint phases. Its normalized excess is the telescoping sum of
+the $D$ adjacent threshold differences. The adjacent limit
+$L_a(\theta)$ is continuous in $\theta$ and strictly positive at
+$3/2$. Compactness and the sequence form of the adjacent limit
+therefore bound each difference below by $c_a/k$ throughout a
+sufficiently small fixed neighborhood. If all phases in the band
+converge to $3/2$, each difference equals
+$(L_a(3/2)+o(1))/k$ uniformly.
+
+\paragraph{A finite example.}
+Let $n=30$, $k=10$ and $T=20$, and take the two adjacent residues
+$29,30$ modulo $31$. Their threshold family $B$ and the individual
+residues have sizes
+\[
+ |B|=6\,461\,560\,694\,874\,557,\qquad
+ |A_{29}|=|A_{30}|=6\,149\,083\,696\,313\,776.
+\]
+The Lean module \texttt{AdjacentSheetCut} verifies separation and
+the three counts. The central residue at this parameter has
+$74\,683\,518\,347\,374\,440$ words (Section~\ref{sec:d3-ninth-tenth}).
