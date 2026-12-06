@@ -1,0 +1,208 @@
+\section{Families containing a full middle layer through seven times the separation}
+\label{sec:d3-full-middle-seven}
+
+Write \(L_s=\{x\in P_n:\rho(x)=s\}\), \(w_s=|L_s|\) and \(M=3k+1\).
+
+\begin{theorem}\label{thm:d3-full-middle-seven}
+Let \(2\le k\le n\le7k\) and let \(c\) be either middle rank of \(P_n\).
+Among all labelled \(k\)-separated families containing \(L_c\), the
+unique largest is the entire rank residue \(A_c^n\).
+\end{theorem}
+
+\begin{proof}
+The unrestricted theorem through \(n=2k\) and the full-middle-layer
+theorem in \emph{Capped paths in the four-letter cube} give the assertion
+through \(n=4k\). Suppose \(4k<n\le7k\), fix a separated family \(B\)
+containing \(L_c\), and put \(R=c-M\). Thus \(R\ge3k\) and
+\[
+        R<3n/2-3k,\qquad R-n\le(k-1)/2 .
+\]
+We consider all selected words below \(L_c\). Reflection will give the
+other half by the same argument for the middle rank \(3n-c\).
+
+Suppose a selected word of rank \(R+j\), \(0<j<M\), has \(a\) zeros.
+Increase its \(k\) smallest digits to three. If \(a\ge k\), this
+reaches at least \(c\). If fewer than \(k\) digits are at most one, it
+reaches at least \(2n+k>c\). Both possibilities contradict separation
+from \(L_c\), since every intermediate rank is attained while using
+these same coordinates. In the remaining case the increase is
+\(a+2k\) and the resulting rank must be below \(c\). Hence
+\begin{equation}
+                 j+a\le k .                                  \label{eq:seven-gap}
+\end{equation}
+
+\paragraph{Transport to the boundary rank.}
+On the strip \(R-M<\rho<c\), send one unit from each selected word
+outside \(L_R\) to conflicting words of \(L_R\).
+We bound the received mass separately from three sets of ranks.
+
+For the ranks \(R-k,\ldots,R-1\), take a rank-uniform random maximal
+chain \(X_s\) of the product of chains. A word \(x\in B\cap L_s\)
+sends its unit according to the law of \(X_R\) conditional on \(X_s=x\).
+Each recipient is within \(k\) changed coordinates. The sources form
+an antichain because their ranks span fewer than \(k\) steps. Given
+\(X_R=y\), at most one of these sources belongs to the chain, so the load is
+\[
+  \sum_{s=R-k}^{R-1}\frac{w_s}{w_R}
+          \Pr(X_s\in B\mid X_R=y)\le h,\qquad h=\frac{w_{R-1}}{w_R}.
+\]
+This uses monotonicity of the ordinary rank widths up to \(R\).
+
+For the ranks \(R+1,\ldots,R+k\), fix the positions and values of
+all digits two or three. The remaining slots form a Boolean cube on
+zero and one. With \(v,z\) twos and threes, \eqref{eq:seven-gap}
+gives \(v+2z\le R+k-n\). Thus the number of ones at the fibre's
+rank-\(R\) boundary satisfies
+\[
+        R-2v-3z\ge 2n-R-2k>n/2+k.
+\]
+Every source reaches that boundary in at most \(k\) Boolean steps.
+Again the selected sources form an antichain. The Boolean chain
+calculation above bounds their load by the ratio of the first higher
+layer to the boundary layer, since all the higher layers are on the
+decreasing side of the Boolean widths. At a target \(y\), write
+\((a,u,v,z)\) for its counts of zeros, ones, twos and threes.
+The target has \(j\) more zeros than its rank-\((R+j)\) source,
+so \eqref{eq:seven-gap} gives the pointwise bound \(g(y)\) and its uniform estimate
+\begin{equation}
+       g(y)=\mathbf1_{\{a\le k\}}\frac{a}{u+1}
+          \ \le\ \frac{k}{2n-R-2k+1}<\frac{k}{n/2+k}.
+                                                               \label{eq:seven-gap-load}
+\end{equation}
+For the middle inequality when \(a\le k\), use
+\(v+2z=R-n+a\le R+k-n\) at the target itself.
+
+For the remaining ranks \(R-j\), \(k<j\le3k\), write \(j=3t+b\)
+with \(0\le b\le2\). Raise \(t\) uniformly chosen zeros to threes.
+If \(b>0\), raise one further uniformly chosen zero to \(b\).
+The source has at least \(n-R+3t+b\ge t+\mathbf1_{\{b>0\}}\) zeros,
+using \(t\ge(k-1)/3\) and \(R-n\le(k-1)/2\). The moves change at
+most \(k\) coordinates. Put \(y_1=u,\ y_2=v,\ y_3=z\).
+For a fixed gain \(3t+b\) the load at \(y\) from even the whole
+source rank is at most
+\begin{equation}
+ D_{t,0}=\frac{\binom zt}{\binom{a+t}t},\qquad
+ D_{t,b}=\frac{\binom zt\,y_b}{\binom{a+t+1}t(a+1)}
+            \quad(b=1,2).                                      \label{eq:seven-deep-load}
+\end{equation}
+These are the numbers of inverse choices divided by the numbers of
+forward choices at their sources. There is no load if \(z<t\).
+Otherwise \(a=n-R+v+2z\), so
+\[
+              \frac{z}{a+t}\le \frac{z}{2z+t+n-R}\le\frac23 .
+\]
+Indeed if \(t+n-R\ge0\) the last quotient is at most \(1/2\).
+Otherwise it is largest at \(z=t\), and \(R-n\le3t/2\).
+Also \(a\ge t/2\), so \(y_b/(a+1)\le2n/(t+2)<42\).
+Each binomial ratio in \eqref{eq:seven-deep-load} is at most
+\((2/3)^t\). Summing the three geometric bounds over
+\(t\ge\lfloor(k+1)/3\rfloor\) gives
+\begin{equation}
+                 255(2/3)^{\lfloor(k+1)/3\rfloor}              \label{eq:seven-deep-total}
+\end{equation}
+as a uniform upper bound on the deep load.
+
+\paragraph{An ordinary-rank estimate.}
+Give the four digits probabilities proportional to
+\(1,\lambda,\lambda^2,\lambda^3\), \(0<\lambda<1\). Their mean is
+\(\mu_\lambda=\lambda/(1+\lambda)+2\lambda^2/(1+\lambda^2)\).
+The smallest mode \(m\) of the sum of \(n\) independent such digits
+satisfies \(m\ge n\mu_\lambda-3\). Indeed the mass function \(v\) of
+the first \(n-1\) digits is log-concave by convolution. Its smallest
+mode is at most \(m\), since convolution with the last digit is
+strictly increasing up to the smallest mode of \(v\). In this
+range the contribution with last digit zero increases strictly at
+each step and the other terms are nondecreasing. At \(r=m+3\),
+the four weights \(v(r-j)\) are nondecreasing in \(j=0,1,2,3\).
+Conditioning the last digit on total \(r\) multiplies its
+probabilities by these weights before normalizing, so its mean
+increases weakly. By exchangeability \(r/n\ge\mu_\lambda\).
+The same conclusion is immediate if \(r>3n\).
+In particular \(R\le n\mu_\lambda-3\) implies \(h\le\lambda\),
+by the consecutive tilted probabilities at \(R-1,R\).
+
+Take \(k\ge80\). For \(4k<n\le11k/2\), use \(\lambda=13/20\).
+Then \(R/n<21/22,\ \mu_\lambda>98/100,\ n>320\), giving
+\(h\le13/20\), and \eqref{eq:seven-gap-load} is less than \(1/3\).
+For \(11k/2<n\le7k\), use \(\lambda=71/100\).
+Here \(R/n<15/14,\ \mu_\lambda>1085/1000,\ n>440\), giving
+\(h\le71/100\), and \eqref{eq:seven-gap-load} is less than \(4/15\).
+In both cases \eqref{eq:seven-deep-total} is at most
+\(255(2/3)^{27}<1/100\), so the total load at every word is strictly
+less than one.
+
+\paragraph{Exact finite comparisons.}
+The earlier unrestricted theorems cover \(k\le5\) in every dimension,
+\(k=6\) through \(n=72\) (Theorem~\ref{thm:sixth-diagonal}), and
+\((n,k)=(49,7)\)~\cite{blocks}. When using those theorems, only
+the residue \(A_c^n\) contains the specified layer.
+For the remaining \(7\le k<80,\ 4k<n\le7k\) the verifier
+\texttt{d3\_full\_middle\_seven.py} uses the exact coefficient ratio
+for \(h\) and checks each central boundary rank. It tries the
+uniform bound \eqref{eq:seven-deep-total} first.
+
+A second test keeps the same deep transport. For fixed remainder \(b\),
+the load from selected words over all \(t\) is at most
+\(\max_t D_{t,b}\). Take a uniform chain of subsets of the target's
+threes. If \(b>0\), also choose uniformly one of its digits \(b\) and
+turn it to zero, omitting the template if none exists. Turn the
+chain's subset of threes to zeros at each size \(t\). The preimages
+are uniform for each \(t\). Along one chain they are comparable and
+differ on at most \(k\) slots, so at most one belongs to \(B\).
+For a bound independent of the target type, maximize
+\(z/(2z+n-R+t)\) over \(t\le z\le\lfloor R/3\rfloor\) at the
+appropriate endpoint and raise it to \(t\). For \(b>0\) multiply by
+\(\min(n,\lfloor R/b\rfloor)/(\max(0,n-R+2t)+1)\).
+Sum the three maxima over \(t\), one for each \(b\).
+
+For boundary ranks still requiring a comparison, change the deep
+transport on the whole strip. After choosing the \(t\) zeros to
+raise to threes, allow the final gain \(b>0\) on any other digit
+permitting that gain, chosen uniformly. For its value \(d\) in the
+target, the load from the entire source rank for this template is
+\[
+ \frac{\binom zt (y_d-t\mathbf1_{\{d=3\}})}
+      {\binom{a+t+\mathbf1_{\{d=b\}}}t\,S},\qquad
+ S=\begin{cases}
+       n-z+\mathbf1_{\{d=3\}},&b=1,\\
+       a+u+1,&b=2.
+    \end{cases}
+\]
+Here \(b\le d\le3\), and \(S\) counts the slots at the source
+available after choosing the triple moves. For \(b=0\) use
+\(D_{t,0}\). For each fixed \((b,d)\), choose the last coordinate
+first in the target and use a uniform chain of subsets of the
+remaining threes. The same nesting argument permits taking the
+largest load over \(t\) in each template. The verifier adds these
+maxima to \(h+g(y)\) for all boundary types, enumerating
+\(a,z\) subject to nonnegativity of
+\(u=2n-R-2a+z,\ v=R-n+a-2z\).
+
+The three tests cover respectively \(6{,}841,\ 6{,}739,\ 562\)
+boundary ranks. All \(14{,}142\) comparisons are strict. In the last
+test the largest ratio is
+\[
+ \frac{1351641766536870700117376458687}{1365873643708983931552663738050}
+\]
+at \((n,k,R)=(55,8,58)\), with target type \((7,43,0,5)\).
+
+\paragraph{Equality.}
+For every parameter requiring the strip argument, the load at each
+word is strictly less than one. All recipients are outside \(B\).
+Thus any nonempty set of selected words off \(L_R\) in the strip
+forces strictly more omissions from \(L_R\) than its cardinality.
+The unique maximum on this strip under the middle-layer hypothesis
+is consequently \(L_R\).
+
+The remaining lower part is truncated at \(Q=R-M\). It is empty for
+\(Q<0\). Otherwise the rank-moment theorem in the section
+\emph{Uniqueness from moments on truncated cubes} of
+\texttt{d3-four-and-overlaps.tex}
+gives the truncated residue with top rank \(Q\) as the unique maximum.
+Indeed \(Q<9k/2\) implies \(2\lfloor Q/M\rfloor+1\le3\), and
+\(2Q\le3(n-3)\), \(Q\le n-3+k+1\) follow from
+\(Q\le(3n-12k-3)/2,\ n\le7k,\ k\ge2\).
+Applying the same conclusions on the reflected side and adding
+\(L_c\) gives the stated bound. The residue \(A_c^n\) simultaneously
+attains all three bounds and equality determines it on both sides.
+\end{proof}

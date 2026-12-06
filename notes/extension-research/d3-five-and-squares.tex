@@ -6,6 +6,7 @@
 \hypersetup{pdftitle={Central rank residues in the four-letter cube}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\abs}[1]{\lvert#1\rvert}
 \newcommand{\rank}{\rho}
 \setlength{\emergencystretch}{1.5em}
@@ -33,15 +34,20 @@ holds for arbitrary labelled families supported on at most two residues
 anywhere on the rank circle (Theorem~\ref{thm:d3-all-pairs-exact}).
 Theorem~\ref{thm:d3-paired-anchor} also allows arbitrary distant
 residues together with two central residues whose gap is at most
-$\eta k/\log k$. For any three or four consecutive residues in a sufficiently narrow
-central interval, Theorems~\ref{thm:d3-exact-central-triples}
-and~\ref{thm:d3-exact-four-residues} give the exact maximum and all
-equality cases. On any wider central band of fixed width, the relative
-error is exponentially small in $n$ (Theorem~\ref{thm:d3-central-band-bulk}).
+$\eta k/\log k$. On $D+1$ consecutive central residues the largest families are
+exactly the individual residues of greatest size whenever
+$D^6\log k\le\eta k$ and $D|s-3n/2|\le\eta k$, where $s$ is the
+starting rank and $\eta>0$ depends on the compact interval of
+square-scale ratios (Corollary~\ref{cor:d3-exact-log-growing-band}).
+All residues a fixed positive fraction of $k$ away from the center may also
+be included, on reducing $\eta$ according to that fraction
+(Corollary~\ref{cor:d3-growing-band-distant}).
 We also prove exact cardinality and uniqueness at separation five in
-every dimension, throughout $k\le n\le\max(2k+8,12k/5)$ for $k\ge2$
-(Theorem~\ref{thm:twelve-fifths}), and at
-$(n,k)=(121,11)$ and $(144,12)$. The finite equality
+every dimension, throughout $k\le n\le\max(2k+10,121k/50)$ for $k\ge2$
+(Theorem~\ref{thm:d3-endpoint-entropy}), and at
+$(n,k)=(121,11)$ and $(144,12)$. If the family contains a specified
+full middle layer, its rank residue is the unique maximizer for
+$2\le k\le n\le7k$ (Theorem~\ref{thm:d3-full-middle-seven}). The finite equality
 $\alpha(n,k)=H(n,k)$ for all $n,k$ remains open.
 \end{abstract}
 
@@ -153,6 +159,9 @@ identifies the two possible residues.
 \input{d3-sixth-diagonal.tex}
 \input{d3-seventh-eighth.tex}
 \input{d3-twelve-fifths.tex}
+\input{d3-ninth-tenth.tex}
+\input{d3-endpoint-entropy.tex}
+\input{d3-full-middle-seven.tex}
 \input{d3-gaussian-types.tex}
 \input{d3-growing-labelled-types.tex}
 \input{d3-gaussian-all-ratios.tex}
@@ -174,6 +183,10 @@ identifies the two possible residues.
 \input{d3-exact-peak-triple.tex}
 \input{d3-central-band-bulk.tex}
 \input{d3-exact-four-residues.tex}
+\input{d3-exact-five-residues.tex}
+\input{d3-exact-fixed-band.tex}
+\input{d3-exact-growing-band.tex}
+\input{d3-growing-band-distant.tex}
 \input{d3-square-eleven.tex}
 \input{d3-square-twelve.tex}
 \input{d3-bit-grid-121.tex}
@@ -237,7 +250,14 @@ root. This checks the upper bound for every labelled family and the
 classification of both equality cases. The source
 \texttt{d3\_square\_eleven.py} also replays the original integer certificate.
 The twelfth square has its own exact verifier,
-\texttt{d3-square-twelve.py}.
+\texttt{d3-square-twelve.py}. For $(24,7)$ run
+\texttt{lake build WeightedChains.DThree.TwentyFourSeven}.
+The modules \texttt{FiveResidueClock}, \texttt{SerialReset} and
+\texttt{OrdinaryPathGluing} verify the marked five-word cliques,
+the phases and conflicts on a serial face, and the gluing of
+residual integer transports. The growing-band transport estimates
+and the general diagonal and full-middle-layer theorems are proved
+in the manuscript.
 The Lean module \texttt{WeightedChains.DThree.OrbitList} proves the
 discrete collision bound used in the unrestricted asymptotic argument.
 The Gaussian transport, lattice estimates and passage to the limit

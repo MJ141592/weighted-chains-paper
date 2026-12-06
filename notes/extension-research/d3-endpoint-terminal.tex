@@ -1,0 +1,149 @@
+\paragraph{A ballot bound on the total face error.}
+Let \(U\) denote the sum of the unsplit-walk tolls in dimensions
+\(n,n-2,\ldots\) from Section~\ref{sec:seven-thirds}. Write
+\(n=2k+b\) and \(h=\lfloor(b-1)/2\rfloor\).
+
+\begin{lemma}\label{lem:d3-endpoint-ballot}
+For \(2k+1\le n\le121k/50\) one has
+\[
+                         U\le \frac3k\binom nh^2.
+\]
+\end{lemma}
+
+\begin{proof}
+At a dimension \(q\) with positive toll, write \(H=\lfloor(q-2k-1)/2\rfloor\).
+In the two-set encoding let \(i=|X|\), \(j=|Y|\) and
+\(z=|X\cap Y|\). There are \(a=i-z\) rises and \(t=j-z\) falls,
+where \(0\le j\le i\le H\). Each endpoint contributes at most one
+word per pair \((X,Y)\). A valid walk begins with a rise and its
+height stays nonnegative. Conditional on \(i,j,z\), the set of
+\(a+t\) positions carrying a sign is uniform, and their sign order
+is independently uniform. Position one belongs to this set with
+probability \((a+t)/q\le2i/q\). The fraction of sign orders whose
+partial sums stay nonnegative is \((a-t+1)/(a+1)\), by reflecting
+at the first visit to height \(-1\). These two conditions give an
+upper bound on the fraction of valid pairs.
+
+At a fixed \(j\)-set \(Y\), Vandermonde's identity gives
+\[
+ \sum_{|X|=i}\frac{1}{i-|X\cap Y|+1}
+   =\frac{1}{q-j+1}\binom{q+1}{i+1}.
+\]
+Including both endpoints, the toll at dimension \(q\) is at most
+\[
+ \sum_{j\le i\le H}\binom qi\binom qj(i-j+1)
+          \frac{4i(q+1)}{q(i+1)(q-j+1)}
+ \ \le\ \frac2k\sum_{j\le i\le H}\binom qi\binom qj(i-j+1).
+\]
+Indeed the fraction is at most \(4/(q-H)\) and \(q-H\ge2k\).
+Each downward binomial ratio for indices through \(H\) is at most
+\(H/(q-H)\le1/10\). The sum over \(i-j\) costs at most
+\((10/9)^2\), and the sum over \(H-i\) at most \(100/99\),
+relative to \(\binom qH^2\). The ratio
+\(\binom{q-2}{H-1}/\binom qH=H(q-H)/(q(q-1))\) is at most \(1/10\)
+for the remaining positive tolls. Summing over the dimensions costs
+another \(100/99\), and \(2(10/9)^2(100/99)^2<3\).
+\end{proof}
+
+\begin{lemma}\label{lem:d3-endpoint-finite}
+For \(2\le k\le2300\) and \(\max(2k+10,12k/5)<n\le121k/50\),
+each extra endpoint of an optimal short strip forces expected
+terminal deficit strictly greater than \(U\).
+\end{lemma}
+
+\begin{proof}
+Take the two blocks of sizes \(e,v\) from Section~\ref{sec:twelve-fifths}
+and write \(N=e+v\), \(\ell=(n-N)/2\), \(\epsilon=v\bmod2\).
+Use the upper middle column of the \(v\)-block and let \(G\) be the
+sum of the products of rank differences over
+\(1+2a+\epsilon\le k\) from the larger finite grid cases of
+Section~\ref{sec:d3-ninth-tenth}. A dominated upper-middle pair
+with Hamming cost at most \(k-\epsilon\) and a strict fixed change
+forces an empty middle cell. If \(v\) is odd, the preceding column
+of its chain is dominated as well and costs at most one more change.
+Thus the expected count of such pairs times \(G/(W_eW_v)\) is a
+terminal deficit lower bound.
+
+Use the reflected cap's zero, one and three counts \(A,B,C\) and put
+\(S=A+B+C\), \(D=2A+B-C\). The endpoint bounds in
+Section~\ref{sec:twelve-fifths} give
+\[
+     A+B\le h,\qquad C\le h,\qquad S\le2h,\qquad -h\le D\le h .
+\]
+For \(0\le z\le C\), choose exactly \(z\) threes among the fixed
+positions and require all other exceptions to survive. The probability
+is
+\[
+ \frac{\binom NS}{\binom nS}\binom Cz\,
+       \frac{(2\ell)_z}{(N-S+z)_z},
+ \qquad (x)_z=x(x-1)\cdots(x-z+1).
+\]
+This follows by placing the labelled exceptions into an ordered
+sample of \(S\) slots. All fixed ones are strict changes, and the
+fixed Hamming cost is at most \(\ell+z\). Split the surviving counts
+\(A,B,C-z,N-S+z\) as evenly as possible. As in
+Section~\ref{sec:twelve-fifths}, the probability of one such split
+is at least \(J(A)J(B)J(C-z)\), where
+\(J(c)=2^{-c}\binom c{\lfloor c/2\rfloor}\).
+
+In a block of size \(m\) let its surviving counts be \(a_0,a_1,a_3\).
+Keep all zeros and ones and allow losses \(0,1,2\) on other digits.
+The upper middle rank requires loss
+\(R=\lfloor m/2\rfloor-2a_0-a_1+a_3\).
+If at least \(F\) slots are eligible, the number of words with this
+loss and at most \(p\) changed positions is at least
+\(\sum_{i\le p}\binom Fi\binom i{R-i}\). For \(L\le R\le H\),
+unimodality supplies the lower bound
+\[
+ \sum_{\lceil H/2\rceil\le i\le\min(p,L,F)}
+ \binom Fi\min\left\{\binom i{L-i},\binom i{H-i}\right\}.
+\]
+The second coefficient is smaller for \(3i\le L+H\), and the
+first is smaller for \(3i\ge L+H\). The verifier partitions the
+loss interval into at most eight intervals and takes the least of
+their lower bounds. The two block allowances are the floor and
+ceiling halves of \(k-\ell-z-\epsilon\).
+
+For each parity let \(b_*\) be its largest offset at most
+\(\lfloor21k/50\rfloor\). Write \(n_*=2k+b_*\),
+\(h_*=\lfloor(b_*-1)/2\rfloor\), \(\ell_*=(n_*-N)/2\).
+These parameters work simultaneously for all smaller offsets of
+that parity in the lemma. The cap constraints broaden with \(h\),
+the budget \(\frac3k\binom nh^2\) increases, and the available
+Hamming allowance decreases with \(\ell\). In the probability bound
+use \(n_*\) for \(n\), and \(\lfloor2k/5\rfloor+1\) as a lower
+bound for \(2\ell\) in its numerator.
+
+The integer computation starts with the box \([0,h_*]^3\) for
+\((A,B,C)\). On each box take the coordinate bounds together with
+the displayed cap constraints to bound \(S,A+B,D\). Write \(S_-,S_+\)
+for the resulting extrema bounds, \(P\) for the upper bound on
+\(A+B\), and \(D_-,D_+\) for the bounds on \(D\). The preceding
+probability is bounded below by using \(S_+\) in the binomial ratio,
+\(S_-\) in the falling-factorial denominator, and the lower limit of
+\(C\) in \(\binom Cz\). Evaluate each decreasing \(J\) at the upper
+limit of its original count \(A,B,C\). Balanced splitting gives
+\[
+ \begin{split}
+ F&=m-\lceil P/2\rceil-1,\\
+ L&=\lfloor m/2\rfloor-\lceil(D_++z)/2\rceil-2,\qquad
+ H=\lfloor m/2\rfloor-\lfloor(D_-+z)/2\rfloor+2.
+ \end{split}
+\]
+Indeed each count differs from its half by at most \(1/2\).
+Try \(z=\lfloor C_{\min}/16\rfloor\) and \(z=0\). If neither
+bound pays for the box, bisect its longest side.
+
+At a singleton keep the triples from the exact endpoint formula of
+Section~\ref{sec:seventh-eighth}. At these triples take \(z=0\)
+and sum over allocations of each exception count \(c\) to the first
+block between \(\lfloor c/2\rfloor-1\) and \(\lceil c/2\rceil+1\),
+using the exact hypergeometric probability of
+Section~\ref{sec:twelve-fifths}. Convolve the two cost counts up to
+the common allowance \(k-\ell_*-\epsilon\). Every remaining cap
+passes the strict comparison with \(\frac3k\binom{n_*}{h_*}^2\).
+The verifier \nolinkurl{d3_endpoint_terminal.py} checks all \(4488\)
+required separation and parity pairs with integer arithmetic. It visits
+\(572\,724\) boxes and uses the final single-cap comparison \(26\,249\)
+times.
+\end{proof}

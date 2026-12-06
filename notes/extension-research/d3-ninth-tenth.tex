@@ -1,0 +1,72 @@
+\section{The ninth and tenth diagonals}
+\label{sec:d3-ninth-tenth}
+
+\begin{theorem}\label{thm:d3-ninth-tenth}
+For every $k\ge2$ and $k\le n\le\max(2k+10,12k/5)$ the largest
+$k$-separated families are exactly $A^n_{c_n}$ and $A^n_{h_n}$.
+At $k=7$ the same conclusion holds for every $7\le n\le30$.
+\end{theorem}
+
+By Theorem~\ref{thm:twelve-fifths} the only new diagonals are
+$n=2k+b$ for $b=9,10$ and $k<5b/2$. Separations through five are
+known in all dimensions, and Theorem~\ref{thm:sixth-diagonal}
+covers the two cases at separation six.
+
+\paragraph{Finite full-face covers.}
+For both offsets and every $7\le k\le17$ the accompanying certificate file
+specifies positive rational
+weights on labelled full paths. The same data cover $23\le n\le30$
+at $k=7$ and $(n,k)=(46,18)$. The verifier
+\texttt{d3\_mixed\_face\_covers.py} reconstructs and checks all
+29 certificates in \nolinkurl{d3-mixed-face-covers.json.gz} using integer arithmetic. Some use the rank-uniform
+law on every $k$-face exactly as in Section~\ref{sec:sixth-diagonal}.
+The others use the following four laws.
+
+Write $u$ for an active type, $z$ for an exterior type, $t=z+u$,
+$N(u)=k!/\prod_i u_i!$ and $w_r=[X^r](1+X+X^2+X^3)^k$.
+Set $m=3k+1$ and let $[r]_m$ be the representative in $[0,m-1]$.
+Given $z$, use the factor
+\[
+ g_z=\tfrac12\big(w_{[c_n-\rho(z)]_m}+w_{[h_n-\rho(z)]_m}\big).
+\]
+The first law is rank-uniform. The other three fill the active digits
+by unit increments in prescribed orders. One fills each coordinate to
+three before starting the next. One makes three passes through all
+coordinates. One splits them into consecutive pairs (leaving the last
+coordinate alone for odd $k$) and makes three passes through each pair.
+For each order, take it or its digit-reflected reverse with probability
+one half, and apply a uniform permutation of the active coordinates.
+Let $v_a(u)$ count the visits of the order and its reflected reverse
+to type $u$ for $1\le a\le3$. Their probabilities of visiting a
+particular active word of type $u$ are
+\[
+ p_0(u)=1/w_{\rho(u)},\qquad p_a(u)=v_a(u)/(2N(u)).
+\]
+Choose the active set uniformly and sum over all labelled exterior
+words. With positive coefficients $q_{z,a}$, constant on each
+reflection pair of exterior types, the coverage of each word of type
+$t$ is
+\[
+ \sum_{|u|=k,\ u\le t}
+   \frac{\prod_i\binom{t_i}{u_i}}{\binom nk}
+       g_{t-u}\sum_{a=0}^3q_{t-u,a}p_a(u).
+\]
+The verifier checks coverage one on the middle phases and strictly
+larger coverage elsewhere in these mixed cases. Every path visits
+exactly one word in each phase, hence summing coverage over one
+middle phase gives total cost $H(n,k)$. The verifier also checks
+that precisely the stated phases have this size. The positive
+rank-uniform component gives positive mass to every labelled path,
+as verified by its edge probabilities. Equality therefore forces
+every path to meet the family. The diamond and consecutive-window
+argument of Section~\ref{sec:sixth-diagonal} forces one whole phase.
+
+At $(n,k)=(24,7)$, the Lean theorem
+\texttt{TwentyFourSeven.cardinality\_and\_uniqueness} independently
+checks the maximum $20\,364\,331\,694\,596$ and the unique equality
+case $A_{14}^{24}$ modulo $22$. It uses integer type inequalities and
+a direct count of this phase. At $(30,7)$ the maximum is
+$74\,878\,335\,513\,757\,740$ and the unique maximizing phase is
+$1$ modulo $22$.
+
+\input{d3-ninth-tenth-grid.tex}

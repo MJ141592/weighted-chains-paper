@@ -1,0 +1,414 @@
+\subsection{Exact maximizers on every fixed consecutive central band}
+\label{subsec:d3-exact-fixed-band}
+
+\begin{theorem}\label{thm:d3-exact-fixed-band}
+For every compact interval \(I\subset(0,\infty)\) and integer \(D\ge1\)
+there are \(\eta_{I,D}>0\) and \(k_{I,D}\) with the following property.
+If \(k\ge k_{I,D}\), \(n/k^2\in I\) and
+\(|s-3n/2|\le\eta_{I,D}k\), the maximum cardinality of a labelled
+\(k\)-separated family on \(A_s,\ldots,A_{s+D}\) equals the largest
+of their widths. Its equality cases are exactly the individual residues
+of that width.
+\end{theorem}
+
+\begin{proof}
+Fix \(D\), and work along \(k\to\infty,\ n/k^2\to a>0,\)
+\(s-3n/2=o(k)\). The usual compactness argument gives the stated
+uniformity. Write \(M(t)=4^{-n}n!/\prod t_i!\),
+\(d_i=e_{i+1}-e_i\) for \(0\le i<3\), \(d=e_3-e_0\),
+\[
+ r(t)=n^{-1}\max_i|t_i-n/4|,\qquad x(t)=(t_3-t_0)/n .
+\]
+We use physical, unnormalized type masses. A forward ordinary step
+has displacement \(d_i\), and a reset has displacement \(-kd\).
+An estimate for one orientation can be reflected by reversing the
+order of the phases and sending each digit \(i\) to \(3-i\).
+
+\paragraph{Scheduling resets and the sums of required ordinary masses.}
+Number the steps \(1,\ldots,D\). Extend a scheduled reset through
+the band as follows. Going backwards from its source, lower one of
+its three-valued reset coordinates until it reaches zero, then
+start the next. Going forwards from the target, raise one of its
+zero-valued reset coordinates until it reaches three, then start
+the next. Use disjoint pre- and post-reset coordinates among the
+\(k\) reset coordinates, possible for \(k>2D+2\). Before the
+reset all values on the post-reset active coordinates are three,
+and afterwards all values on the pre-reset active coordinates are
+zero. Hence every pre-reset word dominates every post-reset word
+within \(k\) differences. The words on either side form a chain
+within the same \(k\) positions. The path of types is uniquely
+specified by the time and type edge of its reset.
+
+At ordinary time \(j\) and edge \(t\to b=t+d_i\), put \(z=t-e_i\).
+For a future scheduled reset of time \(h\), necessarily
+\(h-j=3-i+3m\), \(m\ge0\), and the reset source is \(z+md+e_3\).
+After the current coordinate is raised to three, \(m\) complete
+coordinates must be raised from zero to three. For a past reset,
+\(j-h-1=i+3m\), so its source is \(z+(k-1-m)d+e_3\). An
+infeasible background contributes nothing. In particular all
+the contributing offsets are distinct, and in
+\[
+                [0,L]\ \cup\ [k-1-L,k-1],\qquad L=D+1.
+\]
+Assign every reset a capacity, and assign each ordinary edge the
+sum of the capacities of all the reset paths using it. This is its
+required lower bound. Given consistent adjacent transports meeting
+these bounds, extend the actual mass of each reset on its full
+path. The lower bounds cover the total usage of every ordinary
+edge. After subtracting the full paths, the remaining intermediate
+marginals agree, so the residual transports glue through ordinary
+steps by conditional probabilities. Four-letter words realizing
+any such ordinary type path change at most \(D\le k\) positions.
+Uniform simultaneous permutations of the witness coordinates in
+all paths therefore give a measure on conflict cliques, uniform
+inside each type at each phase.
+
+\paragraph{The asymmetric allocation.}
+For a feasible background \(z\) of \(n-1\) letters put
+\[
+ W(z)=\frac{n}{n-z_0}\frac{M_{n-1}(z)}4,\qquad
+ S(z)=W(z)-W(z+d).
+\]
+Set \(W=0\) on infeasible backgrounds. For \(b_0<n\) and \(t_3>0\)
+one has
+\begin{align}
+ \sum_{i=0}^2 W(b-e_{i+1})&=M(b),\label{eq:d3-serial-column}\\
+ \sum_{i=0}^2 W(t-e_i)+S(t-e_3)&=M(t),\qquad
+ \frac{S(t-e_3)}{M(t)}
+ =\frac{t_3}{n-t_0}-\frac{t_0}{n-t_0+1}.
+ \label{eq:d3-serial-row}
+\end{align}
+At \(b\) all denominators are \(n-b_0\). At \(t\), the two
+terms in the difference for \(S\) above are its displayed
+fractions times \(M(t)\), by the factorial formula. These identities
+include \(t_0=0\). For \(x(t)\ge\sigma>0\),
+\(S(t-e_3)\ge\sigma M(t)\).
+
+Here and below \(\delta>0\) is a fixed small number specified
+later, and \(e_n=n^{-(L+3)},\ c=8/\delta,\ \zeta=1/100\).
+In the region of excess threes use the intrinsic capacity on a
+reset with source \(T\)
+\[
+ U_j(T)=
+ \left(1+c e_n{\bf1}_{\{T_0\ge L+3\}}\right)S(T-e_3)
+                     +{\bf1}_{\{j=1\}}\zeta M(T).
+\]
+For a reset \(T\to b=T-kd\) write
+\(x_*=(T_3-T_0-k)/n=(x(T)+x(b))/2\).
+Use \(U_j(T)\) only if \(x_*\ge j\delta\). If
+\(-x_*\ge(D+1-j)\delta\), use the reflected capacity evaluated at
+the reflected receiving type and step \(D+1-j\). Otherwise use zero.
+We shall also allow a central capacity: take the maximum of this
+rule and \(\alpha\min(M(T),M(b))\) whenever either endpoint has
+\(r\le3\xi\), for constants \(\alpha,\xi>0\) below. All cap rules
+are preserved by reflection and time reversal. Between a step's
+types and any scheduled reset at that step's ordinary mark,
+the source or the target of that reset differs by at most \(D+1\)
+ordinary changes. The other endpoint differs by one further reset.
+Consequently all of their \(x,r\) values differ by \(O_D(k/n)\).
+
+Consider the positive region \(x\ge j\delta+\delta/10\) at step
+\(j\), and its one-step neighbors when used below. All active
+asymmetric resets near any ordinary edge in this region have the
+positive orientation; some scheduled times may be disabled. Every
+reset at the current time has its \(U_j\) capacity available. Set
+\(z=t-e_i\) on an ordinary edge. Along its positive \(d\)-ray
+each feasible background \(y\) satisfies \(y_3-y_0\ge\delta n/2\)
+for large \(k\). The ratio of successive weights is
+\[
+       \frac{W(y+d)}{W(y)}
+          =\frac{y_0}{y_3+1}\frac{n-y_0}{n-y_0+1}
+          \le 1-c_\delta .
+\]
+Thus the uninflated intrinsic charges are nonnegative, and sum to
+at most \(W(z)\) by telescoping \(S(z+md)\) for
+\(m=0,\ldots,k-1\). If \(z_0\ge L+3\), the unused index \(L+1\)
+leaves at least
+\[
+          S(z+(L+1)d)\ge c_{\delta,D} n^{-(L+1)}W(z).
+\]
+Indeed each of the first \(L+1\) successive ratios is at least a
+constant times \(1/n\), and the last displayed upper ratio gives
+the final difference. If \(z_0<L+3\), every contributing reset
+source has \(T_0\le z_0<L+3\), so none has the \(ce_n\)
+enlargement. The exposed addition at time one occurs only in
+post-reset marks, with offsets \(m\ge k-1-L\); it vanishes for
+\(z_0<k-1-L\), and is \(O_{\delta,D}((1-c_\delta)^{k-1-L}W(z))\)
+otherwise. Here \(M(T)\le 2S(T-e_3)/\delta\) on every such mark.
+Consequently the sum of intrinsic charges fits in
+\((1-e_n{\bf1}_{\{z_0\ge k\}})W(z)\).
+
+At near-uniform types where the central cap may increase these
+floors, there is a simpler estimate. If an affected ordinary
+edge has \(r\le4\xi\), all its scheduled origins have \(r\le5\xi\)
+for large \(k\). Each unexposed intrinsic charge on its near side
+is \(O(\xi+1/n)M\) by \eqref{eq:d3-serial-row} and positive
+proportions. On its far side it is exponentially smaller, since
+in the active cone \(M(T)/M(b)\le (1-c_\delta)^k\); the opposite
+cone is reflected. Exposed additions only mark the far side.
+The extra central charge is at most \(\alpha\) times the mass
+at the near-side reset endpoint. Ordinary mass ratios over the
+bounded number \(D+1\) of steps from that endpoint are bounded
+by a constant depending only on \(D\), uniformly for \(\xi<1/100\).
+Thus the sum of all marks at a near-uniform ordinary edge is
+at most \(C_D(\alpha+\xi+o(1))\) times the mass at either end.
+This also applies to every marked edge affected by the central
+rule, since it must have \(r\le4\xi\). The exponentially small
+estimate follows directly from
+\[
+ \frac{M(T)}{M(b)}
+   =\frac{\binom{b_0}{k}}{\binom{b_3+k}{k}}
+   \le \left(\frac{b_0}{b_3+1}\right)^k
+   \le(1-c_\delta)^k
+\]
+when \(x_*\ge\delta\). In particular the extra marks fit inside
+the preceding ordinary amounts \(W\) in both orientations, since
+there \(W\) is bounded below by a fixed fraction of both masses.
+
+In the forward asymmetric test send \(W(t-e_i)\) on each ordinary
+edge plus \(S(t-e_3)/3\), discarding infeasible moves, and send
+no resets. The identities give the row bound and full ordinary
+delivery; the extra term on label two gives a fixed excess since
+\(b_3/(b_2+1)\ge\delta/3\) and the neighboring \(S/M\) is at
+least \(\delta/2\). In the reverse asymmetric test from \(b\) send
+\((1-e_n{\bf1}_{\{b_0\ge k\}})W(b-e_{i+1})\) on its ordinary
+edges, and send the amount \(U_j(T)\) on a feasible reset. The
+central capacity need not be used. For \(b_0<k\) there is no
+reset. Otherwise the last factorial estimate makes the reset
+amount \(o(e_n)M(b)\), which its ordinary discount pays by
+\eqref{eq:d3-serial-column}. At \(T_0<L+3\) no incident ordinary
+edge was discounted; at \(T_0\ge L+3\) the loss is at most
+\(e_nM(T)\) and the cap increase is at least \(2e_nM(T)\).
+This proves full delivery, with at least \(e_n M(T)\) excess for
+\(T_0\ge L+3\). At \(j=1\) there is in addition the fixed excess
+\(\zeta M(T)\) for every \(T\). Both tests obey the ordinary
+lower bounds above. The high-zero region has the reflected tests.
+
+\paragraph{A small excess on the transition collar.}
+On the positive collar
+\[
+ j\delta+\delta/8\ \le x(T)\le j\delta+7\delta/8
+\]
+the reverse asymmetric test can be modified to deliver
+\((1+n^{-P})M(T)\) even at \(T_0<L+3\), for a fixed \(P=P(D)\)
+which can be enlarged in the argument. On its slightly enlarged
+collar, every future intrinsic positive reset is disabled by the
+next time's threshold, and every negative reset is disabled. The
+past marks on an ordinary edge with background \(z_0\le L+4\)
+vanish because their offsets are at least \(k-1-L\).
+For the types with \(T_0=O_D(1)\) under consideration, the central
+rule is absent as well. Thus every feasible ordinary edge needed
+below has no lower bound there. We can omit the modification at
+\(j=1\), where the relative excess already exceeds a constant.
+
+For each deficient candidate \(T\) in this collar with
+\(T_0<L+3\), construct a same-rank type \(T^*\) with
+\(T^*_0=L+3\). Successive elementary exchanges move one unit down
+one coordinate and one unit up another. The corresponding types
+of the same rank have a common ordinary upper neighbor, reachable
+by the upward increment at either end of the exchange. Since
+\(T_3/n\le(D+1)\delta+o(1)\) and \(T_0=O_D(1)\), at least one
+of \(T_1,T_2\) is at least \(n/3\) for our small \(\delta\).
+If there are many ones, replace \(1,1\) by \(0,2\) repeatedly;
+if there are many twos, replace three twos by \(0,3,3\) via
+\((2,2)\mapsto(1,3)\) followed by \((1,2)\mapsto(0,3)\).
+All required copies exist for large \(k\). The path from \(T\) to
+\(T^*\) has length at most \(l=2(L+3)\). All its types and upper
+neighbors remain in the enlarged collar and have zero count at
+most \(L+3\). The original reverse ordinary flows on a used
+incidence to an endpoint \(v\) are at least \(M(v)/n\), using
+\(W(v-e_i)=v_i M(v)/(n-v_0+{\bf1}_{i=0})\) with \(v_i\ge1\).
+The incident discount is absent there.
+
+Transfer \(n^{-P}M(T)\) of arrival from \(T^*\) to \(T\) along
+this path. For each consecutive pair \(v,w\), in the order from
+\(T^*\) towards \(T\), redirect that amount of the common upper
+neighbor's flow from \(v\) to \(w\). Its expenditure stays equal,
+and intermediate receipts have net change zero. For a fixed
+type or incidence there are \(O_D(1)\) paths using it, since all
+their starting types \(T\) differ by at most \(O_D(1)\) in every
+coordinate. Across a path of length \(l\), ratios of endpoint
+masses are bounded in either direction by \((n+1)^{2l}\), by
+the ordinary factorial ratios. For instance any fixed
+\(P>2l+L+8\) ensures the total taken from a donor \(T^*\) is
+less than \(e_nM(T^*)/2\), and the total removed from each used
+edge is less than half its available flow. All transfers can
+therefore be made simultaneously. Every candidate obtains
+\(n^{-P}M(T)\) positive excess and all donors retain at least
+\(e_nM/2\). Other types have the original estimates. This repair
+is needed only inside the collar, including a small buffer for
+its interpolation below. Reflection gives the negative collar.
+
+\paragraph{A kernel where the two end proportions are close.}
+At macroscopic distance from uniform and near \(x=0\), both
+ordinary-only tests assigning probability \(1/3\) to each
+feasible ordinary move, discarding the other choices, give fixed
+positive excess. More precisely, for every \(\xi>0\) there are
+\(\delta,\gamma_0>0\) such that this holds for
+\[
+                  r\ge\xi/2,\qquad |x|\le(D+2)\delta .
+\]
+To see it, take limiting proportions \(p_0=p_3\). If all are
+positive, the forward arrival is
+\(\frac13\sum_{i=0}^2p_{i+1}/p_i\ge1\) by the product of
+the ratios, with equality only at the excluded uniform vector.
+The reversed ratios give the same conclusion. If \(p_0=p_3>0\)
+and an inside proportion vanishes, each orientation has a
+diverging positive ratio. If \(p_0=p_3=0\), forward at least
+one of \(b_1/(b_0+1),b_2/(b_1+1)\) diverges, and the reversed
+assertion follows by reflection. The uniform conclusion follows
+by subsequences. We may decrease \(\delta\) further so that
+\((D+2)\delta<1/100\).
+
+At step \(j\) use this ordinary-only kernel up to
+\(x\le j\delta+3\delta/4\) on the positive side, with the
+reflected bounds on the negative side. Its ordinary lower bounds
+hold throughout this zone. A significant intrinsic positive mark
+would have to come from a future reset and hence requires
+\(x\ge(j+1)\delta-O_D(k/n)\). A past positive mark, if present,
+has offset at least \(k-1-L\); necessarily \(x\ge\delta/2\)
+there. Its size is \(O_{\delta,D}((1-c_\delta)^{k-1-L}W(z))\),
+including any exposed addition. In this range \(W(z)\) is at
+most twice the mass of either endpoint of its edge. Negative
+marks obey the reversed estimate. Where the central rule can
+increase the floors, the uniform bound
+\(C_D(\alpha+\xi+o(1))M\) already suffices.
+
+Join these ordinary-only and asymmetric tests by row-wise mixtures
+in each allocating orientation. In the positive transition use
+the ordinary-only weight \(\beta=1\) up to
+\(x=j\delta+\delta/4\), zero above \(j\delta+\delta/2\).
+Between the two use the \(K\)-th power of the affine ramp descending
+from one to zero, with fixed \(K>2P+4\). Use the reflected ramp
+for the negative transition. The collars are disjoint. The tests
+are needed only on the respective ranges indicated and their
+one-step buffers, where both meet the same constraints.
+
+For clarity, if an ordinary or reset neighbor changes an argument
+by \(O(k/n)=O_a(n^{-1/2})\), a truncated affine ramp to power
+\(K\) has oscillation
+\begin{equation}\label{eq:d3-serial-flat}
+ \omega\le C_{a,\delta,K}
+   \{n^{-1/2}\beta^{1-1/K}+n^{-K/2}\}
+                  =o(\beta+n^{-P}).
+\end{equation}
+At or above \(\beta=n^{-P}\) divide by \(\beta\), and below it
+divide by \(n^{-P}\). At a receiver in the collar the arrival is
+bounded below by \((1-\beta-\omega)_+\) times the asymmetric
+lower bound plus \((\beta-\omega)_+\) times the ordinary-only
+lower bound. This uses only nonnegative flows even if an ordinary
+mass ratio diverges. The surplus is at least
+\((1-\beta)n^{-P}+\gamma_0\beta-O(\omega)\), so, for all large
+\(k\), it is at least \(c_0 n^{-P}\) in the collar. For the
+exposed endpoint direction both constituent excesses are fixed
+there, so their mixture keeps a fixed excess. Outside the collars
+the local estimates apply directly. In the annulus
+\(\xi/2\le r\le4\xi\) every digit proportion is bounded below;
+the asymmetric tests there have at least \(e_n M/2\) excess in
+both orientations by \eqref{eq:d3-serial-row} and its reverse
+construction. Thus the entire macroscopic test has at least
+\(c_0 n^{-P}\) relative excess in this annulus as well.
+
+\paragraph{Joining the finite central allocation.}
+Use the adjacent Gaussian--logarithmic allocation of
+Section~\ref{subsec:d3-exact-two-residues} in each orientation.
+We specify the order of constants. Its fixed Hall rectangle
+\(\mathcal D_k\) and its enlarged one-step rectangle depend on
+the limiting \(a\). On these rectangles ordinary physical flows
+are bounded below by \(c_{\mathcal D} k^{-3}\), and reset flows
+are between \(c_{\mathcal D} k^{-4}\) and \(C_{\mathcal D} k^{-4}\);
+these constants do not depend on the joining parameter \(\epsilon\).
+Fix \(\epsilon>0\) small enough for the rectangular cut estimate
+below using half these ordinary bounds. Choose \(\alpha>0\)
+sufficiently small, depending on \(D,a,\epsilon\), so that
+\(2C_D\alpha\) is below half the ordinary probability bounds on
+the fixed Hall rectangle, the larger fixed compact where a Gaussian
+component is used, and the uniform lower probability bound of
+the logarithmic kernel. Require this also for \(1/3\) and the
+near-uniform \(W\) probabilities. Next choose
+\(\xi\ll_{a,D}\alpha\) with \(\xi<1/100\) sufficiently small
+for the near-uniform estimates, then choose \(\delta\) by the last
+paragraph's compact argument. Constants in
+\eqref{eq:d3-serial-flat} may depend on these choices. All these
+parameters are fixed before passing to large \(k\).
+
+On \(r\le2\xi\) the central test respects every ordinary floor
+by the estimate \(C_D(\alpha+\xi+o(1))M\). Clip every reset to
+its capacity. The clip is inactive on fixed scaled compacts since
+the raw flow there uses \(O(1/k)\) of either endpoint. Outside the
+enlarged fixed compact all local rows use the logarithmic kernel.
+Throughout \(r\le4\xi\) its ordinary arrival alone is
+\(1-O_a(\xi+1/k)\): the ordinary ratios are \(1+O(\xi+1/n)\),
+the nominal probabilities sum to \(1-O(1/k)\), and the differences
+between ordinary neighbors are \(O_a(1/k)\) by its cutoff
+\(D_*\ge k/n\). A clipped reset at a receiver with \(r\le 5\xi/2\)
+therefore supplies at least \(\alpha M\) of the receiver: its
+source spends \(O(1/k)<\alpha\) of its own mass and its capacity
+is at least \(\alpha\) times the smaller endpoint mass. Thus
+clipping creates a fixed positive excess, by the choice of \(\xi\).
+The original central shortage
+\((C\epsilon+o_\epsilon(1))M/k\) on \(r\le R_0k/n\) and exterior
+drift \(\gg_{a,\epsilon}M/k\) up to this macro transition persist.
+On the annulus \(\xi n/2\le nr\le5\xi n/2\) its relative excess
+is fixed, by logarithmic drift of order \(r\) or the clipping bound.
+
+Use the central test with weight one for \(r\le\xi\) and zero for
+\(r\ge2\xi\), again using the \(K\)-th power descending ramp.
+The macroscopic test has relative surplus at least \(c_0n^{-P}\)
+throughout this transition, and fixed surplus towards an exposed
+endpoint. The same inequality \eqref{eq:d3-serial-flat}, with the
+central test now the fixed-surplus constituent, proves the required
+delivery throughout. Every row-wise mixture remains substochastic
+and respects the physical floors and capacities.
+
+\paragraph{Exact transports and equality.}
+Put \(p_i=4^{-n}|A_{s+i}|\), \(p_*=\max_{0\le i\le D}p_i\).
+Inflate both endpoint masses uniformly by \(p_*/p_i\); inflate
+each interior from \(M\) to total \(p_*\) by a constant relative
+increase only on \(r\le k/n\). All increases are relatively
+\(o(1/k)\) by the adjacent normalization and the core mass bound
+of Section~\ref{subsec:d3-exact-peak-triple}. The tests constructed
+above allocate at most \(M\), deliver every target demand outside
+the fixed exceptional box and have at most
+\((C\epsilon+o_\epsilon(1))M/k\) shortage inside it. Towards a
+uniformly increased endpoint the exterior medium-scale excess is
+\(\gg_{a,\epsilon}M/k\), and the macroscopic excess is fixed;
+all other exterior demands are just \(M\).
+
+Subtract the prescribed ordinary lower bounds from the two test
+flows at each step and from both incident marginals. Residual
+masses are nonnegative because both substochastic orientations
+respect all of these bounds. Their totals agree, and each physical
+shortage is unchanged. Ordinary edges now have unlimited residual
+capacity and resets keep their prescribed cap. The cut calculation
+of Lemma~\ref{lem:d3-paired-capacities} at unit gap applies:
+in the fixed Hall rectangle an ordinary axis crossing pays
+\(\gg_{\mathcal D} k^{-3}\), since half the original physical flow
+remains; a sheet crossing pays \(\gg_{\mathcal D} k^{-4}\). In
+the latter case, if the common target is outside the cut, the
+inside edge is a reset whose capacity is
+\(\gg_{\mathcal D,\alpha}k^{-3}\) and whose actual flow is
+\(O_{\mathcal D}(k^{-4})\). For large \(k\) its unused capacity
+pays the sheet charge with constant independent of \(\alpha\).
+The bounded multiplicities and rectangular isoperimetric estimate
+give leakage \(\gg_{\mathcal D}|E|/k^4\) for a source minority
+\(E\) in the rectangle, absorbing the total shortage there.
+An empty box support uses pointwise exterior delivery. A majority
+source leaves a target minority in the complement by the same-index
+ordinary edges, so the forward test proves the complementary cut.
+Finite max-flow fills the residual masses on each layer. Restoring
+the reservations gives exact adjacent transports with the same
+prescribed mass at every shared phase.
+
+The clique gluing in the first paragraph supplies mass \(p_*\)
+and gives each word marginal at least \(4^{-n}\). Thus a separated
+family contains at most \(4^np_*\) words. For \(D=1\) the exact
+pair theorem already supplies the equality cases. For \(D\ge2\)
+the strictly negative Fourier second differences
+\eqref{eq:d3-peak-curvature} at all the interior phases imply that
+at least one endpoint has width strictly below \(4^np_*\).
+Every word in that endpoint has marginal strictly greater than
+\(4^{-n}\), so a family attaining the bound omits the whole
+endpoint. Induction on \(D\) classifies equality on the remaining
+consecutive band. The stated individual residues attain the bound.
+\end{proof}

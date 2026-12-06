@@ -1,0 +1,189 @@
+\subsection{An unrestricted interval of slope $121/50$}
+
+\begin{theorem}\label{thm:d3-endpoint-entropy}
+For every integer $k\ge2$ and $k\le n\le\max(2k+10,121k/50)$, the only largest
+$k$-separated families are $A^n_{c_n}$ and $A^n_{h_n}$.
+\end{theorem}
+
+\input{d3-endpoint-terminal.tex}
+
+\begin{proof}[Proof of Theorem~\ref{thm:d3-endpoint-entropy}]
+Induct on $n$ at fixed $k$. Theorem~\ref{thm:d3-ninth-tenth} supplies
+$n\le\max(2k+10,12k/5)$. Put $s=k/400$ and $n=2k+b$, so $160s<b\le168s$.
+The saved-face construction of Section~\ref{sec:seven-thirds} has
+$h=\lfloor(b-1)/2\rfloor\le84s$, $N=e+v\ge2k-2$ free positions
+and $2\ell=n-N$ fixed positions. Every discarded face has nonnegative
+deficit by induction. In every intermediate dimension $q\le n<4k$,
+the centered half-span $q/2+j-t<2(k+2j+1)-1$ allows at most one
+translate at each end of a short walk.
+
+For $k\le2300$, Lemma~\ref{lem:d3-endpoint-finite} supplies the
+terminal comparison for every new dimension.
+\input{d3-endpoint-intervals.tex}
+
+\paragraph{The terminal comparison for $k\ge8000$.}
+Write $E(x)=(\sum_i x_i)\log(\sum_i x_i)-\sum_i x_i\log x_i$.
+For $r\le h$ the downward binomial ratio at $r$ in row $n$ is at
+most $1/10$, since $h\le.21k$ and $n>2.4k$. Consequently
+$S(n,h-i)\le(10/9)10^{-i}\binom nh$, where $S$ is the lower
+binomial sum. At dimension $q=n-2i$ the two-set toll is at most
+$2S(n,h-i-1)S(n,h-i)$. Summing these bounds gives the total toll
+\[
+ U\le \frac{2000}{8019}\binom nh^2
+     < \tfrac14\exp\!\big(2sE(84,884)\big).
+\]
+Here $\binom nh\le\exp E(h,n-h)$ and the upper bound increases
+with $n$ and with $h\le n/2$.
+
+We use an elementary effective binomial estimate. For $m\ge16$,
+\[
+ \binom mr\ge\frac{\exp E(r,m-r)}{3\sqrt m}.
+\]
+In a binomial distribution with parameter $r/m$, $r$ is a mode.
+Chebyshev gives probability at least $3/4$ within $\sqrt m$ of the
+mean. There are at most $2\sqrt m+1\le(9/4)\sqrt m$ integers there.
+The same argument with parameter $1/2$ gives
+$J(m)=2^{-m}\binom m{\lfloor m/2\rfloor}\ge1/(3\sqrt m)$.
+
+An endpoint has $A,B,C$ exceptional zeros, ones and threes among
+ordinary twos. Set $S=A+B+C$ and $D=2A+B-C$. Section~\ref{sec:twelve-fifths}
+gives $A+B,C,|D|\le h$, and hence $S\le168s$. When $S\le144s$,
+require every exception to survive. When $S>144s$, require exactly
+$T=\lfloor4s\rfloor$ of the threes to occupy fixed positions and
+every other exception to survive. Set $T=0$ in the first case.
+All fixed ones are strictly below their caps, and the fixed Hamming
+cost is at most $\ell+T$.
+
+The probability $P_0=\binom NS/\binom nS$ of retaining every exception
+satisfies, for $a=144$ or $168$ according to these cases,
+\[
+ P_0\ge\frac{\exp\!\big(s[E(a,800-a)-E(a,968-a)]\big)}
+                  {6\sqrt{2k}} .
+\]
+Indeed $\binom{2k-2}S/\binom{2k}S\ge(3/4)^2>1/2$.
+Use the binomial lower estimate in the numerator and the entropy
+upper estimate in the denominator. The difference
+$E(S,2k-S)-E(S,n-S)$ decreases with $S$ and $n$, giving the
+display with $S=as$ and $n=968s$.
+
+For $S>144s$ we have $C>60s$. The probability of the required event
+divided by $P_0$ is exactly
+\[
+ \binom CT\frac{(2\ell)_T}{(N-S+T)_T}
+ \ \ge\ \binom CT(13/55)^T
+ \ \ge\ \frac{\exp\!\big(s[E(4,56)+4\log(13/55)]\big)}{24\sqrt k}.
+\]
+The first bound uses $2\ell-T\ge156s$ and $N-S+T\le660s$.
+For the second, $T\ge4s-1$, $C-T\ge56s$, and $E$ increases in
+each coordinate. Replacing $4s$ by $4s-1$ loses at most $\log16$
+in $E(4s,56s)$, since $60s/(4s-1)\le16$. Use $T\le4s$ and
+$3\sqrt C\le(3/2)\sqrt k$. In the first case we can insert the
+factor $(24\sqrt k)^{-1}$ alone.
+
+Conditionally split all four surviving counts as evenly as possible
+between the two blocks, choosing the floors and ceilings to obtain
+the required sizes $e,v$. The argument in Section~\ref{sec:twelve-fifths}
+gives probability at least $J(h)^3\ge8/(27k^{3/2})$.
+In each block keep all zeros and ones. There are at least
+$358s-2$ eligible digits with values two or three. The prescribed
+loss $R$ to the lower middle rank differs from $(k-D-T)/2$ by at
+most $5/2$. Indeed the three rounded exception counts in a block
+have error at most $2$ in $2a_0+a_1-a_3$, and $\lceil m/2\rceil$
+for $m=e,v$ is within $1/2$ of $k/2$.
+
+In the first case interpolate linearly from $(88,35,235)$ at loss
+$158$ to $(64,89,205)$ at loss $242$. In the second interpolate from
+$(88,34,236)$ at $156$ to the same upper triple. Clip $R/s$ to the
+shown interval and multiply its interpolated triple by $s$, obtaining
+$(w_0,z_0,a_0)$. Its counts specify losses of one, losses of two and
+unchanged eligible digits. Choose $w$ of the parity of $R$ within one
+of $w_0$ and set $z=(R-w)/2$. On a fixed set of
+$m_0=\lfloor358s\rfloor-2$ eligible digits let $a=m_0-w-z$.
+The clipped target differs from $R$ by at most $5/2$.
+Consequently $|z-z_0|, |w+z-w_0-z_0|\le7/4$ and
+$a\ge a_0-19/4$. The cost over both blocks and the fixed digits
+is at most $394s+9/2<k$. Each block has at least $122s-7/4\ge k/4$
+strict positions, so the middle-edge factor is at least $3/32$
+in either parity.
+
+Along either interpolating segment, entropy is at least the smaller
+endpoint entropy by concavity. Going from $(w_0,z_0,a_0)$ down to
+$(w_0-1,z_0-7/4,a_0-19/4)$ costs at most
+$\log6+(7/4)\log11+(19/4)\log2<\log23232$, by the partial
+derivatives $\log((\sum x_i)/x_i)$. For these bounds use respectively
+$w_0\ge64s$, $z_0\ge34s$, $a_0\ge205s$ and $\sum x_i\le358s$.
+All actual counts dominate the reduced triple. Two applications of
+the binomial estimate therefore give at least
+$\exp(sE_{\min})/(9k\cdot23232)$ words in each block, where
+$E_{\min}$ is the smaller of the two endpoint entropies for its case.
+
+For clarity we record a quantitative middle-rank gap. Write
+$w_m(i)=[z^i](1+z+z^2+z^3)^m$, $W_m=w_m(c_m)$ and
+$G_m=W_m-w_m(c_m-1)$. If $m=2r\ge4$, extend $b_i=w_r(i)$ by
+zero. Then $W_m=\sum b_i^2$ and $2G_m=\sum(b_i-b_{i-1})^2$.
+Cauchy--Schwarz gives $b_i^2\le(i+1)2G_m$, so
+$G_m/W_m\ge1/[(3r+1)(3r+2)]\ge1/(4m^2)$.
+For $m=2r+1$ put $B_i=w_{2r}(i)$ and $c=3r$. Convolution gives
+$G_m=B_{c-1}-B_{c-3}$. Log-concavity and unimodality give
+\[
+ G_m\ge B_{c-1}-B_{c-2}\ge B_{c-1}(1-B_{c-1}/B_c).
+\]
+Each word of rank $c$ has at least $r$ downward neighbors and each
+word at rank $c-1$ has at most $2r$ upward neighbors. Thus
+$B_{c-1}\ge B_c/2$. Since $W_m\le4B_c$, we have
+$G_m/W_m\ge G_{2r}/(8W_{2r})\ge1/(32m^2)$.
+In particular $G_eG_v/(W_eW_v)\ge1/(128k^4)$.
+
+Write $P(x)=(\sum_i x_i)^{\sum_i x_i}/\prod_i x_i^{x_i}$.
+The following four rational comparisons give a common exponential
+factor. For $a=144$ use $L=1$ and $u=(88,35,235)$ or $(64,89,205)$.
+For $a=168$ use $L=P(4,56)(13/55)^4$ and $u=(88,34,236)$
+or $(64,89,205)$. In every case
+\[
+ \frac{P(u)^2P(a,800-a)L}{P(a,968-a)P(84,884)^2}>320.
+\]
+The Lean theorems in \texttt{EndpointEntropy} verify all four
+inequalities after clearing denominators. For the two
+lower triples the integer parts are $625$ and $387$, respectively.
+Multiplying the displayed probabilities, word counts, the gap and
+middle-edge factors and dividing by the toll gives
+\[
+ \frac{V}{U}>\frac{320^{k/400}}{2^{54}k^{17/2}} .
+\]
+Indeed the reciprocal constant before rounding up to $2^{54}$ is
+$\sqrt2\cdot7252257036828672$. At $k=8000$ the displayed ratio
+exceeds one since $8000<2^{13}$ and $5^{10}>2^{23}$.
+Its logarithmic derivative
+$\log(320)/400-17/(2k)$ is positive throughout $k\ge8000$.
+The Lean theorem \texttt{EndpointEntropy.dominates} proves the
+resulting strict integer inequality $2^{21600}k^{3400}<320^k$ for
+every $k\ge8000$. Thus both reflected endpoint types are excluded for every optimal
+window.
+
+\paragraph{The strip comparison for all $k$.}
+The verifier \texttt{d3\_endpoint\_intervals.py} compares each potentially
+unpaid strip through $k=250$ and the uniform binomial bounds for
+$251\le k\le1000$, including both seeds and both parities. It checks
+839,958 individual and 198,165 uniform inequalities. The first
+range only requires $b>\max(10,\lfloor2k/5\rfloor)$.
+For a suboptimal window at $k\ge1001$ take the uniform strip bounds of
+Section~\ref{sec:seven-thirds}. With $H=\lfloor84s\rfloor$ and
+$2k-1\le M\le121k/50$, put
+\[
+ i=\lfloor M/2\rfloor-\lceil(3H+1)/2\rceil-2,\qquad
+ z=\lfloor(M-k+H+4)/2\rfloor.
+\]
+They bound the ratio of the window loss to all outside weight below
+by $\binom Mi/[6(M+1)^2\binom Mz]$. Here $i-z\ge2k/25-6$ and
+$i\le M/2-.315k$. Every intervening binomial ratio is
+at least $305/179>3/2$. Hence the loss exceeds all outside weight
+whenever $(3/2)^{2k/25-6}>54k^2$. At $k=1001$ its left side exceeds $(3/2)^{70}>2^{35}$, using
+$(3/2)^{10}>2^5$. Its ratio to $54k^2$ increases thereafter,
+since $(2/25)\log(3/2)>2/k$.
+
+All strips are paid, so both saved faces have zero deficit. Their
+central phases agree on overlaps. Here $2k<n<4k$, $n<c_n\le h_n<2n$,
+$(h_n-n)/2<k$, and every binary middle word in the equality argument
+has at least three distinguished digits. The conclusion follows from
+Section~\ref{sec:seven-thirds}.
+\end{proof}

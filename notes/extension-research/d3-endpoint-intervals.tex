@@ -1,0 +1,87 @@
+\paragraph{Grouped terminal comparisons for $2301\le k<8000$.}
+Use the grid loss $G$ of Section~\ref{sec:d3-ninth-tenth}. We first
+show that whenever $k\ge2000$,
+\[
+                 G/(W_eW_v)\ge1/(2000\lceil\sqrt{k}\rceil).
+\]
+Put $m=\min(e,v)$, $c=\lfloor3m/2\rfloor$, $W=w_m(c)$ and
+$T=\lceil16\sqrt k\rceil$. The uniform rank $X$ on $m$ four-letter
+coordinates has mean $3m/2$ and variance $5m/4$.
+Chebyshev's inequality on the interval $|X-3m/2|<2\sqrt k$ and
+unimodality give $W\ge4^m/(8\sqrt k)$. Each rank-$r$ word has at
+least $r/3$ lower neighbors and each such neighbor has at most $m$
+upper neighbors, so $w_m(r-1)/w_m(r)\ge r/(3m)$. At $r=c,c-1$
+this is at least $0.49$, giving $w_m(c-2)>6W/25$.
+The at least $T/2$ ranks from $c-T$ to $c-\lceil T/2\rceil$
+each have width at least $w_m(c-T)$ and are at distance at least
+$T/2$ from the mean. Chebyshev therefore gives
+$w_m(c-T)\le10k4^m/T^3<W/40$.
+The sum of the successive differences at radii $2,\ldots,T-1$
+exceeds $W/5$. All these radii satisfy the grid criterion
+$1+2a+(v\bmod2)\le k$. If the blocks differ in size, the larger
+one has dimension $m+1$. Its difference at each such radius is
+the sum of four nonnegative differences for the smaller block,
+including the difference at that radius: the two lower centers
+differ by either one or two. Also $W_{m+1}\le4W$. Cauchy's
+inequality thus gives $G/(W_eW_v)\ge1/(100T)$ in both parities,
+proving the claim.
+
+Let $l\le k\le u$, $b=n-2k>2k/5$, and put
+$B=\lfloor21u/50\rfloor$, $h=\lfloor(B-1)/2\rfloor$,
+$N=2l-2$, $n_*=2u+B$, $E=\lfloor(B+2)/2\rfloor$.
+For every dimension in the interval the number of fixed pairs is
+at most $E$ and the number of free slots is at least $N$.
+The two-set toll is at most
+\[
+       \tfrac52\binom{n_*-1}{h-1}\binom{n_*-1}h .
+\]
+Indeed throughout these dimensions $h_q/(q-h_q)\le1/10$.
+The geometric factor for the two binomial prefixes and the
+sum over dimensions is $2(10/9)^2(100/99)<5/2$, by the argument
+of Section~\ref{sec:twelve-fifths}.
+
+For $S=A+B'+C$ exceptions, with counts of zero, one and three
+denoted here by $A,B',C$, take $z=0$ if $S\le144k/400$, and
+$z=\lfloor l/100\rfloor$ otherwise. Require exactly $z$ threes in
+fixed slots and every other exception in free slots. Relative to
+the probability $\binom{e+v}S/\binom nS$ that all exceptions
+survive, this multiplies the probability by
+\[
+ \binom Cz\binom{2\ell}z\big/\binom{e+v-S+z}z .
+\]
+All fixed digits are dominated and all fixed ones are strictly
+dominated. Their cost is at most $\ell+z$. In the large-$S$ case,
+put $S_0=\lfloor144l/400\rfloor$. Then $C\ge S_0-h$,
+$2\ell\ge\lfloor2l/5\rfloor$ and $e+v-S+z\le2u-S_0+z$.
+For the survival ratio use $N,n_*$ and the largest allowed $S$
+($2h$, also capped at $\lfloor144u/400\rfloor$ in the small case).
+Split the surviving types evenly with probability at least $J(h)^3$.
+
+There are at least $f=l-2-\lceil h/2\rceil$ free positions with
+digit two or three per block. Because the grid witness uses the
+\emph{upper} middle rank in each block, its required loss is
+$\lfloor m/2\rfloor-2a_0-a_1+a_3$. For a balanced split this lies in
+\[
+ [\lfloor(l-1)/2\rfloor-\lceil(h+z)/2\rceil-2,\quad
+   \lfloor u/2\rfloor+\lceil(h-z)/2\rceil+2].
+\]
+Indeed the remaining signed exception count $2A+B'-(C-z)$
+lies between $-h+z$ and $h+z$, and the split changes its half by
+at most two. Allow $p=\lfloor(l-E-z-1)/2\rfloor$ changes per
+block, reserving one more for an odd-block predecessor.
+
+The verifier divides the displayed rank interval into four and
+treats each parity separately. On a piece with least and greatest
+loss $a,d$ of that parity, take the largest $w$ of the same parity
+at most $\min(a,2p-d,\lfloor22l/100\rfloor)$.
+There are at least
+\[
+ \binom fw\min\big\{\binom{f-w}{(a-w)/2},
+                          \binom{f-w}{(d-w)/2}\big\}
+\]
+ways to realize any such loss using at most $p$ changes.
+Multiply the square of the minimum over the pieces by the
+allocation probability bound and the grid factor. The verifier
+\texttt{d3\_endpoint\_intervals.py} compares this lower deficit
+with the toll using integers on 683 intervals covering every
+$2301\le k<8000$.

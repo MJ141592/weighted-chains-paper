@@ -1,0 +1,396 @@
+\subsection{A fixed central band pays for all macroscopically distant residues}
+\label{subsec:d3-serial-distant}
+
+Put \(m=3k+1,\ q=m/3\) and
+\(d_u=\operatorname{dist}((u-3n/2)/q,3\mathbb Z)\). Write
+\(H_u=|A_u|\) and \(H_S=\max_{u\in S}H_u\).
+
+\begin{theorem}\label{thm:d3-serial-distant}
+Fix a compact interval \(I\subset(0,\infty)\), an integer
+\(D\ge1\), and \(0<\delta\le3/2\). There are
+\(\eta,\sigma>0\) and \(k_0\) such that for \(k\ge k_0\),
+\(n/k^2\in I\), \(|s-3n/2|\le\eta k\), and
+\(S=\{s,\ldots,s+D\}\bmod m\), every labelled \(k\)-separated
+family \(B\) satisfies
+\[
+ H_S-\sum_{u\in S}|B\cap A_u|
+       \ \ge\ (1+\sigma)\sum_{u:\,d_u\ge\delta}|B\cap A_u|.
+\]
+On the union of \(S\) with any collection of the distant residues,
+the largest families are exactly the individual residues of width
+\(H_S\).
+\end{theorem}
+
+\begin{proof}
+Work along \(k\to\infty,\ n/k^2\to a\in I,\ s-3n/2=o(k)\).
+Use \(M(t)=4^{-n}n!/\prod_i t_i!\), \(r_0(t)=\max_i|t_i-n/4|\)
+and \(x(t)=(t_3-t_0)/n\). Write \(p_i=H_{s+i}/4^n\) and
+\(p_*=H_S/4^n\). Use the marginals \(\mu_i\) of
+Theorem~\ref{thm:d3-exact-fixed-band}. They have total \(p_*\),
+dominate \(M\), and \(\mu_0=(p_*/p_0)M\). The macroscopic Gaussian
+selection of Section~\ref{sec:d3-macro-multiphase} gives a fixed
+relative gain \(\gamma=\gamma_{I,\delta}>0\) at all phases
+\(d_u\ge\delta\). Explicitly one may take a positive lower bound
+for \(\lambda_{I'}(G_b(0)/G_b(\theta)-1)\) on a fixed compact
+enlargement \(I'\) of \(I\), for
+\(b\in I'\) and \(\operatorname{dist}(\theta,3\mathbb Z)\ge\delta\).
+The first nonzero Fourier harmonic makes this lower bound positive.
+Thus all Gaussian gains used below are measured against the same
+physical density \(M(t)/p_0\). Choose the central reset cap parameter \(\alpha\)
+in the serial proof also to satisfy
+\((1-3D\alpha)(1+\gamma)>1+3\gamma/4\).
+Write \(\delta_0,\xi,L=D+1\) for the resulting cone threshold,
+central radius and offset parameter of that proof.
+
+\paragraph{Room for removing prescribed ordinary flow.}
+Call a type buffered if
+\[
+  x\ge\delta_0/8\ \Longrightarrow\ t_0\ge L+20,
+  \qquad
+  x\le-\delta_0/8\ \Longrightarrow\ t_3\ge L+20 .
+\]
+There is a fixed \(P\) with the following properties for the two
+physical test allocations at every serial step. At every buffered
+sending type with \(r_0\ge k\sqrt{\log k}\), the total ordinary
+flow above its prescribed edge floors is at least \(n^{-P}M\).
+At every ordinary neighbor of such a type the original receiving
+test delivers \(\mu_i+n^{-P}M\) or more. The second assertion
+refers to the prescribed marginal on the receiving phase.
+
+Here are the details of the margins. In the positive asymmetric
+region, every incident background \(z\) at a buffered sender has
+\(z_0\ge L+19\). In the telescoping calculation the unused offset
+\(L+1\) leaves at least \(c n^{-(L+1)}W(z)\). The intrinsic
+enlargement costs \(O(n^{-(L+3)})W(z)\), the exposed far-side
+mark costs \(O((1-c_{\delta_0})^{k-1-L})W(z)\), and the reverse
+discount costs at most \(n^{-(L+3)}W(z)\). Thus either asymmetric
+test leaves at least \((c/2)n^{-(L+1)}W(z)\) above the floor on
+every feasible ordinary edge there, when the central cap is absent.
+At least one such edge exists in each direction, since the sender
+has positive zero and three counts. Its \(W(z)\) is at least
+\(M/(n+1)\) by the factorial formula. The collar reroutes use
+only zero counts at most \(L+4\), and so do not alter these edges.
+Reflection gives the negative region.
+
+In the ordinary-only region each feasible choice spends \(M/3\).
+Outside the region affected by the central cap the floors there
+are exponentially small times either endpoint mass, by the
+staggered thresholds in the serial proof. In the region where
+that cap influences an ordinary edge its floor is at most
+\(C_D(\alpha+\xi+o(1))M\), below half the common lower bound in
+the two component tests, by the choices of \(\alpha,\xi\) there
+(decrease them if necessary). This also covers the
+central--macroscopic interpolation and the log kernel. Since the
+floors are common to the tests, their row mixtures preserve the
+lower bound on the sum of ordinary flow above the floors. For
+the receiving assertion, the medium-scale surplus is
+\(\gg M/k\) outside the fixed central box. The two transition
+collars have polynomial surplus. The reverse positive asymmetric
+test has surplus at least \(n^{-(L+3)}M\) whenever the receiver
+has \(t_0\ge L+3\), and its forward test has fixed relative
+surplus. The negative region follows by reflection. An ordinary
+neighbor of a buffered sender meets the relevant smaller buffered
+count bound whenever either asymmetric test is used there.
+Inflation at an interior site occurs only in the fixed central
+box. In the exposed direction the fixed macroscopic surplus, or
+the medium-scale \(\gg M/k\) surplus, absorbs the endpoint
+inflation \(o(M/k)\). These estimates give both assertions on
+enlarging \(P\).
+
+It follows that we can remove prescribed one-site masses \(f_i(t)\)
+from the \(\mu_i\) and still realize the residual marginals by
+the serial cliques, provided their per-phase totals agree and
+\[
+ 0\le f_i(t)\le n^{-P-4}M(t),
+ \quad \operatorname{supp}f_i\subset
+      \{t:\ t\text{ buffered},\ r_0(t)\ge 2k\sqrt{\log k}\}.
+ \tag{*}
+\]
+At a sender with a removal, trim ordinary flow above the floors
+by its former expenditure in excess of \(\mu_i-f_i\), if positive.
+This costs at most \(f_i\) in the row. Both orientations can do
+this separately. Each receiving type loses at most
+\(3(n+1)n^{-P-4}M\), since it has at most three ordinary
+predecessors and an adjacent factorial mass ratio is at most
+\(n+1\). The receiving margin just proved pays this loss. The
+reset capacities and ordinary floors are preserved. The
+fixed Hall rectangle, its neighboring transitions and the
+central shortage are untouched. Subtract the original floors
+and apply the same minority and complementary cut calculation
+as in Theorem~\ref{thm:d3-exact-fixed-band}, using equal reduced
+totals. It gives adjacent transports realizing \(\mu_i-f_i\).
+The original serial gluing then realizes these marginals by
+complete band cliques.
+
+\paragraph{A reserved clique for each distant type in the tail.}
+For every fixed \(Q\) we claim that there is \(C\) so that each
+distant type \(t\) with \(r_0(t)>Rk,\ R=C\log k\), occurs in a
+labelled clique together with buffered types \(z_i\in A_{s+i}\)
+for all \(0\le i\le D\), such that
+\[
+                    M(z_i)\ge k^Q M(t) \qquad (0\le i\le D).
+\]
+Use the tail construction of Section~\ref{sec:d3-paired-anchor}
+with near gap \(D\). Its two outward lengths are
+\([s+D-u]_m\) upwards and \([u-s]_m\) downwards for the residue
+\(u\) of \(t\). Both are between \(\kappa k\) and
+\((3-\kappa)k\), and their sum is \(m+D\). In the interior case
+of the paired construction, and whenever a boundary direction
+can reach its outer near rank, return \(D\) ordinary units
+towards the distant word on the same changed coordinates. Take
+all intermediate ranks on this return. The mass comparison at
+every intermediate site follows from that at the outer endpoint
+with exponent \(Q+2D+3\), since each ordinary mass ratio is at
+least \(1/(n+1)\). The paired proof supplies the required fixed
+\(C\), uniformly over the distant phases.
+
+In the exceptional singleton limit supported on digit
+\(j\in\{1,2\}\), both outer lengths can exceed their directional
+capacities. They are then \((3-j)k+\beta\) and \(jk+\beta'\),
+where \(\beta,\beta'\ge1\) and \(\beta+\beta'=D+1\).
+Choose \(k\) slots of digit \(j\). A saturated chain of their
+full face through the selected distant word meets every residue
+once. The near sites are within \(D\) ordinary steps of the
+all-zero or all-three assignment on the face. Replacing \(k\)
+donor digits by an exterior digit gives log mass gain
+\(\omega(k)\), and the extra \(D\) steps cost at most
+\(D\log(n+1)\).
+
+To check the buffer, pass to a subsequence with \(t/n\to v\).
+If \(v_0=0\) and \(v_3>0\), use the downward outer length
+\(h=[u-s]_m\), lowering \(\lfloor h/3\rfloor\) threes to zeros
+and, for a nonzero remainder, lowering one extra three by the
+remainder. There are enough threes and at most \(k\) slots are
+used. The zeros gain \(\Omega(k)\), while the log mass gain is
+\(\omega(k)\) because \((t_0+k)/n\to0\). Returning \(D\) ordinary
+units keeps the buffer at all sites. If \(v_3=0\) and \(v_0>0\),
+reflect this choice. If both limits are positive, all candidate
+sites already have both counts much larger than \(L+20\). If
+both vanish, \(x(z_i)=o(1)\) and both implications in the buffer
+condition hold. All near sites satisfy \(r_0(z_i)\ge(R-1)k\).
+The subsequence argument establishes the claim.
+
+Give the diagnostic clique belonging to each such \(t\) physical
+mass \(k^2M(t)\), permuting its slots uniformly. Let \(f_i\) be
+the resulting near marginal in phase \(i\). At most \((2k+1)^3\)
+distant types can charge one near type, by the count distance and
+the fixed sum of the four counts. Thus
+\(f_i\le(2k+1)^3 k^{2-Q}M\). Choose \(Q>2P+16\), and then its
+\(C\), to obtain \((*)\) for large \(k\). Complete the residual
+mass using the serial cliques as above. The whole collection has
+mass \(p_*\) and the original marginals \(\mu_i\).
+
+Let \(b(z)\) be the occupancy of type \(z\) in \(B\), and write
+\(h(Z)=1-\sum_{i=0}^D b(z_i)\) for a complete near clique of
+types \(Z\). A uniform common permutation gives \(h(Z)\ge0\).
+On each diagnostic clique \(h(Z)\ge b(t)\) by the same argument.
+Hence the integrated hole in the completed physical measure is
+\[
+ K=p_*-\sum_{i=0}^D\sum_{z\in A_{s+i}}\mu_i(z)b(z)
+   \ \ge\ k^2\sum_{d_u\ge\delta}
+        \sum_{\substack{t\in A_u\\r_0(t)>Rk}}M(t)b(t).
+ \tag{1}
+\]
+
+\paragraph{An ordinary central chain in the Gaussian window.}
+Use the Gaussian list of Section~\ref{sec:d3-macro-multiphase},
+with anchor \(z_0\in A_s\), all distant phases, and cutoff
+\(r_0(z_0)\le(R+2)k\). Its anchor type probability is at most
+\((1+o(1))M(z_0)/p_0\). Each distant type with \(r_0(t)\le Rk\)
+has inclusion probability at least \((1+\gamma-o(1))M(t)/p_0\).
+Given \(z_0\), independently sample the remaining near path from
+the completed physical measure conditional on this first type.
+Discard diagnostic paths and paths with a scheduled reset.
+Diagnostics have conditional fraction at most \(n^{-P-4}\).
+For each possible time \(j\), the serial reset source is uniquely
+specified by \(z_0,j\), since the \(j-1\) preceding ordinary
+units lower complete threes to zeros and at most one partial three
+in the backward construction. Its mass is \((1+o(1))M(z_0)\)
+uniformly in the window, by the factorial ratios over the fixed
+number of ordinary changes. Here all asymmetric conditions are
+inactive, so the reset cap is at most \(\alpha\) times its source
+mass. As \(\mu_0\ge M\), the retained conditional probability is
+at least \(1-2D\alpha-o(1)\) uniformly. Every retained near path
+is an ordinary chain spanning \(D\) units.
+
+For any such path and retained Gaussian distant list,
+\[
+                       \sum_{t\text{ distant in list}} b(t)
+                             \le (1+o(1))h(Z).                 \tag{2}
+\]
+The distant sites keep their original pairwise type-distance
+slack \(\gg k/(\log k)^2\), and their distances and three upper
+tails against every near site have the proportional slack they
+had against \(z_0\), up to \(D\) units. The near sites themselves
+have ordered upper tails and pairwise type distance at most \(D\).
+With common exterior counts \(\min_z z_i-k\), the remaining
+\(4k\le N\le8k\) positions have at least \(k\) copies of each
+digit in every remaining type. Denote the removed count vector by
+\(v\), so the internal near types are exactly \(z_i-v\). Their
+successive differences are the same single-digit increments as
+before restriction. Starting at any word of type \(z_0-v\), raise
+one eligible slot for each prescribed increment. Its donor count
+is positive because the current counts equal \(z_i-v\).
+This realizes the entire near chain inside the \(N\) slots.
+Starting instead from \(z_D-v\) and reversing the increments
+gives the analogous construction from above. For a fixed exterior the orbit-list
+estimate gives the local version of (2) with additive error
+\(O(k^2)e^{-c k/(\log k)^4}\). For a local hole smaller than
+\(\exp[-ck/(2(\log k)^4)]\), erase \(\ell=\lfloor c_0k/8\rfloor\)
+uniform positions of a uniform distant word, with \(c_0>0\)
+below all near-to-far proportional margins. For a distant type
+below the near chain, use the common lower endpoint neighbour of
+all completions provided by the erasure proof in
+Section~\ref{sec:d3-macro-finite-phases}, then realize the entire
+ordinary chain above this lower near endpoint. Choosing each eligible
+internal slot uniformly realizes the required type marginals by
+permutation invariance. Its further distance cost is at most \(D\). For a
+distant type above the chain start from its upper near endpoint
+and lower. All near words then miss \(B\) whenever there is a
+completion belonging to \(B\). Make all neighbour and extension
+choices permutation-invariant, so each near word is uniform in
+its internal type. The local hole equals the probability that
+every near word misses \(B\), since these words form a clique.
+The entropy estimate in that section now gives, for each distant
+local fraction \(p>0\),
+\[
+              h_{\rm loc}\ge p,\qquad
+              h_{\rm loc}\ge (N+1)^{-4}p^{1-\ell/N}.
+\]
+In the small-hole regime this is more than \(3k p\) for large
+\(k\). For larger holes the additive orbit error is relatively
+\(o(1)\). Averaging over uniformly permuted exteriors proves (2).
+
+Average (2) over the retained lists and near paths. The normalized
+completed measure has anchor marginal exactly \(M/p_0\), and its
+hole is nonnegative on all paths. The right side is at most
+\((1+o(1))K/p_*\). The left side keeps at least
+\(1-2D\alpha-o(1)\) of every tested distant marginal, by conditional
+independence. Since \(p_*/p_0\ge1\), for all sufficiently large
+\(k\) this gives
+\[
+ K\ge (1+\gamma/2)\sum_{d_u\ge\delta}
+             \sum_{\substack{t\in A_u\\r_0(t)\le Rk}}M(t)b(t).
+ \tag{3}
+\]
+Give (1) a sufficiently small fixed positive weight and give (3)
+the remaining weight. Both coefficients on the resulting
+right-hand side exceed \(1+\gamma/4\) for large \(k\).
+Use \(\mu_i\ge M\) and multiply by \(4^n\).
+The gain is uniform for \(a\in I\), so a violating sequence with
+\(\eta\downarrow0\) and \(k_0\uparrow\infty\) gives the uniform
+form of the theorem. A distant member makes the cardinality on the
+specified union strictly smaller than \(H_S\). Theorem~\ref{thm:d3-exact-fixed-band}
+classifies equality in the band alone.
+\end{proof}
+
+\begin{corollary}\label{cor:d3-growing-band-distant}
+For fixed \(I,\delta\) as in Theorem~\ref{thm:d3-serial-distant},
+there are \(\eta,\sigma>0\) and \(k_0\) such that its hole inequality
+and its equality conclusions hold uniformly for
+\[
+ k\ge k_0,\qquad n/k^2\in I,\qquad
+ 1\le D,\qquad D^6\log k\le\eta k,\qquad
+ D|s-3n/2|\le\eta k .
+\]
+\end{corollary}
+
+\begin{proof}
+It suffices to treat sequences on which \(D\to\infty\),
+\(D^6\log k=o(k)\) and \(D|s-3n/2|=o(k)\), since bounded
+widths satisfy Theorem~\ref{thm:d3-serial-distant}. Use the
+construction of Corollary~\ref{cor:d3-exact-log-growing-band}
+with \(\alpha=a_0/D,\ \xi=a_1/D,\ \delta_0\asymp_a D^{-3}\).
+Its leading coefficient \(a_0\) can be decreased as required by
+the fixed macroscopic gain \(\gamma\). Put \(L=D+1\) and
+\(P=20L+200\). The two buffered-site estimates above hold with
+this \(P\). In fact the unused offset leaves
+\(c\delta_0[2(n+1)]^{-(L+1)}W\), which dominates the
+enlargement, discount and exposed far-side costs by the estimates
+in that corollary. At the thin collar face the ordinary reroutes
+still see only zero counts at most \(L+4\) or the reflected
+three counts. In the ordinary-only and central zones the
+ordinary floors cost less than half a feasible ordinary
+probability, by the uniform floor estimates there. The interior
+surplus on either transition is at least \(c n^{-(10L+60)}M\);
+the loss to endpoint inflation in the exposed direction is
+\(o(M/k)\) against an exterior surplus at least a fixed
+multiple of \(M/k\). Thus the row trims and unchanged Hall cuts
+again suffice for \((*)\).
+
+Take \(Q=3P+30\), and change the outer cutoff to
+\(R=C(D+1)\log k\). Choose \(C\) large in terms of \(I,\delta\).
+In the positive-proportion case the paired radial construction
+has log mass gain at least \(c_{I,\delta}r_0/k-O_{a,v}(1)\)
+at its outer endpoint and its ordinary return costs at most
+\(D\log(n+1)\). The coefficient \(c_{I,\delta}\) is independent
+of the limiting positive proportions \(v\), so the required
+log gain \(Q\log k\) follows. In the boundary cases a gain
+\(\omega(k)\) still absorbs this return cost and \(Q\log k\).
+Here \(D=o(k)\), so the paired tail construction, including the
+exceptional full face, applies. To check the shrinking buffer
+uniformly, change the witness whenever \(t_0\le3k\) and
+\(x(t)\ge\delta_0/16\). There are then at least
+\(\delta_0 n/16\gg k\) threes. The downward triple rule above
+creates \(\Omega_\delta(k)\) zeros, and every triple transfer has
+factorial ratio at least \(c\delta_0 n/k\to\infty\). The possible
+last partial transfer costs at most \(\log(n+1)\) in log mass.
+All near sites keep \(\Omega_\delta(k)\) zeros after the return.
+Reflect when \(t_3\le3k\) and \(x(t)\le-\delta_0/16\).
+If neither exception holds, a near site with
+\(x\ge\delta_0/8\) requires \(x(t)\ge\delta_0/16\), since
+\(k/n=o(\delta_0)\). Its zero count is consequently at least
+\(2k\). The reflected implication handles the other sign.
+This gives the required cliques throughout the count tail.
+Their charge fraction is at most \((2k+1)^3 k^{2-Q}
+\le n^{-P-4}\), since \(n\le k^3\) eventually. Hence (1) holds.
+
+For the Gaussian part, take the sheet-drop deletion radius to be
+\[
+              w=1/((D+1)(\log k)^2)
+\]
+in Section~\ref{sec:d3-macro-multiphase}. On its enlarged
+window the relative deletion loss is \(O_I(wR e^{O_I(wR)})=o(1)\).
+With smoothing radius \(\lfloor\sqrt{k}\rfloor\), the
+Gaussian log variation is \(O_I(R/\sqrt{k}+1/k)=o(1)\) and
+the relative Stirling error is \(O_I((1+R)^3/k)=o(1)\).
+The corresponding anchor upper and distant lower marginals
+therefore persist. Rounding changes type distances by \(O(1)\),
+whereas the list retains slack \(\gg_I kw\). Its orbit error is
+\(O(k^2)e^{-c_Ikw^2}\), with \(kw^2/\log k\to\infty\).
+Between the near chain and distant sites the slack in each tail
+and in type distance is still proportional to \(k\), since
+\(\delta\) is fixed and \(D=o(k)\). Consequently the same
+large-hole and entropy arguments give (2), with threshold
+\(\exp(-c_Ikw^2/2)\). The anchor window satisfies
+\(Rk/n+k/n=o(\delta_0)\) and \(Rk/n=o(\xi)\), because
+\(D^4\log k=o(k)\). Thus only the central reset cap applies
+there. Over any \(D\) ordinary moves the log mass change is
+\(O_I(DR/k+D^2/n)=o(1)\). The same conditional discard is
+therefore at most \(2D\alpha+o(1)\). This proves (3) and the
+resulting full hole inequality with a fixed \(\sigma\) as before.
+For equality on the band use Corollary~\ref{cor:d3-exact-log-growing-band}.
+\end{proof}
+
+\paragraph{A necessary intermediate phase in any unrestricted challenger.}
+Put \(A(k)=(k/\log k)^{1/6}\) and
+\(\rho(u)=q d_u\), the cyclic distance in integer rank units.
+For each fixed \(0<\delta\le3/2\) there is \(b_{I,\delta}>0\)
+such that every sufficiently large separated family of size at
+least the central width, other than a whole central residue,
+has an occupied phase satisfying
+\(b_{I,\delta}A(k)\le\rho(u)<\delta q\), for \(n/k^2\in I\).
+Indeed take the centered band with half-width
+\(\lceil2b_{I,\delta}A(k)\rceil\) around \(\lfloor3n/2\rfloor\).
+The centered band has maximum width $H(n,k)$ by the central second
+difference bound and symmetry. It contains every phase with
+$\rho(u)<b_{I,\delta}A(k)$. Choosing \(b_{I,\delta}\) sufficiently small puts it in the last
+corollary, since its squared width is \(o(k)\); omitting every
+intervening phase would give precisely the classified support.
+Consequently for any function \(g(k)\to\infty\) and any sequence
+of such challengers with \(k\to\infty\), one can choose an occupied
+phase \(u_k\) with \(\rho(u_k)\ge A(k)/g(k)\) and
+\(\rho(u_k)=o(k)\). To see this, use \(\delta=1/j\) and let
+\(j=j(k)\to\infty\) slowly enough that its threshold has passed
+and \(g(k)b_{I,1/j}\ge1\). The width coefficient in the fixed-gap
+assertion may depend on that gap.

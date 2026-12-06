@@ -1,0 +1,75 @@
+\subsection{A finite certificate for five residues at the central peak}
+\label{subsec:d3-five-residue-flow}
+
+\begin{theorem}\label{thm:d3-finite-five-residues}
+For $n=k^2$ and $8\le k\le15$, let $s=\lfloor3n/2\rfloor-2$.
+The only largest separated families in $A_s\cup\cdots\cup A_{s+4}$
+are the individual central residues, with both possibilities when $n$ is odd.
+\end{theorem}
+
+\begin{proof}
+Use the four adjacent transports and a single distinguished coordinate.
+\paragraph{The four reset patterns.}
+Number the steps from one through four. A reset on step \(j\) is
+extended through the band using the corresponding line of
+\[
+                    R012,\qquad 2R01,\qquad 12R0,\qquad 012R.
+\]
+Choose one of the \(k\) reset coordinates and perform every ordinary
+step on this coordinate. The three ordinary rises have altogether
+traversed one full digit cycle, so its initial value equals its final
+value. Before the reset it is at least this common value, and
+afterwards it is at most that value. The other reset coordinates
+have value three before, zero after. Hence the five words form a
+conflict clique. The five types in its path are uniquely determined
+by the time and the type endpoints of its reset.
+
+Write $M(t)=4^{-n}n!/\prod_i t_i!$ for the mass of a type. For a reset \(T\to B\) put
+\[
+       C^-=(T_3/n)M(T),\qquad C^+=(B_0/n)M(B).
+\]
+If the distinguished coordinate has value \(i\) at a type \(t\)
+before one of the ordinary rises, then \((t_i/n)M(t)\) equals
+\(C^-\) before the reset and \(C^+\) after it. Indeed this mass
+is \(M_{n-1}(t-e_i)/4\), with the remaining \(n-1\) counts constant
+on each side. The ordinary label on step \(\ell\ne j\) is
+\(\ell-j-1\bmod 4\), represented in \(\{0,1,2\}\).
+Thus at each time a specified ordinary edge lies on at most one
+of these reset paths. Its label determines the reset time, and the
+type of its remaining \(n-1\) coordinates determines the reset
+source or target.
+
+Give each reset at time \(j\) an upper capacity \(C_j(T,B)\). On
+every ordinary edge of its path at each other time impose that same
+quantity as a lower bound. Suppose the four adjacent transports have
+consistent one-type marginals and meet these constraints. Extend the
+actual mass of every reset along its prescribed path. The ordinary
+lower bounds pay all extensions because their edges are disjoint at
+each time. Subtract these full paths, preserving the consistency of
+the remaining intermediate masses. All residual steps are ordinary,
+and their conditional gluing gives paths of four rises. Such paths
+have conflict-clique witnesses when \(k\ge4\). Choose a uniform
+common coordinate permutation for each witness to make its word
+marginals uniform within each type.
+
+\paragraph{Finite square checks.}
+For each $8\le k\le15$ at $n=k^2$, put $s=\lfloor3n/2\rfloor-2$.
+The verifier \texttt{d3\_five\_residue\_flow.py} checks the cardinality bound and equality cases at these eight parameters by integer maximum flow.
+It inflates both outer marginals uniformly and each of the other three
+only where $\max_i|t_i-n/4|\le k$, to the common maximum width. For each reset it takes
+the smaller of its two distinguished-coordinate endpoint capacities,
+using the entire marginal at either exposed endpoint, then applies
+a type-dependent discount and rounds down at a common integer scale.
+It enumerates the entire marked path to preassign that cap at its other
+three steps. After these subtractions it splits each residual source at
+the reset cap, allowing either part to send ordinary mass. Saturation
+of all four networks gives the required clique cover. Both exterior
+widths are strictly smaller at these parameters. The three-phase verifier
+checks the equality cases on the middle triple, including the positive
+matching for tied middle phases.
+\end{proof}
+
+In Lean, \texttt{FiveResidueClock} verifies the five phases and all ten
+pair conflicts at every reset position. \texttt{OrdinaryPathGluing}
+proves that consistent integer ordinary transports glue to conflict
+cliques for any band of at most $k$ steps.

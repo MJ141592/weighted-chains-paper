@@ -1,0 +1,132 @@
+\paragraph{The larger finite cases.}
+Write $n=2k+b$. By the twelve-fifths theorem the remaining grid cases are
+$b=9$, $18\le k\le22$, and $b=10$, $18\le k\le24$. Put
+$h=\lfloor(b-1)/2\rfloor=4$. We use the saved $D$- and $E$-faces,
+unsplit walks, binary chains in the seeded strips, and the final
+equality argument of Sections~\ref{sec:seven-thirds} and~\ref{sec:seventh-eighth}.
+The two saved faces have dimension $n-2\le2k+8$.
+
+Let $e$ be the largest even integer at most $k$, $v$ the largest integer
+at most $k$ of the parity of $n$, $\epsilon=v\bmod2$, and
+$\ell=(n-e-v)/2$. Take $\ell$ random $E$-faces and split the remaining
+coordinates uniformly into blocks of sizes $e,v$. Their independent
+rank-uniform chains have rank weights $u_i=w_e(i)$ and $w_j=w_v(j)$.
+Put $c=3e/2$, $d=\lfloor3v/2\rfloor$. The selected cells are a partial
+matching because each block has size at most $k$. For any two weight
+thresholds, its number of selected cells above both is at most the smaller
+of the two numbers of eligible ranks. The centered reverse matching
+attains this upper bound for all thresholds and has score $W_{e+v}$.
+
+Suppose row $c$ contains no selection in columns $d,\ldots,d+\epsilon$.
+For every $a\ge0$ with $1+2a+\epsilon\le k$, take the threshold
+rectangle with rows $[c-a,c+a]$ and columns $[d-a,d+a+\epsilon]$.
+If it had $2a+1$ selections, every row would be used. The selected columns
+in consecutive rows must strictly decrease. An increase would give
+comparable words at Hamming distance at most $1+2a+\epsilon\le k$.
+In a decreasing injection from $2a+1$ rows into $2a+1+\epsilon$
+columns the middle row uses one of the middle columns, a contradiction.
+These weight-threshold pairs have disjoint areas for different $a$.
+The score deficit on the two chains is therefore at least
+\[
+ G=\sum_{1+2a+\epsilon\le k}
+       (u_{c-a}-u_{c-a-1})(w_{d-a}-w_{d-a-1}),\qquad a\ge0 .
+\]
+
+Consider an endpoint cap $x$ with $A$ zeros, $B$ ones, $C$ threes and
+all remaining digits two. Assign these labelled exceptions to the four
+groups of sizes $(\ell,\ell,e,v)$ for the fixed ones, fixed twos and
+two free blocks. Drop assignments with an undominated fixed digit or no
+strict fixed change. If the fixed Hamming cost is $f$, count all pairs
+of free words dominated by their caps, at the \emph{upper} middle ranks
+$c,d+\epsilon$, with combined Hamming cost at most $k-f-\epsilon$.
+If $x$ is selected, each counted pair is absent, since the full word is
+strictly below $x$ within distance $k$. When $\epsilon=1$, the preceding
+column word is also dominated and takes at most one more change. Thus
+its column in row $c$ is absent as well. Each counted pair is visited
+with probability $1/(u_c w_d)$, and distinct pairs give disjoint events.
+Multiplying the expected number of counted pairs by $G/(u_cw_d)$ gives
+a lower bound $V_x$ on the expected terminal deficit.
+
+All counts use integer arithmetic. If digit $i\in\{0,1,3\}$ has
+$a_i$ exceptions distributed as $a_{ig}$ among groups of sizes $m_g$,
+the numerator of the allocation probability is
+\[
+ \prod_i \frac{a_i!}{\prod_g a_{ig}!}\prod_g(m_g)_{\sum_i a_{ig}}.
+\]
+The denominator is $(n)_{A+B+C}$, using falling factorials. In a free
+block of size $m$ with $a$ zeros, $b'$ ones and $d'$ threes, the loss
+from the cap to the upper middle rank is
+$2m-2a-b'+d'-\lceil3m/2\rceil$. Enumerate the losses on each one and
+three. If $r$ units of loss remain, changing exactly $i$ ordinary twos
+supplies $\binom{m-a-b'-d'}i\binom i{r-i}$ words. Convolve the two
+blocks' cost counts up to the displayed allowance.
+
+\paragraph{Suboptimal selections in the strips.}
+For $1\le j+t\le h$ put $s=n-j-2t$, $D=3j$, $L=k-j+1$.
+The binary chain has column weights $w_y$ given by
+$(1+\cdots+z^p)(1+z)^{s-p}$ with $p=0$ or $2$. In the centered
+window of length $L$ the selected rows strictly decrease, so its score
+is at most $W$, the sum of the $D+1$ largest column weights. The
+usual gap comparison in Section~\ref{sec:seven-thirds} pays for
+suboptimal sets except in the strips $j=4,t=0$ for $18\le k\le20$.
+Use the following refinement whenever that comparison fails.
+
+Let $I$ be the nonempty set of selected inner columns, with first and
+last columns $A,Z$ and corresponding rows $r_A,r_Z$. A selection on
+the left within distance $k-j$ of $A$ must have row greater than $r_A$,
+since otherwise the two words are comparable within $k$ coordinates.
+A row occurs at most once in that left segment. The corresponding
+right segment uses distinct rows below $r_Z$. Thus together the two
+near segments have at most $D-r_A+r_Z\le D+1-|I|$ selections. If
+$Q$ is the larger of the two column weights immediately outside the
+window, their combined weight is at most $(D+1-|I|)Q$. The entire
+outside contribution is consequently at most
+\[
+  \sum_{y<A-(k-j)}w_y+\sum_{y>Z+(k-j)}w_y+(D+1-|I|)Q.
+\]
+The verifier checks the empty window separately, skips inner scores whose
+loss already exceeds the total outside weight, and compares this display
+with $W-\sum_{y\in I}w_y$ for each remaining suboptimal $I$. The 44
+remaining comparisons all hold strictly.
+
+\paragraph{Successive endpoint exclusions.}
+An optimal inner set uses the centered interval of $3j+1$ columns with
+rows $3j,\ldots,0$. Section~\ref{sec:seventh-eighth} gives its possible
+extra endpoint types, up to reflection, as
+\[
+ H_{jt}=\{(t+\lfloor r/3\rfloor,\ y+\mathbf1_{r\equiv2\pmod3},\
+ t+j-\lceil r/3\rceil) : 0\le r\le3j,\
+ 0\le y\le h-j-t-\lfloor r/3\rfloor\}.
+\]
+Let $R_{jt}$ be the unsplit walk toll in top dimension $n$ from all
+walks ending in $(j,t)$, counted as in Section~\ref{sec:seven-thirds}.
+Let $U_-$ be the full exact walk toll in dimensions $n-2,n-4,\ldots$.
+Initially $U=U_-+\sum R_{jt}$ upper bounds the expected terminal deficit
+for every competitive family. Whenever $V_x>U$, its cap is absent in
+every such family. Reflection gives the opposite exclusion. If $P$ is
+the set of caps with $V_x\le U$, every strip with $H_{jt}\cap P=\varnothing$
+is paid by its central rank, by the optimal and suboptimal comparisons.
+Thus a new upper bound is
+\[
+ U_-+\sum_{(j,t):\ H_{jt}\cap P\ne\varnothing}R_{jt} .
+\]
+Indeed the first seed split preserves the $(j,t)$ of each continuing
+walk. The two summands $B^2=H_2+E$ partition its rank coefficients at
+the same local and global moduli, with nonnegative differences in both.
+Removing a saved face only decreases the toll. The lower dimensions
+retain their original full budget throughout.
+
+For $(n,k)=(45,18)$ the successive pairs $(U,|P|)$ are
+\[
+ (108661479,3),\quad(99375152,2),\quad(86899262,1),\quad(35620562,0).
+\]
+For $(46,18)$ the budgets $246749934,82157874$ leave one and zero caps,
+and for $(48,19)$ the corresponding budgets are $319386144,108216490$.
+Every other grid case excludes all 42 caps at the initial budget. The
+verifier \texttt{d3\_ninth\_tenth\_grid.py} performs the twelve comparisons.
+All seeded strips are now paid. The saved faces have zero deficit,
+their central residues agree on overlaps, and the middle-rank argument
+of Section~\ref{sec:seven-thirds} identifies the whole family. Its
+conditions $2k<n<4k$, $n<c_n\le h_n<2n$, $(h_n-n)/2<k$ and at least
+three distinguished digits in the binary middle words hold in all
+twelve cases.
