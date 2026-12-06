@@ -280,3 +280,27 @@ occupied phase at cyclic rank distance in
        (k+1/3)\big((\log k)^6/k\big)^{1/7}\right)
 \]
 from the central rank.
+
+\paragraph{How many intermediate words are possible.}
+Let $d(u)$ be the cyclic distance in integer rank units from $u$ to
+the nearer of $c_n,h_n$. Write $X_{[h,R]}$ for the number of members
+with $h\le d(\rho(x))\le R$ and $X_{>R}$ for the number with
+$d(\rho(x))>R$. Fix $I$ as above. There are $c,C,\eta>0$
+depending only on $I$ such that for $1\le h\le R\le\eta k$, large
+$k$, $n/k^2\in I$, and any labelled separated family with $|B|\ge H$,
+\[
+  X_{[h,R]}\le C(k/h)^2\big(X_{>R}+H\exp(-c n/R^2)\big),
+ \qquad H=H_{c_n}.
+\]
+Indeed the phases within distance $R$ form a consecutive band of
+at most $2R+2$ residues. Apply \eqref{eq:d3-central-band-bulk-tail}
+there, decreasing $\eta$ and $c$ as necessary. On this central
+neighborhood the normalized second differences are at most
+$-c/k^2$ when divided by $H$: in \eqref{eq:d3-peak-curvature}
+the extra Fourier phase for displacement $O(\eta k)$ tends uniformly
+to one as $\eta\downarrow0$, by the summable Gaussian majorant.
+Symmetry at the center, including the two equal maxima in odd
+dimension, and summation of these differences give
+$H/H_u\ge1+c(d(u)/k)^2$. Multiply the normalized band bound by
+$H$, and subtract the number of words of $B$ in the band, which
+is at least $H-X_{>R}$. This proves the claim.
