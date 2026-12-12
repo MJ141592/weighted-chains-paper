@@ -13,13 +13,16 @@ an exact criterion for lifting a family and a proof on two adjacent
 residues. The [rank band theorem](bands.md) proves equality of the
 maxima on a wider set of ranks by moving certain outer words to the
 middle. Sections 3 and 4 give a computer-assisted proof for **all**
-families in three cubes where the paper's original residue family loses.
+families in the first three rows. The [path proofs](paths/README.md)
+give the last two rows and [45 four-letter cases](paths/four.md).
 
 | $n$ | $k$ | $d$ | Best single stack rank | Stack width and true maximum | Equality |
 |---:|---:|---:|---:|---:|:---|
 | 5 | 2 | 35 | 1,016,985 | **1,017,045** | At least two optima |
 | 5 | 2 | 36 | 1,134,871 | **1,134,991** | Unique |
 | 5 | 2 | 56 | 6,386,381 | **6,390,871** | Unique |
+| 7 | 3 | 23 | 97,723,024 | **97,723,269** | [Exactly $2\cdot3^{42}$](paths/odd.md) |
+| 7 | 3 | 24 | 124,878,027 | **124,878,517** | [Exactly $3^{84}$](paths/seven.md) |
 
 All sizes count labelled words. The upper bounds include competitors on
 any ranks, with any symmetry and with no assumption of a lift.

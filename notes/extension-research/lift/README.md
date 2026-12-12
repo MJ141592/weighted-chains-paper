@@ -1,5 +1,14 @@
 # Can an optimum be put in a stack?
 
+The [new path proofs](proof/paths/README.md) classify **every** maximum
+family for $(n,k)=(7,3)$ with $d=23,24$. In both cases every maximizer
+lifts and beats the best single rank. For $d=24$ there are three
+independent choices for each ordered placement of a 4 and a 5 on
+either side of the middle. This gives exactly $3^{84}$ maximizers.
+The [four-letter proof](proof/paths/four.md) settles another 45 pairs
+with $71\le n\le82$. The [score criterion](proof/paths/criterion.md)
+gives an equivalent test for a strict path cover in any dimension.
+
 The [three-page cycle formulation](../../../output/pdf/cycle-formulation.pdf)
 shows why separation tests cycles of length two and lifting tests cycles
 of every length. It gives the shortest-path construction, two worked
@@ -87,8 +96,9 @@ The new assertion is that this restricted optimum is already globally sharp.
 
 ## Running the checks
 
-To verify the three unrestricted proofs, follow the
-[integer check instructions](proof/README.md#running-the-proof).
+For the unrestricted proofs see the
+[five-coordinate checks](proof/README.md#running-the-proof) and
+[seven-coordinate and four-letter checks](proof/paths/README.md#run-the-checks).
 The following scripts reproduce the predictions and earlier tests.
 
 From this directory, with [uv](https://docs.astral.sh/uv/) installed, run
@@ -279,7 +289,7 @@ $(5,2)$ with $4\le d\le7$, $(6,2)$ with $4\le d\le6$, $(7,2)$ with
 $4\le d\le5$, and $(7,3)$ with $d=4$.
 
 The complete stack computations were performed separately for
-$(5,2,35)$, $(5,2,36)$, $(5,2,56)$ and $(7,3,23)$. The unrestricted
-cardinality question for $(7,3,23)$ remains open here. For the other
-three cases the [weighted chain proofs](proof/README.md) now work
-on the entire cube.
+$(5,2,35)$, $(5,2,36)$, $(5,2,56)$ and $(7,3,23)$. The
+[five-coordinate proofs](proof/README.md) and the
+[two-orientation proof](proof/paths/odd.md) now give the same optima
+on the entire cubes.
