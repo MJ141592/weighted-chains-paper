@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,booktabs,tikz,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A conjecture for k-separated families},pdfauthor={}}
+\definecolor{ink}{HTML}{162F47}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{soft}{HTML}{ECF6F3}
+\definecolor{muted}{HTML}{465F71}
+\definecolor{rust}{HTML}{A34322}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.06}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\bfseries\footnotesize WEIGHTED CHAINS}
+\fancyhead[R]{\color{muted}\sffamily\footnotesize RESEARCH NOTE\quad /\quad EXTREMAL FAMILIES}
+\fancyfoot[L]{\color{muted}\footnotesize\sffamily A conjecture for $k$-separated families}
+\fancyfoot[R]{\color{ink}\sffamily\bfseries\footnotesize\thepage\quad/\quad 3}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\headline}[1]{{\color{ink}\sffamily\bfseries\fontsize{24}{27}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subhead}[1]{\par\vspace{6pt}{\color{sea}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\accentbox}[1]{\par\begingroup\setlength{\fboxsep}{10pt}\noindent\colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\endgroup\par}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\red}[1]{{\color{rust}#1}}
+\newcommand{\green}[1]{{\color{sea}#1}}
+\begin{document}
+\color{ink}
+\headline{A conjecture for $k$-separated families}
+For $d=1,2$ the paper finds an optimum by taking every $(dk+1)$st rank,
+starting at the middle. The following rule lets parts of a rank move for larger $d$.
+
+\subhead{Put the cube in a stack}
+Take $\lceil n/k\rceil$ copies of $P=\{0,\ldots,d\}^n$, numbered from zero.
+Within a copy use the usual coordinatewise order. When moving up one copy,
+allow up to $k$ coordinates to decrease by any amount. The other coordinates
+can stay put or increase.
+
+More precisely, put $D(x,y)=\#\{a:x_a>y_a\}$. The order on the stack is
+\[
+ (x,i)\preceq (y,j)
+ \quad\Longleftrightarrow\quad i\le j\quad\text{and}\quad D(x,y)\le k(j-i).
+\]
+Transitivity follows from $D(x,z)\le D(x,y)+D(y,z)$.
+
+\accentbox{\textbf{Conjecture.} For every $2\le k\le n$ and $d\ge1$, take a largest antichain
+in this stack and erase the copy numbers. The resulting set is a largest
+$k$-separated family in $P$.}
+
+\subhead{Why the output is always separated}
+Copies of the same word are comparable. If $x<y$ differ in at most $k$ places,
+then \emph{every} choice of copies makes them comparable too. If the copy of $x$
+comes first or they share one, use $x\le y$. If the copy of $y$ comes first,
+use the allowance of $k$ decreases to get back to $x$.
+
+So the open claim is that \emph{some optimum} can be put into the stack.
+That is a genuine restriction. For $n=5$, $k=2$ and $d\ge3$, the four
+constant words $0^5,1^5,2^5,3^5$ are separated. In an antichain their
+copy numbers would have to decrease strictly, and there are only three copies.
+
+\subhead{The paper's families are single levels}
+Write $|x|=\sum_a x_a$. A strictly increasing rank on the stack is
+\[
+                  R(x,i)=|x|+(dk+1)i.
+\]
+Indeed, moving up one copy can lose at most $dk$ in ordinary rank.
+Each residue family is now a single level. Use the largest ordinary rank in
+that residue as the value of $R$. There are enough copies since $nd/(dk+1)<n/k$.
+
+This recovers the conjecture immediately in the cases already proved in the
+paper, including $n\le 2k$ by Appendix B. In general, an antichain can use
+several levels.
+
+\subhead{How to find one}
+Finding a largest antichain is a standard matching problem. We can even
+work with sorted words, weighting each by its number of distinct permutations.
+For each sorted word $x$ in copy $i$, form the point
+\[
+ \bigl(i,\;ki+\#\{a:x_a\ge1\},\;\ldots,\;ki+\#\{a:x_a\ge d\}\bigr).
+\]
+Take a heaviest antichain of these points in coordinatewise order.
+Include every permutation of its words. The accompanying notes show why
+this gives the same prediction and how to compute it by a sequence of cuts.
+
+\newpage
+\headline{What the rule actually picks}
+Take $n=5$, $k=2$, $d=56$. Write $L_r=\{x:|x|=r\}$.
+The original family $L_{27}\cup L_{140}\cup L_{253}$ occupies level $253$ in the stack.
+One largest antichain in the stack gives the following exchange.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\sffamily\small}]
+\fill[soft,rounded corners=3pt] (0,0) rectangle (15.6,3.35);
+\foreach \y/\i/\r/\q in {2.73/2/27/29,.62/0/253/251}{
+\node[anchor=west,text=muted] at (.24,\y) {Copy \i};
+\node[anchor=west] at (2.45,\y) {Rank \r};
+\node[anchor=west,text=rust] at (4.75,\y) {Keep 790 of 31,465};
+\draw[->,thick,sea] (8.47,\y)--(9.33,\y);
+\node[anchor=west] at (9.7,\y) {Rank \q};
+\node[anchor=west,text=sea,font=\sffamily\small\bfseries] at (12,\y) {Add 35,500};}
+\draw[white,very thick] (.35,1.15)--(15.25,1.15) (.35,2.2)--(15.25,2.2);
+\node[anchor=west,text=muted] at (.24,1.67) {Copy 1};
+\node[anchor=west] at (2.45,1.67) {Rank 140};
+\node[anchor=west,text=rust] at (4.75,1.67) {Remove 2,580 from each side};
+\node[anchor=east,text=ink,font=\sffamily\small\bfseries] at (15.08,1.67) {6,318,291 remain};
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\subhead{The membership test}
+Start with $L_{27}\cup L_{140}\cup L_{253}$. Sort the digits as
+$a\le b\le c\le e\le f$. Make the following changes and their reflections
+under $x_i\mapsto56-x_i$.
+\begin{itemize}\setlength\itemsep{2pt}
+\item On rank $27$, keep exactly the words with $c=0$ or $f\ge22$.
+\item On rank $29$, add all words with $b\ge1$, $a+b+c\ge3$ and $f\le21$.
+\item On rank $140$, remove it if $e=f=56$, $a\ge2$ and $c\le21$.
+\end{itemize}
+
+\subhead{Why deleting a middle point can pay}
+To reach rank $140$ from rank $29$ takes a gain of $111$. Two coordinates can
+gain at most $112$. Since an added word has at most one zero, its only possible
+conflict uses the two digits $0,1$ and replaces both with $56$. The three
+untouched digits must lie between $2$ and $21$. These are exactly the middle
+words removed on this side.
+
+For instance, deleting $(56,56,4,10,14)$ frees \emph{both}
+$(0,1,4,10,14)$ and $(1,0,4,10,14)$ from their sole middle conflict.
+The same calculation works even if we allow decreases elsewhere, since
+there is no spare unit of gain.
+
+A retained rank-$27$ word cannot lie below an added word. A digit of at
+least $22$ is too large, and three zeros cannot acquire sum $3$ in two
+unit steps. Finally, every upper word beats every lower word in all five
+positions, more than the four decreases allowed across two copies.
+
+\subhead{Counting the gain}
+The counts include all permutations. For example, the three digits left
+after the two $56$'s in a deletion sum to $28$ and lie in $[2,21]$. Subtract
+two from each. Of the $\binom{24}{2}$ ordered triples summing to $22$,
+exactly $3\binom{4}{2}$ have an entry at least $20$. Hence each side removes
+$\binom52\bigl(\binom{24}{2}-3\binom42\bigr)=2{,}580$ middle words.
+
+\accentbox{Each side gains $790+35{,}500-31{,}465-2{,}580=2{,}245$ words.
+The total rises from $6{,}386{,}381$ to \textbf{6,390,871}. This is the exact stack
+optimum and a conjectural optimum in the cube.}
+
+\newpage
+\headline{Trying to break the conjecture}
+\subhead{A simpler guess fails}
+I first tried keeping a whole middle rank and optimising the two sides independently.
+For $n=5$ and $k=2$, even the \emph{best possible} family keeping that rank loses
+in the three examples below. For odd $d$, either middle rank gives the same bound.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule
+$d$ & Paper's family & Best with a whole middle & Stack optimum\\
+\midrule
+35 & 1,016,985 & 1,016,995 & \green{1,017,045}\\
+36 & 1,134,871 & 1,134,891 & \green{1,134,991}\\
+56 & 6,386,381 & 6,388,431 & \green{6,390,871}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+For example, a word below a full $L_{140}$ survives exactly when its three
+largest digits sum to at most $27$. Raising its two smallest digits to $56$
+tests this condition. The maximum in that region is $32{,}490$, certified
+by a weighted cover by chains changing only two coordinates. To attain it,
+keep the same $790$ words of rank $27$ as on page 2. Add the $31{,}700$
+words of rank $28$ with $b\ge1$, $a+b+c\ge2$ and $f\le21$. Reflection
+gives the other side. Thus \textbf{every optimum omits middle points} in
+these examples, even if the conjecture turns out to be false.
+
+\subhead{Give the challenger more freedom}
+For an independent upper bound I allowed competitors to choose individual
+words, without copy numbers or permutation symmetry. Each chain using at most
+$k$ coordinates takes at most one word. A weighted cover by such chains therefore
+bounds every competitor. The checks use integer weights after rounding and
+repair, so rounding errors cannot decide the result.
+
+\textbf{Whole cubes.} The proposed size is exact in ten tests with $d>2$ and
+$n>2k$. These were $(n,k)=(5,2)$ with $4\le d\le7$, $(6,2)$ with
+$4\le d\le6$, $(7,2)$ with $4\le d\le5$, and $(7,3)$ with $d=4$.
+The original residue already wins in all ten.
+
+\textbf{Where the answers differ.} I also let a challenger replace the entire
+family by any separated set on the indicated ranks. In each row the best
+possible size on those ranks agrees with the stack prediction.
+\begin{center}
+\small
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+$(n,k,d)$ & Allowed ranks, inclusive & Gain over residue\\
+\midrule
+$(5,2,35)$ & $16$--$20$, $87$, $154$--$158$ & $60$\\
+$(5,2,36)$ & $17$--$20$, $89$--$91$, $160$--$163$ & $120$\\
+$(5,2,56)$ & $27$--$31$, $139$--$141$, $249$--$253$ & $4{,}490$\\
+$(7,3,23)$ & $10$--$15$, $80$, $145$--$150$ & $245$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\textbf{What is open.} A larger family could use other ranks and have no
+assignment of copy numbers. The conjecture predicts that this never helps.
+It makes no claim that every optimum is a projection or that it is unique.
+
+{\small\color{muted}The proofs of the computational reductions and the scripts
+are in \texttt{notes/extension-research/lift/}. The cuts optimise in the stack.
+The chain covers test competitors independently.}
+\end{document}
