@@ -1,6 +1,6 @@
-# Four letters, 45 more pairs
+# Four letters, 67 pairs through dimension 90
 
-**Theorem.** Let $71\le n\le82$ and $12\le k\le\lfloor(n-1)/5\rfloor$.
+**Theorem.** Take any of the 67 pairs $(n,k)$ in the table below.
 In $\{0,1,2,3\}^n$ the only largest $k$-separated families are
 
 $$
@@ -27,6 +27,8 @@ are separated. Reflection interchanges the two choices.
 | 71–75 | 12–14 | 15 |
 | 76–80 | 12–15 | 20 |
 | 81–82 | 12–16 | 10 |
+| 83–84 | 12–13 | 4 |
+| 85–90 | 12–14 | 18 |
 
 The proof uses integer certificates for this table. Nothing about the
 other ranges of the four-letter problem is needed to check it.
@@ -98,7 +100,8 @@ Symmetry under coordinate permutations now lets us compare aggregate
 coverage at $T$ with $M(T)$. Every factor is strictly positive, so
 all labelled full paths occur.
 
-The [data](four.json.xz) contain one pair of integer arrays per
+The data for [71 to 82](four.json.xz) and [83 to 90](through90.json.xz)
+contain one pair of integer arrays per
 $(n,k)$. Divide the first by $2^{44}$ to obtain $p$, the second
 by $2^{36}$ to obtain $t$. Types are sorted lexicographically by
 their nondecreasing digit strings. List the available arcs at each

@@ -1,7 +1,11 @@
-// Integer verifier for the full (n,k,d) = (7,3,24) cube.
+// Integer verifier for the full (7,3,d) cubes with even d.
 // Paths in labelled faces are represented by their sorted active triples.
 // See seven.md for the argument and notation.
-constexpr int d = 24;
+#ifndef DIGITS
+#define DIGITS 24
+#endif
+constexpr int d = DIGITS;
+static_assert(d % 2 == 0);
 #include "seven.h"
 
 // Lower bound for budget / exact path sum, given an upper bound den.
@@ -19,22 +23,30 @@ Dyadic scale(int budget, Dyadic den) {
 int main() {
     ios::sync_with_stdio(false);
     init_binomials();
-    vector<int> id(choose[31][7], -1), label, budget, size;
+    vector<int> id(choose[d + 7][7], -1), label, budget, size, pair_id;
     vector<Role> role;
     array<long long, 8> counts{};
-    array<long long, 73> residues{};
+    constexpr int period = 3 * d + 1;
+    array<long long, period> residues{};
+    array<array<int, 8>, (half - 3) / 2 - 3> groups{};
     for (auto t : words<7>()) {
         Type u = flip(t);
         if (t > u)
             continue;
         int w = mass(t);
-        residues[rank_of(t) % 73] += w / (1 + (t != u));
+        residues[rank_of(t) % period] += w / (1 + (t != u));
         if (t != u)
-            residues[rank_of(u) % 73] += w / 2;
+            residues[rank_of(u) % period] += w / 2;
         assert(id[index_of(t)] < 0 && id[index_of(u)] < 0);
         id[index_of(t)] = id[index_of(u)] = int(role.size());
         size.push_back(w);
-        role.push_back(role_of(t));
+        int g = -1;
+        role.push_back(role_of(t, &g));
+        pair_id.push_back(g);
+        if (role.back() > Common) {
+            assert(0 <= g && g < int(groups.size()));
+            groups[g][role.back()] += w;
+        }
         counts[role.back()] += w;
         label.push_back(-1);
         if (role.back() == Common) {
@@ -43,13 +55,27 @@ int main() {
         }
     }
     assert(*min_element(id.begin(), id.end()) >= 0);
-    assert(accumulate(counts.begin(), counts.end(), 0LL) == 6103515625LL);
-    assert(counts[Common] == 124875577 && counts[X1] == 420 && counts[X2] == 840);
-    assert(counts[Y1] == 2520 && counts[Y2] == 420 && counts[X3] == 1680 && counts[Z] == 840);
-    assert(*max_element(residues.begin(), residues.end()) == 124878027);
+    long long cube = 1;
+    for (int j = 0; j < 7; ++j)
+        cube *= d + 1;
+    assert(accumulate(counts.begin(), counts.end(), 0LL) == cube);
+    const auto best = *max_element(residues.begin(), residues.end());
     int offset = budget.size();
-    budget.insert(budget.end(), {420, 420, 420, 1680});
-    assert(accumulate(budget.begin(), budget.end(), 0) == 124878517);
+    for (int u = 4; 2 * u <= half - 3; ++u) {
+        // Two sides, with 42 placements or 21 for two equal digits.
+        int q = 2 * (2 * u == half - 3 ? 21 : 42);
+        const auto &row = groups[u - 4];
+        assert(row[X1] == 5 * q && row[X2] == 10 * q && row[X3] == 20 * q);
+        assert(row[Y1] == 30 * q && row[Y2] == 5 * q && row[Z] == 10 * q);
+        budget.insert(budget.end(), {5 * q, 5 * q, 5 * q, 20 * q});
+    }
+    const auto total_cost = accumulate(budget.begin(), budget.end(), 0LL);
+    if (d == 24)
+        assert(best == 124878027 && total_cost == 124878517);
+    if (d == 26)
+        assert(best == 198142855 && total_cost == 198145125);
+    if (d == 28)
+        assert(best == 304189033 && total_cost == 304194395);
 
     const auto active = words<3>();
     const int N = active.size();
@@ -156,32 +182,37 @@ int main() {
                         if (a == X2)
                             assert(s == r + 2);
                         fill(tag.begin(), tag.end(), -1);
-                        tag[i] = offset + l;
+                        int group = pair_id[orbit[i]];
+                        assert(group == pair_id[orbit[j]]);
+                        tag[i] = offset + 4 * group + l;
                         for (int g = 0; g < N; ++g) {
                             int t = rank_of(active[g]);
                             bool omit = (t == r && g != i) || (t == s && g != j) ||
-                                        (a == X2 && t == r + 1 && role[orbit[g]] != Z);
+                                        (a == X2 && t == r + 1 &&
+                                         (role[orbit[g]] != Z || pair_id[orbit[g]] != group));
                             p[g] = omit ? Dyadic{} : factor[orbit[g]];
                         }
                         sum_paths();
                     }
         }
-        assert(restrictions == 17);
+        assert(restrictions == (d == 24 ? 17 : d == 26 ? 30 : 34));
     };
     pass(true_type{});
     for (size_t i = 0; i < total.size(); ++i)
         coeff[i] = scale(budget[i], total[i]);
     pass(false_type{});
 
-    // Prove even a surplus of one part in 100,000 on the entire complement.
+    // Require positive slack on every orbit outside the listed words.
+    constexpr int scale_factor = d == 24 ? 100000 : 10000000;
     int checked = 0;
     for (size_t i = 0; i < role.size(); ++i)
         if (role[i] == Outside) {
             auto [v, e] = cover[i];
-            assert(-96 <= e && e <= 32);
-            assert((Wide(v) * 100000 << max(0, e)) > (Wide(size[i]) * 100001 << max(0, -e)));
+            assert(-88 <= e && e <= 32);
+            assert((Wide(v) * scale_factor << max(0, e)) >
+                   (Wide(size[i]) * (scale_factor + 1) << max(0, -e)));
             ++checked;
         }
     cout << "Verified " << checked << " outside orbits and " << budget.size()
-         << " path classes. Maximum 124878517. Best residue 124878027.\n";
+         << " path classes. Maximum " << total_cost << ". Best residue " << best << ".\n";
 }

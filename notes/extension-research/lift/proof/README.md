@@ -1,5 +1,11 @@
 # When is the stack exact?
 
+[Large alphabets](large-alphabets.md) give a sharp split. For $n\le2k$
+a middle rank is optimal. For each fixed $n>2k$, a stack beats the best
+single rank by a positive fraction for all sufficiently large $d$.
+The [seven-coordinate theorem](paths/family.md) classifies all optima on
+nine ranks for $k=3$, $d\ge24$, and shows where a larger stack wins.
+
 The [all-dimensions proof and verifier](dimensions/README.md) give the
 optimum and all equality cases for every $n\ge k$ when $d=4$ and
 $2\le k\le5$, $d=5$ and $k=2$, or $d=6$ and $2\le k\le3$.
@@ -14,7 +20,7 @@ residues. The [rank band theorem](bands.md) proves equality of the
 maxima on a wider set of ranks by moving certain outer words to the
 middle. Sections 3 and 4 give a computer-assisted proof for **all**
 families in the first three rows. The [path proofs](paths/README.md)
-give the last two rows and [45 four-letter cases](paths/four.md).
+give the last four rows and [67 four-letter cases](paths/four.md).
 
 | $n$ | $k$ | $d$ | Best single stack rank | Stack width and true maximum | Equality |
 |---:|---:|---:|---:|---:|:---|
@@ -23,6 +29,8 @@ give the last two rows and [45 four-letter cases](paths/four.md).
 | 5 | 2 | 56 | 6,386,381 | **6,390,871** | Unique |
 | 7 | 3 | 23 | 97,723,024 | **97,723,269** | [Exactly $2\cdot3^{42}$](paths/odd.md) |
 | 7 | 3 | 24 | 124,878,027 | **124,878,517** | [Exactly $3^{84}$](paths/seven.md) |
+| 7 | 3 | 26 | 198,142,855 | **198,145,125** | [Exactly $3^{126}$](paths/family.md#two-more-unrestricted-cubes) |
+| 7 | 3 | 28 | 304,189,033 | **304,194,395** | [Exactly $3^{168}$](paths/family.md#two-more-unrestricted-cubes) |
 
 All sizes count labelled words. The upper bounds include competitors on
 any ranks, with any symmetry and with no assumption of a lift.

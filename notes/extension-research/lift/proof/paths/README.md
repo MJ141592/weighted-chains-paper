@@ -7,7 +7,12 @@ path makes the resulting sums easy to compute even when there are
 far too many paths to list.
 
 * [Four letters](four.md) gives the optimum and all equality cases for
-  45 pairs with $71\le n\le82$ and $12\le k\le\lfloor(n-1)/5\rfloor$.
+  67 pairs with $71\le n\le90$ and $12\le k\le16$. See the table for
+  the exact range in each dimension.
+* [The seven-coordinate rule](family.md) proves the optimum and all
+  equality cases on nine ranks for $d\ge24$ and without restrictions
+  for $d=26,28$. [Adding another rank](family.md#where-the-rule-stops-working)
+  improves this stack for every $d\ge41$.
 * [Seven coordinates and 25 letters](seven.md) classifies all $3^{84}$
   optima at $(n,k,d)=(7,3,24)$. Each beats the best single rank by 490.
 * [Seven coordinates and 24 letters](odd.md) gives the two orientations
@@ -29,8 +34,14 @@ GCC. Only the standard libraries are needed. Leave assertions enabled.
 mkdir -p .context/tmp/path-check
 out="$PWD/.context/tmp/path-check"
 cd notes/extension-research/lift/proof/paths
+python3 -B matching.py
+python3 -B count.py
 c++ -O3 -std=c++17 seven.cpp -o "$out/seven"
 gzip -dc seven.txt.gz | "$out/seven"
+for d in 26 28; do
+    c++ -O3 -std=c++17 -DDIGITS="$d" seven.cpp -o "$out/seven$d"
+    gzip -dc "seven$d.txt.gz" | "$out/seven$d"
+done
 c++ -O3 -std=c++17 odd.cpp -o "$out/odd"
 python3 -B odd.py "$out/odd"
 c++ -O3 -std=c++17 four.cpp -o "$out/four"

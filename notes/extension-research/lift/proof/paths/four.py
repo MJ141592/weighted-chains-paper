@@ -168,10 +168,20 @@ def main():
     if len(sys.argv) not in (2, 4):
         raise SystemExit("Usage: python3 four.py path/to/four [n k]")
     exe = Path(sys.argv[1]).resolve()
-    with lzma.open(Path(__file__).with_name("four.json.xz"), "rt") as f:
-        records = json.load(f)
-    pairs = [(n, k) for n in range(71, 83) for k in range(12, (n - 1) // 5 + 1)]
-    assert set(records) == {f"{n},{k}" for n, k in pairs}
+    records = {}
+    pairs = []
+    for filename, dimensions, divisor in [
+        ("four.json.xz", range(71, 83), 5),
+        ("through90.json.xz", range(83, 91), 6),
+    ]:
+        with lzma.open(Path(__file__).with_name(filename), "rt") as f:
+            batch = json.load(f)
+        expected = [
+            (n, k) for n in dimensions for k in range(12, (n - 1) // divisor + 1)
+        ]
+        assert set(batch) == {f"{n},{k}" for n, k in expected}
+        records.update(batch)
+        pairs.extend(expected)
     if len(sys.argv) == 4:
         pairs = [tuple(map(int, sys.argv[2:]))]
     for n, k in pairs:

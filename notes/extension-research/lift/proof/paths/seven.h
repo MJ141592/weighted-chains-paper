@@ -8,7 +8,8 @@
 #include <vector>
 
 using namespace std;
-static_assert(d == 23 || d == 24);
+static_assert(d == 23 || d == 24 || d == 26 || d == 28);
+constexpr int half = (d + 1) / 2;
 using Type = array<int, 7>;
 using Triple = array<int, 3>;
 
@@ -53,8 +54,11 @@ template <size_t n> vector<array<int, n>> words() {
 
 enum Role { Outside, Common, X1, X2, Y1, Y2, X3, Z };
 
-Role role_of(Type x) {
-    if (d == 24 && rank_of(x) > 84)
+// For each pair of digits u <= v with u >= 4 and u+v=half-3
+// the switch table has the same six rows. The extra class index
+// distinguishes different pairs, including when u=v.
+Role role_of(Type x, int *pair_id = nullptr) {
+    if (d % 2 == 0 && rank_of(x) > 7 * half)
         x = flip(x);
     if (d == 23) {
         int r = rank_of(x);
@@ -63,28 +67,35 @@ Role role_of(Type x) {
         if (rank_of(x) == 151)
             return Common;
     }
-    if (x == Type{0, 0, 0, 0, 2, 4, 5})
-        return X1;
-    if (x == Type{0, 0, 0, 1, 1, 4, 5})
-        return X2;
-    if (x == Type{0, 0, 1, 1, 2, 4, 5})
-        return Y1;
-    if (x == Type{0, 1, 1, 1, 1, 4, 5})
-        return Y2;
-    if (x == Type{0, 0, 1, 1, 1, 4, 5})
-        return Z;
-    const Type special{1, 2, 4, 5, d, d, d};
-    if (x == special || (d == 24 && flip(x) == special))
-        return X3;
-
+    const int u = x[5], v = x[6];
+    if (u >= 4 && u + v == half - 3) {
+        if (pair_id)
+            *pair_id = u - 4;
+        if (x == Type{0, 0, 0, 0, 2, u, v})
+            return X1;
+        if (x == Type{0, 0, 0, 1, 1, u, v})
+            return X2;
+        if (x == Type{0, 0, 1, 1, 2, u, v})
+            return Y1;
+        if (x == Type{0, 1, 1, 1, 1, u, v})
+            return Y2;
+        if (x == Type{0, 0, 1, 1, 1, u, v})
+            return Z;
+    }
     int r = rank_of(x);
-    if (r == 11 && (x[6] > 5 || x[5] + x[6] > 8))
+    bool inner = x[6] <= half - 7 && x[5] + x[6] <= half - 4;
+    if (r == half - 1 && !inner)
         return Common;
-    if (r == 13 && x[2] > 0 && x[6] <= 5 && x[5] + x[6] <= 8)
+    if (r == half + 1 && x[2] > 0 && inner)
         return Common;
-    if (r == 3 * d + 12) {
-        for (int side = 0; side < (d == 24 ? 2 : 1); ++side) {
-            if (x[4] == d && x[0] > 0 && x[3] <= 5 && x[2] + x[3] <= 8)
+    if (r == 3 * d + half) {
+        for (int side = 0; side < (d == 23 ? 1 : 2); ++side) {
+            if (x[4] == d && x[0] == 1 && x[1] == 2 && x[2] >= 4 && x[2] + x[3] == half - 3) {
+                if (pair_id)
+                    *pair_id = x[2] - 4;
+                return X3;
+            }
+            if (x[4] == d && x[0] > 0 && x[3] <= half - 7 && x[2] + x[3] <= half - 4)
                 return Outside;
             x = flip(x);
         }
@@ -93,7 +104,7 @@ Role role_of(Type x) {
     return Outside;
 }
 
-int choose[32][8];
+int choose[d + 8][8];
 // Rank the subset {x[0],x[1]+1,...,x[n-1]+n-1} in colex order.
 template <size_t n> int index_of(const array<int, n> &x) {
     int r = 0;
@@ -108,7 +119,7 @@ struct Arc {
 };
 
 void init_binomials() {
-    for (int i = 0; i <= 31; ++i) {
+    for (int i = 0; i <= d + 7; ++i) {
         choose[i][0] = 1;
         for (int j = 1; j <= min(i, 7); ++j)
             choose[i][j] = choose[i - 1][j] + choose[i - 1][j - 1];

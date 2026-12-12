@@ -1,12 +1,18 @@
 # Can an optimum be put in a stack?
 
-The [new path proofs](proof/paths/README.md) classify **every** maximum
-family for $(n,k)=(7,3)$ with $d=23,24$. In both cases every maximizer
-lifts and beats the best single rank. For $d=24$ there are three
-independent choices for each ordered placement of a 4 and a 5 on
-either side of the middle. This gives exactly $3^{84}$ maximizers.
-The [four-letter proof](proof/paths/four.md) settles another 45 pairs
-with $71\le n\le82$. The [score criterion](proof/paths/criterion.md)
+[A threshold for large alphabets](proof/large-alphabets.md) separates
+the original prediction from the stack conjecture. Fix $n,k$. When
+$n\le2k$ the middle rank always works. For $n>2k$ a stack beats the
+best single rank by a positive fraction for all sufficiently large $d$.
+
+The [seven-coordinate rule](proof/paths/family.md) gives all maximizers
+on nine ranks for $k=3$ and every $d\ge24$. In the unrestricted cube
+the [path proofs](proof/paths/README.md) classify **every** maximum
+family for $(n,k)=(7,3)$ with $d=23,24,26,28$. All lift. At $d=28$
+there are $3^{168}$ maximizers. For $d\ge41$ a further rank already
+improves on the nine-rank construction.
+The [four-letter proof](proof/paths/four.md) settles 67 pairs
+with $71\le n\le90$. The [score criterion](proof/paths/criterion.md)
 gives an equivalent test for a strict path cover in any dimension.
 
 The [three-page cycle formulation](../../../output/pdf/cycle-formulation.pdf)
