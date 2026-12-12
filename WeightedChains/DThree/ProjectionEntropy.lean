@@ -100,15 +100,20 @@ private theorem step (X : Finset α) (f : α → β) (a : α → γ) (b : α →
       exact_mod_cast has_self (f:=b) (mem_filter.mp hx).1)) pPos) small
 
 variable {n : ℕ}
-def restriction (S : Finset (Fin n)) (x : Word n) (i : S) := x i
+section
+variable {δ : Type*} [DecidableEq δ]
 
-private theorem same_iff {S : Finset (Fin n)} {x y : Word n} :
+omit [DecidableEq δ] in
+def restriction (S : Finset (Fin n)) (x : Fin n → δ) (i : S) := x i
+
+omit [DecidableEq δ] in
+private theorem same_iff {S : Finset (Fin n)} {x y : Fin n → δ} :
     restriction S x = restriction S y ↔ ∀ i ∈ S, x i = y i := by
   constructor
   · intro eq i hi; exact congrFun eq ⟨i,hi⟩
   · intro eq; funext i; exact eq i i.property
 
-private theorem block_step (X : Finset (Word n)) (S T : Finset (Fin n)) (h : Disjoint S T) :
+private theorem block_step (X : Finset (Fin n → δ)) (S T : Finset (Fin n)) (h : Disjoint S T) :
     information X (restriction Tᶜ) + information X (restriction (S ∪ T)) ≤
       information X (restriction S) := by
   apply step
@@ -120,7 +125,7 @@ private theorem block_step (X : Finset (Word n)) (S T : Finset (Fin n)) (h : Dis
     · exact same_iff.mp b i (mem_union_right _ hi)
     · exact same_iff.mp f i (mem_compl.mpr hi)
 
-private theorem accumulate (X : Finset (Word n)) (q : ℕ) (hq : 0 < q)
+private theorem accumulate (X : Finset (Fin n → δ)) (q : ℕ) (hq : 0 < q)
     (blocks : List (Finset (Fin n))) (separate : blocks.Pairwise Disjoint)
     (counts : ∀ T ∈ blocks, q * (X.image (restriction Tᶜ)).card ≤ X.card)
     (S : Finset (Fin n)) (away : ∀ T ∈ blocks, Disjoint S T) :
@@ -139,12 +144,12 @@ private theorem accumulate (X : Finset (Word n)) (q : ℕ) (hq : 0 < q)
 
 /-- Disjoint free coordinate blocks with average occupied-fibre size at
 least q force at least q to the number of blocks many words. -/
-theorem projection_power (X : Finset (Word n)) (hX : X.Nonempty) (q : ℕ) (hq : 0 < q)
+theorem projection_power (X : Finset (Fin n → δ)) (hX : X.Nonempty) (q : ℕ) (hq : 0 < q)
     (blocks : List (Finset (Fin n))) (separate : blocks.Pairwise Disjoint)
     (counts : ∀ T ∈ blocks, q * (X.image (restriction Tᶜ)).card ≤ X.card) :
     q ^ blocks.length ≤ X.card := by
   have prev := accumulate X q hq blocks separate counts ∅ (by simp)
-  have e (x : Word n) : cell X (restriction (∅ : Finset (Fin n))) x = X := by
+  have e (x : Fin n → δ) : cell X (restriction (∅ : Finset (Fin n))) x = X := by
     apply filter_true_of_mem; intro y _
     apply same_iff.mpr; simp
   simp only [information,e,sum_const,nsmul_eq_mul] at prev
@@ -155,6 +160,8 @@ theorem projection_power (X : Finset (Word n)) (hX : X.Nonempty) (q : ℕ) (hq :
     ((log_pow (q : ℝ) blocks.length).symm ▸ lg : Real.log ((q:ℝ)^blocks.length) ≤ _)
   exact_mod_cast this
 
+
+end
 
 /-- If a family is at least as large as the target phase and uses an
 outsider, every disjoint block of size at least k+q−1 contributes a
@@ -191,7 +198,7 @@ private theorem sectionLog_le (X H : Finset (Word n)) (T : Finset (Fin n)) (budg
     (hit : ∀ x ∈ X, ∃ y ∈ H, restriction Tᶜ y = restriction Tᶜ x) :
     sectionLog X H T ≤ information X (restriction Tᶜ) := by
   classical
-  let f := restriction Tᶜ
+  let f := restriction (δ := Digit) Tᶜ
   let z (x : Word n) := (cell H f x).card
   have nz (x) (hx : x ∈ X) : 0 < (z x : ℝ) := by
     obtain ⟨y,hy,eq⟩ := hit x hx
@@ -254,7 +261,7 @@ theorem section_entropy (X H : Finset (Word n)) (budget : H.card ≤ X.card)
   exact first.trans (by simpa only [information,e,sum_const,nsmul_eq_mul] using last)
 
 /-- Partition the first d*b indices into d disjoint blocks of size b. -/
-private theorem exists_disjoint_blocks {n b d : ℕ} (fit : d*b ≤ n) :
+theorem exists_disjoint_blocks {n b d : ℕ} (fit : d*b ≤ n) :
     ∃ L : List (Finset (Fin n)), L.length=d ∧ L.Pairwise Disjoint ∧ ∀ T∈L, T.card=b := by
   let place (i : Fin d) : Fin b ↪ Fin n :=
     { toFun := fun j ↦ ⟨i.val*b+j.val, by

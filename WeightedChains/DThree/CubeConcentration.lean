@@ -18,10 +18,10 @@ noncomputable section
 /-- Uniform average over the Boolean cube. -/
 def mean {n : ℕ} (f : Cube n 1 → ℝ) : ℝ := (∑ x, f x) / 2 ^ n
 
-private def halve {n : ℕ} (f : Cube (n + 1) 1 → ℝ) (x : Cube n 1) : ℝ :=
+def halve {n : ℕ} (f : Cube (n + 1) 1 → ℝ) (x : Cube n 1) : ℝ :=
   (f (Fin.cons 0 x) + f (Fin.cons 1 x)) / 2
 
-private theorem mean_succ {n : ℕ} (f : Cube (n + 1) 1 → ℝ) :
+theorem mean_succ {n : ℕ} (f : Cube (n + 1) 1 → ℝ) :
     mean f = mean (halve f) := by
   have split_sum : (∑ x, f x) = ∑ x : Cube n 1, (f (Fin.cons 0 x) + f (Fin.cons 1 x)) := by
     rw [← (Fin.consEquiv (fun _ : Fin (n + 1) ↦ Fin 2)).sum_comp f, Fintype.sum_prod_type]
@@ -30,10 +30,10 @@ private theorem mean_succ {n : ℕ} (f : Cube (n + 1) 1 → ℝ) :
   rw [mean, mean, split_sum, pow_succ]
   simp only [halve, ← sum_div, div_div, mul_comm (2 : ℝ)]
 
-private theorem mean_const {n : ℕ} (a : ℝ) : mean (fun _ : Cube n 1 ↦ a) = a := by
+theorem mean_const {n : ℕ} (a : ℝ) : mean (fun _ : Cube n 1 ↦ a) = a := by
   simp [mean, Cube, Fintype.card_pi]
 
-private theorem mean_mono {n : ℕ} {f g : Cube n 1 → ℝ} (h : ∀ x, f x ≤ g x) :
+theorem mean_mono {n : ℕ} {f g : Cube n 1 → ℝ} (h : ∀ x, f x ≤ g x) :
     mean f ≤ mean g :=
   div_le_div_of_nonneg_right (sum_le_sum fun x _ ↦ h x) (by positivity)
 
@@ -41,7 +41,7 @@ private theorem mean_add {n : ℕ} (f g : Cube n 1 → ℝ) :
     mean (fun x ↦ f x + g x) = mean f + mean g := by
   simp [mean, sum_add_distrib, add_div]
 
-private theorem mean_mul_left {n : ℕ} (a : ℝ) (f : Cube n 1 → ℝ) :
+theorem mean_mul_left {n : ℕ} (a : ℝ) (f : Cube n 1 → ℝ) :
     mean (fun x ↦ a * f x) = a * mean f := by
   simp [mean, ← mul_sum, mul_div_assoc]
 
@@ -52,7 +52,7 @@ private theorem distance_cons {n : ℕ} (a b : Fin 2) (x y : Cube n 1) :
     Fin.cons_zero, Fin.cons_succ]
   by_cases h : a = b <;> simp [h]
 
-private theorem halve_lipschitz {n : ℕ} (f : Cube (n + 1) 1 → ℝ)
+theorem halve_lipschitz {n : ℕ} (f : Cube (n + 1) 1 → ℝ)
     (hf : ∀ x y, |f x - f y| ≤ (hammingDistance x y : ℝ)) (x y : Cube n 1) :
     |halve f x - halve f y| ≤ (hammingDistance x y : ℝ) := by
   have edge (a : Fin 2) :
@@ -63,7 +63,7 @@ private theorem halve_lipschitz {n : ℕ} (f : Cube (n + 1) 1 → ℝ)
   unfold halve
   exact abs_le.mpr ⟨by linarith, by linarith⟩
 
-private theorem edge_bound {n : ℕ} (f : Cube (n + 1) 1 → ℝ)
+theorem edge_bound {n : ℕ} (f : Cube (n + 1) 1 → ℝ)
     (hf : ∀ x y, |f x - f y| ≤ (hammingDistance x y : ℝ)) (x : Cube n 1) :
     |f (Fin.cons 0 x) - f (Fin.cons 1 x)| ≤ 1 := by
   have self : hammingDistance x x = 0 := by simp [hammingDistance, differingCoordinates]

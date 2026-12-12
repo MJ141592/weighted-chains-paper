@@ -248,43 +248,61 @@ private theorem geometric (k : ℕ) :
   have pos : 0 ≤ (1 / 16 : ℚ)^k := by positivity
   linarith
 
-/-- All sparse outsiders together account for at most two fifths of the
-holes in the prescribed phase, uniformly in the separation parameter. -/
-theorem bad_bound (B : Finset (Word n)) (sep : KSeparated (B : Set (Word n)) k)
-    (r : Phase k) (dim : 10000 * k ≤ n) :
-    5 * ((B \ family n k r).filter (Bad r)).card ≤ 2 * (family n k r \ B).card := by
+/-- A single adjacent digit ratio suffices, in the direction of the
+prescribed phase. No assumption on the endpoint counts is needed. -/
+def Steep (r : Phase k) (x : Word n) : Prop :=
+  let d := (phase k x - r).val
+  let e := (r - phase k x).val
+  (d ≤ k ∧ ∃ i : Fin 3, 16 * (typeOf x i.castSucc + d) ≤ typeOf x i.succ + 1 - d) ∨
+  (e ≤ k ∧ ∃ i : Fin 3, 16 * (typeOf x i.succ + e) ≤ typeOf x i.castSucc + 1 - e)
+
+theorem steep_bound (B : Finset (Word n)) (sep : KSeparated (B : Set (Word n)) k)
+    (r : Phase k) (X : Finset (Word n)) (sub : X ⊆ B \ family n k r)
+    (condition : ∀ x ∈ X, Steep r x) :
+    5 * X.card ≤ 2 * (family n k r \ B).card := by
   classical
-  let X := B \ family n k r
   let H := family n k r \ B
-  have covered : X.filter (Bad r) ⊆ (range k).biUnion (fun j ↦ shell X H (j+1)) := by
+  have covered : X ⊆ (range k).biUnion (fun j ↦ shell X H (j+1)) := by
     intro x hx
-    obtain ⟨inX, hbad⟩ := mem_filter.mp hx
-    obtain ⟨inside, outside⟩ := mem_sdiff.mp inX
+    obtain ⟨inside, outside⟩ := mem_sdiff.mp (sub hx)
     have diff : phase k x ≠ r := fun e ↦ outside (mem_family.mpr e)
-    rcases hbad with ⟨short, small⟩ | ⟨short, small⟩
+    rcases condition x hx with ⟨short,i,steepAt⟩ | ⟨short,i,steepAt⟩
     · let d := (phase k x - r).val
       have pos : 0 < d := Nat.pos_of_ne_zero ((ZMod.val_ne_zero _).mpr (sub_ne_zero.mpr diff))
-      obtain ⟨i, steepAt⟩ := steep x pos ((Nat.mul_le_mul_left 10000 short).trans dim) small
       have hx' : x ∈ sources X H i.succ i.castSucc d :=
-        mem_filter.mpr ⟨inX, steepAt, down_holes B sep r i inside outside rfl short⟩
+        mem_filter.mpr ⟨hx, steepAt, down_holes B sep r i inside outside rfl short⟩
       have eq : d - 1 + 1 = d := by omega
       exact mem_biUnion.mpr ⟨d-1, mem_range.mpr (by change d ≤ k at short; omega), by
         rw [eq]; exact mem_biUnion.mpr ⟨i, mem_univ _, mem_union_left _ hx'⟩⟩
     · let d := (r - phase k x).val
       have pos : 0 < d := Nat.pos_of_ne_zero ((ZMod.val_ne_zero _).mpr (sub_ne_zero.mpr diff.symm))
-      obtain ⟨i, steepAt⟩ := steep_up x pos ((Nat.mul_le_mul_left 10000 short).trans dim) small
       have hx' : x ∈ sources X H i.castSucc i.succ d :=
-        mem_filter.mpr ⟨inX, steepAt, up_holes B sep r i inside outside rfl short⟩
+        mem_filter.mpr ⟨hx, steepAt, up_holes B sep r i inside outside rfl short⟩
       have eq : d - 1 + 1 = d := by omega
       exact mem_biUnion.mpr ⟨d-1, mem_range.mpr (by change d ≤ k at short; omega), by
         rw [eq]; exact mem_biUnion.mpr ⟨i, mem_univ _, mem_union_right _ hx'⟩⟩
   have count := (card_le_card covered).trans card_biUnion_le
-  have bound : ((X.filter (Bad r)).card : ℚ) ≤ 6 * H.card * (1 / 15 : ℚ) := calc
-    ((X.filter (Bad r)).card : ℚ) ≤ ∑ j ∈ range k, ((shell X H (j+1)).card : ℚ) := by exact_mod_cast count
+  have bound : (X.card : ℚ) ≤ 6 * H.card * (1 / 15 : ℚ) := calc
+    (X.card : ℚ) ≤ ∑ j ∈ range k, ((shell X H (j+1)).card : ℚ) := by exact_mod_cast count
     _ ≤ ∑ j ∈ range k, 6 * H.card * (1 / 16 : ℚ) ^ (j+1) := sum_le_sum fun j _ ↦ shell_bound X H (j+1)
     _ = 6 * H.card * (∑ j ∈ range k, (1 / 16 : ℚ) ^ (j+1)) := (mul_sum ..).symm
     _ ≤ _ := mul_le_mul_of_nonneg_left (geometric k) (by positivity)
-  have result : (5 : ℚ) * (X.filter (Bad r)).card ≤ 2 * H.card := by linarith
+  have result : (5 : ℚ) * X.card ≤ 2 * H.card := by linarith
   exact_mod_cast result
+
+/-- All sparse outsiders together account for at most two fifths of the
+holes in the prescribed phase, uniformly in the separation parameter. -/
+theorem bad_bound (B : Finset (Word n)) (sep : KSeparated (B : Set (Word n)) k)
+    (r : Phase k) (dim : 10000 * k ≤ n) :
+    5 * ((B \ family n k r).filter (Bad r)).card ≤ 2 * (family n k r \ B).card := by
+  apply steep_bound B sep r _ (filter_subset _ _)
+  intro x hx
+  obtain ⟨inX,hbad⟩ := mem_filter.mp hx
+  have diff : phase k x ≠ r := fun e ↦ (mem_sdiff.mp inX).2 (mem_family.mpr e)
+  rcases hbad with ⟨short,small⟩|⟨short,small⟩
+  · have pos := Nat.pos_of_ne_zero ((ZMod.val_ne_zero _).mpr (sub_ne_zero.mpr diff))
+    exact Or.inl ⟨short,steep x pos ((Nat.mul_le_mul_left 10000 short).trans dim) small⟩
+  · have pos := Nat.pos_of_ne_zero ((ZMod.val_ne_zero _).mpr (sub_ne_zero.mpr diff.symm))
+    exact Or.inr ⟨short,steep_up x pos ((Nat.mul_le_mul_left 10000 short).trans dim) small⟩
 
 end WeightedChains.DThree.SparseCharge

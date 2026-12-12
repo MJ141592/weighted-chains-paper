@@ -1,0 +1,311 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A cubic bound and a square criterion in the four-letter cube}}
+\definecolor{ink}{HTML}{164E59}
+\definecolor{muted}{HTML}{425862}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.8em}
+\newcommand{\head}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{3pt}}
+\newcommand{\step}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\checked}[1]{\vfill{\color{muted}\footnotesize\hrule\vspace{5pt}#1\par}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\debt}{\mathcal D}
+\newcommand{\code}[1]{\texttt{#1}}
+\ifdefined\assemble\pagestyle{empty}\fi
+\begin{document}
+\head{A cubic bound in the four-letter cube}
+Write $X_n=\{0,1,2,3\}^n$, $|x|=\sum_i x_i$ and $m=3k+1$. Two words conflict if
+they are distinct, comparable coordinatewise and differ on at most $k$ coordinates.
+A separated family contains no conflict. Put $A_r=\{x:|x|\equiv r\pmod m\}$,
+$c=\lfloor3n/2\rfloor$, $h=\lceil3n/2\rceil$ and $H=|A_c|=|A_h|$.
+
+\step{Theorem 1}
+For all integers $k\ge2$ and
+\[
+                   n\ge k+1+256k^2(k+3),
+\]
+the largest separated families are exactly $A_c$ and $A_h$, taken separately.
+This is an unconditional Lean theorem. Pages 3--5 give a separate, conditional result for $n=k^2$.
+
+\step{One block}
+Put $b=64k^2$. In $X_k$ fix a path $S$ from $0^k$ to $3^k$ through
+$1^k$ and $2^k$, increasing one digit by one at every step. It has $m$ vertices.
+For a vector $t$ of four digit counts write
+\[
+ p_u(t)=\prod_{i=1}^k t_{u_i},\qquad
+ P(t)=\sum_{u\in S}p_u(t),\qquad s_a=(t_a-k)_+ .
+\]
+For every ordered choice of $k$ coordinates in $X_b$, and every assignment to
+the remaining coordinates with counts $z$, put weight $3/(4P(z))$ on the copy
+of $S$. Every constant word belongs to $S$, so the denominator is positive.
+
+Fix a word of counts $t$. For a particular $u\in S$, choose the active positions
+successively in the specified order. At step $i$ there are between $s_{u_i}$ and
+$t_{u_i}$ choices, since fewer than $k$ positions have been used. The resulting
+exterior counts lie between $s$ and $t$. By monotonicity of $P$ the total
+coverage $W$ of this word satisfies
+\[
+         \frac34\frac{P(s)}{P(t)}\le W\le\frac34\frac{P(t)}{P(s)} .
+\]
+
+\step{A product estimate}
+For $0\le y_i\le x_i\le1$ with $x_i-y_i\le\delta$, telescoping gives
+\[
+ \prod_i x_i-\prod_i y_i
+ \le\delta\sum_i\prod_{j\ne i}x_j
+ \le\delta\left((k-1)\prod_i x_i+1\right).
+\]
+Indeed the sum in the middle equals $k\prod_i x_i$ plus the probability
+of exactly one failure in independent trials with success probabilities $x_i$.
+The latter probability is at most $1-\prod_i x_i$.
+
+Take $M=\max_a t_a\ge16k^2$ and divide each factor by $M$. Apply the estimate
+to each $u$, with $\delta=k/M$. Since $P(t)\ge M^k$,
+\[
+ P(t)-P(s)\le\frac{k}{M}\big((k-1)P(t)+(3k+1)M^k\big)
+ \le\tfrac14 P(t).
+\]
+Consequently $\boxed{\ 9/16\le W\le1\ }$ at every labelled word.
+\checked{Lean files under \code{WeightedChains/DThree/PathPolynomial/} include
+\code{Ordered.lean}, \code{Product.lean} and \code{Block.lean}. The key estimates are
+\code{product\_loss}, \code{poly\_clip} and \code{fee\_coverage}.}
+\newpage
+
+\head{From one block to exact equality}
+A full test consists of $m$ pairwise conflicting words. Its ranks are distinct
+modulo $m$ since a conflict has rank difference between $1$ and $3k$.
+Each test thus contains exactly one word of each residue.
+Say that $g$ is admissible if $\sum_{x\in T}g(x)\le0$ for every full test $T$.
+
+\step{Contraction}
+On a block of $b$ coordinates, with the complement fixed, summing the
+weighted tests gives $\sum Wg\le0$. Replacing $g$ by $(1-W)g$ can only
+increase its total. This multiplier is constant on fibres of all subsequent
+disjoint blocks. After $j$ blocks we therefore have
+\[
+               \sum g\le e\sum g_+,\qquad e=(7/16)^j .
+\]
+Here the final multiplier lies in $[0,e]$. This argument applies in every
+dimension at least $bj$.
+
+\step{Recovering one residue}
+Suppose a separated $B$ has $|B|\ge H$. We use the existing Lean stability
+criterion on $k+1$ reserved coordinates. Its quantitative statement is that
+contraction by $e$ on the other $n-k-1$ coordinates suffices if
+\[
+                      4^{2k+1}(n-k)e<1. \tag{1}
+\]
+Here is how the factor arises. For every $r$, $g=\ind_B-\ind_{A_r}$ is
+admissible and has nonnegative sum, by the cyclic peak comparison.
+A reserved test missed by $B$ contributes $-1$ on that copy. Applying
+contraction on the complementary slices outside the test bounds the number
+of missed copies of each reserved test by $eP_r$, where $P_r=|B\setminus A_r|$.
+
+Fix $k$ coordinates. Each of the $n-k$ other coordinates gives lines of
+four parallel $k$-faces. Call a line bad if the four traces do not agree
+with one common global residue. By local rigidity a bad line misses a test
+on its $k+1$ coordinates. At most $4^{k+1}$ tests suffice to detect this,
+by taking a basis of the test indicators. The stability lemma, obtained
+by changing one outside digit at a time, chooses $r$ with $P_r$ at most
+$4^k$ times the number of bad lines. Hence $P_r\le4^{2k+1}(n-k)eP_r$.
+Equation (1) forces $P_r=0$. Comparing sizes gives $B=A_c$ or $A_h$.
+
+\step{The threshold}
+Take $j=\lfloor(n-k-1)/(64k^2)\rfloor$. Then $j\ge4k+12$ and
+$n-k\le64k^2(j+1)$. It suffices that
+\[
+          4^{2k+1}\,64k^2(j+1)\,7^j <16^j .
+\]
+Increasing $j$ multiplies the ratio by at most $7/8$. At $j=4k+12$
+check $k=2,3,4,5$ directly. From $k\ge5$ the ratio decreases because
+\[
+  16\left(\frac{k+1}{k}\right)^2\frac{4k+17}{4k+13}
+      \left(\frac7{16}\right)^4<1 .
+\]
+This proves Theorem 1.\hfill$\square$
+\checked{The conclusion is \code{PathPolynomial.cubic\_cardinality\_and\_uniqueness}
+in \code{Cubic.lean}. The stability input is \code{Eventual.eq\_residue\_of\_contraction}
+in \code{Eventual/Residues.lean}.}
+\newpage
+
+\head{A local equality argument for squares}
+A weighted cover of cost $H$ assigns a load $w(x)\ge1$ to every word, with
+$\sum_{x\in B}w(x)\le H$ for every separated $B$. If $|B|\ge H$ then equality
+holds and each $x\in B$ has load one. We call such a cover tight on $B$.
+
+\step{Lemma}
+Let $w$ be a real array on $\{0,1,2\}^3$ with sum zero on every
+axis-parallel line. Suppose $w(a,b,c)\ge0$ except possibly when
+$a+b+c\in\{r,r+1\}$ for a fixed integer $r$. Then $w=0$.
+
+\step{Proof}
+Put $j=a+b+c$. Each monomial of $(j-r)(j-r-1)$ omits a variable, so
+\[
+                  \sum_{a,b,c}(j-r)(j-r-1)w(a,b,c)=0.
+\]
+Every summand is nonnegative. Thus only the two indicated ranks remain.
+In a slice with $c$ fixed, isolate a cell $(A,B)$ on the lower diagonal by
+multiplying by
+\[
+                        \ind_{a\le A}-\ind_{b>B}.
+\]
+On the two diagonals this is one at the chosen cell and zero elsewhere.
+The weighted sum vanishes by the row and column sums. Reverse the
+inequalities for the upper diagonal.\hfill$\square$
+
+\step{Application}
+Take $k\ge3$, $n>k$ and $n\ge5$. Let $p(x)$ be the probability that a uniform coordinate permutation of
+$x$ belongs to $B$. Suppose $|B|\ge H$ and a cover of cost $H$ exists.
+Suppose also that on a band containing $B$ we can change the load by a small
+multiple of either sign of the following rule, keeping the cost at most $H$.
+
+Fix all digits but one. On the side $t_3\ge t_0$ complete that digit with
+$1,2,3$, and on the other side use $0,1,2$. Work on one side at a time,
+retaining just completions $y$ on that side and in the band.
+For each such $y$, add one unit distributed uniformly over its orbit
+and subtract a prescribed probability distribution $q_{[y]}$ on its
+phase $[y]=|y|\bmod m$. Off the peaks assume this distribution is supported
+on words with strict coverage. Put $f(r)=q_r(B)$ in the band and zero outside.
+
+The load change on $B$ sums to the signed step size times
+$\sum_y(p(y)-f([y]))$ over the retained completions. Neither sign may
+increase the total, so this sum is zero. Thus we have zero line sums for $p(y)-f([y])$
+restricted to either side and extended by zero elsewhere. This difference
+is nonnegative off the peaks. Each word has at least half its digits in
+its side's alphabet, so for $n\ge5$ choose three of those positions.
+On the resulting ternary box the rank spans six steps. For $k\ge3$ the
+two peak phases present there lift to at most two consecutive ranks.
+The lemma proves $p(y)=f([y])$ throughout the cube.
+
+For any full test $T$ we now have
+\[
+   H\le |B|=\sum_r |A_r|f(r)\le H\sum_r f(r)
+       =H\sum_{x\in T}p(x)\le H .
+\]
+Every permutation of every full test must hit $B$. Global rigidity
+for $n>k$ and the peak comparison give $B=A_c$ or $B=A_h$.
+\checked{See \code{ThreeLines.lean}, \code{LineCover.lean} and \code{PhaseAverages.lean}.
+The signed changes are sufficient conditions. The next page specifies
+which parts of their construction are proved.}
+\newpage
+
+\head{What remains on the square sequence}
+Take $n=k^2$ and $k\ge100$. The proposed square construction in
+\code{d3-square-cover.tex} combines a family of weighted lists $G$ and
+two weighted families of conflict cliques on nested phase bands.
+Its numerical hypotheses are collected in \code{SquareCover.Profile}.
+
+\step{From cuts to a cover}
+At step $j$, prescribe masses $\mu_j,\mu_{j+1}$ on digit types. An ordinary
+edge increases one digit by one. A reset lowers $k$ threes to zeroes.
+Each reset has a prescribed labelled path across the entire band.
+Its price will be the flow on that reset. Fixed-price paths can also
+carry extra sites in the tails. Give each ordinary edge a floor equal to
+the sum of all path prices using it, provisionally pricing each reset
+at its cap. Use floor zero on the resets.
+
+Write $c$ for the capacity matrix and $d$ for the floors at this step.
+Require $d\le c$, equal layer totals and, for every pair of subsets $U,V$,
+\[
+ (\mu_j-\operatorname{row} d)(U)
+ \le (\mu_{j+1}-\operatorname{col} d)(V)+(c-d)(U,V^c).
+\]
+A real transport exists by the finite cut theorem. Subtract every
+reserved path at its actual price. The floors ensure nonnegative residual
+flows. At each intermediate type of mass $a>0$, join incoming weight $u$
+to outgoing weight $v$ with weight $uv/a$. Zero-mass types cost nothing.
+Permute the next edge to match its initial word to the preceding endpoint.
+An ordinary path of at most $k$ steps is a clique. This constructs
+the measures required by the two bands, with all extra tail sites retained.
+
+\step{A finite check for equality}
+For each direction of page 3 it suffices to exhibit signed masses $v_j$
+giving that change of load. Require zero layer totals and
+$v_j(U)=v_{j+1}(V)$ on every tight cut of the long band.
+All other cuts have slack, so both signs of a sufficiently small change
+are feasible. Normalization subtracts the phase distribution proportional
+to the bump $\psi$. Its off-peak support has strict coverage by the short
+band margin. More precisely, let $C=H/|A_r|$ and let $a$ be the relative
+loss allowance in the profile, so $Ca\le C-1$. If $K$ is the short cost
+and $s_r$ its unadjusted mass on phase $r$, then
+\[
+                 C(K-s_r)\ge K(C-1-a).
+\]
+At a nonpeak $C>1$, so this is strict if $K>0$. If $K=0$, both band
+costs vanish and the Gaussian load alone must exceed one at a nonpeak
+in the short band.
+
+In the notation of equation (6) of the proposed construction,
+a background $z$ has $N(z)=(n-1)!/\prod z_i!$ orderings. For $t=z+e_i$,
+$t_iN(t)=nN(z)$, so varying one background gives equal total mass
+to each retained completion. This identity and the phase correction are
+checked in \code{BackgroundChange.lean}.
+
+\step{Boundary of the result}
+The profile and the two cut systems imply the cardinality bound and
+confinement to six phases. Adding the tight-cut equations gives exact
+equality. Constructing the Gaussian lists with their quantitative errors
+and proving these cut and direction conditions uniformly in $k$ remain
+open in this formalization. The cubic theorem does not apply to $n=k^2$.
+\checked{The conditional theorems are \code{Profile.bound\_of\_cuts} and
+\code{Profile.exact\_of\_cuts} in \code{SquareCuts.lean}. Their inputs are independent
+of the separated family being tested.}
+\newpage
+\head{A shortcut when the peak is unique}
+The original background bonus yields an alternative argument for even $k$.
+Assume the profile and two systems of cuts on page 4. Suppose on the
+short band that each digit present in the chosen alphabet receives positive
+weight in the bonus average, as in equation (6) of the proposed construction.
+No signed change of prices is required here.
+
+\step{Claim}
+If $|B|\ge H$, then, for either peak $r\in\{c,h\}$,
+\[
+       5\,|B\setminus(A_c\cup A_h)|\ \le\ 2\,|A_r\setminus B|.       \tag{2}
+\]
+When $k$ is even, $A_c=A_h$. The left difference then has at least as
+many elements as the right one. Both must vanish, proving uniqueness.
+
+\step{Which digits can occur?}
+Every selected word lies in the short band and has zero bonus. Thus for each
+present digit of its chosen alphabet, replacing that digit with one of the
+three letters of that alphabet can reach a peak, possibly leaving it unchanged.
+Write the alphabet in increasing order as $d_0,d_1,d_2$. A present $d_a$
+gives a lift of the word's phase relative to $c$ of the form
+$u=e+a-j$, with $e\in\{0,h-c\}$ and $0\le j\le2$.
+The lift is unique within $[-2,3]$. If $u>h-c$, the letter $d_0$ is
+absent. If $u<0$, the letter $d_2$ is absent.
+
+\step{Moving into a peak}
+For an outsider above the peaks, the alphabet must be $123$.
+Indeed $012$ would require $t_0>t_3$ and $t_0=0$. Thus $t_1=0$ and
+$t_0\le t_3$. To reach $r$ decrease the rank by $d\in\{1,2,3\}$.
+There is an adjacent downward move $a\to b$ with
+\[
+                 t_a+1-d\ge16(t_b+d).
+\]
+Otherwise, using $2\to1$ then $3\to2$ gives $t_2<50$ and $t_3<850$,
+contradicting $n\ge10000$. Below the peaks, alphabet $012$ forces
+$t_2=0$ with $t_3<t_0$, and the reversed argument applies.
+For alphabet $123$, absence of $3$ forces $t_0=t_3=0$. Failure of both
+$1\to2$ and $2\to3$ then gives the same contradiction.
+
+\step{Counting}
+Change $d$ occurrences of $a$ to $b$. All $\binom{t_a}{d}$ targets are
+missing from $A_r$ by separation. Give each edge weight
+$1/\binom{t_b+d}{d}$. Each target receives at most one for fixed
+$a,b,d$, by reversing the edit. Each source sends at least $16^d$, by
+comparing factors of the binomial coefficients. Summing over six directed
+moves and positive $d$ costs at most $6\sum_{d\ge1}16^{-d}=2/5$ per
+missing word. This proves (2).\hfill$\square$
+\checked{See \code{SparseCharge.steep\_bound}, \code{Cover.outside\_bound}
+and \code{Profile.even\_of\_cuts}. For two distinct peaks, (2) alone
+allows a mixture of their words.}
+\end{document}

@@ -1,0 +1,804 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\cut}{\delta_{\min}}
+\newcommand{\src}{\textsc{CR}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A linear window of central residues\\[3pt] in the four-letter cube}
+\end{center}
+Write $m=3k+1$, $A_u=\{x\in\{0,1,2,3\}^n:\sum x_i\equiv u\bmod m\}$,
+and $H_u=|A_u|$. Here $s,u,D$ are integers and $n\ge k\ge2$. The order is coordinatewise.
+A family is $k$-separated if distinct comparable members differ on
+more than $k$ coordinates.
+\begin{theorem}
+For each compact $I\subset(0,\infty)$ there are $\eta>0$ and $k_0$
+such that if $n/k^2\in I$, $k\ge k_0$, $|s-3n/2|\le\eta k$ and
+$0\le D\le\eta k$, the largest $k$-separated families on
+$\bigcup_{i=0}^D A_{s+i}$ are exactly the individual residues of greatest size there.
+\end{theorem}
+In fact we can allow distant phases at the same time. Put
+$q=k+1/3$, $d_u=\operatorname{dist}((u-3n/2)/q,3\mathbb Z)$ and
+\[
+ \cut=\big((\log k)^6/k\big)^{1/7},
+ \qquad L_\delta=1+\log(1/\delta).
+\]
+\begin{theorem}\label{gap}
+For $I$ as above there are $c,\eta>0$ and $k_0$ such that whenever
+$n/k^2\in I$, $k\ge k_0$, $\cut\le\delta\le1$ and
+$1\le D$, $D+|s-3n/2|\le\eta\delta^3 k/L_\delta$, every $k$-separated $B$ satisfies
+\[
+ \max_{0\le i\le D}H_{s+i}-\sum_{i=0}^D|B\cap A_{s+i}|
+ \ \ge\ (1+c\delta^2)\sum_{d_u\ge\delta}|B\cap A_u|.
+\]
+The sum on the right takes one representative per phase.
+\end{theorem}
+\begin{corollary}\label{many}
+Suppose $n/k^2\in I$ and $k$ is sufficiently large. A $k$-separated
+family at least as large as the central residue, other than a whole
+central residue, occupies at least
+$\log\log k/\log 3-O_I(1)$ different residues. In particular the
+conjecture holds at square scale with any fixed bound on the number
+of occupied residues, regardless of their locations.
+\end{corollary}
+The unrestricted conjecture remains open. The new obstruction forces
+members at many different distances from the center. By the phase
+concentration theorem of \src, in any sequence of challengers the
+fraction with $d_u\ge\delta$ tends to zero for every fixed $\delta>0$.
+
+Here \src\ denotes the companion manuscript \emph{Central rank residues in
+the four-letter cube} (\texttt{d3-five-and-squares.tex}).
+We use its adjacent-residue theorem and proof, in particular the local
+allocation and rectangular cut argument in
+\texttt{d3-exact-two-residues.tex}, and its serial paths
+(\texttt{d3-exact-fixed-band.tex}). We replace the estimates outside
+the central region. We pay for an incoming reset
+by a discount depending on its own digit ratio. In the transition
+between tests we stop charging the sum of successive differences at
+the \emph{last possible reset}, which may come much earlier than the
+end of the band. This leaves enough for a correction even with just
+one zero. Finally, a single chain can test a whole interval of distant
+residues at once. This avoids paying separately for every distant
+rank in the count tails.
+
+\section{Setup and the estimates used from the adjacent case}
+It suffices to work along sequences $n/k^2\to a>0$, $k\to\infty$,
+$D+|s-3n/2|=o(k)$. Otherwise take counterexamples with $\eta=1/l$,
+$k_0=l$, and pass to a convergent subsequence. Take $2\le D$.
+For a digit type $t$, whose entries count the occurrences of each
+digit, put
+\[
+ M(t)=4^{-n}n!/\prod t_i!,\quad r(t)=\max_i |t_i-n/4|,
+ \qquad X(t)=t_3-t_0,\quad \dd=e_3-e_0.
+\]
+Here $e_i$ is a unit vector and $M_{n-1}$ denotes the same law with
+$n-1$ trials. At step $j$ from $s+j-1$ to $s+j$ use ordinary edges
+$t\to b=t+e_{i+1}-e_i$ for $0\le i<3$, and resets $T\to T-k\dd$.
+Only feasible edges are used. A test sends at most $M$ from each vertex
+on one side to the other. We need tests in both directions, with the
+same ordinary lower bounds and reset upper bounds. We measure delivery
+relative to $M$ at the receiver.
+
+We recall the following facts from the adjacent proof, using equal
+physical masses $M$ on both sides before adjusting totals.
+\begin{itemize}
+\item For each orientation there is a test $P$ whose relative delivery
+is at least $1-(C\epsilon+o(1))/k$ on $r\le R_0 k$ and at least
+$1+c_\epsilon r/n$ elsewhere. Here $R_0$ is fixed and $\epsilon>0$
+can be arbitrarily small. In the fixed Hall rectangle the ordinary
+fractions are bounded below and reset fractions are between positive
+multiples of $1/k$, independently of small $\epsilon$.
+These statements hold uniformly in our steps by the sequence criterion.
+\item Beyond a fixed multiple of $k$, $P$ is the logarithmic test.
+In reverse its ordinary fractions at a sender are proportional to
+$1+\ell_i/(4L_*)$ where
+$\ell_i=\log(\max(t_i+1,\tau n)/\max(t_{i+1}+1,\tau n))$,
+$L_*=\max(k/n,\max_{0\le i\le3}|\ell_i|)$, cyclically.
+The normalizing sum includes the fourth term divided by $k$.
+Forward is reflected. All ordinary fractions before omitting missing
+edges are bounded below, the reset fraction is $O(1/k)$, and
+ordinary fractions change by $O(1/k)$ per unit move.
+\end{itemize}
+We will use two consequences for $r/k\to\infty$.
+The ordinary terms alone give at least $1+c r/n$ in reverse if
+$X\le\epsilon_0 r$, for a sufficiently small fixed $\epsilon_0>0$,
+and in forward if $X\ge-\epsilon_0 r$.
+For $X\le0$ the omitted reverse reset costs $O(1/k)$ by the binomial
+ratio. For $0<X\le\epsilon_0r$, if ordinary delivery is at most two,
+$t_i\le14(t_{i+1}+1)$ for $i<3$. Together with $t_3\le t_0+\epsilon_0 n$
+these force $\min t_i\ge 2\tau n$ for small $\epsilon_0$, with
+$\tau=1/(32\cdot14^3)$ as in \src. Now $L_*\asymp r/n$ and
+\[
+ \sum_{i<3}(1+\ell_i/(4L_*))\ell_i
+ =-\ell_3+\sum_{i<3}\ell_i^2/(4L_*)\ge c r/n ,
+\]
+since $|\ell_3|\le C\epsilon_0 r/n$. Use
+$t_i/(t_{i+1}+1)\ge1+\ell_i-O(1/n)$ and the $O(1/k)$ variation.
+Reflection proves the forward claim. Also when $r=O(Rk)$ with
+$R\to\infty$ slowly, ordinary delivery in either direction is
+at least $1-O(R/k)$ by the same variation and the three ratios.
+
+\section{The change of tests}
+Take $R\to\infty$ with $R(D+1)=o(k)$, $R\le\sqrt k$, and set
+\[
+ \sigma=(Rk+r)/n,\qquad
+ a_j(t)=Rk+\gamma r(t)+J j(1+(r(t)/n)\log n),\qquad
+ y_j=X-a_j .
+\]
+Take $0<\gamma<\epsilon_0/8$ sufficiently small. The fixed number $J$
+will be chosen large last. Use the positive side rule below and its
+reflection with time $D+1-j$ on the negative side. These regions are
+separated by much more than $k$ in $X$. In a neighborhood of $y_j=0$
+of width $O(1/\sigma+\log n+k)$ we have $X\asymp n\sigma$ and
+$t_3\ge c_\gamma n$. Indeed either $r<n/8$ or $X\ge\gamma n/9$.
+Here and throughout $JD\log n/n=o(1)$. A unit move changes $y_j$
+by at most three.
+
+The weight of the old ordinary test at a sender is
+\[
+ b_* = (1/6-r/n)_+ + n^{-20},\qquad
+ \beta_j=\big((1+b_*)\exp(-\lambda\sigma (y_j)_+)-b_*\big)_+ .
+\]
+Choose $\lambda>0$ small. Write $H(t)=1/\sigma$ for $r<n/10$,
+and $H(t)=1/\sigma+\log n$ otherwise. For a suitable $C_\lambda$,
+$\beta_j=0$ beyond $y_j=C_\lambda H$. Use a collar
+$-20\le y_j\le 2C_\lambda H+20$, enlarged at the discontinuity of
+$H$ by using the larger width for $r\ge n/10-10$.
+Only its following features matter.
+\begin{enumerate}
+\item When $t_0\ge n/25$ and a mixture changes, the oscillation
+over an ordinary edge is $O(\lambda\sigma)+o(\sigma)$.
+For $t_0<n/25$ in the collar the oscillation is
+$O(\lambda\sigma)(\beta_j+n^{-20})$. These follow by differencing
+the exponent, since $H/n=o(\sigma)$ and in the second case
+$b_*=n^{-20}$.
+\item Along future scheduled resets through any one ordinary edge
+the values $y_h(T)$ decrease by at least
+$(J/2)(1+(r/n)\log n)$ per successive offset. Indeed the time
+increases by three, the type changes by $\dd$, and the change due
+to varying $r$ in $a_h$ is at most $\gamma+JD\log n/n$.
+One can use the radius at the ordinary edge here since $D=o(k)$.
+\end{enumerate}
+
+For background $z$ of size $n-1$ put
+\[
+ W(z)=\frac{n M_{n-1}(z)}{4(n-z_0)},\quad
+ S(z)=W(z)-W(z+\dd),\quad
+ L(t)=\log\frac{t_3+k}{t_0+k}\quad(X>0).
+\]
+Use zero for infeasible backgrounds. The factorial identities of \src\
+on this side are
+\[
+ \sum_{i<3}W(b-e_{i+1})=M(b),\qquad
+ \sum_{i<3}W(t-e_i)=M(t)-S(t-e_3),
+ \quad
+ \frac{S(t-e_3)}{M(t)}
+ =\frac{t_3}{n-t_0}-\frac{t_0}{n-t_0+1}.
+\]
+For $y_j\ge-20$ the last ratio is at least $c\sigma$,
+and in the collar it is $O(\sigma)$. In general on the high side
+write $v(t)=X(t)/n$, so this ratio is comparable to $v(t)$
+and $v\ge c\sigma$. The reverse ordinary test uses $W(t-e_i)$ on
+edge $i$ and the forward one uses $(1+c'v(t))W(t-e_i)$ with $c'$
+small. Both spend at most the available row mass. The latter delivers at least
+$1+c''v$ since all predecessors have nearly the same $v$.
+Mix these ordinary tests with the old ordinary test in proportions
+$1-\beta_j,\beta_j$ at the sender. Use the old test alone between
+the two transition regions.
+
+\section{Reset capacities and their payment}
+Write $b=T-k\dd$. The following are upper bounds on physical mass.
+Take the maximum of the applicable rules, adding the indicated
+supplements within the second rule. Missing rules give zero.
+\begin{enumerate}
+\item If $r(T)\le B_0 Rk$ or $r(b)\le B_0 Rk$, allow
+$C_{B_0} (R/k)\min(M(T),M(b))$. Here $B_0$ is so large that
+$X\le a_j+O(H+k)$ and $r\ge (B_0-3)Rk$ imply $X\le\epsilon_0 r$.
+Take $C_{B_0}$ sufficiently large after $B_0$.
+\item When $y_j(T)\ge-20$, allow
+\[
+ S(T-e_3)+\ind_{T_0\ge k-1}\,v(T)e^{-kL(T)/100}M(T).
+\]
+In the collar add $\sigma(T)W(T-e_3+\dd)/4$.
+At the exposed time $j=1$ add $v(T)M(T)$.
+\item Reflect the second rule as above.
+\end{enumerate}
+For clarity the first rule needs to be large only where $X(T)$ is
+at most $a_j(T)+O(H+k)$, or at the reflected boundary. With
+$r=O_{B_0}(Rk)$ all charges from either rule are $O_{B_0}(R/k)$ times
+the smaller endpoint mass on their respective high sides.
+
+In the positive region $y_j(T)\ge-20$ the reverse test pays the
+whole cap from $b$. For such a sender $b_0\ge k$, $X(b)\gg k$ and
+\[
+ \frac{M(T)}{M(b)}=\frac{\binom{b_0}k}{\binom{b_3+k}k}
+ \le \exp(-kL(b)).
+\]
+Discount all ordinary spending there by the fraction
+$v(b)\exp(-kL(b)/2)$, which covers the payment since
+$kL(b)\to\infty$ and the cap is $O_{B_0}(v(T)M(T))$.
+For other resets use the old test clipped at the cap, omitting
+resets from rows using only the new ordinary test and scaling by
+the old proportion in a mixture. The forward prescription is the
+reflection of this one. No sender pays two resets.
+
+At a positive high receiver $T$ in reverse the ordinary discount
+has no effect if $T_0<k-1$. Otherwise it costs
+$o(v(T)\exp(-kL(T)/100))$ in relative units when using $W$.
+Indeed neighboring $L$ differ by $O(1/k)$ and $kL(T)\to\infty$.
+When old flows also occur, their discounted contributions may be
+estimated by this same relative discount on the old delivery,
+capping the original lower estimate at two. At a receiver just
+below the collar the discount costs $o(\sigma)$ in the same sense.
+The reverse payment at a positive receiver with $y_j<-20$ and
+$r=O_{B_0}(Rk)$ leaves the usual central estimate valid whenever the
+first rule applies. Its reset sender lies farther towards the
+ordinary region if $X>0$ and near the positive boundary. If it lies
+in the negative transition instead, the ordinary terms already
+suffice by reflection. More explicitly, on fixed scaled compacts
+nothing changes. Outside them a clipped old reset contributes
+$C_{B_0} R/k$ in receiver units when needed, since the sender offers
+$O(1/k)$ of its own mass. This covers the $O_{B_0}(R/k)$ ordinary
+shortage. An unchanged test has the old drift. Outside rule 1 the
+ordinary drift alone suffices below the collar by the choice of $B_0$.
+These statements also cover a cap at the boundary of rule 1 since
+there the ordinary drift suffices.
+
+Here are the details within the positive transition. In forward
+delivery the two ordinary estimates have excess at least $c\sigma$,
+and mixing costs at most $O(\lambda\sigma)+o(\sigma)$.
+For the old forward estimate use $X>0$ and $r\gg k$.
+In reverse the $W$ part with its reset delivers at least one.
+For $r\le B_0 Rk$ the cap from rule 1 covers the entire $O_{B_0}(R/k)$
+shortage of the mixed ordinary terms, including variation.
+For larger $r$, the old part has excess $c\sigma$.
+At $T_0\ge n/25$ the collar supplement alone contributes
+$\gg_\gamma \sigma$, so small $\lambda$ suffices. At $T_0<n/25$
+the loss is at most $C\lambda\sigma(\beta_j+n^{-20})$ by the
+oscillation estimate. Use the minimum mixing weights among the
+ordinary neighbors separately for the two positive sums, so no
+upper bound on individual factorial ratios is required.
+The old excess absorbs the term in $\beta_j$. For $T_0\ge1$
+the supplement is at least $c_\gamma\sigma/n$ since
+\[
+ W(z+\dd)/W(z)=\frac{z_0}{z_3+1}\frac{n-z_0}{n-z_0+1}.
+\]
+This leaves only $T_0=0$ where the mixture varies.
+
+\paragraph{Repair at zero.}
+Here $T_3/n$ is small by the choice of $\gamma$. One of the
+middle counts is at least $n/3$. Replace $11$ by $02$, or $222$
+by $033$ via $22\mapsto13$, then $12\mapsto03$. Each exchange has
+a common ordinary successor of the two types. The final type has
+one zero, remains in the collar, and has excess $\gg1/n$.
+Transfer $n^{-15}M(T)$ of delivery back along these one or two
+links, changing the recipients at the common senders. Each
+incidence initially carries at least $c M(u)/(n+1)$ towards
+its incident type $u$, by either ordinary formula. Along two
+exchanges mass ratios cost at most $(n+1)^4$ and each incidence
+or donor is used by boundedly many repairs. This pays the shortage
+and leaves positive excess. We verify the absence of compulsory
+charges on these incidences below.
+
+\section{Why all the scheduled paths fit}
+Use the serial path for each reset, going back from its source
+through digits $3,2,1,0$ one coordinate at a time, and forwards
+from its target through $0,1,2,3$ on fresh coordinates. As in
+\src, at edge $i$ of time $j$ with $z=t-e_i$ the required ordinary
+lower bound is the sum of caps at $T=z+p\dd+e_3$, where
+\[
+ \begin{array}{ll}
+ h=j+3-i+3p,\ h\le D &\text{for a future reset},\\
+ h=j-1-i-3(k-1-p),\ h\ge1 &\text{for a past reset}.
+ \end{array}
+\]
+Thus the offsets are distinct, in $[0,D]$ or $[k-1-D,k-1]$.
+The ordinary charges must fit in \emph{both} tests.
+
+For $r(t)\le (B_0+3)Rk$ all relevant types have radius $O_{B_0}(Rk)$.
+Each charge costs $O_{B_0}(R/k)$ of either ordinary endpoint, since
+one reset endpoint is within $D+1$ ordinary steps and mass ratios
+over these steps are $\exp(O_{B_0}(DR/k))$. Thus the total is $o(1)$
+of either mass. All ordinary tests here have fractions bounded below.
+Beyond this region only rule 2 or its reflection can apply.
+If a positive-side charge occurs, $X(t)\ge Rk+\gamma r(t)-O(k)$,
+so no negative one occurs. Use the positive side below.
+
+Write $W_p=W(z+p\dd)$ and $L_0=L(z+e_3)$.
+We have $kL_0\to\infty$, $v=v(z+e_3)\gg\sigma$,
+$W_0\gg_\gamma M(z+e_3)$, and
+$W_0\le 2\min(M(t),M(b))$ for the ordinary endpoints.
+Indeed $z_3\ge c_\gamma n$ and $z_0\le n/2$.
+The basic charges at offset $p$ are $W_p-W_{p+1}$.
+Their sum telescopes. The following quantitative comparisons
+specify how much of the unused mass is needed.
+\begin{itemize}
+\item The total at past offsets is $O_\gamma(W_0 e^{-kL_0/2})$.
+The basic charges telescope from $k-1-D$ onwards, using
+$W_{p+1}/W_p\le e^{-L_0}$, since $z_0\le z_3$.
+For the extra charges use this same geometric bound and
+$\sigma\le C_\gamma v\le C_\gamma L_0$,
+$M(z+p\dd+e_3)\le C_\gamma W_p$. Include the exposed charge here.
+There is no past charge for $z_0<k-1-D$.
+\item The ordinary discounts and the extra exponential charges
+at future offsets together cost at most
+$O_\gamma(W_0 e^{-kL_0/100})$ in the $W$ test, by the same
+geometric series. They vanish if $z_0<k-1$.
+If $z_0\ge k-1-D$, then
+\[
+ W_{D+1}\ge W_0\exp(-C(D+1)L_0).
+\]
+Indeed for $p\le D$ the denominator $z_0-p$ is at least
+$(z_0+k)/4$ eventually. The logarithm of the reciprocal ratio
+is at most
+$\log(1+4(z_3-z_0+2D+1)/(z_0+k))+O(1/n)=O(L_0)$.
+Thus all these costs, including the past, are $o(W_{D+1})$
+when present.
+\end{itemize}
+
+It remains to pay the future collar supplements. If no future
+offset is in the collar, the unused $W_{D+1}$ suffices.
+Otherwise let $p_0$ be the first such offset. After the first
+collar offset only collar offsets or disabled times can occur,
+by the following bounds on the drop of $y_h$ and the fixed lower
+cutoff $-20$.
+If $r(t)\ge n/12$, there is at most one such offset for $J$
+large enough. The width is $O_\lambda(\log n)$ and the drop
+per offset is at least $(J/25)\log n$. Its supplement is at most
+$W_{p_0+1}/4$, leaving at least $3W_{p_0+1}/4$ by telescoping.
+This works even when $W_{p_0+1}=0$.
+For $r(t)<n/12$ there are at most $1+C_\lambda/(J\sigma)$
+successive offsets from $p_0$ to the last active offset $p_1$.
+All counts are bounded below by $n/7$ there, and
+$W_{p+1}/W_p\ge\exp(-C\sigma)$ over this interval since
+$X=O(n\sigma)$ in the collar. Here $H=1/\sigma$ varies by
+$O(1/(n\sigma^2))=o(1)$ per step, so the upper boundary cannot
+overtake $y_h$ again. If there is more than one offset,
+$\sigma\le C_\lambda/J$ and the sum of supplements is at most
+\[
+ (C'_\lambda/J)\exp(C''_\lambda/J) W_{p_1+1}
+\]
+by comparing each to the last unused term. This is below
+$W_{p_1+1}/2$ for large $J$. A single offset uses the previous
+one-term bound. This verifies the $W$ budget including discounts.
+
+Finally consider an incidence where an old ordinary fraction is
+used in either mixture. If $r(t)\ge n/12$, no future positive
+charge is possible, since already the first future time decreases
+$y$ by at least $(J/25)\log n$ from a value at most
+$C_\lambda H+O(1)$. The past is negligible relative to either
+ordinary test. At the zero-count repairs even the past offsets are
+infeasible. If $r(t)<n/12$, only
+$O(1+C_\lambda/(J\sigma))$ future charges are possible, each
+$O_\gamma(\sigma W_0)$. When there is at least one,
+$\sigma\le C'_\lambda/J$ since the first future time is at least
+one step later. Their sum can be made smaller than half of both
+ordinary tests by increasing $J$. This completes the check.
+
+\section{Marginals and classification}
+Put $p_i=H_{s+i}/4^n$ and $p_*=\max_i p_i$.
+Use $\psi(t)=(1-r(t)/k)_+$ and $q_i=\sum_{t\in A_{s+i}}\psi(t)M(t)$,
+writing $t\in A_u$ for a type of phase $u$. Give it mass
+\[
+ \mu_i(t)=M(t)(1+e_i+b_i\psi(t)),\qquad
+ b_i=(p_*-p_i-e_i p_i)/q_i.
+\]
+Here the scalars $e_i$ are zero except for an arbitrarily small
+positive number at each deficient endpoint. Take it below $k^{-3}$
+and small enough that $b_i\ge0$. Then $\mu_i\ge M$ and all totals
+are $p_*$. The delivery toward a deficient endpoint is strictly
+above one outside the fixed exceptional region. At the first
+endpoint this follows in the high positive region from the exposed
+supplement, and on the other side from the ordinary drift or the
+$W$ excess. Reflect at the last endpoint. We can therefore take
+$e_i$ below half the minimum of these finitely many strict margins.
+
+In the chart of the adjacent proof $q_i\gg1/k$ and
+$q_{i+1}-q_i=O(1/k^2)$. Only bounded sheets occur and the bump
+has support on $O(k^2)$ sites of mass $O(k^{-3})$. At equal
+indices the adjacent mass ratio is $1+O(1/k)$ and the bump changes
+by $O(1/k)$. A fixed small central square gives the lower bound.
+The Fourier estimates there give $p_{i+1}-p_i=o(1/k^2)$ uniformly,
+so $p_*-p_i=o(1/k)$. Thus $b_i=o(1)$ and $b_{i+1}-b_i=o(1/k)$.
+Multiply each test row by $1+b_i\psi$ on the sending phase.
+Across ordinary edges the multipliers differ by $o(1/k)$,
+and across resets by $o(1)$ on a fixed compact, where the original
+reset arrivals are $O(1/k)$. All changed reset flows still fit
+their caps by $R\to\infty$. Thus the central shortage and exterior
+delivery estimates persist.
+
+Subtract the common ordinary lower bounds from both tests and both
+incident marginals. This preserves the delivery discrepancies.
+In the fixed Hall rectangle ordinary fractions still have a fixed
+positive lower bound and unused reset capacities are $\gg R/k$
+times the endpoint masses. The capacitated rectangle argument in
+\texttt{d3-paired-anchor.tex} (the capacity lemma, with gap one)
+now applies. In brief, a cut with a minority of the
+source rectangle has leakage at least $c/k^4$ times the number of
+its source sites there. Ordinary crossings cost $\gg k^{-3}$
+and sheet crossings $\gg k^{-4}$ by the test flow or unused
+capacity. This beats the shortage for small $\epsilon$. A majority
+uses the complementary test, or has an unlimited edge across the
+cut. Max-flow gives the desired adjacent couplings.
+
+Restore the lower bounds and subtract the serial paths for the
+actual reset amounts. All remaining ordinary flows glue at common
+marginals. The resulting paths are cliques since $D\le k$, as are
+the serial paths. A common coordinate permutation makes each slot
+uniform in its type. Every word therefore gets mass at least
+$4^{-n}$ at total cost $p_*$. This proves the bound. For $D\ge2$ the strict negative
+second differences near the center (the Fourier curvature estimate
+in \src) make at least one endpoint deficient. Equality excludes
+that endpoint entirely. All subintervals obey the
+same sequence hypotheses, so the argument works simultaneously
+on them (otherwise select a failing subinterval along a subsequence).
+Induction on $D$, starting from the adjacent theorem, proves
+the classification. Each residue itself is separated
+because increasing at most $k$ digits gains at most $3k$ in rank.
+\hfill$\square$
+
+
+\section{Covering the count tails in groups}
+We prove Theorem~\ref{gap} along sequences with
+$n/k^2\to a>0$ and $D+|s-3n/2|=o(\delta^3 k/L_\delta)$, with the same
+compactness argument as before. The construction also works for
+$D=1$ since all the test and cut estimates apply to one step.
+Fix
+\[
+ R=F L_\delta/\delta,\qquad F\to\infty,\quad F\le\sqrt{\log k},\quad
+ (D+1)R/k=o(\delta^2).
+\]
+Such $F$ exists by the hypotheses. We use this $R$ in the preceding
+proof. Refer to phases $s,\ldots,s+D$ as near and phases $d_u\ge\delta$
+as distant. Our aim is to reserve cliques, each containing one word
+in every near phase and one or more distant words, so that each
+distant type $t$ with $r(t)>Rk$ occurs with total weight at least
+$2M(t)$. We use type representatives and apply a common random
+permutation only at the end.
+
+\paragraph{Spare ordinary mass.}
+For a clique whose near words follow ordinary steps we can charge
+its weight against both ordinary tests on every used edge, in
+addition to the floors for resets. Indeed subtract its flow on
+those edges and its mass at every near site. This changes no
+delivery discrepancy or central cut charge, provided all the sites
+are outside the fixed rectangle. The same observation works for
+any collection fitting the spare mass. The following lower bounds
+for that mass concern types of radius at least $(R-2)k$. They apply
+to either endpoint $t$ of an ordinary edge.
+\begin{enumerate}
+\item When $\min_i t_i\ge n/9$, the spare mass is at least
+\[
+ c M(t)\exp(-C(D+1)r(t)/n).
+\]
+In the central region the ordinary floors are $o(M(t))$. Outside
+it, on a charged positive ray the $W$ budget above leaves at least
+$W_{D+1}/3$ for large $k$ since the collar spends at most half
+the last unused term. Here $W_0\gg M(t)$ and every ratio through
+offset $D$ is at least $\exp(-Cr(t)/n)$. When an old fraction is
+used the separate estimate for those incidences leaves a fixed
+fraction of the old flow too. Reflect for negative rays.
+\item Suppose $r(t)\ge n/9$. Along a sequence with both end
+frequencies bounded below, the spare mass on every feasible edge
+is at least $M(t)n^{-C}\exp(-O(D+1))$. The same proof works since
+the $W$ ratios are bounded below and each feasible incidence
+carries at least an inverse polynomial times $M(t)$. If
+$X(t)=o(n)$, only old fractions occur and no floors apply.
+\item When $t_0=o(n)$ and $t_3\gg n$, assume $t_0\gg\delta k$.
+Now the bound is
+\[
+ M(t)n^{-C}\exp\big[-C(D+1)(1+\log(n/(t_0+k)))\big].
+\]
+Indeed $D=o(\delta k)$, so each ratio for $p\le D$ is at least
+$c t_0/n$. If $t_0<k$, use
+$\log(n/t_0)\le \log(n/k)+\log(1/\delta)+O(1)=O(\log(n/k))$.
+If there is no charge, the lower bound follows directly from
+the ordinary tests. The reflected assertion holds as well.
+\end{enumerate}
+The endpoint adjustments in Section 5 are supported in the fixed
+compact as far as test flows are concerned.
+
+\paragraph{One reservation for many distant ranks.}
+First consider the distant types $t$ with $r(t)>Rk$ and all counts
+at least $n/8$. Put $h_+=[s+D-u]_m$ and $h_-=[u-s]_m$ for $t\in A_u$,
+using positive representatives. These are the two outward lengths
+from the distant word to the farther endpoint of the near interval
+in the respective direction. They sum to $m+D$, and both are in
+$[\delta k/2,3k-\delta k/3]$ for large $k$.
+Partition the distant phases into $O(1/\delta)$ intervals of at most
+$\xi\delta k$ consecutive phases, with $\xi$ a sufficiently small
+absolute constant. Split further at $h_+=k$ and $h_-=k$.
+The lengths vary by one per phase on each interval.
+
+For each interval we give at most six lists of moves. For a list
+of one sign, count the progress $h$ from the corresponding outer
+near endpoint towards the distant word. The digit changes at progress
+$h$ realize the reverse of an outward displacement $J(h)$.
+All progresses from zero through the largest required $h$ lie
+on one saturated chain on at most $k$ coordinates. For every
+tested distant type some list satisfies
+\[
+ \langle g,J(h)\rangle\ge c\delta k\|g\|_2,\qquad
+ g_i=-\log(t_i/n)+\tfrac14\sum_l\log(t_l/n).
+ \tag{1}
+\]
+Here is an explicit choice. Write $E_i=e_{i+1}-e_i$, $0\le i<3$.
+If one length is at most $k$, take the three pure moves of that sign
+$hE_i$ and the opposite triple move $h'\dd/3+O(1)$ with its
+appropriate sign. For a triple move change one coordinate all
+the way before using the next. In either orientation the four
+directions positively span the zero-sum hyperplane, so compactness
+of its unit sphere gives (1). All lengths are at least $\delta k/2$.
+
+If both exceed $k$, each is at most $2k+D+1$. At the least
+length $h_0$ of each sign on the interval, take the three moves
+\[
+ \pm h_0\big((1-1/16)\dd/3+E_i/16\big)+O(1).
+\]
+Round the number of single steps down, and use triples with at
+most one partial triple for the rest. The three directions form
+a basis, so the two signs give gain at least $c k\|g\|_2$ before
+rounding. Fewer than $0.9k$ positions are needed. Order their
+unit changes from the near end, and append single steps on fresh
+positions for larger lengths in the interval. The perturbation
+has norm at most $2\xi\delta k+O(1)$, proving (1). Counts
+at least $n/8$ suffice to realize each of these patterns starting
+at the prescribed distant type, by assigning its required digits
+on the active coordinates and filling the rest.
+
+Assign each tested type to one successful list. Group the assigned
+types by interval, list and type at progress zero. Each group
+therefore lies on a single chain of types, with at most one type
+per distant phase. The exterior counts are determined by the
+initial type and the list. The first $D+1$ words of this same
+chain give all the near phases. For each such near type $z$ and
+each assigned $t$, the factorial expansion gives
+\[
+ \log\frac{M(z)}{M(t)}
+ \ge(c\delta k-2D)\|g\|_2-O_I(1)
+ \ge c_I\delta r(t)/k-O_I(1).
+ \tag{2}
+\]
+Indeed all counts stay above $n/9$, so Taylor errors in the log
+factorials are $O(k^2/n)$, and $\|g\|_2\gg r(t)/n$ by the
+mean value theorem. Give the group weight $2\max_t M(t)$.
+At a fixed near phase and type $z$ at most one group per list
+and interval can occur, by reversing the specified initial moves.
+The total reservation there is thus at most
+\[
+ C_I\delta^{-1}\exp(-c_I\delta r(z)/k) M(z).
+\]
+This is $o(\delta^2)M(z)$ and a vanishing fraction of the first
+spare-mass bound, since $r(z)\ge(R-1)k$, $\delta R=F L_\delta$
+and $D=o(\delta k)$. This is where grouping replaces a factor
+of order $k$ by one of order $1/\delta$.
+
+\paragraph{Types with a small count.}
+For $\min_i t_i<n/8$ use one clique per distant type, with weight
+$2M(t)$. At most $(2k+1)^3$ types can charge one near site.
+It suffices to show the cost is less than $k^{-10}$ times the
+spare mass on each used ordinary edge, except for a special case
+handled separately. To check this uniformly take a subsequence
+with $t/n\to p$.
+
+If all limiting counts are positive use (1) and (2) with constants
+in the error allowed to depend on $p$. The gain in log mass is
+$\gg_{I,p}\delta k$, dominating $O_p(D+\log n)$. If
+$p_0=0<p_3$, go down $h_-$ units by triples from threes with
+at most one partial transfer. Return $D$ units on the changed
+positions to meet the other near ranks. All near types have
+$z_0\ge t_0+c\delta k$. At least $\lfloor h_-/3\rfloor-D$ triples
+still end at zero, each contributing
+$\log(n/(t_0+k))-O_p(1)$. All decreases are in a donor count
+of positive limiting frequency. Thus the gain is
+$\gg h_-\log(n/(t_0+k))$, sufficient for the third spare-mass
+bound. Reflect if $p_3=0<p_0$.
+
+In the remaining boundary cases let $J_0=\{i:p_i>0\}$. Both end
+digits belong to $J_0$ or neither does. If the shorter length is
+$o(k)$, its direction admits a transfer from $J_0$ to the
+complement. Use as many such transfers as fit and at most one
+partial one. The length is at least $\delta k/2$ and the return
+of $D$ units still leaves $\gg\delta k$ gains at the missing
+digit. Hence the log gain is $\omega(\delta k)$.
+
+Otherwise pass to limits of the two lengths divided by $k$,
+both positive and summing to three. The two maximum lengths per
+slot from $J_0$ are $3-\min J_0$ and $\max J_0$. Both directions
+can reach missing digits. If $|J_0|>1$ some direction has strict
+excess in the limit. Use a sufficiently small positive fraction
+of $k$ transfers to a missing digit, then fill the remaining
+length with maximum moves and one possible partial move. The
+strict excess ensures at most $k$ slots are used. If $J_0=\{i\}$
+and one length fits its maximum, use maximum moves and one possible
+partial move. In both cases after returning $D$ units a missing
+digit still gains $\gg k$ and only counts in $J_0$ can decrease.
+The log gain is $\omega(k)$. These estimates follow by pairing
+each increase at a missing digit with a donor in $J_0$, gaining
+$\log(n/(t_j+k))-O_p(1)$ per such unit at digit $j$. Other
+increases cost at most $O_p(1)$ per unit. Thus the second
+spare-mass bound suffices.
+
+The exception is $J_0=\{i\}$ with both lengths too large.
+Here $i=1$ or $2$. Take a saturated chain in a face of $k$ copies
+of $i$ passing through the distant word. Since
+$h_+=(3-i)k+\alpha$, $h_-=ik+\beta$ with $\alpha,\beta\ge1$
+and $\alpha+\beta=D+1$, each near site is within $D$ rank units
+of either end. Its log gain is again $\omega(k)$. The near
+sequence can cross the reset, but at these sites $X=o(n)$,
+$r\gg n$ and the ordinary log tests in both directions have
+fixed positive drift and no floors or resets. Remove the prescribed
+mass from every near marginal and trim each affected test row
+by at most the removed mass to respect the new capacity.
+Each receiver loses at most three times $n+1$ times the largest
+relative trim by the ordinary factorial ratios, still $o(1)$.
+The cuts persist. More formally, one can use this option whenever
+both lengths exceed the capacities of a digit $i\in\{1,2\}$
+present at least $k$ times, all near sites have
+$r\ge n/3$, $|X|\le\gamma n/20$ and the mass gain is at least
+$k^{20}$. The subsequence argument proves that either this option
+or the ordinary reservation with the stated slack is available
+uniformly. Ordinary subtractions preserve delivery discrepancies,
+so the two operations coexist. All removals have equal totals at
+each phase. Applying the same cuts and restoring the reservations
+gives the desired near marginals.
+
+\section{Distant phases in the Gaussian window}
+For a type $t$ let $b(t)$ be the fraction of its words in $B$.
+The near measure of total mass $p_*$ now consists of the reserved
+cliques, the serial paths for actual resets, and ordinary paths.
+For each such near list $Z=(z_0,\ldots,z_D)$ put
+$h(Z)=1-\sum_i b(z_i)$. This is nonnegative by a common permutation.
+Its integral over the reservations alone is at least
+\[
+ 2\sum_{d_u\ge\delta}\ \sum_{t\in A_u,\ r(t)>Rk} M(t)b(t).
+ \tag{3}
+\]
+Indeed, for a group the sum of the occupancies of its distant
+members is at most $h(Z)$, since the entire chain varies in at
+most $k$ coordinates. This explains the use of a maximum weight
+in the group construction.
+
+For the remaining types we use the Gaussian list and the local
+erasure argument of \src. The relevant proofs are in
+\texttt{d3-macro-multiphase.tex}, in \texttt{d3-growing-band-distant.tex}
+and in \texttt{d3-shrinking-gap.tex}. We give the parameter checks here.
+Use the first near phase as anchor and all distant phases as tests.
+Cut off at anchor radius $(R+2)k$. Delete distant sites within
+$w=\delta^3/(\log k)^2$ of the Gaussian sheet drop and use the
+common translation of radius $\lfloor\sqrt{k}\rfloor$ after
+crossing-time rounding. Each anchor type has probability at most
+$(1+o(\delta^2))M/p_0$. Each distant type with $r\le Rk$ has
+inclusion probability at least $(1+c_I\delta^2-o(\delta^2))M/p_0$.
+Indeed, the density gain at distant phases follows from the first
+nonzero Fourier harmonic and the Gaussian mixture in \src. At the
+anchor the density multiplier is $1+O_I((s-3n/2)^2/k^2)=1+o(\delta^2)$.
+The deletion loss is $O_I(wR\exp(C_IwR))$, the rounding and
+local variation errors are $O_I((1+R)/\sqrt{k})$, and the relative
+Stirling error is $O_I((1+R)^3/k)$. All are $o(\delta^2)$ since
+$R\le 2\delta^{-1}(\log k)^{3/2}$ and $\delta\ge \cut$. The scaled
+Fourier error is $O_I(k^{-2})$.
+
+Conditional on the anchor, draw the near list from our measure
+independently of the other Gaussian choices. Discard reservations
+and reset paths. At every retained anchor type the fraction lost
+is $o(\delta^2)$. The reservation bounds prove this for the first
+part since $\mu_0\ge M$. For each reset time the anchor determines
+at most one serial reset source. Its mass relative to the anchor
+type mass is $\exp(O_I(DR/k))$ by the ordinary ratios. In this
+window the reset cap is $O_{B_0}(R/k)$ times that mass, giving total
+loss $O_{B_0}(DR/k)=o(\delta^2)$.
+
+For every remaining near list and Gaussian test list the local
+erasure proof gives
+\[
+ \sum_{t\text{ in the distant list}} b(t)
+       \le (1+o(\delta^2))h(Z).                              \tag{4}
+\]
+Here are the hypotheses and the two error regimes. Among distant
+types half the $\ell^1$ distance is at most $k-c_Ikw$ and the
+three upper tails are ordered. Against the anchor the slack
+in distance and in each upper tail is at least $c_I\delta k$
+by the Gaussian velocity bounds. The ordinary near path changes
+these comparisons by at most $D=o(\delta k)$. Remove a common
+exterior, leaving $N$ positions with $4k\le N\le8k$ and at
+least $k$ copies of each digit in every remaining type, as in
+\src. For each exterior the orbit estimate has additive error
+$O(k^2)\exp(-c_1kw^2)$. If the local hole is at least
+$\exp(-c_1kw^2/2)$ this gives the required relative error.
+Otherwise erase $l=\lfloor c_2\delta k\rfloor$ uniform positions
+of one distant word for sufficiently small $c_2$. The common
+neighbor for all completions and its ordinary extension through
+the near path fit within the above margins. Hence for each local
+distant fraction $p>0$ the local hole is at least $p$ and at least
+$(N+1)^{-4}p^{1-l/N}$ by the entropy bound there. This exceeds
+$(3k+1)p$ for large $k$, since
+$k\delta w^2/\log k=k\delta^7/(\log k)^5\to\infty$.
+Averaging over exteriors proves (4).
+
+Integrate (4). The left side is at least
+$(1+c_I\delta^2-o(\delta^2))/p_0$ times the sum of $M(t)b(t)$
+over distant types of radius at most $Rk$. On the right the
+anchor probability divided by $\mu_0$ is at most
+$(1+o(\delta^2))/p_0$. Thus the integral of $h$ on the ordinary
+part alone pays for this central range of counts with factor
+$1+c_I\delta^2/2$. Add (3), using disjoint parts of the measure.
+The full integral is
+$p_*-\sum_i\sum_{t\in A_{s+i}}\mu_i(t)b(t)$.
+Since $\mu_i\ge M$, multiplication by $4^n$ proves
+Theorem~\ref{gap}. The gain constant is uniform over $I$ by the
+compact Gaussian bounds in \src.
+\hfill$\square$
+
+\paragraph{Proof of Corollary~\ref{many}.}
+Write $H=H_{\lfloor3n/2\rfloor}$. For a family $B$ as in the corollary, Theorem 1
+applied to a centered window gives an occupied phase with
+$d_u\ge\delta_0$ for a sufficiently small constant $\delta_0>0$.
+Here we use the strict central curvature and reflection symmetry
+to identify the largest residues. Choose a small constant $a_0>0$
+and set $\delta_{j+1}=a_0\delta_j^3/L_{\delta_j}$. At each
+$\delta_j\ge \cut$ take as near phases exactly those with
+$d_u<\delta_{j+1}$. They form a consecutive interval containing
+the center, with $D+|s-3n/2|\le4q\delta_{j+1}+3$ and $D\ge1$
+eventually. Take $a_0<\min(1/2,\eta/10)$ in Theorem~\ref{gap}.
+Since the distant part is nonempty and $|B|\ge H$, at least
+$c\delta_j^2\sum_{d_u\ge\delta_j}|B\cap A_u|>0$ words must
+lie in the intervening annulus
+$\delta_{j+1}\le d_u<\delta_j$. These annuli are disjoint and
+$x_j=\log(1/\delta_j)$ satisfies
+$x_{j+1}=3x_j+\log(1+x_j)+\log(1/a_0)$. In fact, putting
+$b=\log(1/a_0)$ and $C=x_0+2b+2$ gives the explicit bound
+\[
+                 x_j+C(j+1)\le(x_0+C)3^j.
+\]
+At $j=0$ this is equality. For the step, the bound at $j$ gives
+$\log(1+x_j)+b\le \log(1+x_0+C)+j\log3+b\le C(2j+1)$,
+using $\log v\le v/2$ for $v>0$. Insert this in the recurrence.
+Since $\log(1/\cut)\sim(\log k)/7$, this proves the stated count.
+\hfill$\square$
+
+\section{What is formalized}
+The finite counting argument admits a short alternative to
+decomposing a real flow into paths. Set
+\[
+ U_j=\{y:\ \exists x\in B,\ x\le y,\ |y|-|x|\le j\},
+ \qquad |x|=\sum_i x_i .
+\]
+If $u\le v$ is an ordinary step and $j<k$, then
+$\ind_{U_j}(u)+\ind_B(v)\le\ind_{U_{j+1}}(v)$. Indeed a witness
+at $u$ would conflict with a selected $v$. Average over a common
+permutation and sum with the ordinary edge weights. The two
+marginals telescope since $U_0=B$. The reserved paths contribute
+at most their own weight by separation. Scaling the measures by
+$4^n$ yields the cardinality bound and excludes every word of
+weight strictly above one in case of equality.
+
+The three Lean files are in \texttt{WeightedChains/DThree}.
+The first, \texttt{BandTransport.lean}, checks this argument, the
+maximum price for a group and the summation of local bounds over paths.
+The second, \texttt{SerialBudget.lean}, checks the local
+balance, the timing inequalities and the budget at the last active
+offset. \texttt{BandClassification.lean} proves the central
+cardinality and equality conclusion given the finite tables on
+subintervals and positive couplings on adjacent pairs. It also
+checks the explicit recurrence estimate above.
+The theorem \texttt{sparse\_classification} combines these steps.
+Its additional hypothesis, \texttt{GapTables}, requires finite
+path weights with bounds on each path's contribution from distant
+words. In Section 7 the grouped cliques give these bounds directly.
+For the ordinary paths take the conditional distant weights in (4)
+and divide by its uniform error factor. All near paths can be
+listed explicitly here, with zero residual flow. Spread each weight
+equally over its digit type.
+
+The existence of the transports, the construction of the grouped
+reservations and the analytic estimates remain manuscript arguments.
+There is no Lean proof here of the unrestricted conjecture.
+\end{document}

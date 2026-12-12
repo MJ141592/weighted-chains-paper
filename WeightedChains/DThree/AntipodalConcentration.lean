@@ -14,10 +14,10 @@ namespace WeightedChains.DThree.AntipodalConcentration
 
 open WeightedChains.Cube CubeConcentration Finset
 
-private def distanceTo {n : ℕ} (E : Finset (Cube n 1)) (hE : E.Nonempty)
+def distanceTo {n : ℕ} (E : Finset (Cube n 1)) (hE : E.Nonempty)
     (x : Cube n 1) : ℕ := E.inf' hE (hammingDistance x)
 
-private theorem distanceTo_lipschitz {n : ℕ} (E : Finset (Cube n 1)) (hE : E.Nonempty)
+theorem distanceTo_lipschitz {n : ℕ} (E : Finset (Cube n 1)) (hE : E.Nonempty)
     (x y : Cube n 1) :
     |(distanceTo E hE x : ℝ) - distanceTo E hE y| ≤ (hammingDistance x y : ℝ) := by
   have step (u v : Cube n 1) : (distanceTo E hE u : ℝ) ≤ hammingDistance u v + distanceTo E hE v := by

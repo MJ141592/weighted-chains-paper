@@ -1,7 +1,7 @@
 import WeightedChains.DThree.MonotoneTransfers
 import WeightedChains.DThree.BitGridReplayRows
 
-/-! Adjacent phases admit a high-bit cut which can beat both participating
+/-! A high-bit cut across adjacent phases can beat both participating
 residues. The central maximum is a separate cardinality bound. -/
 
 namespace WeightedChains.DThree.AdjacentSheetCut

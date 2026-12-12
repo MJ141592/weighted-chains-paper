@@ -38,6 +38,22 @@ remains open.
 [Face verifier](notes/extension-research/d3_deep_faces.py) ·
 [Square verifier](notes/extension-research/d3_critical_square.py)
 
+For **every `k ≥ 2` and `n ≥ k + 1 + 256 k² (k + 3)`**, Lean proves the
+sharp bound and both equality cases. A path through the four constant words
+gives coverage between `9/16` and `1` on a block of `64 k²` coordinates.
+Independent blocks then give the result for arbitrary labelled families.
+[Proof and square criterion](output/pdf/d3-cubic-and-cuts.pdf) ·
+[Lean theorem](WeightedChains/DThree/PathPolynomial/Cubic.lean)
+
+For `n = k²` and `k ≥ 100`, a separate Lean theorem gives a conditional
+reduction to the proposed weighted lists, two systems of finite cut inequalities
+and equations on tight cuts. For even `k`, the positive digit weights in the
+proposed construction suffice in place of the tight-cut equations.
+Constructing the profiles and verifying the cuts uniformly in `k`
+remains open in Lean.
+[Square criterion](WeightedChains/DThree/SquareCuts.lean) ·
+[Proposed construction](notes/extension-research/d3-square-cover.tex)
+
 The earlier capped-path proof gives a finite upper bound for arbitrary labelled
 families. Its asymptotic ratio to the central residue size is below `1.0008` over
 sequences with growing dimension and below `1.00027` when `n/k² → 1`.

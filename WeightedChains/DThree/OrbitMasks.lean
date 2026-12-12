@@ -15,7 +15,7 @@ def missing (u : P → Bool) : ℕ := (univ.filter fun p ↦ u p = false).card
 noncomputable def bits (x : Cube (Fintype.card P) 1) : P → Bool :=
   fun p ↦ if x (Fintype.equivFin P p) = 0 then false else true
 
-private theorem missing_xor (x y : Cube (Fintype.card P) 1) :
+theorem missing_xor (x y : Cube (Fintype.card P) 1) :
     missing (fun p ↦ bits (P := P) x p ^^ bits y p) = hammingDistance x (reflect y) := by
   classical
   simp only [missing, card_filter, hammingDistance, differingCoordinates]

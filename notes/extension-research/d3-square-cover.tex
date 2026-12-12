@@ -1,0 +1,969 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\BL}{\textsc{Band}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\cost}{p_*}
+\newcommand{\ph}{\theta}
+\newcommand{\Ga}{\mathcal G}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The central residues on large squares}\\[5pt]
+{\large A proof using two bands and a common permutation}
+\end{center}
+\begin{theorem}\label{th}
+Let $n=k^2$, $m=3k+1$. For all sufficiently large integers $k$, the
+largest families in $\{0,1,2,3\}^n$ with no two distinct comparable
+members at Hamming distance at most $k$ are exactly
+\[
+   \{x:\textstyle\sum x_i\equiv c\pmod m\},
+   \qquad c=\lfloor3n/2\rfloor,\ \lceil3n/2\rceil.
+\]
+In particular the number of residues used by any maximum family is
+bounded by an absolute constant. The covering argument alone confines
+every maximum family to six consecutive residues for all sufficiently
+large $k$.
+\end{theorem}
+If the covering argument applies for $k\ge k_0$, an absolute bound
+for all $k$ is $\max(6,3k_0+1)$. This proof gives no practical
+threshold. It is a manuscript argument. The last section identifies
+the parts checked in Lean.
+
+\paragraph{Previous results used.}
+We use the companion proof \emph{A linear window of central residues
+in the four-letter cube} (\texttt{d3-linear-band.tex}, denoted by \BL),
+including its Section 1 adjacent tests, Sections 2--5 serial construction
+and Section 6 reservations. We give the modifications of these
+constructions below. We also use the conditional Gaussian paths of
+\texttt{d3-gaussian-all-ratios.tex} at $a=1$, and the two rounds of
+transpositions of \texttt{d3-unrestricted-asymptotics.tex}. Section~\ref{rel}
+combines these two rounds with a variant of the erasure argument
+of \texttt{d3-paired-anchor.tex}.
+All file references are to the same source directory. These inputs
+concern arbitrary labelled families.
+
+\paragraph{Idea.}
+The problem with a Gaussian approximation is the zero allowance for
+error at the peak, and the very small allowance one step away. We use
+the Gaussian lists even \emph{inside} a central band. We turn their
+additive collision error into a multiple of the probability of missing
+the peak. We can then discount every site except the peak sites.
+We subtract the discounted marginals, divided by the exact ratio of
+the peak width to the current width, from the desired counts. The
+remainder varies slowly enough for the exact band transport. The
+few lists with a sheet change very close to the peak get a separate
+serial construction.
+
+The second problem occurs just outside the band, at very unlikely
+digit counts. The price of including them in the same chain as every
+band site need not be small. We use a second, longer band of small
+total mass. Away from the peak we increase its marginals in the
+count tails. Farther out still, the short band has enough room to
+pay for direct reservations. There is a zone between the two band boundaries where the
+Gaussian law already has a positive margin on typical types. On the
+long band we can also increase the price of every background whose
+three receiving phases miss the peaks. This will give the bound of
+six directly.
+
+\section{Units and scales}
+A phase is represented by $\theta\in[-3/2,3/2)$, where
+$q=m/3$, $\theta=(u-3n/2)/q\bmod 3$. Write $p_\theta$ for
+the fraction of words in the phase and $\cost$ for the largest such
+fraction. A peak means either of the central phases in Theorem~\ref{th}.
+A type $t$ records the four digit counts. Put
+\[
+ M(t)=4^{-n}n!/\prod t_i!,\quad r(t)=\max_i |t_i-n/4|,\quad
+ b(t)=\frac{\#\{\text{selected words of type }t\}}{4^n M(t)} .
+\]
+A list of types costs one if the sum of its $b$ values is at most one for
+every separated family. We also allow discounts on individual terms.
+In particular a clique of representatives costs one, by permuting
+its coordinates uniformly. We seek a weighted collection of cost
+$\cost$ covering every type to mass at least $M(t)$, with strict
+inequality off a short central band.
+
+Let $G(\theta)=\sum_{j\in\mathbb Z}\gamma_{5/4}(\theta+3j)$,
+where $\gamma_v$ is the centered normal density of variance $v$.
+Set $C_\theta=\cost/p_\theta$. Then $qp_\theta\to G(\theta)$,
+uniformly with first and second scaled differences, and
+\[
+ C_\theta\longrightarrow G(0)/G(\theta),\qquad
+  1-1/C_\theta\ge c\theta^2\quad\text{off the peaks}.                \tag{1}
+\]
+Indeed $qp_\theta$ is the restriction of the trigonometric sum with
+frequencies $2\pi j/3$, $-m/2<j\le m/2$, coefficients
+$(\cos(\pi j/m)\cos(2\pi j/m))^n/3$ and negative sign in the exponential.
+Take the real part. The coefficients are bounded by $Ce^{-c j^2}$
+and converge to $e^{-5\pi^2 j^2/18}/3$. This gives smooth convergence,
+a strict global maximum at zero in the limit by the first harmonic,
+and uniform negative curvature near zero. Reflection and the mesh
+$1/q$ give (1), including odd $n$.
+
+For use in the finite estimates one can take $c=1/288$ when
+$k\ge100$. Here is a direct verification, independent of taking the
+limit. Write $t=\pi/m$, $b_j=(\cos(jt)\cos(2jt))^{k^2}$.
+Then $b_1\ge e^{-3}>1/21$, since
+$\cos t\cos(2t)\ge 1-5t^2/2\ge0.99$, $kt\le1.05$ and
+$\log z\ge 1-1/z$ for $z>0$. For $2\le j\le m/2$ we have
+$|b_j|\le e^{-3j}\le20^{-j}$. Indeed for $x=jt\le\pi/4$,
+$\sin x\ge5x/6$, so $0\le\cos(2x)\le\exp(-25x^2/18)$,
+and $kt\ge1.04$. Otherwise $\cos x\le 1/\sqrt2\le e^{-1/8}$.
+Now $|\cos(jx)-\cos(jy)|\le j^2|\cos x-\cos y|$ by the
+difference formula for cosines. On each side of frequency zero the
+error in comparing two phases is at most $1/80$ times their
+first cosine difference in absolute value, since
+$\sum_{j\ge2}j^2 20^{-j}\le 1/80$.
+Consequently if $\Delta$ is the first cosine at a peak minus that
+at a nonpeak, $m(\cost-p_\theta)\ge\Delta/16$, while
+$m\cost\le4$. With $y=2m\theta/3$, $2\le |y|\le m$,
+\[
+ \Delta\ge 1-\pi^2/(2m^2)-\cos(\pi y/m)
+    \ge (y/m)^2/2 .
+\]
+This proves the stated constant, including the two-peak case.
+
+Choose a small constant $d>0$, then take $k$ sufficiently large
+depending on $d$. Put
+\[
+             D=\sqrt d,\qquad \rho=d^3,\qquad R=d^{-10}.
+\]
+The two bands consist of $|\theta|\le d$ and $|\theta|\le D$.
+All asymptotic arguments below can be read along a hypothetical
+sequence of counterexamples with $d\downarrow0$ and $k$ increasing
+as fast as needed after fixing $d$. Each demand on $k$ for fixed
+$d$ is an eventual one. In particular on any fixed multiple of the
+scaled box $r/k\le R$ errors tending to zero for fixed $d$ may be
+taken smaller than any specified positive function of $d$.
+We write $\epsilon_d=\exp(-R^4)$ and allow absolute constant factors
+in errors of this size.
+
+\section{A relative bound for a list}\label{rel}
+Let a list have at most $m$ distinct ranks, ordered upper digit tails
+(counts of digits at least $1,2,3$), and pairwise type distances
+$\|t-u\|_1/2\le k-\lambda k$. It contains the peak site or sites,
+which are a single word or an ordinary unit step. Write $h$ for one
+minus the sum of the peak occupancies. All multiplicities are at
+least $2k$. Suppose that for every pair at rank distance greater
+than $k$, one member $v$ differs from each peak by at least
+$\lambda k$ in each upper tail, on the same side of both peaks.
+Here $\lambda>0$ can be arbitrarily small but fixed.
+\begin{lemma}\label{rellem}
+For large $k$ the nonpeak occupancies sum to at most $(1+k^{-4})h$.
+\end{lemma}
+\begin{proof}
+Sort all the words and use one common permutation. Pairs at rank
+distance at most $k$ cannot both be selected. For another pair $x<y$
+write $A$ for the permutations selecting both. As in the paired
+orbit proof, pair successive digit changes at internal digits to
+make increasing paths. The number $l$ of paths is the type distance.
+Each of the two rounds acts by masks in $\{0,1\}^l$, transposing
+two slots per active bit (unused bits are harmless). For
+a fixed integer $a>40/\lambda$ take $s=\lfloor k/a\rfloor+1$.
+Every $\pi\in A$ is bad in at least
+one round, meaning no mask with fewer than $s$ omissions takes it
+to another element of $A$. Indeed witnesses in both rounds would
+give two selected comparable words at distance at most $l+2(s-1)$
+by using the first witness on $x$ and the second on $y$.
+
+Fix a round and a base permutation. In its mask cube the set $E$ of
+bad points of $A$ has distance at least $s$ from its bitwise
+complement, since the masks compose by xor. Thus
+$|E|\le 2^l\exp(-s^2/(2l))$ by the distance-to-set bound in
+\texttt{d3-unrestricted-asymptotics.tex}. If $l<s$ it is empty.
+Split the bits into $a$ disjoint blocks of length $L=\lfloor l/a\rfloor$,
+ignoring fewer than $a$ bits. Put $p=\lfloor k/(16a^3)\rfloor$
+and $Q=2^{L-p}$, using $l>k/3$.
+Let $E_J$ be the enlargement obtained by allowing arbitrary values
+on block $J$. Then
+\[
+               2^p |E|\le \sum_J |E_J|.                          \tag{2}
+\]
+Indeed if $E$ is nonempty and every projection off a block has
+size at most $|E|/Q$, then $|E|\ge Q^a$. For a uniform element of
+$E$ the conditional entropy of each block given all other bits
+is at least $\log Q$, and their sum is at most $\log|E|$ by the
+chain rule. But $l-a(L-p)<a+k/(16a^2)$ and
+$s^2/(2l)\ge k/(2a^2)$, so $Q^a>|E|$ eventually. The projection
+off some block must therefore have size greater than $|E|/Q$,
+and its enlargement has $2^L$ times that size. This proves (2).
+
+For a fixed mask and block, the event that the mask lies in $E_J$
+forces a miss on a common copy of the peak sites. Before applying
+the base permutation, all possible versions of $v$ agree outside
+at most $3L$ specified slots, taking every slot of each erased path.
+If $v$ is below the peaks, replace those slots by threes to get a
+common upper bound. Its upper tails still lie below those of the
+lower peak. Cancel common multiplicities, then sort the residual
+lists to match this upper bound to a representative of the lower
+peak at exactly their type distance. This representative dominates
+all versions of $v$. Its distance to each is at most
+$k-\lambda k+6L$ by the triangle inequality. Extend by one step
+to the upper peak if necessary. If $v$ is above the peaks use zeros
+and reverse the construction. These are fixed witnesses for all
+versions within this block. A uniform base permutation makes the
+probability of their joint miss exactly $h$. Averaging (2) over
+base permutations, each mask preserves the uniform law, so
+$\Pr(A)\le 2a2^{-p}h\le k^{-8}h$ eventually. Sum over pairs and use that the number of
+hits is at most one plus the number of colliding pairs.
+\end{proof}
+
+\section{Smooth lists and the change at the peak}\label{smooth}
+We construct a measure of lists of total cost $P$ with credited
+type masses $g_\theta(t)$, writing $g_\theta=\sum_t g_\theta(t)$.
+All lists visit the peaks at full credit. On a nonpeak we count a
+visit with credit $(1+k^{-4})^{-1}$. Write $F_\theta(t)=
+g_\theta(t)/(C_\theta M(t))$. We will use the following properties.
+\begin{enumerate}
+\item $P\le(1-2\rho)\cost$, $0\le F\le 1-2\rho+O(\epsilon_d)$.
+For $r\le Rk$, $F=1-2\rho+O(\epsilon_d)$, uniformly in phase.
+Outside $r\le 200Rk$ we have $F=0$.
+\item At a peak $g_\theta=P$. Elsewhere
+$0\le P-g_\theta\le \rho\cost\,\theta^2/288$.
+\item On the short band $F$ agrees, up to an error $O(\epsilon_d)$
+in values and in scaled first differences, with a smooth function
+$F^0$ of the scaled centered counts $T=(t-n\mathbf1/4)/q$.
+Here and below scaled first differences mean differences for a
+bounded lattice move multiplied by $k$. This function is constant
+$1-2\rho$ on the inner box, zero outside the larger box, and satisfies
+\[
+        |\nabla F^0|\le C(1+r/k)/R,\qquad
+        |F^0(t)-F^0(t-k\dd)|\le C/R, \quad \dd=e_3-e_0 .           \tag{3}
+\]
+The last estimate uses feasible adjacent resets within the band.
+Constants in (3) are absolute. Smooth functions here can depend
+on $d$ and have bounded second derivatives for each fixed $d$.
+\end{enumerate}
+
+\paragraph{Continuous lists.}
+Use the conditional construction at $a=1$ in
+\texttt{d3-gaussian-all-ratios.tex}. Recall that
+\[
+ T=(O/2-A,-O/2-e,-O/2+e,O/2+A),\qquad
+ A=j+(\theta-e)/3 .
+\]
+The variable $O$ has law $N(0,1/4)$ and is fixed along the list.
+The variable $e=e(\theta)$ follows a fixed quantile of density
+proportional to $\phi(e)\sum_i\phi(i+(\theta-e)/3)$,
+where $\phi=\gamma_{1/8}$. A second uniform quantile selects
+$j$ with weights $\pi_j(b)=\phi(j+b)/\sum_i\phi(i+b)$,
+$b=(\theta-e)/3$. Write $F_j(b)=\sum_{i\le j}\pi_i(b)$ in this
+paragraph only. As $\theta$ goes from $-3/2$ to $3/2$, $b$
+increases by one. The initial sheet $J$ drops to $J-1$ at a
+single time $z$. The quantile at the drop is $F_{J-1}(b(z))$.
+The velocity bounds give $-1/2+c\le e'\le 1/10$.
+Consequently all three upper-tail speeds and $A'-|e'|$ are
+bounded below by a positive constant. At absolute rank separation
+$q u$, $0<u<3$, the type distance in count units is at most
+$q(1-c(3-u))$, by integrating on the complementary arc.
+
+Give the law mass $(1-2\rho)\cost$ and multiply by a smooth
+cutoff $\chi(e(0),O,J)$ between zero and one, equal to one on
+the box of radius $10R$ in maximum norm, zero outside radius
+$20R$, with first derivatives $O(1/R)$ including the real extension
+of the last argument. The resulting total is $P$. For the ideal
+continuous law define $F^0=(1-2\rho)\mathbb E(\chi\mid T,\theta)$.
+This formula is a density ratio. It has the claimed inner and
+outer plateaux since $|e-e(0)|\le2$, $|J-j|\le1$.
+
+Here are details on (3). The initial quantile position $e(0)$
+as a function of $(\theta,e)$ has bounded first derivatives.
+Indeed the quantile velocity is bounded, and the ratio of densities
+at corresponding quantiles is bounded since all the densities
+are between fixed multiples of $\phi$. For the latter assertion
+compare the upper or lower Gaussian tails at the two arguments,
+using $\int_x^\infty\phi\asymp\phi(x)/(1+x)$ for $x\ge0$.
+Conditionally on $j$ the only possible initial sheets are $j,j+1$.
+The dividing point of the quantile interval
+$[F_{j-1}(b),F_j(b)]$ is $F_j(b(-3/2))$, strictly inside it for
+interior phases. Thus the mixing probabilities are smooth and have
+first derivatives $O(1+|j+b|)$. Indeed
+$|F_i'(v)|\le C(1+|i+v|)\min(F_i(v),1-F_i(v))$ by summing the
+smaller Gaussian tail after differentiation, and the smaller tail
+at any of the three dividing points is $O(\pi_j(b))$ by the
+Gaussian ratios. This proves the gradient bound as the two cutoff
+values differ by $O(1/R)$. A reset preserves $e,O$ and changes
+the sheet by one, proving the other bound. The short-band charts
+in $T$ are disjoint parallel strips. All estimates also hold on a
+slightly enlarged band.
+
+\paragraph{Lists with a drop close to zero.}
+Fix a small smoothing radius $\eta>0$ (chosen below), then take
+$0<w\ll l\ll d$, and finally $0<u\ll w$. Split off the fraction
+$\beta(z)$ of the lists, where the smooth function $\beta$ is one
+for $|z|\le w$ and zero for $|z|\ge2w$. On these lists keep the
+sites $|\theta|\le l$, tapering the inclusion probability smoothly
+to zero at $2l$ with derivative $O(1/l)$, for example with one
+common uniform threshold. Freeze $e$ at $e(z)$ throughout this
+little interval, keeping $O,J,z$ unchanged. At integer ranks take
+the last site before $z$, round its two free counts to nearest
+integers, complete the other counts by rank and size, and replace
+$k$ threes by zeros at the next site. This is the required rank
+change since $3q-1=3k$. Extend backwards and forwards serially
+on disjoint parts of these $k$ positions as in \BL. The frozen
+counts are followed with bounded error since each three units
+use one full digit. This list is a clique.
+
+\paragraph{Other lists.}
+In the remaining fraction delete sites within circular distance $u$
+of the drop (taper the deletion smoothly to zero by $2u$).
+All peaks are retained. There is an explicit rounding with two
+independent uniform thresholds $U_1,U_2\in(0,1)$ shared by the list.
+Write $[x]_U=\lfloor x\rfloor+\ind_{U\le x-\lfloor x\rfloor}$.
+At a site let $a,b,c$ denote the three upper tails in unscaled
+count units. Here $a+b+c=h$ is the integer absolute rank, and
+$a-c=n-t_0-t_3$ is constant along the path. Use
+\[
+ S=[a+c]_{U_1},\qquad
+ \hat a=[(S+a-c)/2]_{U_2},\qquad
+ \hat b=h-S,\qquad \hat c=S-\hat a .
+\]
+The rounding map is nondecreasing and commutes with integer shifts.
+In increasing absolute rank order, $S$ is nondecreasing and its
+increase is at most the rank increase since $b$ is nondecreasing.
+For the same reason the increase in $\hat a$ lies between zero and
+the increase of $S$. Thus all three rounded tails are ordered. They
+have the prescribed sum, their errors are bounded by $3/2,1,3/2$,
+and each has the correct expectation by conditioning first on $S$.
+
+The retained list has the necessary distance slack in Lemma~\ref{rellem}
+because the gap at the cut is at least $2u$. Two sites with
+$|\theta|<w/4$ have no drop between them, hence have rank
+difference below $k$. A site outside this interval has both arcs
+to each peak of length at least $w/5$ eventually. The velocity
+bounds give the required upper-tail differences. Rounding costs
+only a bounded amount, and for odd $n$ the two peaks are still
+an ordinary step. This proves the lemma's hypotheses for some
+fixed $\lambda>0$ depending on $d$ and the chosen parameters.
+
+\paragraph{Smoothing and first differences.}
+For both kinds of list add a common integer translation to the free
+counts $(t_2,t_3)$ and complete by size and rank. Use probabilities
+proportional to $K_\eta(v/q)$ for $v\in\mathbb Z^2$, where $K_\eta$
+is a smooth probability density supported in a ball of radius $\eta$.
+The translation of the other two counts is also common.
+All counts are $n/4+O_d(k)$, so feasibility and all the preceding
+witnesses persist (for serial lists use the translated exterior).
+By the lemma and the clique property the stated credits are valid.
+
+We detail the accuracy needed here because uniform convergence of
+the values alone would not suffice. In coordinates
+$(x,T_2,T_3)$, $x=3A+e$, the limiting multinomial density is
+$f(T)=16(2\pi)^{-3/2}\exp(-2\sum_iT_i^2)$.
+On each fixed compact $q^3 M\to f$ with scaled first differences,
+by Stirling and the exact factorial ratios. The unmodified sheet
+density of $(T_2,T_3)$ in the probability law is $f/G(\theta)$.
+Thus after multiplying by $(1-2\rho)\cost$, restricting by
+$\chi$, and dividing the lattice mass by $C_\theta M$, the ideal
+limit is exactly $F^0$. Before rounding, smoothing convolves the
+restricted sheet densities in their two free variables. These
+densities are smooth on the enlarged short band and have bounded
+spatial derivatives uniformly on the whole phase interval (the
+dividing point formula applies up to the one-sided ends). Choose
+$\eta$ so the error after division is below $\epsilon_d$ in
+values everywhere and first derivatives on the short band.
+One works on the fixed box $r/k\le 201R$ where the denominator
+after scaling is bounded away from zero for fixed $d$.
+
+For the smoothed density at a site the integrand is now a smooth
+kernel evaluated at the difference of the free arguments.
+On bounded sets the joint measure in $(e(0),O,J,z)$ has smooth
+density, obtained by the derivative of $F_{J-1}(b(z))$.
+Replacing by the frozen, tapered part changes this integral by
+$O_{d,\eta}(w)$, and its first derivatives in the short band by
+$O_{d,\eta}(w+w/l)$. In differentiating at the moving split
+$z=\theta$ the boundary terms of the difference vanish, since
+the frozen and original lists agree there on each side of the
+jump, with taper one. For the deletion on the other lists the
+errors are $O_{d,\eta}(u)$ in value and $O_{d,\eta,w}(u)$ in
+first derivatives on the short band. To see the latter, integrate
+in $z-\theta$ on each side of zero, so the deletion kernel is
+fixed. The constants need not be uniform in $d$. Take $l=d/10$,
+then $w$ sufficiently small, then $u$ sufficiently small.
+These errors may all be made below $\epsilon_d$ after normalization.
+
+The discrete kernel has normalization $q^2(1+O_\eta(q^{-2}))$ by
+integration over centered mesh cells. In the scaled smoothed
+density unbiased rounding gives error $O_\eta(q^{-2})$ by Taylor's
+formula. On the serial fraction bounded rounding gives instead
+$O_{d,\eta}(w/q)$, which suffices even after multiplying differences
+by $k$, by the choice of $w$. The discounts cost $O_d(k^{-4})$.
+This proves properties 1 and 3, using (1) for the denominator.
+Finally the loss in total mass from the taper is $O_d(w)\cost$
+and only at $|\theta|\ge l$. The loss from deletion is
+$O_d(u)\cost$ and only at $|\theta|\ge w/2$. These losses can
+be made smaller than the bound in property 2 in this same order
+of choices, by (1). The discount fits even at the first nonpeak.
+This proves all three properties.
+
+\section{The two residual measures}\label{measures}
+For clarity we specify the measures before proving transportability.
+Write $\psi(t)=(1-r(t)/k)_+$, $Q_\theta=\sum_{t\text{ at }\theta}
+M(t)\psi(t)$. As in \BL, $Q_\theta\gg1/k$ on both bands and
+its consecutive differences are $O(k^{-2})$.
+On the short band put
+\[
+ \begin{split}
+ K&=(1-\rho)\cost-P,\qquad
+ f_s(t)=1-\rho-F_\theta(t)+a_\theta\psi(t),\\
+ a_\theta Q_\theta&=K(1-1/C_\theta)-(P-g_\theta)/C_\theta .
+ \end{split}                                                       \tag{4}
+\]
+Then $K\ge\rho\cost$, $a_\theta\ge0$ by property 2 and
+$\sum M f_s=K$ at every phase. Moreover $K=O(\rho\cost)$
+since the excluded Gaussian probability is $O(\exp(-cR^2))$
+by the normal tails and the bounded periodic factors.
+Consequently $a_\theta=O(\rho d^2)$ and
+$|a_{\theta+1/q}-a_\theta|=O(\rho d/k)$.
+For the difference estimate use the taper and deletion derivative
+bounds above, with the kernel replaced by one. They give
+$O(\epsilon_d/k)$ for the adjacent differences of $g_\theta/\cost$,
+including the discount. The derivative of $1/C_\theta$ is $O(d)$
+by (1). On the short band the credited Gaussian mass and (4) give
+\[
+              g_\theta(t)+M(t)f_s(t)\ge (1-\rho)M(t).             \tag{5}
+\]
+
+The long band will have total $\rho\cost$. We will obtain strict
+coverage even on the short band outside
+\[
+  \mathcal C=\{\lfloor 3n/2\rfloor+j\bmod m:-2\le j\le 3\}.
+\] Let $U$ be a smooth
+cutoff of the scaled counts, zero for $r/k\le R/3$, one for
+$r/k\ge 2R/3$, with scaled derivatives $O(1/R)$, for instance
+using a symmetric product construction with four identical
+one-dimensional cutoffs for $1-U$. Let $V$ be a
+smooth periodic cutoff equal to zero for $|\theta|\le d/3$
+and one for $|\theta|\ge 2d/3$, even with derivative $O(1/d)$.
+Use values in $[0,1]$. On backgrounds $z$ of size $n-1$ put
+$\mathfrak b(z)=1$ if none of $z+e_i$, $1\le i\le3$, has peak phase,
+and zero otherwise. Set
+\[
+        A(z)=\rho+2U(z)V(\theta(z))+k^{-6}\mathfrak b(z),
+\]
+using the same centering and phase conventions as for size $n$.
+For $X=t_3-t_0\ge0$ put
+\[
+        f_+(t)=\sum_{i=1}^3 \frac{t_i}{n-t_0} A(t-e_i).           \tag{6}
+\]
+Use this formula only when the denominator is positive, omitting
+zero summands. Define $f_-$ by reflecting the input digits before
+applying (6). Set $f_L$ equal to $f_+$ for $X\ge0$, to $f_-$
+otherwise, and add $a'_\theta\psi(t)$ where $a'_\theta$ makes
+$\sum M f_L=\rho\cost$. The value at $X=0$ with a positive size
+always has a nonzero denominator. We have
+\[
+ f_L\ge\rho,\qquad f_L\ge 2+\rho\quad
+        (r\ge Rk,\ d\le|\theta|\le D).                             \tag{7}
+\]
+Moreover $f_L\ge\rho+k^{-6}$ outside $\mathcal C$.
+Indeed each background serves three consecutive phases. If these
+include a peak then all three lie within two steps of a peak, hence
+in $\mathcal C$. Reflection preserves the set of peaks, so the same
+implication holds in the reflected construction. Every background
+contributing at a peak has $\mathfrak b=0$. The mass due to $k^{-6}\mathfrak b$ at
+any phase is at most $k^{-6}\cost$, negligible compared with
+$\rho(\cost-p_\theta)$ even at the first nonpeak by (1).
+
+The extra mass from the smooth term $2UV$ vanishes for
+$|\theta|<d/4$ and is $O(e^{-cR^2})/k$ elsewhere.
+Its adjacent differences are $O(d^{-1}e^{-cR^2})/k^2$.
+In particular for small $d$ the total extra mass before the bump
+is zero at peaks and at most $\rho\cost\,\theta^2/288$ elsewhere.
+The smooth term is supported away from $|\theta|<d/4$, and for the
+bonus use $|\theta|\ge 1/q$ off the peaks.
+Here are details for these estimates. On $r<n/8$ compare sites
+by the increment $e_1-e_0$ bijectively wherever both exist.
+The factorial ratio differs from one by $O((r+1)/n)$, and the
+multiplier changes by $O(1/(dk))$, even across the sign switch
+(use a reflection-symmetric $U$ and even $V$). The mass on
+$r\ge n/9$ is exponentially small in $n$. On $r<n/8$ Stirling
+gives $M\le Ck^{-3}\exp(-c r^2/k^2)$. The number of sites in
+$r\le jk$ at one phase is $O((j+1)^3 k^2)$ by counting absolute
+ranks and two free counts. Sum in shells to get the estimates.
+Thus (1) gives $a'_\theta\ge0$, $a'_\theta=O(\rho D^2)$ and
+successive differences $O(\rho D/k)$. This proves (7).
+
+\section{Exact transport of the modified measures}\label{transport}
+We prove that (4) and (6)--(7) can each be realized by band cliques,
+including the following additional requirement on the short band.
+For phases $|\theta|>D$ and $r>Rk$, reserve cliques through all
+short-band phases which additionally cover each such type to
+mass at least $2M(t)$. There is no requirement on their long-band
+marginals. Only the short measure pays for these cliques.
+
+We give the stability check for the construction of \BL, Sections
+1--6. In particular one cannot simply scale its ordinary test rows
+throughout the tails. At a type with no zeros some of those rows
+have no room for even a first-order error.
+
+\paragraph{What has to be constructed.}
+Index the phases in increasing order by $0,\ldots,B$ and the
+steps by $1,\ldots,B$. A step has ordinary edges
+$z+e_i\to z+e_{i+1}$ ($i=0,1,2$) and resets $T\to T-k\dd$
+with $T_3\ge k$. A test in either direction respects its sending
+marginals. In addition we impose an upper bound (cap) on each
+reset and a lower bound (floor) on each ordinary edge. Tests may
+fall a little short of the receiving marginals on a fixed central
+rectangle. We will use the two tests in a cut argument to obtain
+an exact coupling at every step.
+
+The floors ensure simultaneous compatibility. Each used reset is
+extended to a whole band path, using its $k$ changing coordinates.
+Go backwards from its source by lowering a three to zero one unit
+at a time before using another coordinate. Go forwards from its
+target by the opposite operation, starting at the other end of
+the $k$ coordinates. The floor at the ordinary edge with background
+$z$, digit $i$, time $j$ is the sum of reset caps at
+$T=z+p\dd+e_3$ for the following times $h$ and $0\le p<k$:
+\[
+ \begin{array}{ll}
+ h=j+3-i+3p\le B &\text{(future reset)},\\
+ h=j-1-i-3(k-1-p)\ge1 &\text{(past reset)}.
+ \end{array}
+\]
+These formulas follow by counting full coordinates from the reset
+and then the remaining unit moves. The two offset ranges are disjoint
+since $2B<k$ eventually. In particular each offset is charged at most
+once. After solving for the couplings we remove just the actual
+scheduled paths, freeing any surplus floors.
+
+\paragraph{Bounds on the multipliers.}
+Write $f_*$ for either $f_s$ or $f_L$, and $N(t)=M(t)f_*(t)$.
+The bonus $k^{-6}\mathfrak b$ contributes at most $k^{-6}$ to every variation
+of the multiplier, including at a change of orientation.
+Let $H=d^{-1/4}$ play the role of the diverging radius called
+$R$ in Sections 2--5 of \BL. We have $B\le 3Dk$ and
+$(B+1)H/k=o(1)$.
+In $r\le Rk/4$, both multipliers divided by $\rho$ are
+$1+o(1)$ with variations $o(1/k)$ across ordinary steps and
+$o(1)$ across resets. In fact the bumps only occur at $r\le k$.
+Everywhere $\rho/2\le f_*\le4$ and
+\[
+ \begin{array}{ll}
+ |\Delta\log f_*|=o((1+r/k)/k)&\text{on ordinary steps},\\
+ |\Delta\log f_*|=o(1)&\text{on resets}.
+ \end{array}                                                       \tag{8}
+\]
+For (4) use (3), $1/(\rho R)=o(1)$ and the plateaux.
+For (6) use $O(1/(\rho dk))$ on ordinary steps in the outer
+region. On resets the change is $O(1/(\rho R)+1/(\rho dk))$,
+since the rank phase changes by just one step and $U$ is symmetric.
+In these comparisons, and on backgrounds below, a bounded number
+of extra rank units at either end of the interval is harmless.
+
+\paragraph{The central and logarithmic tests.}
+Use the allocations of \BL, Section 1, multiplying their rows by
+$f_*$ at the sender. For $r=O(Hk)$ this preserves the estimates
+with an additional $o(1/k)$ relative error on fixed compacts
+and $o((1+r/k)/k)$ where $r/k\to\infty$. For the reset term
+use the compact $O(1/k)$ incoming bound. Outside fixed compacts
+the logarithmic test has a fixed fractional discount available on
+its reset in the drift estimate (equation
+\texttt{d3-exact-two-drift} of \texttt{d3-exact-two-residues.tex}).
+Thus (8) suffices even if the incoming ratio is large. For ordinary
+terms one may truncate the lower bound at two before charging a
+relative loss. In particular in either ordinary-only drift region
+the excess $c r/n$ persists. Use rule 1 of \BL, Section 3, with
+$H$ and masses $N$ for the central caps. These clips and the
+transition at $r=O(Hk)$ have the same estimates because the
+multipliers are uniformly $\rho(1+o(1))$ there. In the fixed
+Hall rectangle the same ordinary and reset lower bounds hold
+after division by $\rho$.
+
+\paragraph{Changing the background weights.}
+On the positive side of \BL\ let $W(z)=nM_{n-1}(z)/(4(n-z_0))$,
+$\dd=e_3-e_0$. We need weights $\widetilde W$ for which
+$\widetilde S(z)=\widetilde W(z)-\widetilde W(z+\dd)$ and
+\[
+ \begin{aligned}
+ \sum_{i<3}\widetilde W(t-e_{i+1})&=N(t)+E(t),\\
+ \sum_{i<3}\widetilde W(t-e_i)&=N(t)+E(t)-\widetilde S(t-e_3).
+ \end{aligned}                                                    \tag{9}
+\]
+The second identity follows by cancellation from the first.
+Only the positive high region and its collar and nearby sites
+are used, so $X\gg Hk+\gamma r$ there, with $\gamma$ the fixed
+small cone constant of \BL. In particular neither bump is present.
+For the long band take $\widetilde W(z)=W(z)A(z)$, with $E=0$
+by (6). On the negative side use the reflected construction.
+
+For the short band use the smooth function $f=1-\rho-F^0$ on
+the enlarged strip in scaled counts. Extend off the size hyperplane
+by orthogonal projection. Use the following multiplier on a
+background, with $Z=(z-n\mathbf1/4)/q$ and
+$\alpha_i=z_i/(\sum_{h=1}^3 z_h)$:
+\[
+ \widetilde W(z)=W(z)\left[
+       f(Z)+q^{-1}\sum_{i=1}^3 \alpha_i\,\partial_i f(Z)
+                     \right].                                    \tag{10}
+\]
+Here we must account also for the difference between $f$ and
+the actual multiplier. Add \emph{inside the brackets} the value
+$(f_s-f)(z+e_1)$, interpreting $f$ there in scaled coordinates.
+If that phase is just beyond the band, use any $z+e_i$, $1\le i\le3$,
+in the band, or the nearest phase by a bounded move. The error
+function has oscillation $O(\epsilon_d/k)$ over bounded moves in
+the band, by property 3. For a background outside the band but
+used in an outgoing edge the same nearest-site extension is used.
+All these moves are feasible on the box where the multiplier is
+nonconstant. Outside $r\le 202Rk$ take the constant multiplier
+$1-\rho$. Then
+\[
+       |E(t)|\le M(t)\big(O(\epsilon_d/k)+O_d(k^{-2})\big),
+       \qquad E(t)=0\quad(r>203Rk).                               \tag{11}
+\]
+Indeed $W(t-e_i)/M(t)=t_i/(n-t_0)$ for $1\le i\le3$.
+Expand $f(T-e_i/q)$ at $T$ and replace $\alpha_i$ by the
+corresponding proportions at $t$ with $O(1/n)$ error. The linear
+terms cancel. In applying (10) to reflected counts reflect the
+short multiplier as well.
+
+\paragraph{Checks of the caps, discounts and floors.}
+Here we spell out which margins of \BL\ are required.
+Write $L(t)=\log((t_3+k)/(t_0+k))$, $v(t)=X/n$ on the positive
+side and $\sigma=(Hk+r)/n$. For time $j$ use the threshold variable
+and old fraction of the ordinary test from \BL,
+\[
+ \begin{split}
+ y_j&=X-Hk-\gamma r-Jj(1+(r/n)\log n),\\
+ b_*&=(1/6-r/n)_++n^{-20},\quad
+ \beta_j=\big((1+b_*)\exp(-\lambda\sigma(y_j)_+)-b_*\big)_+ .
+ \end{split}
+\]
+The collar is $-20\le y_j\le 2C_\lambda H_c+20$ with
+$H_c=1/\sigma$ plus $\log n$ if $r\ge n/10-10$.
+Here $C_\lambda$ is large enough that $\beta_j=0$ for
+$y_j\ge C_\lambda H_c$. On the negative side reflect the digits
+and use time $B+1-j$. The two changes of test are disjoint.
+The new ordinary weight on background $z$ at a positive high site
+is $\widetilde W(z)$ in reverse and
+$(1+c'v(z+e_i))\widetilde W(z)$ forward, mixed at the sender.
+
+Take the maximum of the central, positive and reflected caps, using
+zero for disabled rules. The central cap is
+$C_{B_0}(H/k)\min(N(T),N(T-k\dd))$ whenever the smaller radius is
+at most $B_0 Hk$. The positive cap, enabled for $y_j(T)\ge-20$, is
+\[
+ \begin{aligned}
+ \widetilde S(T-e_3)
+ &+\ind_{T_0\ge k-1}v(T)e^{-kL(T)/100}N(T)
+   +\ind_{j=1}v(T)N(T)\\
+ &+\ind_{T\text{ in collar}}\sigma(T)\widetilde W(T-e_3+\dd)/4 .
+ \end{aligned}
+\]
+Use the clipped old reset in proportion to the old row wherever
+the high-side payment rule below does not apply, as in \BL,
+Section 3. All constants in the transition are fixed as there
+before taking $d$ small.
+
+For the short band where (11) may be
+nonzero, the supplement $v e^{-kL/100}N$ exceeds $100|E|$
+eventually. Indeed there $t_0\ge n/5$, $v\gg H/k$,
+$kL=O(R)$, and (11) has $\epsilon_d=e^{-R^4}$.
+In reverse rows normalize the ordinary weights down if necessary
+to fit $N$ before the usual reset discount, losing at most
+$O(\epsilon_d/(\rho k))+O_d(k^{-2})$ relatively in this box.
+This loss at neighboring receivers is likewise negligible compared
+with $v e^{-kL/100}$, enlarging the box by one step.
+
+For summing on an entire ray of backgrounds one also needs values
+at unused offsets. The ratio of the multipliers at $z+\dd,z$
+is $1+o(\sigma)$ whenever both are used at consecutive offsets,
+by (3), (8), (10) and the bounded second derivatives for fixed $d$.
+The same holds at adjacent ordinary incidences compared with
+$f_*(t)$. On the long band $A$ is already defined everywhere.
+On the short band extend between the two used end intervals
+of a ray as follows. Here the phase of a background advances
+by three rank units per offset, on a circle of $3k+1$ units.
+Use the formulas also for the bounded buffer needed in (9), and
+interpolate the logarithm of the multiplier linearly across the
+unused middle. Where the multiplier is nonconstant at either
+end due to the spatial cutoff, $r\gg Rk$ and the slope is
+$O(\log(1/\rho)/k)=o(\sigma)$. In the inner plateau the two
+values are $\rho+O(\epsilon_d)$, and outside the larger box
+they are identical. If the ray ends early, continue the last
+value up to its end. This interpolation is needed only for
+estimates on a given edge, and preserves every weight in (9)
+and every used charge. In particular, for a past offset near
+$k-1$, phase advancement by $3k$ means a shift of $-1$,
+already included in the buffer.
+
+For the background of a charged edge write $W_p'=\widetilde W(z+p\dd)$,
+$L_0=L(z+e_3)$. The preceding facts and the exact ratio
+\[
+       W(z+\dd)/W(z)=\frac{z_0}{z_3+1}\frac{n-z_0}{n-z_0+1}
+\]
+give, uniformly on the high side,
+\[
+ \widetilde S(t-e_3)\asymp v(t)N(t),\qquad
+ W'_{p+1}/W'_p\le e^{-0.9L_0},\qquad
+ W'_{B+1}\ge W'_0 e^{-C(B+1)L_0}\quad (z_0\ge k-1-B).            \tag{12}
+\]
+Ratios are taken only at positive denominators and a missing
+numerator means zero. Indeed $\sigma\ll_\gamma v\ll L_0$ along
+the ray, $X$ changes by at most $2k+O(1)=o(Hk)$, and the last
+lower bound follows as in \BL\ by $z_0-p\ge(z_0+k)/4$ for
+$p\le B$. The first comparison uses (9) or the original
+$S(t-e_3)/M(t)=t_3/(n-t_0)-t_0/(n-t_0+1)$ and the
+$o(\sigma)$ multiplier variation.
+
+For precision, at a high positive source $T$ of a reset,
+$b=T-k\dd$ pays the reverse cap. By (8),
+$N(T)/N(b)\le(1+o(1))e^{-kL(b)}$, so the ordinary discount
+$v(b)e^{-kL(b)/2}$ suffices, since $kL(b)\to\infty$.
+It vanishes at an affected receiver with $T_0<k-1$ and
+otherwise costs $o(v(T)e^{-kL(T)/100})$ there in relative
+units, using the adjacent $O(1/k)$ oscillation of $L$.
+Thus (9) pays the reverse demand, and multiplying the ordinary
+weights by $1+c'v$ in forward rows gives excess $\gg v$ by
+(12). With an old fraction in the collar the old ordinary-only
+excess for $r>B_0Hk$ still dominates the mixing loss
+$O(\lambda\sigma)$ times that fraction, with $\lambda$ the small
+mixing constant of \BL. When $t_0\ge n/25$ the collar supplement
+$\sigma\widetilde W(t-e_3+\dd)/4$ pays the full $O(\lambda\sigma)$
+relative loss. For $t_0<n/25$ the residual mixing loss after
+using the old excess is $O(\lambda\sigma n^{-20})$, paid by
+the same supplement if $t_0\ge1$. At zero the same repair
+$11\mapsto02$ or $222\mapsto033$ via $22\mapsto13$ works
+because adjacent multipliers have ratio $1+o(1)$, and (9) is
+exact there. As in \BL\ these repair edges carry no floors.
+For $r\le B_0Hk$ the central cap in this collar already exceeds
+the ordinary shortage by increasing the fixed cap constant.
+All reflected checks use the other orientation.
+
+For an ordinary edge the compulsory amounts are the caps with
+the offsets of \BL, Section 4, now with $B$ steps. In
+$r\le (B_0+3)Hk$ they still sum to $O((B+1)H/k)=o(1)$
+times the incident mass. On a high ray their basic terms are
+$W'_p-W'_{p+1}$, with distinct offsets. Past offsets, ordinary
+discounts and exponential supplements cost in total
+$O_\gamma(W'_0 e^{-kL_0/100})$, or zero for $z_0<k-1-B$.
+Indeed sum (12) geometrically, using $v,\sigma\ll_\gamma L_0$
+and $N(z+p\dd+e_3)\ll_\gamma W'_p$.
+The normalization loss from (11), when present, is smaller still.
+The last bound in (12) makes the sum $o(W'_{B+1})$ when present.
+For future collar charges the same last-active-offset estimate
+applies. If $r\ge n/12$, at most one offset occurs by the
+$J\log n$ stagger of \BL, using at most a quarter of its next
+term. Otherwise at most $1+C_\lambda/(J\sigma)$ consecutive
+offsets occur from the first collar index to the last active
+one, with successive ratios at least $e^{-C\sigma}$ by (12)'s
+ratio calculation at counts bounded below. With more than one
+offset the total is at most
+$(C'_\lambda/J)e^{C''_\lambda/J}$ times the next unused term,
+less than half for large fixed $J$. The timing does not involve
+the masses. If an old fraction is used there are no future
+charges for $r\ge n/12$, and otherwise the same bound on the
+number of offsets and $\sigma=O_\lambda(1/J)$ whenever one
+is used give room in both ordinary tests. This verifies the
+common floors. In particular, when all counts exceed $n/9$
+the spare mass on either test at radius $r\ge Rk/2$ is at least
+\[
+              c\rho M(t)\exp(-C(B+1)r/n).                        \tag{13}
+\]
+This follows by keeping a fixed fraction of $W'_{B+1}$ in the
+new test or of the old test when used. All counts on these
+short initial offsets are bounded below by $n/10$.
+
+\paragraph{Tail reservations and completion.}
+Apply Section 6 of \BL\ to the short band with distant threshold
+$D$, cutoff $Rk$, and $B\le3dk$. Only the reservation argument
+there is used. Its requirements for positive counts are
+$B=o(Dk)$ and $DR\gg\log(1/D)+\log(1/\rho)$ with the ratio
+tending to infinity. In detail, on counts at least $n/8$ the
+$O(1/D)$ intervals and boundedly many move lists per interval
+give at each near site $t$ a charge at most
+$C D^{-1}e^{-cD r(t)/k}M(t)$, by grouping according to the
+initial type and taking twice the largest mass. The sites have
+$r(t)\ge (R-2)k$. This is a vanishing fraction of (13).
+For a count below $n/8$ the short multiplier is constant $1-\rho$
+on the entire construction. The two other spare bounds and the
+small-count construction of \BL\ apply unchanged. In particular
+the gain in the exponent dominates $O(B+\log n)$ for positive
+limiting end frequencies, and dominates
+$O(B(1+\log(n/(t_0+k)))+\log n)$ on the deficient zero side
+with positive limiting three frequency, and likewise on reflection.
+In the exceptional single middle digit case the ordinary log
+tests have fixed drift and no floors or resets, as there.
+This pays all the requested reservations. The equalities of
+phase totals are preserved since each reservation takes one
+site per short-band phase.
+
+Subtract ordinary reservations and common floors. Their subtraction
+from both tests and marginals preserves delivery discrepancies.
+The fixed Hall rectangle and its neighbors are unaffected by the
+reservations. Dividing by $\rho$ there, the ordinary weights are
+$\gg k^{-3}$, used reset weights $\gg k^{-4}$ and unused reset
+capacities $\gg Hk^{-4}$. The shortage is confined to the fixed
+rectangle, at most $(C\varepsilon+o(1))k^{-4}$ per site in these
+units, for arbitrarily small fixed adjacent-test parameter
+$\varepsilon$. The rectangle cut proof of \BL, Section 5
+(or \texttt{d3-paired-anchor.tex}, capacity lemma with gap one)
+now fills the marginals.
+
+To recall the cut calculation, let $U,V$ be the sets of left and
+right sites on the source side of a finite cut. The required inequality
+is $\mu(U)\le\nu(V)+\mathrm{cap}(U,V^c)$ for the residual marginals
+$\mu,\nu$. Subtract the reverse test's delivery to $U$ from both
+sides. The left side is at most the sum of the shortages in $U$.
+The right side is at least the sum of reverse flows from $V$ to $U^c$
+plus the unused capacities from $V^c$ to $U$. When $U$ contains a
+minority of $s$ left sites in the rectangle, each rectangle grid
+edge crossing this minority has a common neighbor on the right.
+If it is in $V$ the reverse flow pays, otherwise the unused capacity
+pays. The coordinate grid edges have bounded overlap. As in the
+cited cut proof the two long directions cost $\gg k^{-3}$ per
+crossing and the bounded sheet direction $\gg k^{-4}$. The grid
+boundary estimate thus gives $\gg s/k^4$ in total. These constants
+are independent of small $\varepsilon$, so this pays the shortages.
+In the majority case $V^c$ is a minority in the right rectangle by
+the unlimited same-index ordinary edges. Use the forward test and
+equality of total masses. This proves every cut inequality.
+
+Here is a short argument turning the cut inequalities into an exact
+coupling with real weights. For an unlimited edge take capacity equal
+to the entire residual mass. Minimize the sum of squares of all row
+and column errors on the compact box $0\le f\le\mathrm{cap}$. Write
+$u_x=\mu(x)-\sum_y f_{xy}$, $v_y=\nu(y)-\sum_x f_{xy}$. Varying
+one edge by $t$ changes the objective by $2t(t-u_x-v_y)$. Thus
+$f_{xy}$ is at capacity if $u_x+v_y>0$ and zero if $u_x+v_y<0$.
+Take $U=\{x:u_x>0\}$, $V=\{y:v_y<0\}$. The cut inequality now
+gives $\sum_U u_x-\sum_V v_y\le0$, since $U\times V^c$ is
+saturated and $U^c\times V$ is empty of flow. Hence all $u_x\le0$
+and all $v_y\ge0$. Their sums agree, so all vanish.
+
+Restore the floors, take the serial paths for
+the actual resets, and glue the remaining ordinary edges.
+The resulting measures are on band cliques, since $B<k$.
+Restoring all reservations proves the assertion at the start of
+Section~\ref{transport}.
+
+\section{Conclusion}
+First note the order of the choices in the proof. The constants
+of the adjacent tests and the transition are chosen for ratio one.
+In particular the shortage parameter $\varepsilon$ can be fixed
+before $d$ since the rectangle comparison is made after division
+by $\rho$. The conditions involving the band lengths and the two
+cutoffs are simultaneous. In our notation they include
+\[
+  DH=d^{1/4},\qquad d/D=d^{1/2},\qquad
+  \frac1{\rho dR}=d^6,\qquad
+  DR=d^{-19/2}.
+\]
+The first three go to zero and the last dominates $\log(1/\rho)$.
+Also $e^{-R^4}/\rho=o(e^{-CR})$ for any fixed $C$. Once $d$ is
+fixed, choose the kernel radius, the taper and the two widths at
+the sheet change as in Section~\ref{smooth}. Only then must $k$
+be taken large. In particular the dependence of the geometric
+slack in Section~\ref{rel} on all those choices causes no loss
+in the transport estimates. If no single sufficiently small $d$
+worked eventually, one could take $d\downarrow0$ and for each $d$
+choose a failing $k$ beyond all its fixed-parameter requirements,
+contradicting the uniform estimates above.
+
+Sum the three measures. Their cost is $P+K+\rho\cost=\cost$.
+Here is the coverage at a type, expressed as a multiple of $M(t)$.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lll}
+\hline
+Region & Source of the bound & Coverage at least \\
+\hline
+$|\theta|\le d$ & (5), (7) and the bonus &
+  $1+k^{-6}\ind_{\theta\notin\mathcal C}$ \\
+$|\theta|>d,\ r\le Rk$ & Gaussian lists &
+  $(1-3\rho) C_\theta$ \\
+$d<|\theta|\le D,\ r>Rk$ & Long band & $2+\rho$ \\
+$|\theta|>D,\ r>Rk$ & Short-band reservations & $2$ \\
+\hline
+\end{tabular}
+\end{center}
+In the first row membership in $\mathcal C$ refers to the
+underlying residue. The second row exceeds one by (1), since
+$3\rho<d^2/288$ for small $d$. Multiplying the coverage at each
+type by $M(t)b(t)$ and summing gives
+\[
+       4^{-n}|\mathcal F|=\sum_t M(t)b(t)\le\cost ,
+\]
+strictly if any selected word is outside $\mathcal C$.
+Individual phases are separated because the
+rank gain is at most $3k$. Thus every largest family uses at most
+six phases. This proves the requested boundedness without any
+subinterval classification. To obtain the sharper conclusion apply
+Theorem 1 of \BL\ on $\mathcal C$, and use (1) to identify the
+peaks. This proves Theorem~\ref{th}.
+\hfill$\square$
+
+\clearpage
+\section{Formal verification and its boundary}
+In \texttt{WeightedChains/DThree}, \texttt{MaskExpansion.lean} proves
+the exponential bound by the two-point exponential moment estimate
+and proves the block projection bound. \texttt{RelativeOrbit.lean}
+deduces the relative list estimate from the mask parameters and
+common witnesses. The construction in \texttt{ErasedBlock.lean} finds them
+by matching the common upper or lower bound. Its sufficient condition
+\texttt{Room} uses a margin of $9L$ in each upper tail and room for
+$15L+1$ extra slots in the distance to the nearer peak. Both follow
+from $a>40/\lambda$ for large $k$.
+\texttt{RelativeLimit.lean} supplies the mask parameters uniformly
+for large $k$ and proves \texttt{relative\_list} directly from
+the finite geometric inequalities, using the exponential parameter
+$2/a$ and $Q$ of (2). In that statement a long pair has
+$k\le4l$, which follows from the rank difference being at most
+$3l$. A short pair is already a conflict since the representatives
+are sorted. The two sorted peak representatives form a unit step
+when there are two peaks.
+
+In \texttt{TailRounding.lean} the two-threshold formula is proved
+to preserve order, rank and expectation, with the stated error
+bounds. The theorem \texttt{Site.bias} transfers any uniform
+affine remainder estimate to the bias after rounding.
+
+\texttt{SquareCover.lean} defines a weighted sum of rows using the
+permutation probability at each labelled word. A clique has all
+its sites at full credit and zero error. It proves the correction
+identity, the counting argument and a conditional classification
+using the earlier subinterval theorem. \texttt{SixPhases.lean}
+proves the bonus calculation and the six-residue implication
+without subinterval data. To encode the three measures, multiply
+each row price by $4^n$. The per-word loads are then
+$g_\theta(t)/M(t)$, $f_s(t)$ and $f_L(t)$ on their respective
+bands, with the indicated reservations on the short measure outside
+its band. The index $i$ in the Lean definition of \texttt{extra}
+runs from zero to two in order of increasing original rank within
+each triple, reversing the weights in (6) for the reflected rule.
+All three measures have finite support since there are only finitely
+many possible integer lists.
+
+The exact trigonometric identity and the finite estimate in (1)
+are theorems \texttt{inversion} and \texttt{phase\_gap} of
+\texttt{SquareFourier.lean}. In \texttt{SquareMarginals.lean} the
+relative allowance $a$ is zero at the peaks and $\theta^2/288$
+elsewhere. For $d<1/864$ this exceeds $3\rho$ outside the
+short band. In the structure \texttt{Profile} use $G$ for the list
+measure from Section 3 and $E$ for the excess over $\rho$ before
+the bump in the long multiplier. The code constructs both corrected
+marginals, proves their exact totals and checks the coverage
+inequalities given transports realizing those marginals.
+
+In \texttt{RealTransport.lean},
+\texttt{transport\_of\_tests} builds a real coupling
+from the two minority cut estimates and the same-index capacities.
+The estimates for the particular tests used here remain on paper.
+
+The final Lean theorem \texttt{bounded\_of\_profiles} is conditional.
+Its remaining hypothesis is
+\begin{center}
+\texttt{$\exists$ N, $\forall$ k $\ge$ N, $\exists$ T : Profile k, Nonempty T.Transports}.
+\end{center}
+The Gaussian list construction, the smooth density estimates
+and the construction of both exact transports in Sections 3--5 and
+the cited manuscripts are paper arguments. They have not been
+formalized in Lean.
+\end{document}
