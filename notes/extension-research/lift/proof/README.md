@@ -1,5 +1,13 @@
 # When is the stack exact?
 
+The [all-dimensions proof and verifier](dimensions/README.md) give the
+optimum and all equality cases for every $n\ge k$ when $d=4$ and
+$2\le k\le5$, $d=5$ and $k=2$, or $d=6$ and $2\le k\le3$.
+The [three-residue theorem](three-residues.md) derives an exact formula
+on the three central residues from a matching condition, verified in
+43 cubes. The [deletion formula and examples](obstructions.md) show how
+much the longer cycle tests cost and why no fixed length cutoff works.
+
 The [conjecture](../README.md) is still open in general. Section 1 gives
 an exact criterion for lifting a family and a proof on two adjacent
 residues. The [rank band theorem](bands.md) proves equality of the

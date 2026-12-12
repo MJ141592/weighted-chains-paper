@@ -4,6 +4,16 @@ The [three-page cycle formulation](../../../output/pdf/cycle-formulation.pdf)
 shows why separation tests cycles of length two and lifting tests cycles
 of every length. It gives the shortest-path construction, two worked
 examples and the minimum-cost permutation formula for the stack width.
+The [deletion formula](proof/obstructions.md) measures the loss from
+longer cycles and constructs arbitrarily long minimal obstructions
+already for $n=5,k=2$.
+
+The [all-dimensions proof](proof/dimensions/README.md) settles the stack
+conjecture for $d=4$ and $2\le k\le5$, $d=5$ and $k=2$, and $d=6$
+and $2\le k\le3$. It also classifies all maximum families in those cases.
+The [three-residue theorem](proof/three-residues.md) handles the three
+central residues under a matching condition, verified in 43 cubes.
+In 20 of those restricted problems the optimum beats every single rank.
 
 The [illustrated note](../../../output/pdf/stack-conjecture.pdf) explains the
 conjecture, the exact lift criterion and the LYM obstruction.
