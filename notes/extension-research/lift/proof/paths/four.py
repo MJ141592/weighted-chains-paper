@@ -31,7 +31,7 @@ def initial(z, k):
     return (a >> shift, shift - 56)
 
 
-def matching(left, right, links):
+def matching(left, right, links, bypass=(), limits=None):
     # Dinic with arbitrary precision capacities.
     size = len(left) + len(right) + 2
     S = size - 2
@@ -51,9 +51,15 @@ def matching(left, right, links):
         arc(S, L[x], v)
     for x, v in right.items():
         arc(R[x], T, v)
-    for x, y in links:
-        arc(L[x], R[y], left[x])
     total = sum(left.values())
+    for x, y in links:
+        cap = total if bypass else left[x]
+        if limits:
+            cap = min(cap, limits.get((x, y), cap))
+        arc(L[x], R[y], cap)
+    # Extra arcs allow a circulation to exceed a type's required mass.
+    for x in bypass:
+        arc(R[x], L[x], total)
     assert total == sum(right.values())
     while total:
         d = [size] * size

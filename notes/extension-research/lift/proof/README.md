@@ -1,5 +1,10 @@
 # When is the stack exact?
 
+For $d=3$ and $k=12$, the [one-column proof](paths/column.md)
+gives the stack width and all maximizing projections in every dimension.
+It also bounds every separated family on any three consecutive residues
+and identifies all cases of equality.
+
 [Large alphabets](large-alphabets.md) give a sharp split. For $n\le2k$
 a middle rank is optimal. For each fixed $n>2k$, a stack beats the best
 single rank by a positive fraction for all sufficiently large $d$.

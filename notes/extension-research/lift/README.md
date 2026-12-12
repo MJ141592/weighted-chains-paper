@@ -11,7 +11,12 @@ the [path proofs](proof/paths/README.md) classify **every** maximum
 family for $(n,k)=(7,3)$ with $d=23,24,26,28$. All lift. At $d=28$
 there are $3^{168}$ maximizers. For $d\ge41$ a further rank already
 improves on the nine-rank construction.
-The [four-letter proof](proof/paths/four.md) settles 67 pairs
+
+[Four letters and separation twelve](proof/paths/column.md) settles
+the stack in **every dimension**. Only the central residues maximize.
+The same upper bound and equality statement hold for separated families
+on any three consecutive residues, including ones that fail the cycle
+test. The [unrestricted proof](proof/paths/four.md) settles 67 pairs
 with $71\le n\le90$. The [score criterion](proof/paths/criterion.md)
 gives an equivalent test for a strict path cover in any dimension.
 

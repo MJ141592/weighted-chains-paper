@@ -6,6 +6,9 @@ through words that are hard to cover. Multiplying factors along a
 path makes the resulting sums easy to compute even when there are
 far too many paths to list.
 
+* [The stack for four letters](column.md) settles $k=12$ in every
+  dimension. The bound extends to all separated families on any
+  three consecutive residues.
 * [Four letters](four.md) gives the optimum and all equality cases for
   67 pairs with $71\le n\le90$ and $12\le k\le16$. See the table for
   the exact range in each dimension.
@@ -34,6 +37,7 @@ GCC. Only the standard libraries are needed. Leave assertions enabled.
 mkdir -p .context/tmp/path-check
 out="$PWD/.context/tmp/path-check"
 cd notes/extension-research/lift/proof/paths
+python3 -B column.py
 python3 -B matching.py
 python3 -B count.py
 c++ -O3 -std=c++17 seven.cpp -o "$out/seven"
