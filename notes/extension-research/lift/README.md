@@ -1,8 +1,13 @@
 # Can an optimum be put in a stack?
 
-The [three-page note](../../../output/pdf/stack-conjecture.pdf) states the
-conjecture, gives an example and describes the attempts to disprove it.
-The manuscript is unchanged.
+The [illustrated note](../../../output/pdf/stack-conjecture.pdf) explains the
+conjecture, the exact lift criterion and the LYM obstruction.
+The [rank band theorem](proof/bands.md) proves equality of the two
+maxima on a middle rank and two outer bands for $n=2k+1$.
+The [proof and certificates](proof/README.md) settle the unrestricted
+problem for $(n,k)=(5,2)$ and $d=35,36,56$. In all three cubes, a
+largest antichain in the stack beats every single rank. The general
+equivalence remains open. The manuscript is unchanged.
 
 Take $h=\lceil n/k\rceil$ copies of $P=\{0,\ldots,d\}^n$ and order them by
 
@@ -49,7 +54,7 @@ four. Within copy 1, distinct words with three ones are incomparable.
 Erase the copy numbers. The 22 words left are exactly the paper's ranks
 0, 3 and 6. They all had the same value of $|x|+3i$ in the stack.
 The conjecture allows the largest antichain to use several such values,
-as happens in the five-dimensional example on page 2 of the note.
+as happens in the five-dimensional example in the note.
 
 Why stop at $\lceil n/k\rceil$ copies? Two copies that far apart would
 allow at least $n$ drops. Every point of the lower copy would then be
@@ -66,6 +71,10 @@ direct antichain interpretation of that optimisation for arbitrary $d$.
 The new assertion is that this restricted optimum is already globally sharp.
 
 ## Running the checks
+
+To verify the three unrestricted proofs, follow the
+[integer check instructions](proof/README.md#running-the-proof).
+The following scripts reproduce the predictions and earlier tests.
 
 From this directory, with [uv](https://docs.astral.sh/uv/) installed, run
 
@@ -240,6 +249,14 @@ failed cover search alone would say nothing about optimality. The file
 checks against the actual candidate size and prints the rational surplus.
 
 In a restricted problem this proves the maximum on those ranks alone.
+For example, for $(7,3,23)$ the optimum on ranks 10 to 15, 80, and
+145 to 150 is 97,723,269. This improves on the central residue by 245.
+The ten whole-cube checks where the central residue still wins are
+$(5,2)$ with $4\le d\le7$, $(6,2)$ with $4\le d\le6$, $(7,2)$ with
+$4\le d\le5$, and $(7,3)$ with $d=4$.
+
 The complete stack computations were performed separately for
 $(5,2,35)$, $(5,2,36)$, $(5,2,56)$ and $(7,3,23)$. The unrestricted
-cardinality question for each of these four remains open here.
+cardinality question for $(7,3,23)$ remains open here. For the other
+three cases the [weighted chain proofs](proof/README.md) now work
+on the entire cube.

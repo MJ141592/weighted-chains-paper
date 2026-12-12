@@ -18,7 +18,7 @@
 \fancyhead[L]{\color{sea}\sffamily\bfseries\footnotesize WEIGHTED CHAINS}
 \fancyhead[R]{\color{muted}\sffamily\footnotesize RESEARCH NOTE\quad /\quad EXTREMAL FAMILIES}
 \fancyfoot[L]{\color{muted}\footnotesize\sffamily A conjecture for $k$-separated families}
-\fancyfoot[R]{\color{ink}\sffamily\bfseries\footnotesize\thepage\quad/\quad 3}
+\fancyfoot[R]{\color{ink}\sffamily\bfseries\footnotesize\thepage\quad/\quad 6}
 \renewcommand{\headrulewidth}{0pt}
 \newcommand{\headline}[1]{{\color{ink}\sffamily\bfseries\fontsize{24}{27}\selectfont #1\par}\vspace{2pt}}
 \newcommand{\subhead}[1]{\par\vspace{6pt}{\color{sea}\sffamily\bfseries\large #1\par}\nopagebreak}
@@ -31,6 +31,9 @@
 \headline{A conjecture for $k$-separated families}
 For $d=1,2$ the paper finds an optimum by taking every $(dk+1)$st rank,
 starting at the middle. The following rule lets parts of a rank move for larger $d$.
+
+A family is \emph{$k$-separated} if any two distinct comparable words in it
+differ in more than $k$ coordinates.
 
 \subhead{Put the cube in a stack}
 Take $\lceil n/k\rceil$ copies of $P=\{0,\ldots,d\}^n$, numbered from zero.
@@ -56,12 +59,11 @@ comes first or they share one, use $x\le y$. If the copy of $y$ comes first,
 use the allowance of $k$ decreases to get back to $x$.
 
 So the open claim is that \emph{some optimum} can be put into the stack.
-That is a genuine restriction. For $n=5$, $k=2$ and $d\ge3$, the four
-constant words $0^5,1^5,2^5,3^5$ are separated. In an antichain their
-copy numbers would have to decrease strictly, and there are only three copies.
+Page 2 shows exactly when a particular family can be put there.
+Even a separated family of three words can fail the test.
 
 \subhead{The paper's families are single levels}
-Write $|x|=\sum_a x_a$. A strictly increasing rank on the stack is
+Write $|x|=\sum_a x_a$. The rank in the stack is
 \[
                   R(x,i)=|x|+(dk+1)i.
 \]
@@ -81,9 +83,174 @@ For each sorted word $x$ in copy $i$, form the point
  \bigl(i,\;ki+\#\{a:x_a\ge1\},\;\ldots,\;ki+\#\{a:x_a\ge d\}\bigr).
 \]
 Take a heaviest antichain of these points in coordinatewise order.
-Include every permutation of its words. The accompanying notes show why
-this gives the same prediction and how to compute it by a sequence of cuts.
+Include every permutation of its words. Page 4 gives a partial proof by
+moving words. Pages 5 and 6 settle three examples where the largest single level loses.
+\newpage
+\headline{When can a family be lifted?}
+The key question is whether we can write a copy number $i(x)$ next to
+each word of a family $F$ so that no two chosen points are comparable.
+Set
+\[
+ \delta(x,y)=\left\lceil D(x,y)/k\right\rceil.
+\]
+This is the smallest upward gap that would put $x$ below $y$.
+To prevent that comparison, we need
+\[
+ i(y)-i(x)\le \delta(x,y)-1 \qquad(x,y\in F,\ x\ne y). \tag{1}
+\]
+\accentbox{\textbf{Cycle test.} A family lifts exactly when, for every cyclic
+list of $\ell\ge2$ distinct words in it, with $x_{\ell+1}=x_1$,
+\[
+ \delta(x_1,x_2)+\cdots+\delta(x_\ell,x_1)\ge\ell.
+\]
+\textbf{Separation alone} is exactly the test for $\ell=2$.}
 
+\subhead{Proof}
+Add (1) around a cycle. The copy numbers cancel, giving the test.
+Conversely, draw an arrow of length $\delta(x,y)-1$ for each ordered
+pair of distinct words. Add a source with a zero-length arrow to every word.
+The test rules out negative cycles, so the shortest distances from the source
+are finite integers. They satisfy (1), since following one more arrow
+gives a possible route to its endpoint.
+
+Subtract the least distance. By (1), from a minimum to a maximum the gap
+is at most $\lceil n/k\rceil-1$. These are legal copy numbers.
+
+For two incomparable words both costs are at least one. For $x<y$ the
+cost from $x$ to $y$ is zero and the return costs at least two exactly
+when more than $k$ coordinates differ. This proves the last assertion.
+
+\subhead{Three words that cannot lift}
+For $n=3$, $k=d=2$, consider
+\[
+ 001\ \xrightarrow{\ 0\ }\ 122\ \xrightarrow{\ 1\ }\ 200\
+       \xrightarrow{\ 1\ }\ 001 .
+\]
+Only $001<122$ is comparable, and it changes all three digits.
+Yet the costs add to two. Concretely, the copy numbers would have to satisfy
+\[
+               i(122)<i(001)\le i(200)\le i(122).
+\]
+
+\subhead{What is still missing}
+It would suffice to show that \emph{some maximum} family passing all
+two-word tests passes all longer tests. The example shows why we cannot
+simply assign copy numbers to an arbitrary separated family.
+\newpage
+\headline{Ranks and the LYM inequality}
+A point $v$ \emph{covers} $u$ when $u<v$ and there is no point strictly in
+between. A rank starts at zero at the bottom and increases by one at each
+cover. Points of one rank form a level. For this stack, write $m=kd+1$.
+
+\subhead{Why the rank is $\card{x}+mi$}
+A step within a copy can raise one digit by one. There is a second kind
+of step, going up one copy and resetting $k$ digits from $d$ to zero.
+Its change in rank is $m-kd=1$. For example, with $k=d=2$,
+\[
+             (221,0)\ \longrightarrow\ (001,1)
+             \qquad\text{takes rank 5 to rank 6.}
+\]
+
+Every comparison can be built from these steps. Divide the coordinates
+that must drop into batches of at most $k$, one per copy change. Fill
+each batch to $k$ distinct coordinates, reusing coordinates across batches
+if necessary. Raise each batch to $d$ by unit steps before resetting it.
+Finally raise all digits to their targets. Since every strict comparison
+increases rank, the steps described above are exactly the covers.
+
+\subhead{A positive result on two neighbouring residues}
+Suppose $F$ is separated and its word sums lie in two consecutive residues
+modulo $m$. Write $\card{x}=s+mj_x+u_x$ with $u_x\in\{0,1\}$. Use
+copy numbers $-j_x$, up to a common translation. A comparison from $x$
+to $y$ would have $t=j_x-j_y\ge0$ and
+\[
+              mt-1\le\card{x}-\card{y}\le dkt.
+\]
+Hence $t\le1$. If $t=0$ this would be an ordinary comparison with sum
+gap at most one. If $t=1$ it forces $k$ drops from $d$ to zero and no
+increases. Both are forbidden. As on page 2 the copy numbers fit.
+
+Thus \textbf{every such family lifts}. The three words on page 2 use
+residues $1,0,2$, showing this fails for three consecutive residues.
+
+\subhead{Why the usual LYM bound fails}
+The Lubell--Yamamoto--Meshalkin bound would say that the fractions of
+the levels occupied by an antichain sum to at most one. It would force
+a largest level to be a largest antichain. Take $n=4$, $k=d=3$, so $m=10$.
+
+\begin{center}
+\begin{tabular*}{.88\linewidth}{@{\extracolsep{\fill}}rrlr@{}}
+\toprule
+Rank & Level size & Selected points & Fraction\\
+\midrule
+10 & $10+1$ & Permutations of $2233$ in copy 0 & $6/11$\\
+11 & $4+4$ & Permutations of $1000$ in copy 1 & $4/8$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+In copy 0, rank 10 means a deficit of two from $3333$. In copy 1 it means
+the single word $0000$. Every cross comparison between our selected points
+would take four drops. So we have an antichain with sum
+\[
+ \red{\frac{6}{11}+\frac48=\frac{23}{22}>1.}
+\]
+\newpage
+\headline{Moving words into the middle}
+Sometimes we can repair a family that fails the cycle test. Here is
+one case of a general argument for $n=2k+1$.
+
+\accentbox{\textbf{Theorem.} Let $n=5$, $k=2$, $d=2a$ with $a\ge3$.
+Allow only the seven ranks
+\[
+ a-1,\ a,\ a+1\qquad\qquad 5a\qquad\qquad 9a-1,\ 9a,\ 9a+1 .
+\]
+Every separated family on these ranks can be replaced by one at least
+as large on the same ranks that lifts to an antichain.}
+
+\subhead{The exchange}
+Mark the words of sums $a$ and $a+1$ having at least two zeros.
+For each pair of zeros, leave the other three digits fixed. Filling
+the pair as follows produces vacant words of sum $5a$.
+\begin{center}
+\begin{tabular*}{.9\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Starting sum & Pair to fill & Available replacements\\
+\midrule
+$a$ & $(0,0)$ & $(d,d)$\\
+$a+1$ & $(0,0)$ & $(d-1,d)$ and $(d,d-1)$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+These words were absent by separation. Do the reflected exchange for
+upper words. Remove all marked words and insert all distinct replacements.
+
+\subhead{Why this is safe}
+Every lower digit is at most $a+1<d-1$, so a lower word conflicting
+with a replacement must match the three untouched digits. It would
+then conflict with the original marked word. An upper word conflicting
+with this replacement must increase two digits by a total of at least
+$2d-1$. Both increased digits must finish at $d-1$ or $d$, with at
+least one finishing at $d$. The original filled pair already has at
+least one $d$, and neither filled digit can make such a large increase.
+So this upper word has at least two $d$'s and is marked as well.
+
+\subhead{Why we gain enough}
+Each replacement identifies its two large digits, so lower words never
+compete with one another for it. If both sides produce the same replacement,
+it also has a pair summing to at most one. The lower word therefore had
+at least three zeros and at least three choices of pair. Split each
+marked word's unit charge equally over all its replacements. A shared
+replacement receives at most $1/3+1/3$, and every other one at most one.
+
+\subhead{Why the repaired family lifts}
+Use copies $2,1,0$ for the lower, middle and upper words respectively.
+The lower words now have every digit below $a$, and the upper words
+every digit above $a$. Within either band a comparison would change at
+most two digits. From lower to middle the gain required is at least
+$2d-1$. With at most one zero at sum $a+1$, any such gain on two digits
+leaves no room for decreases elsewhere. At sum $a$ it requires two zeros,
+and at $a-1$ it is impossible. Thus separation rules out every unwanted
+stack comparison. Reflection gives the upper side.
 \newpage
 \headline{What the rule actually picks}
 Take $n=5$, $k=2$, $d=56$. Write $L_r=\{x:|x|=r\}$.
@@ -115,7 +282,7 @@ under $x_i\mapsto56-x_i$.
 \begin{itemize}\setlength\itemsep{2pt}
 \item On rank $27$, keep exactly the words with $c=0$ or $f\ge22$.
 \item On rank $29$, add all words with $b\ge1$, $a+b+c\ge3$ and $f\le21$.
-\item On rank $140$, remove it if $e=f=56$, $a\ge2$ and $c\le21$.
+\item On rank $140$, remove words with $e=f=56$, $a\ge2$ and $c\le21$.
 \end{itemize}
 
 \subhead{Why deleting a middle point can pay}
@@ -143,21 +310,20 @@ exactly $3\binom{4}{2}$ have an entry at least $20$. Hence each side removes
 $\binom52\bigl(\binom{24}{2}-3\binom42\bigr)=2{,}580$ middle words.
 
 \accentbox{Each side gains $790+35{,}500-31{,}465-2{,}580=2{,}245$ words.
-The total rises from $6{,}386{,}381$ to \textbf{6,390,871}. This is the exact stack
-optimum and a conjectural optimum in the cube.}
-
+The total rises from $6{,}386{,}381$ to \textbf{6,390,871}. This is the \textbf{unique
+optimum in the cube}, by the chain cover on page 6.}
 \newpage
-\headline{Trying to break the conjecture}
-\subhead{A simpler guess fails}
-I first tried keeping a whole middle rank and optimising the two sides independently.
-For $n=5$ and $k=2$, even the \emph{best possible} family keeping that rank loses
-in the three examples below. For odd $d$, either middle rank gives the same bound.
+\headline{Three exact answers}
+\accentbox{\textbf{Theorem.} For $n=5$, $k=2$ and $d=35,36,56$, the stack
+width equals the maximum size of a separated family in the entire cube.
+The optimum is unique for $d=36,56$. For $d=35$ we have two distinct
+optima and leave the classification open.}
 
 \begin{center}
-\renewcommand{\arraystretch}{1.13}
+\renewcommand{\arraystretch}{1.15}
 \begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
 \toprule
-$d$ & Paper's family & Best with a whole middle & Stack optimum\\
+$d$ & Best single level & Best with a full middle & True maximum\\
 \midrule
 35 & 1,016,985 & 1,016,995 & \green{1,017,045}\\
 36 & 1,134,871 & 1,134,891 & \green{1,134,991}\\
@@ -166,48 +332,39 @@ $d$ & Paper's family & Best with a whole middle & Stack optimum\\
 \end{tabular*}
 \end{center}
 
-For example, a word below a full $L_{140}$ survives exactly when its three
-largest digits sum to at most $27$. Raising its two smallest digits to $56$
-tests this condition. The maximum in that region is $32{,}490$, certified
-by a weighted cover by chains changing only two coordinates. To attain it,
-keep the same $790$ words of rank $27$ as on page 2. Add the $31{,}700$
-words of rank $28$ with $b\ge1$, $a+b+c\ge2$ and $f\le21$. Reflection
-gives the other side. Thus \textbf{every optimum omits middle points} in
-these examples, even if the conjecture turns out to be false.
+\subhead{The other two constructions}
+Use the exchange on page 5. At $d=36$ replace ranks $27,29,140$ with
+$17,19,90$, use cutoffs $12,11$ in place of $22,21$, and replace $56$ by
+$36$. Keep 690, add 6,085 and remove 730 on each side.
 
-\subhead{Give the challenger more freedom}
-For an independent upper bound I allowed competitors to choose individual
-words, without copy numbers or permutation symmetry. Each chain using at most
-$k$ coordinates takes at most one word. A weighted cover by such chains therefore
-bounds every competitor. The checks use integer weights after rounding and
-repair, so rounding errors cannot decide the result.
+At $d=35$ make the same exchange on the lower side alone, with middle
+rank 88 and top digit 35. The upper side is all of rank 159. This gives
+$690+6{,}085+1{,}006{,}155-730+4{,}845=1{,}017{,}045$.
+Reflecting gives another optimum using middle rank 87.
 
-\textbf{Whole cubes.} The proposed size is exact in ten tests with $d>2$ and
-$n>2k$. These were $(n,k)=(5,2)$ with $4\le d\le7$, $(6,2)$ with
-$4\le d\le6$, $(7,2)$ with $4\le d\le5$, and $(7,3)$ with $d=4$.
-The original residue already wins in all ten.
+\subhead{A weighted chain argument in the original cube}
+Freeze three digits and walk from $(0,0)$ to $(d,d)$ in the other two
+by unit increments. A separated family $F$ uses at most one word of this
+path. Assign nonnegative weights $\lambda_C$ to paths and singletons. If
+the total weight $v(x)$ through each word is at least one, then
+\[
+ |F|\le\sum_{x\in F}v(x)=\sum_C\lambda_C\,\card{F\cap C}\le\sum_C\lambda_C .
+\]
+This applies even if $F$ fails the cycle test. If equality holds throughout,
+no word in $F$ can have $v(x)>1$.
 
-\textbf{Where the answers differ.} I also let a challenger replace the entire
-family by any separated set on the indicated ranks. In each row the best
-possible size on those ranks agrees with the stack prediction.
-\begin{center}
-\small
-\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}llr@{}}
-\toprule
-$(n,k,d)$ & Allowed ranks, inclusive & Gain over residue\\
-\midrule
-$(5,2,35)$ & $16$--$20$, $87$, $154$--$158$ & $60$\\
-$(5,2,36)$ & $17$--$20$, $89$--$91$, $160$--$163$ & $120$\\
-$(5,2,56)$ & $27$--$31$, $139$--$141$, $249$--$253$ & $4{,}490$\\
-$(7,3,23)$ & $10$--$15$, $80$, $145$--$150$ & $245$\\
-\bottomrule
-\end{tabular*}
-\end{center}
-\textbf{What is open.} A larger family could use other ranks and have no
-assignment of copy numbers. The conjecture predicts that this never helps.
-It makes no claim that every optimum is a projection or that it is unique.
+\subhead{What the integer certificates verify}
+For $d=36,56$ the paths of positive weight each hit the construction once.
+The cover has weight exactly one on each chosen word and strictly more
+elsewhere. This proves the upper bounds and uniqueness.
 
-{\small\color{muted}The proofs of the computational reductions and the scripts
-are in \texttt{notes/extension-research/lift/}. The cuts optimise in the stack.
-The chain covers test competitors independently.}
+At $d=35$ give words scores from $\{0,1,2,3\}$ that total $4{,}068{,}182$
+with at most four on every path. Dividing scores by four and using the same
+sum as above shows every cover costs at least $1{,}017{,}045.5$. Using
+only paths scoring four, then adding singletons, gives cost at most
+$1{,}017{,}045.546074$. Integrality gives the result.
+
+{\small\color{muted}The full proofs, compressed integer weights and verifier are in
+\texttt{notes/extension-research/lift/proof/}. The separate full-middle
+bounds use \texttt{middle.py}. The general conjecture remains open.}
 \end{document}
