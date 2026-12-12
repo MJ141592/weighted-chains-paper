@@ -1,5 +1,10 @@
 # Can an optimum be put in a stack?
 
+The [three-page cycle formulation](../../../output/pdf/cycle-formulation.pdf)
+shows why separation tests cycles of length two and lifting tests cycles
+of every length. It gives the shortest-path construction, two worked
+examples and the minimum-cost permutation formula for the stack width.
+
 The [illustrated note](../../../output/pdf/stack-conjecture.pdf) explains the
 conjecture, the exact lift criterion and the LYM obstruction.
 The [rank band theorem](proof/bands.md) proves equality of the two
@@ -95,7 +100,15 @@ also take several minutes. The scripts were tested with Python 3.13, NumPy
 The predictor checks the size limits of the flow library. The chain checks
 bound the integer arithmetic needed by their sparse matrix operations.
 
-To rebuild the PDF from the repository root, run
+To rebuild the cycle note from the repository root, run the following
+command with uv and pdfLaTeX installed. The script draws the cycle with
+ReportLab and typesets [the source](cycle-formulation.tex) with pdfLaTeX.
+
+```sh
+uv run notes/extension-research/lift/build_cycles.py
+```
+
+To rebuild the illustrated conjecture note, run
 
 ```sh
 mkdir -p .context/tmp/lift

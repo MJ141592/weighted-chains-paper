@@ -1,0 +1,221 @@
+% Build with: uv run notes/extension-research/lift/build_cycles.py
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,newpxtext,newpxmath}
+\usepackage{microtype,booktabs,graphicx,xcolor,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The cycle formulation for k-separated families},
+  pdfsubject={A criterion for lifting a family to an antichain in stacked cubes}}
+\definecolor{ink}{HTML}{162F47}
+\definecolor{sea}{HTML}{006C64}
+\definecolor{soft}{HTML}{ECF6F3}
+\definecolor{muted}{HTML}{465F71}
+\definecolor{rust}{HTML}{A34322}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\linespread{1.06}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\bfseries\footnotesize WEIGHTED CHAINS}
+\fancyhead[R]{\color{muted}\sffamily\footnotesize EXTREMAL FAMILIES\quad /\quad RESEARCH NOTE}
+\fancyfoot[L]{\color{muted}\sffamily\footnotesize The cycle formulation for $k$-separated families}
+\fancyfoot[R]{\color{ink}\sffamily\bfseries\footnotesize\thepage\quad/\quad 3}
+\renewcommand{\headrulewidth}{0pt}
+\newcommand{\headline}[1]{\pdfbookmark[0]{#1}{pagehead\thepage}%
+  {\sffamily\bfseries\fontsize{24}{27}\selectfont #1\par}\vspace{2pt}}
+\newcommand{\subhead}[1]{\par\vspace{6pt}{\color{sea}\sffamily\bfseries\large #1\par}\nopagebreak}
+\newcommand{\highlight}[1]{\par\begingroup\setlength{\fboxsep}{11pt}\noindent
+  \colorbox{soft}{\parbox{\dimexpr\linewidth-2\fboxsep}{\color{ink}#1}}\endgroup\par}
+\newcommand{\cost}{\delta}
+\newcommand{\word}[1]{\mathtt{#1}}
+\begin{document}
+\color{ink}
+\headline{The cycle formulation}
+Fix integers $2\le k\le n$ and $d\ge1$. Order the words in $P=\{0,\ldots,d\}^n$
+coordinatewise. A family $F\subseteq P$ is \emph{$k$-separated} if any two
+distinct comparable words in $F$ differ in more than $k$ positions.
+
+\subhead{Count the positions that go down}
+For a step from $x$ to $y$, count one drop for each digit that decreases.
+Both $d\to0$ and $1\to0$ count once. Each group of up to $k$ drops costs
+one unit. Increases are free.
+\[
+  D(x,y)=\#\{j:x_j>y_j\},\qquad
+  \cost(x,y)=\left\lceil\frac{D(x,y)}{k}\right\rceil .
+\]
+A \emph{cycle} visits $\ell\ge2$ distinct words $x_1,\ldots,x_\ell$ in $F$,
+in that order, then returns to $x_1$. The cycle passes the test if its
+average cost is at least one per step.
+\[
+  \sum_{j=1}^{\ell}\cost(x_j,x_{j+1})\ \ge\ \ell,
+  \qquad x_{\ell+1}=x_1 .
+  \tag{1}
+\]
+Each free step therefore needs an extra unit of cost somewhere else on
+the cycle. A step costing three can compensate for two free steps.
+
+\subhead{Separation is exactly the two-word test}
+For incomparable words, each direction costs at least one. If $x<y$, the
+outward trip costs zero. The return trip costs at least two precisely when
+more than $k$ digits differ. Thus $F$ is $k$-separated exactly when every
+round trip $x\to y\to x$ between distinct members costs at least two.
+
+\subhead{Three words that pass in pairs}
+Take $n=3$ and $k=d=2$. Only $\word{001}<\word{122}$ is a comparable
+pair, and all three digits change. From $\word{122}$ to $\word{200}$
+the last two digits drop, so this step costs one. The table also gives
+the cost of reversing each arrow.
+
+\vspace{3pt}
+\begin{minipage}[c]{.40\linewidth}
+  \centering\includegraphics[width=.91\linewidth]{triangle.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.57\linewidth}
+  \centering\small\renewcommand{\arraystretch}{1.35}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+  \toprule
+  Step & Cost & Reverse & Pair total\\
+  \midrule
+  $\word{001}\to\word{122}$ & 0 & 2 & 2\\
+  $\word{122}\to\word{200}$ & 1 & 1 & 2\\
+  $\word{200}\to\word{001}$ & 1 & 1 & 2\\
+  \bottomrule
+  \end{tabular*}
+\end{minipage}
+
+\vspace{3pt}
+Each round trip costs two, but the three arrows together cost
+\textcolor{rust}{$0+1+1=2<3$}. So the longer tests really do exclude
+some separated families.
+
+This example leaves the extremal question open. In the same cube, the
+seven words of digit sum three form a larger family that passes every
+test, since each step between distinct words costs at least one.
+
+\highlight{\textbf{Conjecture.} For every $n,k,d$ as above, \emph{some}
+$k$-separated family of maximum size passes the test for every cycle length.
+In other words, imposing all the longer tests leaves the maximum size unchanged.}
+
+\newpage
+\headline{From cycles to copy numbers}
+Take $h=\lceil n/k\rceil$ copies of $P$, numbered $0,\ldots,h-1$.
+Within one copy use the ordinary order. Moving up a copy allows an
+additional $k$ positions to drop. The order on this stack is
+\[
+  (x,i)\preceq(y,j)\quad\Longleftrightarrow\quad j-i\ge\cost(x,y).
+\]
+Indeed, every position that drops from $x$ to $z$ must drop on at least one
+leg of $x\to y\to z$. Thus $D$, and hence $\cost$, satisfies the triangle
+inequality. This gives transitivity. Comparisons both ways force equal
+copy numbers and equal words.
+
+An \emph{antichain} is a set of pairwise incomparable points. A family
+\emph{lifts} if we can assign each word $x$ a copy $i(x)$ so that the points
+$(x,i(x))$ form an antichain.
+
+\highlight{\textbf{Cycle criterion.} A family lifts if and only if every cycle
+in it passes~(1). Whenever a lift exists, $h$ copies suffice.}
+
+\subhead{Why every lift passes}
+To prevent a comparison from $x$ to $y$ we need the following inequality
+for each ordered pair of distinct words in $F$.
+\[
+  i(y)-i(x)\le\cost(x,y)-1. \tag{2}
+\]
+Adding (2) around a cycle cancels every copy number and gives (1).
+For instance, the arrows on page 1 would force
+\[
+  i(\word{122})<i(\word{001})\le i(\word{200})\le i(\word{122}).
+\]
+
+\subhead{How to construct a lift when every cycle passes}
+Draw an arrow $x\to y$ of length $\cost(x,y)-1$ for every ordered pair
+of distinct words in $F$. Add a starting point with a zero-length arrow
+to every word. Condition (1) says that every cycle has nonnegative length.
+Whenever a walk returns to a word, we can delete the intervening cycle
+without increasing its length. It suffices to consider the finitely many
+paths with no repetitions, so a shortest one exists and has integer length.
+
+Let $p(x)$ be that shortest length. Following a shortest path to $x$ by
+the arrow to $y$ gives $p(y)\le p(x)+\cost(x,y)-1$, as required in (2).
+Subtract the minimum of the $p(x)$ from every value. If the values differ,
+apply (2) from a minimum to a maximum. Their gap is at most $h-1$ since
+$\cost\le h$. This gives legal copy numbers. The empty family lifts trivially.
+
+\subhead{A lift you can see}
+For $n=6$, $k=2$, $d=1$, the path
+$\word{000000}\to\word{111000}\to\word{111111}$ uses two arrows of
+length $-1$. Any word with three ones works in the middle.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Words in $F$ & Count & Shortest length $p(x)$ & Copy $p(x)+2$\\
+\midrule
+$\word{000000}$ & 1 & 0 & 2\\
+All words with three ones & 20 & $-1$ & 1\\
+$\word{111111}$ & 1 & $-2$ & 0\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Between neighbouring copies three digits drop, exceeding the allowance of
+two. From copy 0 to copy 2 six drop, exceeding four. Within copy 1
+the words are incomparable.
+
+\newpage
+\headline{What the test tells us}
+Copies of a single word are comparable. Erasing copy numbers from an
+antichain therefore preserves its size, and the two-word test gives
+separation. By the cycle criterion the width of the stack, meaning the
+size of a largest antichain, is the maximum size of a family passing all tests.
+
+\subhead{A case where every separated family lifts}
+Write $|x|=\sum_j x_j$ and $m=kd+1$. Suppose $F$ is separated and its
+word sums lie in two consecutive residue classes modulo $m$. Write
+\[
+  |x|=s+mj_x+u_x,\qquad u_x\in\{0,1\}.
+\]
+Use $i(x)=-j_x$, up to a common translation. A comparison from $x$ to
+$y$ would require $t=j_x-j_y\ge0$ and at most $kt$ drops. Consequently
+\[
+       mt-1\le |x|-|y|\le dkt .
+\]
+Hence $t\le1$. If $t=0$, then $x\le y$ with sum gap at most one. If
+$t=1$, equality forces $k$ drops from $d$ to zero and no increases.
+Both violate separation for distinct words. The translation on page 2
+now gives a lift. This is sharp for consecutive residues. The three
+words on page 1 have residues $1,0,2$ modulo five.
+
+\subhead{Computing the width without building the stack}
+Charge $c(x,y)=\cost(x,y)$ for distinct words and $c(x,x)=1$ for a fixed
+point. The following formula holds for every $U\subseteq P$, using only
+the words of $U$ in each copy.
+\highlight{\textbf{Assignment formula.} If $w(U)$ is the width of this restricted
+stack, then
+\[
+ w(U)=\min_{\pi\ \mathrm{a\ permutation\ of}\ U}\ \sum_{x\in U}c(x,\pi(x)).
+\]}
+
+\textbf{Upper bound.} Split a permutation into cycles. On each cycle
+skip the words outside a lifted family. If at least two remain, skipping
+cannot increase cost by the triangle inequality. By (1) the original cost
+is at least the number retained. With one word retained, the cost is
+at least one since every nontrivial cycle contains a drop and a fixed
+point costs one. Summing gives the bound.
+
+\textbf{Attainment.} Take a minimising $\pi$. Draw an arrow from $\pi(x)$
+to each $y$ of length $c(x,y)-c(x,\pi(x))$. A negative cycle would let us
+reassign the images around that cycle and lower the cost. Take integer
+shortest distances $p$ from a new starting point as on page 2. Put
+\[
+  b_x=c(x,\pi(x))+p(x)-p(\pi(x)).
+\]
+The shortest-path inequalities give $p(y)-p(x)\le c(x,y)-b_x$.
+Taking $y=x$ shows $b_x\le1$. Since $\sum_x b_x$ equals the total cost,
+at least that many words have $b_x=1$. On those words $p$ satisfies (2),
+giving a lift of the required size.
+
+\textbf{Open question.} Does $w(P)$ always equal the largest size of a
+$k$-separated family in the whole cube?
+\end{document}
